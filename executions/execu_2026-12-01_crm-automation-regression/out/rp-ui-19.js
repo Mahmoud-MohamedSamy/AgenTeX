@@ -1,0 +1,11 @@
+eval(require('fs').readFileSync(process.cwd() + '/out/rp-ui-open.js', 'utf8'));
+await go('/settings/process-management/review-processes/ededb349-52fa-497e-8bf9-b5a40cc4353c');
+await page.getByText('Entry criteria').waitFor({ timeout: 90000 }); for (let i = 0; i < 40; i++) { if (!(await page.getByText('Loading fields').count())) break; await sleep(3000); } await sleep(2000);
+await page.getByRole('button', { name: 'Configure reasons' }).click(); const d = page.getByRole('dialog'); await d.waitFor();
+await d.getByRole('button', { name: 'Add reason' }).click(); await sleep(800);
+await d.locator('input[placeholder="e.g. Invalid entry"]').last().fill('QA REG RP wrong phone'); await sleep(500);
+log('dlg', (await d.innerText()).slice(0, 500)); await shot('rp-27-reason-added');
+await d.getByRole('button', { name: 'Apply' }).click(); await sleep(1500);
+await page.getByRole('button', { name: 'Save', exact: true }).click(); await sleep(5000);
+log('after', (await text()).slice(-200));
+return 1;

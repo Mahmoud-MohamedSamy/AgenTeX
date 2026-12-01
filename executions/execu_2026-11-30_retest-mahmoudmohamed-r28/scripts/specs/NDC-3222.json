@@ -1,0 +1,110 @@
+{
+ "out": "NDC-3222-retest-PASS.png",
+ "ticket": "NDC-3222",
+ "title": "Formula field | return type enforced and chosen in the builder",
+ "verdict": "PASS",
+ "date": "30 Nov 2026",
+ "env": "staging-crm + staging-desk.taviportal.com · NDC-Staging · owner · API (+ Edge)",
+ "panels": [
+  {
+   "img": "card-3222.png",
+   "caption": "Requests and responses (tokens omitted)",
+   "crop": [
+    0,
+    0,
+    1600,
+    343
+   ],
+   "full": true,
+   "boxes": [
+    {
+     "b": [
+      32,
+      96,
+      1568,
+      160
+     ],
+     "n": 1
+    },
+    {
+     "b": [
+      32,
+      164,
+      1568,
+      207
+     ],
+     "n": 2
+    },
+    {
+     "b": [
+      32,
+      211,
+      1568,
+      275
+     ],
+     "n": 3
+    },
+    {
+     "b": [
+      32,
+      279,
+      1568,
+      322
+     ],
+     "n": 4
+    }
+   ]
+  },
+  {
+   "img": "3222-panel.png",
+   "caption": "Layout builder › Formula › ADVANCED: new RETURN TYPE control (Not set / Text / Number / True-false / Date)",
+   "crop": [
+    1140,
+    120,
+    460,
+    300
+   ],
+   "boxes": [
+    {
+     "b": [
+      1160,
+      160,
+      1580,
+      200
+     ],
+     "n": "A"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  [
+   1,
+   "Number ← text — POST formula fx_num_text = upper(qa_text), return_kind number",
+   "Mismatch refused on save",
+   "400 DATATYPE_FORMULA_RETURN_KIND_MISMATCH Formula for field 'fx_num_text' returns text, but its return type is 'number'.",
+   "PASS"
+  ],
+  [
+   2,
+   "Date ← number — fx_date_num = qa_num + 1, return_kind date · qa_num 4",
+   "Refused or empty",
+   "201 · value empty (null), not 5",
+   "PASS"
+  ],
+  [
+   3,
+   "Builder save — Formula saved from the layout builder with Return type = Text",
+   "Builder lets the admin choose and saves it",
+   "field: expression concat(qa_text, \" \", \"High value\") · return_kind \"string\"",
+   "PASS"
+  ],
+  [
+   4,
+   "Desk — Same on QA RT28 FX Desk",
+   "same on Desk",
+   "400 mismatch · date formula empty",
+   "PASS"
+  ]
+ ]
+}

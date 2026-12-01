@@ -1,0 +1,2 @@
+result('BP-03', 'PASS', '(supersedes previous BP-03 line) Screen blocks both: no states → "At least one state is required"; unnamed transition → "The transition from chat to web needs a name"; Publish disabled, a forced click sends no request. API-only note: POST with an unnamed transition is accepted (201, saved, then switched off by us); API with no states → 422. Under the user rule (API-only → note, not bug) this is a note.', { evidence: 'evidence/ui/BP/bp-03-unnamed.png' });
+return 1;

@@ -1,0 +1,19 @@
+[
+["WF-21","FAIL","RECHECK after the outage (12:00 UTC, rule 'QA REG WF R1 recheck'): Field Update control ran; Task, Owner Assignment (owner unchanged) and Create Record (no QA REG Custom record) did nothing; no execution row. F-WF-1 confirmed, not caused by the outage.","out/wf-c1.js"],
+["WF-01","INCONCLUSIVE","Screen: New Rule dialog (module Leads, name) -> editor -> trigger Create -> condition 'Full Name starts with QA REG WF 01' -> Field Update action -> Add field all work (evidence/WF/wf-01-*.png). The final Save & Activate step wasn't completed: the script was flaky at the action row and then the outage returned. Note: the criteria field picker showed no 'First Name' in its visible list (not confirmed).",null],
+["WF-02","NOT RUN","The outage returned at the page load (~12:25 UTC). Earlier, the list showed module names (NDC-3182 fixed on this list).",null],
+["WF-03","NOT RUN","Outage.",null],
+["WF-17","FAIL","Several conditions in one rule: saving AND(guard, Lead Source = web) and AND(guard, Lead Source = chat) as conditions 1 and 2 is refused: 400 'The criteria of condition 2 is part of another condition (condition 1)'. The same two conditions with the parts swapped (AND(Lead Source = x, guard)) are accepted (rule 17 multi). The duplicate check is order-dependent and gives a false positive. Run-time check not done (outage).","out/wf-b10.js"],
+["WF-19","PASS","Workflow Field Update Status = Completed on a task: closed_time set and the formula sla_status recalculated to 'Met', the same as a task completed by hand (NDC-3217).","out/wf-b9.js"],
+["WF-20","BLOCKED","Email action rule: the control Field Update in the same rule ran; the email dispatch can't be seen (no execution rows, no inbox) and async actions don't run (F-WF-1).","out/wf-b8.js"],
+["WF-27","FAIL","Webhook action to webhook.site: no request received; the Field Update control in the same rule ran (F-WF-1).","out/wf-b8.js, out/wf-b9.js"],
+["WF-28","BLOCKED","Send portal access is async (F-WF-1); QA leads also have no portal email.",null],
+["WF-34","PASS","Editing the saved action (PATCH /workflow/actions/{id} -> 200) changed what the rules using it write (new lead got 'WF33 saved v2'). PUT returns 405.","out/wf-b8.js"],
+["WF-37","INCONCLUSIVE","Two rules updating the same field on create: the later-created one wins ('second'). Reorder by API needs the exact full list of the module's rule ids, but GET /workflow/rules returns at most 50 items (Leads has more), so the full list can't be built; screen reorder not done (outage).","out/wf-b9.js"],
+["WF-38","PASS","Mass update job (3 leads, Company) -> the On Edit rule fired for all 3.","out/wf-b8.js"],
+["WF-39","BLOCKED","Needs a review decision; review is broken (RP-F1).",null],
+["WF-40","NOT RUN","Outage.",null],
+["WF-41","PASS","Import with 'Trigger automation' on -> On Create rule fired; off -> did not fire.","out/wf-b8.js"],
+["WF-43","NOT RUN","Outage.",null],
+["WF-46","INCONCLUSIVE","Mahmoud Samy (profile 'User') could create (201), edit (200), deactivate the owner's rule (204) and delete (204) workflow rules. This is because the tenant's 'User' profile holds workflow:rule:manage, workflow:action:manage and workflow:rule:execute. Permission gating can't be tested without a profile that lacks them. Decision for the user: should the standard User profile manage workflow rules? The owner's rule 05 was re-activated afterwards.","out/wf-b8.js, out/wf-b9.js"]
+]

@@ -1,0 +1,12 @@
+await go('/settings/automation/assignment-rules/0efcc5c9-9b1a-4301-a99b-3b56f32fbdf7');
+await page.getByText('Rule Entries').first().waitFor({ timeout: 60000 }); await sleep(2000);
+await page.locator('main button:has(svg)').filter({ hasNot: page.locator('text=/./') }).count();
+const pencils = page.locator('main [aria-label*="Edit" i], main button[title*="Edit" i]');
+const n = await pencils.count();
+if (n) await pencils.first().click(); else await page.getByText('Records matching certain conditions →').first().click();
+await sleep(4000);
+await page.getByRole('button', { name: 'Add Task' }).click(); await sleep(2500);
+await shot('ar-ui15-task', { fullPage: true });
+const t = await text(); const k = t.indexOf('Follow-up Task');
+const ins = await page.locator('main input:visible, main textarea:visible, main select:visible, main [role=combobox]:visible').evaluateAll(es => es.map(e => [e.tagName, e.type, e.getAttribute('placeholder'), e.getAttribute('aria-label'), e.getAttribute('name')].join('|')));
+return { n, task: t.slice(k, k + 900).replace(/\n+/g, ' | '), ins: ins.slice(-14) };

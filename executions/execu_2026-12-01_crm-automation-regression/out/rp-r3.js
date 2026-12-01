@@ -1,0 +1,12 @@
+result('RP-06', 'PASS', 'Criteria false: lead "QA REG XP 06 nomatch" on the RP layout not held, listed, editable. Channel-not-ticked half NOT RUN (Deals step interrupted by the auth outage)', { record: '011a1e4b' });
+const B = (id, why) => result(id, 'BLOCKED', why);
+for (const id of ['RP-07', 'RP-08', 'RP-09', 'RP-10', 'RP-12', 'RP-14', 'RP-16', 'RP-17', 'RP-18']) B(id, 'Needs a review request; none is created (RP-05 / finding RP-F1). Records are locked with no request');
+B('RP-19', 'Deactivate with held records → Reject all: not run; process reports pendingRecordCount 0 although 5+ leads are REVIEW_LOCKED (RP-F1). Stopped by auth outage 11:50 UTC');
+B('RP-20', 'Release unreviewed: as RP-19');
+B('RP-21', 'Delete a process holding records: process counts 0 held records (RP-F1); delete is Phase 5 only');
+B('RP-25', 'Workflow Create Record (Automation channel): rule QA REG RP WF create child e74e15a9 created + activated and parent lead b8ceb4da created, then the staging auth service failed (refresh/login 502 "Exception was thrown by handler") before the child was checked. RULE e74e15a9 IS STILL ACTIVE (guard: First Name starts with "QA REG XP 25 parent") – deactivate when auth is back');
+B('RP-27', 'Rejection reasons screen not checked: auth outage');
+B('RP-28', 'Field-type check not finished: auth outage. Seen: field set lists Email, Phone, Full Name, Company, Lead Source, Lead Status, Reason, Comment, Complaint Reason, Lead Owner, Lead Address, Customer Portal Access; message "18 fields are listed but cannot be reviewed: formula, rollup, auto number". Decision part blocked by RP-F1');
+B('RP-29', 'Webhook: the screen now has a webhook URL, Save URL, Rotate secret and a signed event list (review.submitted/resubmitted/approved/rejected/delegated/escalated/…), so it is on screen. Runtime blocked by RP-F1 (no request → no events)');
+B('RP-30', 'Deals process not created: auth outage');
+return 'ok';

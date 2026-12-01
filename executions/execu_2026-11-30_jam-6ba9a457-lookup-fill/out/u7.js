@@ -1,0 +1,14 @@
+const fs_ids = {};
+const T = '9f189148-feb5-4d70-b1e8-5bd8de533d04'; const res = {}; page.on('dialog', d => d.accept().catch(() => {}));
+const rec = (k, x) => { res[k] = x; log(k + ' => ' + x); };
+const step = async (k, fn) => { try { rec(k, await fn()); } catch (e) { rec(k, 'ERROR ' + String(e.message).split('\n')[0]); await shot('u7-err-' + k.slice(0, 6)); } };
+const create = async name => { await page.goto(H + `/modules/${T}/records/new?layout=231ec35f-875c-4380-83f2-46d4d630d1df`, { waitUntil: 'domcontentloaded' }); await page.waitForSelector('[data-rule-field=name] input', { timeout: 120000 }); await sleep(1500);
+  await page.locator('[data-rule-field=name] input').fill(name); await page.locator('button').filter({ hasText: /^Save$/ }).first().click();
+  await page.waitForURL(u => /\/records\/[0-9a-f-]{36}/.test(u.href), { timeout: 60000 }); await sleep(5000); return page.url().match(/records\/([0-9a-f-]{36})/)[1]; };
+await step('WF create', async () => { const id = await create('QA LF WF screen'); fs_ids.wf = id; await sleep(8000); await page.reload(); await sleep(6000); await shot('u7-wf', { fullPage: true }); return id; });
+await step('BP create', async () => { const id = await create('QA LF BP screen'); fs_ids.bp = id; await shot('u7-bp-before', { fullPage: true });
+  const b = page.locator('button', { hasText: 'QA LF go' }).first(); await b.waitFor({ timeout: 30000 }); await b.click(); await sleep(3000);
+  const conf = page.locator('[role=dialog] button').filter({ hasText: /^(Save|Submit|Confirm|Proceed|Done|Go)$/ }); if (await conf.count()) { await conf.first().click(); } await sleep(8000); await page.reload(); await sleep(6000); await shot('u7-bp-after', { fullPage: true }); return id; });
+await step('AP create', async () => { const id = await create('QA LF AP screen'); fs_ids.ap = id; await page.reload(); await sleep(6000); await shot('u7-ap-before', { fullPage: true });
+  const btns = (await page.locator('button').allInnerTexts()).filter(t => /approv|submit|reject/i.test(t)); return id + ' buttons=' + JSON.stringify(btns); });
+return { res, ids: fs_ids };

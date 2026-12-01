@@ -1,0 +1,213 @@
+{
+ "out": "NDC-3182-retest-FAIL.png",
+ "ticket": "NDC-3182",
+ "title": "CRM Automation | items show a module ID instead of the module name",
+ "verdict": "FAIL",
+ "date": "30 Nov 2026",
+ "env": "ndc-crm.anyware.software (PRODUCTION) · owner · read-only (GET only, writes blocked) · Edge + API",
+ "panels": [
+  {
+   "img": "card-3182.png",
+   "caption": "Requests and responses (tokens omitted)",
+   "crop": [
+    0,
+    0,
+    1600,
+    531
+   ],
+   "full": true,
+   "boxes": [
+    {
+     "b": [
+      32,
+      96,
+      1568,
+      139
+     ],
+     "n": 1
+    },
+    {
+     "b": [
+      32,
+      143,
+      1568,
+      186
+     ],
+     "n": 2,
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      32,
+      190,
+      1568,
+      233
+     ],
+     "n": 3,
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      32,
+      237,
+      1568,
+      280
+     ],
+     "n": 4,
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      32,
+      284,
+      1568,
+      327
+     ],
+     "n": 5,
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      32,
+      331,
+      1568,
+      374
+     ],
+     "n": 6,
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      32,
+      378,
+      1568,
+      442
+     ],
+     "n": 7,
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      32,
+      446,
+      1568,
+      510
+     ],
+     "n": 8
+    }
+   ]
+  },
+  {
+   "img": "prod-3182-ar-list.png",
+   "caption": "Production › Assignment Rules list: Module column shows the ID",
+   "crop": [
+    292,
+    176,
+    1104,
+    104
+   ],
+   "boxes": [
+    {
+     "b": [
+      530,
+      236,
+      805,
+      266
+     ],
+     "n": "A",
+     "kind": "FAIL"
+    }
+   ]
+  },
+  {
+   "img": "prod-3182-wf-item.png",
+   "caption": "Production › Workflow rule \"Send Email to Manager\": header and WHEN sentence show the ID",
+   "crop": [
+    240,
+    60,
+    1040,
+    270
+   ],
+   "boxes": [
+    {
+     "b": [
+      285,
+      114,
+      530,
+      136
+     ],
+     "n": "B",
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      385,
+      282,
+      1045,
+      308
+     ],
+     "n": "C",
+     "kind": "FAIL"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  [
+   1,
+   "Module — GET /modules/a26a20be-8b90-49cc-9af4-99dde65a4a54",
+   "—",
+   "404 — module does not exist",
+   "INFO"
+  ],
+  [
+   2,
+   "Workflow rule — GET /workflow/rules → \"Send Email to Manager\"",
+   "Module name, or \"Deleted module\" and not Active",
+   "moduleId a26a20be… (missing) · isActive true",
+   "FAIL"
+  ],
+  [
+   3,
+   "Assignment rule — GET /workflow/assignment-rules → \"Assign New Lead\"",
+   "same",
+   "moduleId a26a20be… · isActive true",
+   "FAIL"
+  ],
+  [
+   4,
+   "Action — GET /workflow/actions → \"Send Mail\"",
+   "same",
+   "moduleId a26a20be… · isActive true",
+   "FAIL"
+  ],
+  [
+   5,
+   "Approval process — GET /workflow/approval-processes → \"Add New Company\"",
+   "same",
+   "moduleId a26a20be… · isActive true",
+   "FAIL"
+  ],
+  [
+   6,
+   "Review process — GET /workflow/review-processes → \"Review Leads Info\"",
+   "same",
+   "moduleId a26a20be… · isActive true",
+   "FAIL"
+  ],
+  [
+   7,
+   "Screens — 5 list pages + 5 item pages opened (browser blocked every write request)",
+   "Name or \"Deleted module\" shown",
+   "all 10 show the raw ID a26a20be-8b90-49cc-9af4-99dde65a4a54; no \"deleted module\" text",
+   "FAIL"
+  ],
+  [
+   8,
+   "Staging — Same check on staging-crm",
+   "—",
+   "no items point to a missing module (the five items exist only on production)",
+   "INFO"
+  ]
+ ]
+}

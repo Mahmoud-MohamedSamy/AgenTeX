@@ -1,0 +1,12 @@
+eval(require('fs').readFileSync(process.cwd() + '/out/rp-ui-open.js', 'utf8'));
+await openNew('QA REG RP Leads main', 'Leads', 'QA REG Layout RP');
+await page.getByText('Leads matching certain conditions').click(); await sleep(1200);
+await setCond(1, 'Full Name', 'starts with', 'QA REG RP');
+await shot('rp-01-criteria');
+await tick('Manual (CRM)'); await tick('Excel import');
+await pickFields(['Email', 'Phone']); await shot('rp-01-fields');
+await pickReviewers(['Mahmoud Mohamed']); await shot('rp-01-reviewers');
+let t = await text(); log(t.slice(t.indexOf('Which fields'), t.indexOf('Which fields') + 900));
+await page.getByRole('button', { name: 'Done' }).click(); await sleep(5000);
+await shot('rp-01-saved'); t = await text(); log('after', page.url(), t.slice(-1200));
+return 1;

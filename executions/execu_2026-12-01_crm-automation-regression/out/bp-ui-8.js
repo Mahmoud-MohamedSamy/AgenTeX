@@ -1,0 +1,10 @@
+const res = []; page.on('response', r => { if (/blueprint|layouts|fields/.test(r.url()) && /api\/v1/.test(r.url())) res.push(r.status() + ' ' + r.request().method() + ' ' + r.url().replace(/^https:\/\/[^/]+\/api\/v1/, '').slice(0, 140)); });
+await go('/settings/blueprints');
+await page.getByText('QA REG BP 01 Leads screen').first().waitFor({ timeout: 60000 });
+res.length = 0;
+await page.getByText('QA REG BP 01 Leads screen').first().click();
+const ok = await page.getByText('QA REG go referral').first().waitFor({ timeout: 45000 }).then(() => true).catch(() => false);
+log('loaded=' + ok + ' header=' + ((await text()).match(/(New blueprint|QA REG BP 01 Leads screen)/) || [''])[0]);
+log(res.join('\n'));
+if (!ok) await shot('BP/bp-c1-empty-' + Date.now()); log('hdr2 ' + ((await text()).match(/(New blueprint|QA REG BP 01 Leads screen)/) || ['none'])[0]);
+return 1;

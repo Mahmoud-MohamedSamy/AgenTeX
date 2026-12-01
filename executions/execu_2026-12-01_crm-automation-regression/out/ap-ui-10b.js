@@ -1,0 +1,13 @@
+const LEADS = '841043e1-c078-41f9-8d6e-dfd61bee45c3'; const res = {}; const P = process.env.P10;
+await go(`/modules/${LEADS}/records/${P}`); await page.waitForSelector('text=QA REG AP 10 locked', { timeout: 120000 }); await sleep(4000);
+res.editEnabled = await page.locator('button', { hasText: /^Edit$/ }).first().isEnabled();
+await page.locator('button', { hasText: /^Edit$/ }).first().click().catch(e => res.editErr = String(e).slice(0, 80)); await sleep(4000);
+res.afterEdit = (await text()).match(/[^\n]*(locked|awaiting|cannot|read.only|not editable)[^\n]{0,100}/gi)?.slice(0, 5); res.url = page.url();
+const sv = page.locator('button', { hasText: /^Save$/ }); res.saveCount = await sv.count(); if (res.saveCount) res.saveEnabled = await sv.first().isEnabled();
+await shot('AP/ap-10-edit-U', { fullPage: true });
+await go(`/modules/${LEADS}/records/${P}`); await page.waitForSelector('text=QA REG AP 10 locked', { timeout: 120000 }); await sleep(3000);
+res.convertEnabled = await page.locator('button', { hasText: /^Convert$/ }).first().isEnabled();
+await page.locator('button', { hasText: /^Convert$/ }).first().click().catch(() => {}); await sleep(4000);
+res.afterConvert = (await text()).match(/[^\n]*(awaiting approval|cannot be converted|locked|Convert Lead)[^\n]{0,100}/gi)?.slice(0, 5);
+await shot('AP/ap-24-convert-U', { fullPage: true });
+return res;

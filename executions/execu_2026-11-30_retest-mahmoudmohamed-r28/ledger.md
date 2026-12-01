@@ -1,0 +1,45 @@
+- 2026-11-30T07:39:01Z CRM module QA RT28 FX created f50e47e6-c6fb-4404-9a04-0c1c26b4a537
+- 2026-11-30T07:39:50Z account QA RT28 Acc f7e48207-d667-4b9a-ba96-bb1c5e9c11c0
+- 2026-11-30T07:43:12Z Desk module QA RT28 FX Desk created bd4d3d8e-4917-41e3-96bf-a187e79049ff
+- 2026-11-30 Desk account QA RT28 Acc db200b67 (synced from CRM account f7e48207, not created directly)
+- 2026-11-30T07:46:02Z Desk Tickets formula field fx_rt28_hi
+- 2026-11-30T07:46:05Z Desk Tickets formula field fx_rt28_dept
+- 2026-11-30T07:46:11Z Desk assignment rule f6c237a3-0055-4c19-a467-330c85329db2
+- 2026-11-30T07:46:21Z Desk ticket QA RT28 I8 a 5c3cbf20-cacc-4460-ad9f-23bf8f9a0e39
+- 2026-11-30T07:46:24Z Desk ticket QA RT28 I8 b 4a36c3c8-2ac4-41fe-b0f8-68fc816ab886
+- 2026-11-30T07:53:24Z Desk direct assignment switch ON (restore OFF)
+- 2026-11-30T07:53:30Z Desk ticket QA RT28 I8 c 69c03cfc-6e36-4f3d-863b-eaf6839bc041
+- 2026-11-30T07:53:33Z Desk ticket QA RT28 I8 d 9c34d9fb-49c5-4337-92af-08f2a39929d8
+- 2026-11-30T07:53:46Z Desk direct assignment switch restored OFF 200
+- 2026-11-30T07:54:22Z Desk Tickets formula field fx_rt28_med
+- 2026-11-30T07:54:23Z Desk direct switch ON (d5)
+- 2026-11-30T07:54:27Z Desk ticket QA RT28 I8 e 609c003a-6070-4be3-aea8-99fb5949026b
+- 2026-11-30T07:54:30Z Desk ticket QA RT28 I8 f 19e59977-640f-499d-a9b1-2ef5c8cd6b52
+- 2026-11-30T07:54:44Z Desk direct switch restored OFF 200
+- 2026-11-30T07:55:05Z Desk direct switch ON (d5)
+- 2026-11-30T07:55:12Z Desk ticket QA RT28 I8 g e6152028-aec2-48a3-bb5f-1c49199bbff8
+- 2026-11-30T07:55:20Z Desk ticket QA RT28 I8 h e28eb5fa-5522-4fcd-ab73-db3ed8f9bbdb
+- 2026-11-30T07:55:41Z Desk direct switch restored OFF 200
+- 2026-11-30T08:04:25Z crm workflow rule QA RT28 WF 763d9e5a-4128-4669-b5c9-846240272def
+- 2026-11-30T08:05:02Z crm blueprint QA RT28 BP 4296ddca-3563-4c7c-881b-41ac8cc55d1b
+- 2026-11-30T08:05:50Z desk workflow rule QA RT28 WF a7f44af1-3554-44b1-a9c7-12fcd3513d4b
+- 2026-11-30T08:06:02Z desk blueprint QA RT28 BP d3b8b0f8-570e-4106-879e-9bdb4c1113ba
+- 2026-11-30T08:09:42Z Desk Tickets blueprint 4a1117df-7a69-44cc-b8d8-7e6438fb3f7c
+- 2026-11-30T08:09:46Z Desk ticket QA RT28 BP ticket 05f30865-20eb-44e0-a39d-55528dfd1832
+- 2026-11-30T08:12:27Z Desk SLA policy QA RT28 SLA aba5e01a-a9c0-495f-b45d-f70a7e1c326e
+- 2026-11-30T08:12:29Z Desk ticket QA RT28 SLA probe ed3b690e-b354-490a-a8e3-79e0ec6a17fb
+- 2026-11-30T08:14:30Z Desk ticket status QA RT28 Dist (remove with PUT /desk/ticket-statuses)
+- 2026-11-30T08:14:36Z Desk ticket QA RT28 SLA st A 19adfc6a-76fb-4e37-a706-f953ad74bda9
+- 2026-11-30T08:14:42Z Desk ticket QA RT28 st B dbd638a4-8631-4114-b5dd-4da6c9f10f43
+- 2026-11-30T08:14:47Z Desk ticket QA RT28 st C 1f1d37ba-0df5-458f-b05e-8c918991aa25
+- 2026-11-30T08:16:57Z Desk ticket QA RT28 SLA st2 A aa672d1e-80e0-4c49-acfa-6c758c814074
+- 2026-11-30T08:17:13Z Desk ticket QA RT28 st2 B 4bfc9677-5e4b-4299-a317-619b7c6e6b95
+- 2026-11-30T08:17:19Z Desk ticket QA RT28 st2 C f61baf48-b7d0-4672-b08d-ca1dc451a217
+- 2026-11-30T08:26:13Z Desk ticket QA RT28 SLA ctrl c7412958-8a16-416b-99cd-099ab10b0294
+- 2026-11-30T08:32:42Z CRM QA RT28 FX import session 0fbd23cf-097e-4f44-b106-60b4ea19797a
+- 2026-11-30T09:06:11Z crm matrix edge record in_url restored to http://a.b (200)
+- 2026-11-30T09:06:20Z desk matrix edge record in_url restored to http://a.b (200)
+- 2026-11-30T10:42:35Z desk cleanup: 1 problems
+- 2026-11-30T10:42:37Z Desk status QA RT28 Dist removed 200
+- 2026-11-30T10:43:26Z crm cleanup: 1 problems
+- 2026-11-30T10:45:04Z Desk Status field value QA RT28 Dist removed 200

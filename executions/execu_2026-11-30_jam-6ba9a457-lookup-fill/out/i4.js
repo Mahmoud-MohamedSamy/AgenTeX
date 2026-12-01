@@ -1,0 +1,6 @@
+const out = {}; const T = ST.TGT; const s = await api('GET', `/modules/${T}/import/83a380f3-14e9-436e-abdf-024f1c854516`); out.status = s.j?.data?.status; out.sum = short(Object.fromEntries(Object.entries(s.j?.data || {}).filter(([k]) => /count|rows|_at/i.test(k))), 400);
+const all = []; let page = 1, cur = ''; for (let i = 0; i < 30; i++) { const r = await api('GET', `/modules/${T}/records?limit=100${cur}`); const d = arr(r.j?.data); all.push(...d.map(x => ({ id: x.id, v: flat(x.data) }))); if (i === 0) out.metaKeys = Object.keys(r.j?.meta || {}); const n = r.j?.meta?.next_cursor || r.j?.meta?.nextCursor; if (!n || !d.length) break; cur = '&cursor=' + encodeURIComponent(n); }
+const bulk = all.filter(x => /^QA LF BULK/.test(x.v.name)); out.listed = all.length; out.bulk = bulk.length;
+let ok = 0, bad = []; for (const x of bulk) { const n = +x.v.name.slice(-4); const exp = n % 2 ? ['QA LF Src One Renamed', 'Giza'] : ['QA LF Src Two', 'Tanta']; if (x.v.t_name === exp[0] && x.v.t_city === exp[1]) ok++; else bad.push(x.v.name + ':' + x.v.t_name + '/' + x.v.t_city); }
+out.ok = ok; out.bad = bad.slice(0, 6); out.badCount = bad.length; ST.BULK = bulk.map(x => x.id); saveState();
+return out;

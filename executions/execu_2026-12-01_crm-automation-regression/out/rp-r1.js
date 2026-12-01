@@ -1,0 +1,4 @@
+result('RP-01', 'PASS', 'Screen-built "QA REG RP Leads main" (Leads, QA REG Layout RP, Full Name starts with QA REG RP, channels web form/API/portal/mobile + Manual + Excel import, fields Email+Phone, reviewer Mahmoud Mohamed) saved active; API read-back matches; list shows module names. Note: no separate "Others" rule — Rule 1 is saved as isFallback', { evidence: 'evidence/RP/rp-01-*.png', process: 'ededb349' });
+result('RP-02', 'PASS', 'Done with no field shows "Pick at least one field to review." and stays on the form', { evidence: 'evidence/RP/rp-02-nofield.png' });
+result('RP-04', 'PASS', 'Second process on the same layout refused on Done: "\'QA REG RP Leads main\' already reviews this layout. Only one review process can cover a given module and layout…". The used layout is still offered in the picker (minor)', { evidence: 'evidence/RP/rp-04-done.png' });
+return 'ok';

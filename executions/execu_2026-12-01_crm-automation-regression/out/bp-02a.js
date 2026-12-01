@@ -1,0 +1,11 @@
+eval(fs.readFileSync(RUN + '/out/bp-h.js', 'utf8'));
+const BP = SB.bps['QA REG BP 01 Leads screen'].id;
+const g = (await api('GET', `/modules/${LEADS}/blueprints/${BP}`)).j?.data;
+const o = { active: g.isActive, rev: g.revision, hasDraft: g.hasDraft };
+const v = await api('GET', `/modules/${LEADS}/blueprints/${BP}/versions`); o.versions = v.s + ' ' + short(arr(v.j?.data).map(x => ({ v: x.version || x.revision, st: x.status, at: x.publishedAt || x.createdAt })), 300);
+const r1 = await mk(LEADS, 'QA REG BP 01 lead v1', { first_name: 'QA REG BP 01 lead v1', last_name: 'One', single_line_3_9: 'x', lead_source: 'chat' }, L_STD);
+o.lead = r1;
+await sleep(4000);
+o.state = await bps(LEADS, r1.id); o.state.d = short(o.state.d, 600);
+SB.lead02 = r1.id; saveSB();
+return o;

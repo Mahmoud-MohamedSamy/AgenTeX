@@ -1,0 +1,526 @@
+
+===== NDC-3051 Data Backup | An expired backup gives "not finished" as the reason it cannot be restored
+Summary
+On the Data Backup page, a full backup that has expired gives "backup not finished" as the reason it cannot be restored, instead of saying it has expired.
+Steps to reproduce
+- Sign in to Desk as the owner and open Setup › Data Administration › Data Backup.
+- Look at the full backup made on 1 November, which expired on 8 November.
+Expected result
+The backup is shown as expired, and the reason it cannot be restored is that it has expired. The app already has a separate "expired" message.
+Actual result
+The backup has status "expired" and restorable false, but its reason is BACKUP_NOT_FINISHED, so the user is told the backup is not finished.
+Additional notes
+Seen during the NDC-2012 retest and checked again on 15 November 2026. Nothing was changed.
+Environment
+staging-desk.taviportal.com, API, 15 November 2026, owner account, tenant …0002.
+--- comments:
+  [2026-11-20T11:18] Retest BLOCKED — 20 Nov 2026
+Environment: staging-desk.taviportal.com, NDC-Staging (tenant …0004); account: ownerMethod: API (GET /api/v1/desk/data/backups and /desk/data/backups/{id})
+Checked:
+- 19 Nov: NDC-Staging had no backups at all (total_count 0).
+- 20 Nov: one new backup 01a1f83b (custom scope 14–19 Nov, made 20 Nov 09:13 UTC) → status completed, restorable true, restore_unavailable_reason null, expires_at 27 Nov 2026 09:14 UTC. It is not expired, so the bug's case cannot be reached yet.
+- The Desk app already maps BACKUP_EXPIRED to its own "expired" message; it shows the reason the server sends, so the fix can only be checked with an expired backup on the server.
+- The backup in the ticket is on tenant …0002, which is not used for testing now.
+Pass bar for the next retest: an expired full backup shows status expired, restorable false and reason BACKUP_EXPIRED (not BACKUP_NOT_FINISHED), and the Data Backup page shows the expired message.
+To unblock: set an NDC-Staging backup's expiry to the past, or retest after 27 Nov 09:14 UTC when backup 01a1f83b expires.
+State not changed.
+
+===== NDC-3136 Ticket Statuses | Changing a status type updates closed time and workload of tickets in it, but not their SLA
+Summary
+On Setup > Ticket Access > Ticket statuses, changing the type of a status that already has tickets updates their closed time and the agent workload at once, but their SLA does not follow: it keeps running after the status becomes closed, pauses late (and with more time left than before) when it becomes on hold, and stays paused when the status goes back to open.
+Steps to Reproduce
+- Put a ticket with a running SLA (QA SLA, response 1 h, resolution 4 h, Customer Support) and two tickets owned by an agent (Marketing) in a status of type Open (e.g. QA NDC Distributor).
+- In Ticket statuses, change that status to type Closed. Read the tickets’ closed time, the agent workload and GET /desk/tickets/{id}/sla after 20 s and 2 min.
+- Change the type to On Hold and read again after 20 s and 2 min.
+- Change the type back to Open and read again after 90 s and 4 min.
+Expected Result
+Tickets already in the status behave exactly like tickets moved into it: Closed stops the SLA (resolution met), On Hold pauses it at once keeping the time left, Open resumes it from where it paused.
+Actual Result
+Closed (10:05 UTC): closed_at set to 10:05:18 and workload 4 -> 2, but the SLA kept running (first response 3,542 s -> 3,441 s left). On Hold: closed_at cleared, workload back to 4; the SLA still ran 20 s later and was paused after 2 min with first response 3,586 s left, up from 3,407 s (about 3 minutes of elapsed time lost). Open again: the SLA was still paused 4 minutes later (3,586 s / 14,386 s unchanged). The status list was restored after the test.
+Environment
+staging-desk.taviportal.com, NDC-Staging, API with the Desk Administrator account (mahmoud.mahamed1515), 19 Nov 2026; QA tickets in Marketing and Customer Support, QA SLA policy in Customer Support; test data deleted and the status list restored after.
+Attachment
+Annotated evidence: ST-3-type-change-sla.png.
+--- comments:
+  [2026-11-23T15:06] Blocker filed as NDC-3202 (SLA | No SLA starts on new tickets: matching SLA policies are ignored when a ticket is created). This ticket will be retested after NDC-3202 is fixed.
+  [2026-11-23T15:02] Retest BLOCKED — 23 Nov 2026 (state not changed)Environment: staging-desk.taviportal.com, NDC-Staging, Edge + API; account: ownerMethod: Manual browser + API
+Why blocked: this retest needs a ticket with a running SLA, and today no new ticket gets an SLA on NDC-Staging, so the status-type change could not be checked.
+- Policy "QA RT26 SLA" in department "QA RT26 VO Dept" is shown as Active in Setup › Automation › SLA & Escalation. Execute on: Ticket Create, Ticket Update. Target: Subject contains "QA RT26 sla", Response 1 h, Resolution 4 h, calendar hours.
+- Ticket #7225 "QA RT26 sla A" in that department (and a second one with a contact): the SLA panel shows "No SLA applies to this ticket", and GET /desk/tickets/{id}/sla returns state none after 60 s.
+- Same result this morning for #7140–#7146 and #7157, with policies "QA AO SL40d01ql" (QA AO Dept A) and "QA NDC Priority based SLAs" (QA NDC Accounting), tickets created by API and by the ticket form. Reapply SLA returns 200 but the state stays none.
+- The same steps started an SLA on 19 Nov.
+Not run: the status type change of "QA NDC Distributor" (Closed → On Hold → Open). Its type is unchanged (Open).
+Will retest once SLAs start on new tickets again.
+
+===== NDC-3182 CRM Automation | Workflow rules, assignment rules, actions, approval and review processes show a module ID instead of the module name
+Summary
+On five Setup pages the Module column shows a long ID (a26a20be-8b90-49cc-9af4-99dde65a4a54) instead of a module name. All five items were created in August 2026. Their module no longer exists in the CRM: every current module was created on 29 Oct 2026, and opening this module ID returns "not found". The items still show as Active.
+#
+ | Page
+ | Item
+ | Where the ID shows
+ | Jam time
+ | 
+1
+ | Automation › Workflow Rules
+ | Send Email to Manager
+ | list Module column; rule page header and the "When" sentence
+ | 0:03
+ | 
+2
+ | Automation › Assignment Rules
+ | Assign New Lead
+ | list Module column; rule page header
+ | 0:15, 0:18
+ | 
+3
+ | Automation › Actions
+ | Send Mail
+ | list Module column; action page
+ | 0:24
+ | 
+4
+ | Process Management › Approval Processes
+ | Add New Company
+ | list Module column; process page header
+ | 0:55, 0:56
+ | 
+5
+ | Process Management › Review Processes
+ | Review Leads Info
+ | list Module column; process page header
+ | 1:04
+ | 
+Steps to reproduce
+- Sign in to TAVI CRM as the owner (org NDC-Staging).
+- Open Setup › Automation › Workflow Rules.
+- Look at the Module column for "Send Email to Manager".
+- Open the rule.
+- Repeat on Assignment Rules, Actions, Approval Processes and Review Processes.
+Expected result
+- Each item shows the name of a module that exists, as Zoho CRM does (Zoho's Workflow Rules list shows "Deals").
+- When an item's module was removed, the page says so clearly (for example "Deleted module"), and the item can be moved to another module or deleted.
+Actual result
+- The Module column and the item pages show the raw ID a26a20be-8b90-49cc-9af4-99dde65a4a54.
+- The workflow rule page reads "This rule will be executed when a record in a26a20be-8b90-49cc-9af4-99dde65a4a54 is created or edited."
+- The items still show as Active even though their module is gone.
+Notes
+- Opening the module (/api/v1/modules/a26a20be-…) returns 404. Its fields and layouts return an empty list, so the item pages open with empty field pickers.
+- The current modules' fields, layouts, views, layout rules, validation rules, blueprints and tags were checked; none of them points to a missing module.
+- Zoho behaviour when a module that rules depend on is deleted: not checked (read-only).
+Environment
+- TAVI CRM web, ndc-crm.anyware.software, org NDC-Staging, owner account
+- Edge 158 on Windows 10 (Jam); rechecked live on 22 Nov 2026
+Evidence
+- Jam: https://jam.dev/c/fb154ab6-264f-4e6f-bb56-09f7636a6d51
+- 1-workflow-rules-vs-zoho.png (attached)
+- 2-assignment-rules-vs-zoho.png (attached)
+- 3-actions-vs-zoho.png (attached)
+- 4-approval-processes-vs-zoho.png (attached)
+- 5-review-processes-vs-zoho.png (attached)
+--- comments:
+
+
+===== NDC-3216 Formula field | Typing in the formula Expression box removes every space, so text in quotes is saved wrong
+Summary
+In the layout builder, the Space key does nothing in a formula field's Expression box. Every space the admin types is lost, also inside quotes. A formula like concat(first_name, " ", last_name) is saved as concat(first_name,"",last_name), so the result has no space. Pasting text keeps spaces; other text boxes in the app are not affected.
+Steps to reproduce
+- Open Settings › Modules and Fields › any module (e.g. Leads) › Layouts › open a layout.
+- Drag "Formula" from New Fields into a section. The Field Properties panel opens on ADVANCED.
+- Click in the Expression box and type: concat(qa_text, " ", "High value")
+- Look at the box.
+Expected result
+- The text is kept exactly as typed, with its spaces: concat(qa_text, " ", "High value").
+Actual result
+- The box shows concat(qa_text,"","Highvalue"). Every space is gone, including the ones inside quotes.
+- Typing a, Space, b gives "ab".
+- Pasting "x y" keeps the space; typing "a b c" in a record form keeps spaces (control).
+- Same in CRM and Desk.
+Notes
+- Formulas without text still work (qa_num*2), which hides the problem; any text joined with spaces or compared with a value containing a space gives a wrong result.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F01-typed-spaces-dropped-FAIL.png (attached)
+- Test cases: new (found while running M4) — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+
+
+===== NDC-3217 Formula field | Formulas are not recalculated when a workflow rule or a blueprint transition changes a field they use
+Summary
+When automation changes a field that a formula reads, the formula keeps its old value. A workflow field update and a blueprint transition both leave the formula stale. The same change made by a user (form, inline edit), the API, import or mass update does recalculate.
+Steps to reproduce
+- Create a formula field "Double" = qa_num * 2 on a module.
+- Create a workflow rule on that module: when a record is created, Field Update qa_num = 7.
+- Create a record with QA Num = 1 and open it.
+- Blueprint: add a transition that asks for QA Num (CRM) or Priority (Desk Tickets, formula priority = "High") and run it with 7 / High.
+Expected result
+- After the rule: QA Num 7, Double 14.
+- After the transition: the formula shows the new result (14 / true).
+Actual result
+- CRM workflow: QA Num 7, Double still 2.
+- CRM blueprint: status Closed, QA Num 7, Double still 2.
+- Desk workflow on QA FX Desk: QA Num 7, Double still 2.
+- Desk Tickets blueprint: status On Hold, Priority High, formula priority = "High" still false.
+- Controls: API edit 4 → 10 gives 15; mass update gives 6 on all three records.
+Notes
+- Rechecked after a wait: the values stay wrong until someone saves the record again.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F02-automation-no-recalc-FAIL.png (attached)
+- Test cases: H8, H9 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+  [2026-11-24T16:48] Retest (workflow part) — 24 Nov 2026: PASS
+A workflow FieldUpdate that sets Number and Single Line on create now recalculates the formulas (sum 8, "WF TEXT"). Zoho behaves the same (workflow set 1 → 7, formula 14). The blueprint-transition part was not retested.
+Evidence: NDC-3217-workflow-pass.png
+
+===== NDC-3218 Formula field | A field used in a formula can be deleted without warning; the formula then gives wrong values and cannot be saved
+Summary
+Deleting a field that a formula reads is allowed with no warning. The field usage check does not list formulas. After the delete, new records get a silently wrong formula value (the deleted field counts as blank), and the formula field itself can no longer be saved.
+Steps to reproduce
+- Create a number field "QA K4" and a formula "QA FX K4" = qa_k4 + 1.
+- Create a record with QA K4 = 5 (formula shows 6).
+- Open the field QA K4 and check where it is used, then delete it permanently.
+- Create a new record.
+- Open the formula field QA FX K4 and save it (e.g. change its label).
+Expected result
+- The usage check lists the formula, and the delete is blocked or warns that QA FX K4 uses this field.
+- If allowed, the formula is clearly marked as broken.
+Actual result
+- Usage lists no formulas (workflow rules, views, layout rules, validation rules … all empty).
+- DELETE answers 204 with no warning.
+- New record: QA FX K4 = 1 (blank + 1), no error.
+- Saving the formula field: 422 "Formula for field 'fx_k4' references 'qa_k4', which is not a field on this module."
+- Same on Desk.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F03-delete-used-field-FAIL.png (attached)
+- Test cases: K4 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+
+
+===== NDC-3219 Formula field | Existing records keep the old result after the expression is changed, and stay empty when a formula is added
+Summary
+Formulas are only worked out when a record is saved. Changing a formula's expression does not update records that already exist, and a new formula field stays empty on all existing records, until each record is saved again.
+Steps to reproduce
+- Create a formula "Double" = qa_num * 2 and a record with QA Num = 4 (Double 8).
+- Change the expression to qa_num * 3 and save the layout.
+- Open the record again after a minute.
+- Add a new formula "Times5" = qa_num * 5 and open the same record.
+Expected result
+- The record shows 12 for the changed formula and 20 for the new one (Zoho recalculates existing records).
+Actual result
+- Still 8 after 20 seconds and after about one hour; 12 only after an unrelated edit is saved.
+- The new formula is empty on the existing record.
+- Same on Desk.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F04-existing-records-not-updated-FAIL.png (attached)
+- Test cases: K1, H15 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+  [2026-11-24T16:48] Zoho comparison — 24 Nov 2026: Zoho behaves the same
+In Zoho CRM a formula added to a module also leaves existing records empty, and after the expression is edited existing records keep the old value (8 after 60 s) while new records use the new one (15). Only saving the record recalculates — same as TAVI. Leaving the decision (keep as improvement or close) to the team lead.
+Evidence: NDC-3219-same-as-zoho.png
+
+===== NDC-3220 Formula field | Lookup, user and department fields give the record id in a formula instead of the name
+Summary
+When a formula reads a lookup, a user field or the Desk department field, it gets the internal id (a long code) instead of the name shown on screen.
+Steps to reproduce
+- Create a formula concat(qa_account) where QA Account is a lookup to Accounts.
+- Create a record with QA Account = "QA FX Acc".
+- Do the same with a user field (concat(qa_user)) and, on Desk Tickets, concat(department).
+Expected result
+- "QA FX Acc", the user's name, and the department name ("Customer Service").
+Actual result
+- "59fab8eb-fc45-40a1-9d61-b16fa097f998" (account id), "97be04b6-…" (user id), "7e1ac409-…" (department id).
+- Same on Desk (account cbcc038a-…).
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F05-lookup-user-id-FAIL.png (attached)
+- Test cases: E20, E22, E23 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+
+
+===== NDC-3221 Formula field | Multi-select, multi-select lookup, address and location fields read as empty in a formula
+Summary
+A formula that reads a multi-select, a multi-select lookup, an address or a location field always gets an empty value, with no error, even when the record has a value.
+Steps to reproduce
+- Create formulas concat(qa_msel), len(qa_msel), concat(qa_accs), concat(qa_address), concat(qa_loc).
+- Create a record with QA MSel = A, C; QA Accounts = QA FX Acc; an address (1 Nile St, Cairo, Egypt); a location (30.04, 31.23).
+Expected result
+- Readable values (e.g. "A; C", the account name, the address text), or the field is refused when the formula is saved.
+Actual result
+- All return "" (len 0). The values are stored on the record.
+- Same on Desk.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F06-values-read-empty-FAIL.png (attached)
+- Test cases: E17, E21, E24, E26 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+  [2026-11-24T16:47] Retest + Zoho comparison — 24 Nov 2026
+Still failing for multi-select, multi-select lookup, address and location (CRM + Desk). The same happens for four more field types: Map, File Upload, Image Upload and Camera — concat gives "[]", len 0, isblank true (count(Camera) = 1 while isblank(Camera) = true).
+Zoho CRM: multi-select is read as "A;C". Rich Text, File Upload, Image Upload and Multi-Select Lookup cannot be used in a Zoho formula at all (refused when saving). So TAVI should either read these values or refuse the field in the formula.
+Evidence: NDC-3221-extra-types-empty.png
+
+===== NDC-3222 Formula field | The formula return type is not enforced, and the layout builder does not save one
+Summary
+A formula can be saved with return type "number" and an expression that returns text, or "date" with an expression that returns a number. The result is stored anyway. The layout builder has no return-type control and saves none.
+Steps to reproduce
+- Create a formula with return type number and expression upper(qa_text); record QA Text = "ab".
+- Create a formula with return type date and expression qa_num + 1; record QA Num = 4.
+- Add a formula from the layout builder and read the field definition.
+Expected result
+- The mismatch is refused when the formula is saved, or the result is empty.
+- The admin chooses the return type (Zoho asks for it first).
+Actual result
+- "AB" stored in the number formula; 5 stored in the date formula.
+- Builder: no return type saved (only the expression).
+- Unknown return types (currency, datetime) are correctly refused (control).
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F07-return-type-not-enforced-FAIL.png (attached)
+- Test cases: B6, B7, B1 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+
+
+===== NDC-3223 Formula field | Created Time and Created By are blank in formulas when the record is created
+Summary
+Formulas that read created_at or created_by return empty on the first save. They only get a value after the record is edited.
+Steps to reproduce
+- Create formulas text(created_at) and concat(created_by).
+- Create a record.
+- Edit the record and save.
+Expected result
+- Both formulas filled on create.
+Actual result
+- Both empty on create ("Name" works).
+- After an edit the timeline shows the formula updated "from empty to 2026-11-23T12:48:57.400Z".
+- Same on Desk.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F08-created-fields-blank-FAIL.png (attached)
+- Test cases: E30 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+
+
+===== NDC-3224 Formula field | text() of a date-time shows UTC instead of the organisation time
+Summary
+text() of a date-time field returns the raw UTC value in ISO form instead of the organisation's time zone and date format.
+Steps to reproduce
+- Create a formula text(qa_dt).
+- Create a record with QA DT = 23 Nov 2026 23:30 (Cairo).
+Expected result
+- 23 Nov 2026 23:30 (org time zone, readable form).
+Actual result
+- "2026-11-23T21:30:00Z". text() of a date field is fine ("2026-11-23").
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F09-datetime-utc-FAIL.png (attached)
+- Test cases: E19 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+  [2026-11-24T16:47] Zoho comparison — 24 Nov 2026
+Still failing. Zoho shows text(date-time) as "24/11/2026 11:30 PM" (organisation date format, local time); TAVI shows "2026-11-24T21:30:00Z". Plain dates differ too: Zoho "24/11/2026", TAVI "2026-11-24".
+Evidence: NDC-3224-date-text-vs-zoho.png
+
+===== NDC-3225 Formula field | min() treats an empty field as 0, while avg() skips empty fields
+Summary
+min() counts a blank field as 0, so the result is 0 whenever any input is empty. avg() skips blanks, as its help text says.
+Steps to reproduce
+- Create min(qa_num, qa_num2) and avg(qa_num, qa_dec, qa_num2).
+- Record: QA Num 4, QA Dec 2, QA Num2 empty.
+Expected result
+- min = 4 (blank skipped, like avg).
+Actual result
+- min = 0; avg = 3 (correct).
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F10-min-blank-zero-FAIL.png (attached)
+- Test cases: D8 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+
+
+===== NDC-3226 Formula field | Layout builder shows raw server messages for broken formulas and names only the first one
+Summary
+The builder lets an empty or broken formula be applied, then the Save fails with the raw API message. With two broken formulas only the first is named. concat(,"a") is not marked invalid while typing.
+Steps to reproduce
+- Drop a Formula field, leave the expression empty, Apply, Save.
+- Add two formulas: qa_num # 2 and (qa_num, Apply both, Save.
+- Type concat(,"a") in the Expression box.
+Expected result
+- "A formula field needs an expression before the layout can be saved." in the panel; both broken formulas named; concat(,"a") marked invalid.
+Actual result
+- Toast "Field 'formula': Option 'expression' is required."
+- Toast names only the first formula ("Unexpected character '#' at position 7.").
+- concat(,"a") not flagged (the server refuses it).
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F11-builder-messages-FAIL.png (attached)
+- Test cases: A7, G5, G13 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+
+
+===== NDC-3227 Formula field | Formulas break silently when a pick-list option is renamed; same-version layout saves are both accepted
+Summary
+Three smaller issues: renaming a pick-list option used in a formula leaves the old text in the formula, so the result silently turns false; two saves of the same layout version are both accepted (the last one wins); the Expression box error is not linked for screen readers.
+Steps to reproduce
+- Formula qa_pick = "Blue"; rename the option Blue to Navy; create a record with Navy.
+- Save the same layout twice from two tabs without reloading.
+- Inspect the Expression box while it shows an error.
+Expected result
+- Warning or the formula updated to "Navy"; the second save gets a conflict; aria-describedby points to the message.
+Actual result
+- Formula still "Blue", result false, no warning; both saves 200; no aria-describedby.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F12-minor-silent-FAIL.png (attached)
+- Test cases: K7, K11, M5 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+  [2026-11-24T16:48] Zoho comparison — 24 Nov 2026
+Formula part behaves the same in Zoho: after renaming the pick-list option Red → Crimson, the record shows Crimson and If(Pick == 'Red', 'is red', 'other') gives "other". The "same-version layout saves" part of this ticket was not compared.
+Evidence: NDC-3227-same-as-zoho.png
+
+===== NDC-3228 Formula field | Desk assignment rules do not accept formula fields in their conditions
+Summary
+A Desk ticket formula field cannot be used in an assignment rule condition: the rule is refused with "unknown_field". Other custom fields, Priority and Channel are accepted, and workflow rules do accept formula fields.
+Steps to reproduce
+- Add a formula field to Tickets, e.g. "QA FX High" = priority = "High".
+- Open Settings › Automation › Assignment Rules › new direct rule.
+- Add a condition on "QA FX High" equals true and save.
+Expected result
+- The formula field is offered and the rule saves, as for other custom fields.
+Actual result
+- 400 VALIDATION_ERROR "targets[0].criteria.conditions[1].field_key: unknown_field". A custom email field, Priority and Channel save fine.
+Environment
+- TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account; Tickets module, department Customer Service
+- Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F13-assignment-rule-criteria-FAIL.png (attached)
+- Test cases: I8 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+  [2026-11-23T18:06] Follow-up to the CRM check above — 23 Nov 2026
+- Correction: the CRM rules did not fire in the first check because the test did not select the rule in the import options (assignment_rule_id), and leads created through the records API count as manual creation, which never triggers rules. Both are by design.
+- Re-run with the rule chosen at import: formula rule (QA FX AR = true) → lead "qafxar" (formula true) Fired, owner set to the rule's user; lead "qafxno" (formula false) SkippedNoMatch, left unassigned (fallback). Control rule on First Name also Fired.
+- Conclusion: CRM assignment rules save and run correctly with formula conditions. Only Desk refuses formula fields — this ticket stays Desk only. Test data deleted.
+  [2026-11-23T18:02] CRM check — 23 Nov 2026
+- CRM assignment rules accept a formula field in conditions: a rule on Leads with condition QA FX AR = true (formula first_name = "qafxar") saved with 201, unlike Desk (400 unknown_field). This ticket stays Desk only.
+- Behaviour not confirmed on CRM: with the rule switched on, imported leads were not reassigned — but a control rule on First Name did not fire either, so this is not formula-specific (being looked at separately).
+- Environment: staging-crm.taviportal.com, org NDC-Staging, owner. Test field, rules and leads deleted afterwards.
+
+===== NDC-3273 Formula field | The + operator joins text instead of adding numbers (Date + 1 gives "2026-11-241")
+Summary
+When the field in a formula is not a number, the + operator glues text together and the formula shows it, even when the formula's return type is Number. Zoho refuses these formulas when they are saved.
+Steps to reproduce
+- Open Settings › Modules and Fields › a module › add a Formula field with return type Number and expression: in_pick_list + 1 (also try a Date, Auto Number, Single Line or Email field + 1).
+- Create a record with Pick List = Green, Date = 2026-11-24.
+- Open the record and look at the formula values.
+Expected result
+- The formula is refused when it is saved because the field is not a number (Zoho: "The datatype of param is invalid for one of the method"), or for a date the days are added.
+Actual result
+- Pick List + 1 → "Green1"; Date + 1 → "2026-11-241"; Date Time + 1 → "2026-11-24T21:30:00Z1"; Auto Number + 1 → "MX-0011"; Email + 1 → "Qa.Fx@Example.com1".
+- -, * and / on the same fields give a blank result, so only + behaves this way.
+Notes
+- Desk uses the same formula engine; checked on CRM.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX Matrix Ops (CRM); Edge (Chromium) on Windows 10; checked 24 Nov 2026
+- Zoho reference: Zoho CRM test org (Enterprise trial), same formulas built through Zoho's API, 24 Nov 2026
+Evidence
+- B1-plus-joins-text.png (attached)
+- Record "QA FX ops - all filled" in QA FX Matrix Ops; formulas fx_add_<type>
+- Run executions/execu_2026-11-24_formula-matrix (findings.html B1)
+--- comments:
+
+
+===== NDC-3274 Formula field | Formulas treat a User field as empty when it was filled in by its default value
+Summary
+A User field is filled in automatically with the signed-in user when a record is created without choosing one (create form, API and import). The record shows that user, but every formula that reads the field calculates as if it were empty.
+Steps to reproduce
+- In a module add a User field (In User) and formulas: if(isblank(in_user), "empty", "set"), isblank(in_user), len(in_user).
+- Open Create record. In User is already filled with the signed-in user.
+- Save without changing In User (the same happens through the API or an import without the column).
+- Open the record.
+Expected result
+- The formulas use the user that is saved on the record: "set", isblank = false, len > 0.
+Actual result
+- In User shows ndc-staging-owner, but the formulas give "empty", isblank = true, len = 0, concat = "[]".
+- When the user is chosen by hand, the same formulas are correct (isblank = false).
+- Desk is not affected: the same test on Desk gives isblank = false.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX Matrix (CRM); Edge (Chromium) on Windows 10; checked 24 Nov 2026
+- Zoho reference: Zoho CRM test org (Enterprise trial), same formulas built through Zoho's API, 24 Nov 2026
+Evidence
+- B2-default-user-empty-in-formula.png (attached)
+- Records "QA FX matrix - all empty", "QA FX Matrix 2 - all empty", "QA FX Matrix - imported" (17 formulas each)
+- Run executions/execu_2026-11-24_formula-matrix (findings.html B2)
+--- comments:
+
+
+===== NDC-3275 Modules and Fields | A record cannot be edited when its layout has a Rollup Summary field
+Summary
+The Edit form shows a Rollup Summary field as an input box and sends its value when the record is saved. The server refuses the whole save, so no field of the record can be changed from the form. Creating a record works.
+Steps to reproduce
+- Add a Rollup Summary field to a module and place it on the layout.
+- Open any record of that module and click Edit.
+- Change any field (e.g. clear a text field) and click Save.
+Expected result
+- The record is saved. The rollup is read-only and is not sent.
+Actual result
+- Nothing is saved. Under the rollup box: "Field 'in_rollup_summary' uses read-only datatype 'rollup_summary' and cannot be set by clients."
+- Same in CRM and Desk. Creating a record from the form works (the empty rollup is not sent).
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX Matrix (CRM) and QA FX Matrix Desk (Desk); Edge (Chromium) on Windows 10; checked 24 Nov 2026
+- Zoho reference: Zoho CRM test org (Enterprise trial), same formulas built through Zoho's API, 24 Nov 2026
+Evidence
+- B3-edit-fails-with-rollup.png, B3-crm-edit-error.png, B3-desk-edit-error.png (attached)
+- Records "QA FX matrix - edge values" in both modules
+- Run executions/execu_2026-11-24_formula-matrix (findings.html B3)
+--- comments:
+
+
+===== NDC-3276 Import | A Lookup column cannot be matched by the record name
+Summary
+When importing into a module with a Lookup to Accounts, the row is refused although an account with exactly that name exists.
+Steps to reproduce
+- Use a module with a Lookup field to Accounts (In Lookup).
+- Import a CSV with columns Name and In Lookup, where In Lookup = "Anyware Software" (an existing account).
+- Map In Lookup to the lookup field and run the import.
+Expected result
+- The record is created and linked to the account with that name.
+Actual result
+- Status partially_completed, 0 created. Error: "No existing record matches 'Anyware Software'."
+- Same with the account "QA FX Matrix Acc", which also exists with that exact Account Name.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX Matrix (CRM); Edge (Chromium) on Windows 10; checked 24 Nov 2026
+- Zoho reference: Zoho CRM test org (Enterprise trial), same formulas built through Zoho's API, 24 Nov 2026
+Evidence
+- B4-import-lookup-by-name.png (attached)
+- Import sessions of 24 Nov in QA FX Matrix
+- Run executions/execu_2026-11-24_formula-matrix (findings.html B4)
+--- comments:
+

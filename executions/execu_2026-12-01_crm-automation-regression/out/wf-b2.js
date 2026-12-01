@@ -1,0 +1,12 @@
+eval(fs.readFileSync(RUN + '/out/wf-lib.js', 'utf8'));
+const o = {};
+o.r = (await mkRule('21 task+fu', 'leads', { trigger: { kind: 'RecordCreated' }, criteria: G('leads', '21'), actions: [FU({ wf_3: 'WF21 control' }), TASK('QA REG WF 21 task ${name}', { taskAssigneeUserId: ST.users.O }), { type: 'CreateRecord', targetModuleId: MOD.custom, fieldMappings: { name: sv('QA REG WF 23 custom-from-21') } }] }));
+await sleep(15000);
+const L = (await mk('leads', '21')).id; o.L = L;
+await sleep(20000);
+const v = await get('leads', L); o.control = v.wf_3 || null;
+o.custom = (await findRecs('custom', 'QA REG WF 23')).length;
+o.tasksMod = (await api('GET', `/modules/${MOD.tasks}/records?per_page=100`)).j?.meta?.total_count;
+const tl = await api('GET', `/modules/${MOD.leads}/records/${L}/activities`); o.actEp = tl.s + ' ' + short(tl.j?.data, 200);
+const rr = await api('GET', `/modules/${MOD.leads}/records/${L}/related/tasks`); o.rel = rr.s;
+return o;

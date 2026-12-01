@@ -1,0 +1,13 @@
+await go('/settings/automation/assignment-rules/new?moduleId=841043e1-c078-41f9-8d6e-dfd61bee45c3'); await sleep(3000);
+await page.getByRole('button', { name: 'Create Rule Entry' }).click(); await sleep(4000);
+await page.getByText('Records matching certain conditions').click(); await sleep(800);
+await page.getByRole('button', { name: '— select field —' }).first().click(); await sleep(3000);
+const pop = page.locator('input[placeholder*="earch" i]:visible').last();
+const all = await page.locator('body').innerText();
+const i = all.indexOf('No results'); 
+await pop.fill('first'); await sleep(1500); await shot('ar-ui6-first');
+const t1 = (await page.locator('body').innerText());
+await pop.fill(''); await sleep(1000);
+const t2 = (await page.locator('body').innerText());
+const k = t2.indexOf('Records matching certain conditions');
+return { withFirst: t1.slice(t1.indexOf('equals'), t1.indexOf('equals') + 400), empty: t2.slice(k, k + 1500) };

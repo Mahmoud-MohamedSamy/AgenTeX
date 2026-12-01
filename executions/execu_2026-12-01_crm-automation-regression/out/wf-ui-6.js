@@ -1,0 +1,18 @@
+await go('/settings/automation/workflow-rules');
+await page.getByRole('button', { name: /New Rule/ }).first().click(); await sleep(2500);
+let dlg = page.getByRole('dialog');
+await dlg.getByText('Select a module').click(); await sleep(1500);
+await page.getByRole('option', { name: /^Leads$/ }).first().click(); await sleep(800);
+await dlg.locator('input[placeholder^="e.g. High-Value"]').fill('QA REG WF 01 screen');
+await dlg.getByRole('button', { name: /Next/ }).click(); await sleep(3000);
+await dlg.getByText('A Record Action').click().catch(() => {}); await sleep(500);
+const cr = dlg.getByRole('button', { name: 'Create', exact: true });
+log('create btns', await cr.count());
+await cr.first().click(); await sleep(800);
+await cr.last().click(); await sleep(6000);
+log('url', page.url());
+const t = (await text()).replace(/\s+/g, ' ');
+log('page', t.slice(t.indexOf('STORAGE') + 60, t.indexOf('STORAGE') + 3500));
+log('vis', (await page.locator('button,input,select,[role=combobox]').evaluateAll(es => es.filter(e => e.offsetParent).map(e => (e.tagName[0] + ':' + (e.innerText || e.placeholder || e.getAttribute('aria-label') || e.name || '')).trim().slice(0, 50)))).slice(60, 160));
+await shot('../WF/wf-01-step3', { fullPage: true });
+return 'ok';

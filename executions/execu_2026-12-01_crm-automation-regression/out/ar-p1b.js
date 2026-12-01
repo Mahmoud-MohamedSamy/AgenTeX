@@ -1,0 +1,12 @@
+eval(fs.readFileSync(RUN + '/out/ar-h.js', 'utf8'));
+const all = arr((await api('GET', '/workflow/assignment-rules?limit=200')).j?.data);
+const x = all.find(r => r.name === 'QA REG AR P1 probe'); AR.P1 = x.id; saveAR();
+const act = x.isActive ? 'already' : await setActive(x.id, true);
+const a = await apiCreate(L, 'QA REG AR P1 api2');
+await sleep(10000);
+const ra = await rec(L, a.id);
+const li = leadImp(['QA REG AR P1 imp rule2']);
+const i2 = await imp(L, li.hdr, li.keys, li.rows, 'ar-p1-rule2', { rule: x.id });
+await sleep(4000);
+const f2 = await findByName(L, 'QA REG AR P1 imp rule2');
+return { id: x.id, act, entries: short(x.entries.map(e => e.condition), 200), api: { src: ra.src, owner: who(ra.owner), ex: await exRows(a.id) }, imp: { i2, rec: f2.map(x => ({ id: x.id, owner: who(x.owner) })), ex: f2[0] && await exRows(f2[0].id) } };

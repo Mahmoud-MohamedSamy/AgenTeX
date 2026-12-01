@@ -1,0 +1,12 @@
+const SIDE = /^(B:)?(EN|GENERAL|Users|Billing|Personal|Company|Signals|Recycle|Plan|SECURITY|Profiles|Report|Permissions|Security|Partner|Your|Org|Audit|Login|CHANNELS|CUSTOM|Modules|Pipelines|Teamspace|Data|Capab|Timeline|Activity|Client|Global|Skills|Email T|Email S|AUTOMATION|Workflow|Assignment|Actions|Execution|Scoring|PROCESS|Blueprints|Approval|Review|INTEGR|API|Web|AI|Tia|Custom Actions|Google|Referral|CRM|STORAGE|Usage|Buckets|Storage|Search|Exports|Calendar|Reminders|Received|Known|Help|Open app|Settings|ND|1)\b/;
+const VIS = async () => (await page.locator('button,input,select,textarea,[role=combobox],[role=option],[role=radio],label').evaluateAll(es => es.filter(e => e.offsetParent).map(e => (e.tagName[0] + ':' + (e.innerText || e.placeholder || e.getAttribute('aria-label') || e.name || e.value || '')).trim().replace(/\s+/g, ' ').slice(0, 45)))).filter(s => !SIDE.test(s.slice(2)));
+await go('/settings/automation/workflow-rules/new?moduleId=841043e1-c078-41f9-8d6e-dfd61bee45c3');
+await page.getByText('EXECUTE BASED ON').first().waitFor({ timeout: 60000 }).catch(() => {}); await sleep(2000);
+await page.getByText('No conditions — actions run on every event').first().click(); await sleep(1500);
+log('s1', await VIS());
+await page.getByText('Leads matching certain conditions').first().click({ force: true }).catch(e => log('mc err', String(e).slice(0, 80))); await sleep(1000);
+log('s2', await VIS());
+await page.getByRole('button', { name: 'Add condition' }).first().click().catch(e => log('ac err', String(e).slice(0, 80))); await sleep(1500);
+log('s3', await VIS());
+await shot('../WF/wf-01-cond2', { fullPage: true });
+return 'ok';

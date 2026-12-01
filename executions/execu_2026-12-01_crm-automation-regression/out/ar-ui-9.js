@@ -1,0 +1,26 @@
+const posts = []; page.on('request', r => { if (/assignment-rules/.test(r.url()) && r.method() !== 'GET') posts.push(r.method() + ' ' + r.url().split('/api/v1')[1] + ' ' + (r.postData() || '').slice(0, 1500)); });
+await go('/settings/automation/assignment-rules'); await sleep(2500);
+await page.getByRole('button', { name: 'Create Assignment Rule' }).click(); await sleep(2000);
+await page.getByRole('button', { name: 'Select a module' }).click(); await sleep(1200);
+await page.getByRole('option', { name: 'Leads', exact: true }).first().click().catch(async () => { await page.getByText('Leads', { exact: true }).last().click(); });
+await page.getByPlaceholder('e.g. Enterprise inbound').fill('QA REG AR UI01b screen rule');
+await page.getByRole('button', { name: 'Next' }).click(); await sleep(3500);
+const entriesAtStart = await page.locator('text=Records matching certain conditions →').count();
+await page.getByRole('button', { name: 'Create Rule Entry' }).click(); await sleep(4000);
+await page.getByText('Records matching certain conditions').click(); await sleep(800);
+await page.getByRole('button', { name: '— select field —' }).first().click(); await sleep(1500);
+await page.locator('input[placeholder*="earch" i]:visible').last().fill('Full Name'); await sleep(1200);
+await page.getByText('Full Name', { exact: true }).last().click(); await sleep(800);
+await page.getByRole('button', { name: 'Operator' }).first().click(); await sleep(800);
+await page.getByText(/^starts with$/i).last().click(); await sleep(600);
+await page.locator('main input[type=text]:visible').first().fill('QA REG AR UI01b');
+await page.getByRole('button', { name: 'Select Users' }).click(); await sleep(1500);
+await page.getByPlaceholder('Search users').fill('Mahmoud Samy'); await sleep(1500);
+await page.getByText('Mahmoud Samy', { exact: true }).last().click(); await sleep(800);
+await page.keyboard.press('Escape'); await sleep(500);
+await page.getByRole('button', { name: 'Save Rule Entry' }).click(); await sleep(3000);
+const entriesAfter = await page.locator('text=Records matching certain conditions →').count();
+for (const ch of ['API', 'Import']) { const cb = page.getByLabel(ch, { exact: true }); if (await cb.count() && !(await cb.isChecked())) await cb.check(); }
+await page.getByRole('button', { name: 'Save', exact: true }).evaluate(b => b.click()); await sleep(5000);
+await shot('ar-ui9-saved');
+return { entriesAtStart, entriesAfter, url: page.url(), posts };

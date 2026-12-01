@@ -1,0 +1,11 @@
+eval(fs.readFileSync(RUN + '/out/rp-h.js', 'utf8').replace(/^const /gm, 'var '));
+const o = {};
+o.wfOn = E(await api('POST', `/workflow/rules/${RS.wf25}/activate`, {}));
+o.active = (await api('GET', `/workflow/rules/${RS.wf25}`)).j?.data?.isActive;
+const P = await mkLead('ndc-staging-owner', 'QA REG XP 25 parent c', {}, 'bf971461-2edc-45f2-b6e4-6e180aa64288'); RS.leads.r25pc = P.id; saveRS();
+const ex = await waitFor(async () => { const r = arr((await api('GET', `/workflow/executions?recordId=${P.id}`)).j?.data); return r.length ? r : null; }, 60, 5000);
+o.exec = (ex || []).map(x => short({ origin: x.originName, outcome: x.outcome, err: x.errorMessage, d: x.dispatches }, 500));
+await sleep(5000);
+o.child = await findLead('QA REG RP 25 child');
+o.wfOff = E(await api('POST', `/workflow/rules/${RS.wf25}/deactivate`, {}));
+return o;

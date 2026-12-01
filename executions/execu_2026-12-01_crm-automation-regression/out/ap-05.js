@@ -1,0 +1,10 @@
+const LEADS = '841043e1-c078-41f9-8d6e-dfd61bee45c3'; const id = '162bb1f8-376c-43a0-89cd-744a671f5be4';
+const f = flat((await api('GET', `/modules/${LEADS}/records/${id}`)).j?.data?.data);
+const st = (await api('GET', `/workflow/approvals/records/${LEADS}/${id}`)).j?.data || {};
+let inst = null; if (f.__approval_instance_id__) inst = E(await api('GET', `/workflow/approvals/${f.__approval_instance_id__}`));
+const A = as('Mahmoud Mohamed'); const me = await A('GET', '/workflow/approvals/me?limit=50');
+const inQ = arr(me.j?.data).some(x => JSON.stringify(x).includes(id));
+const v = (inQ || st.state !== 'none') ? 'PASS' : 'BLOCKED';
+result('AP-04', v === 'PASS' ? 'PASS' : 'FAIL', v === 'PASS' ? 'request created and in approver queue' : `NDC-3388: record shows Pending approval (approval_status ${f.approval_status}) but state ${st.state}, instance ${String(f.__approval_instance_id__).slice(0, 8)} → ${inst}; not in approver My Approvals`, { record: id, evidence: 'evidence/ui/AP/ap-04-record.png' });
+ledger('AP lane: record QA REG AP 04 screen ' + id + ' (leads), earlier a64f72e7 (not submitted, criteria on last_name)');
+return { appr: f.approval_status, inst: f.__approval_instance_id__, instGet: inst, state: st.state, meS: me.s, inQ };

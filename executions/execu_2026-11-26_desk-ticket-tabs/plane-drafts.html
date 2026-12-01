@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk ticket tabs retest — bug drafts (26 Nov 2026)</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff; --med:#b45309; --medbg:#fef3c7; --low:#1d4ed8; --lowbg:#dbeafe; --ok:#047857; --bad:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .banner { background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:10px 14px; border-radius:8px; margin-bottom:24px; font-weight:600; }
+  table.sum { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-bottom:28px; }
+  table.sum th, table.sum td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.sum th { background:#eef0f4; font-size:13px; color:var(--muted); }
+  table.sum a { color:inherit; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:22px; }
+  .card h2 { font-size:18px; margin:6px 0 12px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; margin-right:6px; }
+  .Medium { color:var(--med); background:var(--medbg); }
+  .Low { color:var(--low); background:var(--lowbg); }
+  .id { color:var(--muted); font-weight:600; font-size:13px; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:16px 0 6px; }
+  ol, ul { margin:0; padding-left:22px; }
+  li { margin:3px 0; }
+  .res { margin-left:4px; color:var(--muted); }
+  .actual { border-left:3px solid var(--bad); padding:6px 12px; background:#fef2f2; border-radius:0 6px 6px 0; }
+  .expected { border-left:3px solid var(--ok); padding:6px 12px; background:#ecfdf5; border-radius:0 6px 6px 0; }
+  code { font:13px Consolas, monospace; background:#eef0f4; padding:1px 5px; border-radius:4px; }
+  img { max-width:100%; border:1px solid var(--line); border-radius:6px; margin-top:6px; }
+  .note { color:var(--muted); font-size:14px; }
+  footer { color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Desk ticket tabs retest: bug drafts</h1>
+  <p class="sub">Project NDC · Module Desk · NDC-Staging, build of 26 Nov 2026 · Owner account ndc-staging-owner · Test tickets in the Sales department (no blueprint)</p>
+  <div class="banner">Filed in Plane on 29 Nov 2026: F1 NDC-3378 · F2 NDC-3379 · F3 NDC-3380 · F4 NDC-3381 (Desk module, Sprint 18, state Bug)</div>
+
+  <table class="sum">
+    <tr><th>Draft</th><th>Severity</th><th>Title</th></tr>
+    <tr><td><a href="#f1">F1</a></td><td><span class="tag Medium">Medium</span></td><td>Parent-Child | Parent ticket closes with open children when Status is changed through a field update</td></tr>
+    <tr><td><a href="#f2">F2</a></td><td><span class="tag Low">Low</span></td><td>Parent-Child | Reopening a child through the Status field does not reopen the closed parent</td></tr>
+    <tr><td><a href="#f3">F3</a></td><td><span class="tag Low">Low</span></td><td>Time Entry | Time entry is saved for an agent that does not exist</td></tr>
+    <tr><td><a href="#f4">F4</a></td><td><span class="tag Low">Low</span></td><td>Time Entry | "Your timer is still running" dialog shows less time than the running timer</td></tr>
+  </table>
+
+  <section class="card" id="f1">
+    <span class="tag Medium">Medium</span><span class="id">F1</span>
+    <h2>Parent-Child | Parent ticket closes with open children when Status is changed through a field update</h2>
+    <h3>Set up</h3>
+    <ol>
+      <li>Sign in to TAVI Desk as an admin and open <b>Settings</b> → <b>Tickets</b> → <b>Ticket Archiving</b> (or go to <code>/settings/tickets/archiving</code>). Scroll to the <b>Parent and child tickets</b> section.</li>
+      <li>Under <b>When a parent ticket is closed</b>, choose <b>Do not close it while a child ticket is open</b>.</li>
+      <li>Click <b>Save</b>. The message "Parent and child ticket settings saved." appears.</li>
+    </ol>
+    <h3>Steps</h3>
+    <ol>
+      <li>Create a parent ticket and link two child tickets. Leave both children Open.</li>
+      <li>On the parent ticket page, click <b>Close ticket</b>.<br><span class="res">Correct: it is refused with "This ticket still has 2 open child tickets. Close them first, or close them together with this ticket."</span></li>
+      <li>Change the parent's <b>Status</b> to Closed through a record update (PATCH <code>/modules/{tickets}/records/{id}</code>, field <code>status</code> = Closed). Field updates, mass update and the public API all use this path.</li>
+    </ol>
+    <h3>Actual</h3>
+    <p class="actual">The update returns 200. The parent is <b>Closed</b>, and both children stay <b>Open</b>.</p>
+    <h3>Expected</h3>
+    <p class="expected">The rule applies to every way a ticket can be closed. The status change is refused with the same message as step 3, the same as in Zoho Desk.</p>
+    <h3>Evidence</h3>
+    <p class="note">API run p2b-close: <code>close</code> → 422 "still has 2 open child tickets"; PATCH status Closed → 200, parent Closed, children Open, Open.</p>
+    <h3>Zoho comparison</h3>
+    <p class="note">Could not be tested in live Zoho. Parent-Child is an early-access feature that Zoho turns on per org on request, and the techegysolutions org (Enterprise) has no Parent-Child tab. Zoho help (<a href="https://help.zoho.com/portal/en/kb/desk/ticket-management/linking-tickets/articles/understanding-parent-child-ticketing-system">Understanding parent-child ticketing system</a>) says agents are "restricted from closing the parent ticket if a child ticket is open" and does not list any exception for field updates or the API. The expected result follows the rule as TAVI&#39;s own setting describes it.</p>
+  </section>
+
+  <section class="card" id="f2">
+    <span class="tag Low">Low</span><span class="id">F2</span>
+    <h2>Parent-Child | Reopening a child through the Status field does not reopen the closed parent</h2>
+    <h3>Set up</h3>
+    <ol>
+      <li>Sign in to TAVI Desk as an admin and open <b>Settings</b> → <b>Tickets</b> → <b>Ticket Archiving</b> (or go to <code>/settings/tickets/archiving</code>). Scroll to the <b>Parent and child tickets</b> section.</li>
+      <li>Under <b>When a parent ticket is closed</b>, choose <b>Do not close it while a child ticket is open</b>. The hint says: "Reopening a child ticket also reopens its parent."</li>
+      <li>Tick <b>Close the parent when its last child ticket is closed</b>.</li>
+      <li>Click <b>Save</b>.</li>
+    </ol>
+    <h3>Steps</h3>
+    <ol>
+      <li>Create a parent ticket and link two child tickets.</li>
+      <li>Close both children.<br><span class="res">The parent closes on its own. This is correct.</span></li>
+      <li>Change one child's <b>Status</b> back to <b>Open</b> through the Status field (record update).</li>
+    </ol>
+    <h3>Actual</h3>
+    <p class="actual">The child is Open, but 25 seconds later the parent is still <b>Closed</b>. The parent is now Closed with an open child, which the chosen option should never allow.</p>
+    <h3>Expected</h3>
+    <p class="expected">The parent reopens, the same as when the child is reopened with the <b>Reopen</b> action. Zoho Desk and the setting's own hint say that reopening a child reopens its parent.</p>
+    <h3>Control</h3>
+    <p class="note">On the same tickets, reopening the other child with the <b>Reopen</b> action reopened the parent, which is correct. Only the Status field path is affected.</p>
+    <h3>Evidence</h3>
+    <p class="note">Retest 29 Nov 2026 (out/f2-retest.js): status PATCH → 200, child Open, parent still Closed after 25 s; <code>/reopen</code> → 200, parent Open. Settings restored afterwards to "Leave its child tickets open" with auto-close off.</p>
+    <h3>Zoho comparison</h3>
+    <p class="note">Could not be tested in live Zoho, because Parent-Child is not enabled on the org (it is early-access). Zoho help: "If the Allow agents to close the parent Request only when all its child Requests are closed, is enabled and a child ticket is reopened, the parent ticket will open automatically." TAVI&#39;s hint says the same.</p>
+  </section>
+
+  <section class="card" id="f3">
+    <span class="tag Low">Low</span><span class="id">F3</span>
+    <h2>Time Entry | Time entry is saved for an agent that does not exist</h2>
+    <h3>Steps</h3>
+    <ol>
+      <li>Open any ticket you can edit.</li>
+      <li>Add a time entry through the API (POST <code>/desk/tickets/{id}/time-entries</code>) with <code>agent_user_id</code> = <code>00000000-0000-0000-0000-000000000001</code> (no such user), 0h15, Billable.</li>
+    </ol>
+    <h3>Actual</h3>
+    <p class="actual">The API returns 201 Created. The entry is saved and listed on the ticket against an unknown agent.</p>
+    <h3>Expected</h3>
+    <p class="expected">The request is refused (422) because the agent doesn't exist or isn't a Desk agent. Zoho does the same.</p>
+    <p class="note">The screen only offers real agents, so only the API is affected.</p>
+    <h3>Zoho live (29 Nov 2026)</h3>
+    <p class="note">In techegysolutions, POST <code>tickets/{id}/timeEntry</code> with an <code>ownerId</code> that doesn&#39;t exist returns <b>422 INVALID_DATA</b> (<code>fieldName: ownerId</code>, "The data is invalid due to validation restrictions"). The same call with a real agent returns 200.</p>
+  </section>
+
+  <section class="card" id="f4">
+    <span class="tag Low">Low</span><span class="id">F4</span>
+    <h2>Time Entry | "Your timer is still running" dialog shows less time than the running timer</h2>
+    <h3>Steps</h3>
+    <ol>
+      <li>Open a ticket and start the timer.</li>
+      <li>After about 1½ minutes, click <b>Close ticket</b> and confirm.</li>
+    </ol>
+    <h3>Actual</h3>
+    <p class="actual">The dialog says "You have logged this much time on this ticket: <b>0:01:25</b>". At the same moment, the timer in the ticket header shows <b>0:01:39</b>.</p>
+    <h3>Expected</h3>
+    <p class="expected">The dialog shows the same time as the running timer.</p>
+    <h3>Image</h3>
+    <img src="evidence/ui/T12-timer-dialog.png" alt="Timer dialog showing 0:01:25 while the header timer shows 0:01:39">
+    <h3>Zoho live (29 Nov 2026)</h3>
+    <p class="note">Zoho has <b>no</b> "timer still running" dialog. With the timer running, Close Ticket closes the ticket at once, and the timer keeps running in the header (header 00:06:15 and timer API 00:06:16, which agree). The dialog is a TAVI extra and isn&#39;t a bug in itself, but it should show the same time as the timer.</p>
+  </section>
+
+  <footer>
+    <b>Not drafted:</b>
+    <ul>
+      <li>These match Zoho Desk: an agent can edit or delete other agents' time entries, child tickets can be in another department, and a parent can have up to 200 children.</li>
+      <li>R-08, ticket #7702 staying Open: not reproduced.</li>
+      <li>T-15, the 24-hour timer cap: not tested, because the run couldn't wait 24 hours.</li>
+    </ul>
+  </footer>
+</main>
+</body>
+</html>

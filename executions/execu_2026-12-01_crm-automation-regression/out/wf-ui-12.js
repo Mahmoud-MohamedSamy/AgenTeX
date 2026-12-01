@@ -1,0 +1,41 @@
+// screen list completeness
+await go('/settings/automation/workflow-rules');
+await page.locator('input[placeholder="Search rules…"]').waitFor({ timeout: 60000 }); await sleep(2000);
+const tabs = (await page.getByRole('tab').allInnerTexts()).map(s => s.replace(/\s+/g, ' ')); log('tabs', tabs);
+const rpp = page.locator('select').last(); if (await rpp.count()) { await rpp.selectOption({ label: '100' }).catch(() => {}); await sleep(2500); }
+log('rowsShown', await page.locator('tbody tr').count());
+log('pager', (await text()).replace(/\s+/g, ' ').match(/\d+\s*[–-]\s*\d+ of \d+|Page \d+ of \d+/g));
+log('has 41 import', await page.locator('tr', { hasText: 'QA REG WF 41 import' }).count());
+// WF-01 build + save
+await page.evaluate(() => Object.keys(localStorage).filter(k => /^workflow-rule-draft/.test(k)).forEach(k => localStorage.removeItem(k)));
+await page.getByRole('button', { name: /New Rule/ }).first().click(); await sleep(2500);
+const dlg = page.getByRole('dialog');
+await dlg.getByText('Select a module').click(); await sleep(1500);
+await page.getByRole('option', { name: /^Leads$/ }).first().click(); await sleep(800);
+await dlg.locator('input[placeholder^="e.g. High-Value"]').fill('QA REG WF 01 screen');
+await dlg.getByRole('button', { name: /Next/ }).click(); await sleep(3000);
+const cr = dlg.getByRole('button', { name: 'Create', exact: true }); await cr.first().click(); await sleep(800); await cr.last().click();
+await page.getByRole('button', { name: /Save & Activate/ }).first().waitFor({ timeout: 60000 }); await sleep(3000);
+await page.getByText('No conditions — actions run on every event').first().click(); await sleep(1200);
+await page.getByText('Leads matching certain conditions').first().click({ force: true }); await sleep(1500);
+await page.getByText('— select field —').first().click(); await sleep(1500);
+await page.getByText('Full Name', { exact: true }).first().click({ force: true }); await sleep(1200);
+await page.getByText(/^(equals|is)$/).first().click(); await sleep(1000);
+await page.locator('label,[role=option],button', { hasText: /^starts with$/ }).first().click(); await sleep(1000);
+await page.locator('xpath=//button[normalize-space()="starts with"]/following::input[1]').first().fill('QA REG WF 01'); await sleep(800);
+log('cond', (await page.locator('xpath=//button[normalize-space()="starts with"]/following::input[1]').first().inputValue()));
+await page.getByRole('button', { name: 'Add action', exact: true }).first().click(); await sleep(1500);
+await page.getByRole('button', { name: /^Field Update/ }).first().click(); await sleep(2500);
+await page.getByRole('button', { name: 'Add field', exact: true }).first().waitFor({ timeout: 20000 }); await sleep(8000);
+await page.getByRole('button', { name: 'Add field', exact: true }).first().click(); await sleep(3000);
+const eq = page.locator('xpath=//*[normalize-space(text())="="]/following::input[1]');
+for (let k = 0; k < 8 && !(await eq.count()); k++) await sleep(3000);
+log('rows', await eq.count());
+const valIn = eq.first();
+await valIn.fill('QA REG WF 01 screen-set'); await sleep(800);
+await shot('../WF/wf-01-before-save', { fullPage: true });
+await page.getByRole('button', { name: /Save & Activate/ }).first().click(); await sleep(6000);
+log('afterSave', page.url());
+log('msgs', (await page.locator('[role=status],[role=alert],[data-sonner-toast]').allInnerTexts().catch(() => [])).join(' | ').slice(0, 300));
+await shot('../WF/wf-01-after-save', { fullPage: true });
+return 'ok';

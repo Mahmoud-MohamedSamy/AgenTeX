@@ -1,0 +1,10 @@
+const posts = []; page.on('request', r => { if (/assignment-rules/.test(r.url()) && r.method() !== 'GET') posts.push(r.method() + ' ' + r.url().split('/api/v1')[1] + ' ' + (r.postData() || '').slice(0, 120)); });
+await go('/settings/automation/assignment-rules'); await sleep(4000);
+const row = page.locator('tr', { hasText: 'QA REG AR UI01b screen rule' }).first();
+const ctl = await row.locator('button, input, [role=switch]').evaluateAll(es => es.map(e => e.tagName + '|' + (e.getAttribute('role') || '') + '|' + (e.getAttribute('aria-label') || '') + '|' + (e.getAttribute('aria-checked') || e.checked) + '|' + (e.innerText || '').slice(0, 20)));
+const sw = row.locator('[role=switch], input[type=checkbox]').first();
+const before = await sw.getAttribute('aria-checked').catch(() => null) ?? await sw.isChecked().catch(() => null);
+await sw.click(); await sleep(3000);
+await shot('ar-ui11-toggled-off');
+const mid = await sw.getAttribute('aria-checked').catch(() => null) ?? await sw.isChecked().catch(() => null);
+return { ctl, before, mid, posts };

@@ -1,0 +1,12 @@
+eval(require('fs').readFileSync(process.cwd() + '/out/rp-ui-open.js', 'utf8'));
+await go('/settings/process-management/review-processes');
+await page.getByText('QA REG RP Leads main').first().waitFor({ timeout: 90000 });
+await page.getByText('QA REG RP Leads main').first().click(); await sleep(4000);
+await page.getByText('Entry criteria').waitFor({ timeout: 60000 }); await sleep(2000);
+log('url', page.url());
+let t = await text(); log('reopen', t.slice(t.indexOf('Entry criteria'), t.indexOf('Entry criteria') + 200), '|fields', t.slice(t.indexOf('Which fields'), t.indexOf('Which fields') + 80));
+await tick('SLA Escalation'); await sleep(1500);
+await shot('rp-18-sla-open');
+t = await text(); log('SLA', t.slice(t.indexOf('SLA Escalation'), t.indexOf('SLA Escalation') + 700));
+log('inputs', await page.locator('main input:visible, main button:visible').evaluateAll(es => es.slice(-30).map(e => `${e.tagName}|${e.type||''}|${e.getAttribute('aria-label')||''}|${e.getAttribute('placeholder')||''}|${(e.innerText||e.value||'').slice(0,30)}`)));
+return 1;

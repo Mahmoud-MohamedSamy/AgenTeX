@@ -1,0 +1,12 @@
+eval(require('fs').readFileSync(process.cwd() + '/out/rp-ui-open.js', 'utf8'));
+await openNew('QA REG RP Leads main', 'Leads', 'QA REG Layout RP');
+await page.getByText('Leads matching certain conditions').click(); await sleep(1500);
+await shot('rp-x-cond'); 
+let t = await text(); log('COND', t.slice(t.indexOf('Entry criteria'), t.indexOf('Entry criteria') + 600));
+log('cond ctl', await page.locator('main input, main select, main button').evaluateAll(es => es.filter(e => e.offsetParent).slice(0, 25).map(e => `${e.tagName}|${e.type||''}|${e.getAttribute('placeholder')||''}|${e.getAttribute('aria-label')||''}|${(e.innerText||e.value||'').slice(0,30)}`)));
+await page.getByRole('button', { name: /Clear all fields/ }).click(); await sleep(1500);
+await shot('rp-x-fields'); log('FIELDS menu', (await page.locator('[role=option], [role=menuitem], [role=menuitemcheckbox], [cmdk-item], label').allInnerTexts()).slice(0, 80));
+await page.keyboard.press('Escape'); await sleep(800);
+await page.getByRole('button', { name: 'Choose Reviewers' }).click(); await sleep(2000);
+await shot('rp-x-reviewers'); const d = page.getByRole('dialog'); log('REV dialog', (await d.innerText().catch(() => 'none')).slice(0, 1500));
+return 1;

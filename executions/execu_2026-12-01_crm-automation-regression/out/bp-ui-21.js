@@ -1,0 +1,15 @@
+const reqAll = []; page.on("request", r => { if (r.url().includes("/api/v1/") && r.method() !== "GET") reqAll.push(r.method() + " " + r.url().split("/api/v1")[1]); });
+const reqs = []; page.on('response', r => { if (/blueprints/.test(r.url()) && r.request().method() !== 'GET') reqs.push(r.status() + ' ' + r.request().method() + ' ' + r.url().replace(/^https:\/\/[^/]+\/api\/v1/, '') + ' ' + ''); });
+const bodies = []; page.on('response', async r => { if (/blueprints/.test(r.url()) && r.request().method() === 'DELETE') bodies.push(await r.text().catch(() => '')); });
+const N = process.env.BPN; const o = {};
+await go('/settings/blueprints'); await page.getByText(N).first().waitFor({ timeout: 60000 });
+const row = page.locator('tr:has-text("' + N + '")').first();
+await row.locator('button').last().click(); await sleep(1200);
+await page.locator('[role=menuitem]').filter({ hasText: 'Delete' }).first().click(); await sleep(2000);
+const dlg = page.locator('[role=dialog]:has-text("Delete blueprint")').first();
+await dlg.getByRole('button', { name: 'Delete', exact: true }).click(); await sleep(1500); o.at1500 = (await text()).split(String.fromCharCode(10)).filter(l => /cannot|in progress|Revoke|deleted|error|failed/i.test(l)).join(" | ").slice(0, 300); o.dialogOpen = await page.locator('[role=dialog]:has-text("Delete blueprint")').count(); await sleep(2500);
+o.toast = ((await text()).match(/(cannot|can't|in progress|record|deleted|error)[^\n]{0,160}/i) || [''])[0];
+o.stillListed = await page.getByText(N).count();
+await shot('BP/bp-04-after-delete2');
+o.reqs = reqs; o.reqAll = reqAll; o.bodies = bodies.map(b => b.slice(0, 300));
+return o;

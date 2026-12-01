@@ -1,0 +1,121 @@
+{
+ "out": "NDC-3136-retest-PASS.png",
+ "ticket": "NDC-3136",
+ "title": "Ticket Statuses | status type change now moves SLA, closed time and workload",
+ "verdict": "PASS",
+ "date": "30 Nov 2026",
+ "env": "staging-desk.taviportal.com · NDC-Staging · owner · Edge + API",
+ "panels": [
+  {
+   "img": "card-3136.png",
+   "caption": "Requests and responses (tokens omitted)",
+   "crop": [
+    0,
+    0,
+    1600,
+    416
+   ],
+   "full": true,
+   "boxes": [
+    {
+     "b": [
+      32,
+      96,
+      1568,
+      139
+     ],
+     "n": 1
+    },
+    {
+     "b": [
+      32,
+      143,
+      1568,
+      207
+     ],
+     "n": 2
+    },
+    {
+     "b": [
+      32,
+      211,
+      1568,
+      254
+     ],
+     "n": 3
+    },
+    {
+     "b": [
+      32,
+      258,
+      1568,
+      301
+     ],
+     "n": 4
+    },
+    {
+     "b": [
+      32,
+      305,
+      1568,
+      348
+     ],
+     "n": 5
+    },
+    {
+     "b": [
+      32,
+      352,
+      1568,
+      395
+     ],
+     "n": 6
+    }
+   ]
+  }
+ ],
+ "rows": [
+  [
+   1,
+   "Start (Open type) — Ticket A (SLA), B + C owned by owner, channel phone",
+   "SLA running",
+   "SLA running 3560 s / 14360 s · workload 7",
+   "INFO"
+  ],
+  [
+   2,
+   "→ Closed +20 s — PUT /desk/ticket-statuses (type closed)",
+   "Closed: SLA stops (met), closed time set, workload down",
+   "closed_at set on A and B · workload 5 · first response cancelled, resolution met",
+   "PASS"
+  ],
+  [
+   3,
+   "→ On Hold +20 s — type on_hold",
+   "On Hold: SLA paused at once",
+   "SLA paused at once · closed_at cleared · workload 7",
+   "PASS"
+  ],
+  [
+   4,
+   "→ Open +30 s / +3 min — type open",
+   "Open: SLA resumes",
+   "running again: 3566 → 3398 s, 14193 → 14024 s",
+   "PASS"
+  ],
+  [
+   5,
+   "Control — Ticket moved by hand Open → Closed → On Hold → Open",
+   "Same as moved tickets",
+   "same: met/cancelled → paused 3600 → running",
+   "PASS"
+  ],
+  [
+   6,
+   "Blocker — NDC-3202 (no SLA on new tickets)",
+   "SLA starts on create",
+   "SLA applied on create (08:12:30 UTC) — no longer blocks",
+   "PASS"
+  ]
+ ]
+}

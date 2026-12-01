@@ -1,0 +1,16 @@
+await go('/settings/process-management/review-processes/new');
+const dlg = page.getByRole('dialog');
+await dlg.waitFor({ timeout: 90000 });
+await dlg.locator('input[placeholder="e.g. Lead entry review"]').fill('QA REG RP Leads main');
+await dlg.locator('textarea').fill('Regression 1 Dec 2026 (delete after)');
+await dlg.getByRole('button', { name: 'Choose Module' }).click(); await sleep(1500);
+log('module opts', (await page.locator('[role=option], [role=menuitem], [cmdk-item]').allInnerTexts()).slice(0, 40));
+await page.locator('[role=option], [role=menuitem], [cmdk-item]').filter({ hasText: /^Leads$/ }).first().click(); await sleep(2000);
+await dlg.getByRole('button', { name: 'Choose Layout' }).click(); await sleep(1500);
+log('layout opts', (await page.locator('[role=option], [role=menuitem], [cmdk-item]').allInnerTexts()).slice(0, 40));
+await page.locator('[role=option], [role=menuitem], [cmdk-item]').filter({ hasText: 'QA REG Layout RP' }).first().click(); await sleep(1000);
+await shot('rp-01-dialog');
+await dlg.getByRole('button', { name: 'Next' }).click(); await sleep(4000);
+await shot('rp-01-after-next');
+const t = await text(); log(t.slice(t.indexOf('WHEN'), t.indexOf('WHEN') + 2500));
+return page.url();

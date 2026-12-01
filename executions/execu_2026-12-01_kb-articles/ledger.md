@@ -1,0 +1,14 @@
+- 2026-12-01T09:20:50 KB category "IT Help & Troubleshooting" 59a2b38e-83d5-4b7c-9974-a741ee9aab3b
+- 2026-12-01T09:20:53 KB section "Accounts & Access" a3b0ba91-d326-4c55-aee8-32a3eee71a56
+- 2026-12-01T09:21:37 KB section "Devices & Network" 022e55e9-4de2-4e68-aff6-37f89bcd24c2
+- 2026-12-01T09:21:38 KB category "Booking Systems & Customer Tech Support" c17ac46d-9619-4875-a0f3-847e160e7b41
+- 2026-12-01T09:21:39 KB section "Bookings & Documents" 98eedd3f-8003-4fa6-9115-626ebfe9cc9d
+- 2026-12-01T09:21:39 KB section "Portal & Browser" 25471d9a-44f8-4d27-94ff-4f5e2c76c9f4
+- 2026-12-01T09:21:42 KB article "How to reset your portal password" d45d1f0b-764a-4e70-a4d6-11f175aee9d2
+- 2026-12-01T09:21:44 KB article "Turn on two-step verification for your account" 748d71f3-c196-45e3-967f-28f6a1bf2486
+- 2026-12-01T09:21:46 KB article "Fix Wi-Fi and VPN connection problems" a3d00038-e6ee-4466-98c9-77200ee7b47b
+- 2026-12-01T09:21:47 KB article "Download or print your e-ticket and itinerary" 0008b933-7b97-495e-8c40-5509ca57494b
+- 2026-12-01T09:21:48 KB article "Why didn't I get my booking confirmation email?" b90dc801-fc99-4ba6-8f60-90e48066a7e1
+- 2026-12-01T09:21:49 KB article "Clear your browser cache when a page will not load" 4277d0ed-e647-4932-b088-10290bc836e4
+- 2026-12-01T09:25:17 KB category cat2 moved to dept Tech: 200 dept=Tech
+- 2026-12-01T10:03:41 Plane NDC-3389 filed (Help Widgets row menu clipped, Jam 651917ec), Bug/Low/Sprint 18/Desk, assignees mfathy, Mahmoud Mohamed, Hegazy; Jam link + 0:04 frame attached

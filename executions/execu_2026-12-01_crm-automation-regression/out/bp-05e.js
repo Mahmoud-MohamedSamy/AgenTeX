@@ -1,0 +1,11 @@
+eval(fs.readFileSync(RUN + '/out/bp-h.js', 'utf8'));
+const id = SB.l05a; const o = {};
+o.editU = await upd(LEADS, id, { lead_source: 'web' }, 'Mahmoud Samy');
+o.editO = await upd(LEADS, id, { lead_source: 'web' });
+o.editOther = await upd(LEADS, id, { title: 'QA REG BP05 other field' }, 'Mahmoud Samy');
+const mu = await api('POST', `/modules/${LEADS}/records/mass-update`, { ids: [id], record_ids: [id], data: vals({ lead_source: 'web' }) }); o.massUpd = E(mu).slice(0, 300);
+o.ls = (await rec(LEADS, id)).lead_source;
+o.runUt0 = await run(LEADS, id, 't0', {}, 'Mahmoud Samy');
+o.runAnoEmail = await run(LEADS, id, 't0', {}, 'Mahmoud Mohamed');
+o.lsAfter = (await rec(LEADS, id)).lead_source;
+return o;

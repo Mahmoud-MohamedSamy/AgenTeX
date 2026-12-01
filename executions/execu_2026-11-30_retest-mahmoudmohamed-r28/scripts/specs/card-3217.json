@@ -1,0 +1,32 @@
+{
+ "out": "card-3217.png",
+ "title": "NDC-3217 · formula fx_wf = qa_num * 2 after automation",
+ "host": "staging-crm + staging-desk",
+ "date": "30 Nov 2026",
+ "rows": [
+  [
+   "CRM workflow",
+   "Rule \"QA RT28 WF set num\": on create, Field Update qa_num = 7\nPOST record \"QA RT28 WF rec\" qa_num 1",
+   "qa_num 7 · fx_wf 14",
+   "ok"
+  ],
+  [
+   "CRM blueprint",
+   "Blueprint \"QA RT28 BP\" Open→Closed, transition asks qa_num\nPOST …/blueprint-transitions/t1 {qa_num: 7}",
+   "200 · qa_status Closed · qa_num 7 · fx_wf 14",
+   "ok"
+  ],
+  [
+   "Desk workflow",
+   "Same rule on QA RT28 FX Desk",
+   "qa_num 7 · fx_wf 14",
+   "ok"
+  ],
+  [
+   "Desk Tickets blueprint",
+   "Blueprint \"QA RT28 BP Tickets\" Open→On Hold asks Priority\nformula fx_rt28_hi = priority = \"High\"\nPOST /desk/tickets/{id}/blueprint-transitions/t1 {priority: High}",
+   "before: low / false\nafter: status On Hold · priority High · fx_rt28_hi true",
+   "ok"
+  ]
+ ]
+}

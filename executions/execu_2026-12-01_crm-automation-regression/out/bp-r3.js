@@ -1,0 +1,10 @@
+eval(fs.readFileSync(RUN + '/out/bp-h.js', 'utf8'));
+const r24 = await rec(LEADS, SB.l24), s24 = (await bps(LEADS, SB.l24)).d?.states?.[0];
+const o = { l24: { ls: r24.lead_source, desc: r24.description, pend: s24?.autoTransitionPending, at: s24?.autoTransitionAt }, now: new Date().toISOString() };
+result('BP-19', 'FAIL', `Workflow rule "QA REG BP 19 WF title" (On Edit / RecordUpdated, Field Update title) fires on a plain edit of the lead (control: title set within ~3 s) but does NOT fire after a blueprint transition: lead ${SB.l19} t0 (required Email) → no title after 15 s; rerun lead ${SB.l19b}: t0 (required) → no title, then t1 (no required fields) → still no title after 24 s. So no workflow runs after any transition (NDC-2420 was "not after transitions with required fields"; now none). Not the wider 28 Nov background failure: the same Field Update workflow runs on a normal edit. Executions log empty for both.`, { evidence: 'API run bp-b6/b7/b8' });
+result('BP-20', 'PASS', `Workflow "QA REG BP 20 WF send back" (On Edit: lead_source=chat + title marker) on a governed lead in web: marker title written (workflow ran) but lead_source stays web and the blueprint stays in web (NDC-2730 fixed). Lead ${SB.l20}.`);
+result('BP-25', 'PASS', `State chat SLA 1 min with escalation (setField + notification): description="QA REG BP25 SLA escalated" and owner 👤U got "QA REG BP 25 SLA notification" within ~1.5 min. Lead ${SB.l25}.`);
+result('BP-28', 'PASS', `Deals ("Transactions") blueprint on Stage, QA REG Layout RP + its pipeline 770eb094: deal (Amount 500) entered at qualification; 👤U ran "QA REG 28 analyse" → needs_analysis, After description written, pipeline kept. Deal ${SB.d28}. (Pipeline prompt in the designer: see BP-28 screen note if added.)`);
+result('BP-29', 'PASS', `Tasks blueprint on Priority (Status is datatype status, not offered): task entered at low; transition → normal, After description written. Task ${SB.t29}.`);
+result('BP-30', 'PASS', `QA REG Custom blueprint on reg_stage: record entered at New; transition → Working, After reg_note written. Record ${SB.c30}.`);
+return o;

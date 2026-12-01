@@ -1,0 +1,12 @@
+await go('/settings/blueprints'); await page.getByText('QA REG BP 01 Leads screen').first().waitFor({ timeout: 60000 });
+await page.getByText('QA REG BP 01 Leads screen').first().click();
+const ok = await page.getByText('QA REG go referral').first().waitFor({ timeout: 45000 }).then(() => true).catch(() => false); log('loaded ' + ok); if (!ok) return 'nl';
+await sleep(1500);
+const sd = page.getByRole('button', { name: 'Save as draft' });
+log('save-as-draft disabled before edit: ' + await sd.isDisabled());
+await page.getByText(/QA REG go web/).first().click(); await sleep(1200);
+await page.getByPlaceholder('Transition name').fill('QA REG go web v2'); await sleep(800);
+log('save-as-draft disabled after edit: ' + await sd.isDisabled() + ' title=' + await sd.getAttribute('title'));
+const pb = page.getByRole('button', { name: 'Publish' }); log('publish disabled after edit: ' + await pb.isDisabled());
+log('banner: ' + ((await text()).match(/(draft|unsaved|published)[^\n]{0,120}/ig) || []).slice(0, 5).join(' | '));
+return 1;

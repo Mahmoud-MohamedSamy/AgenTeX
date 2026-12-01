@@ -1,0 +1,15 @@
+eval(require('fs').readFileSync(require('path').join(process.cwd(), 'zlib.js'), 'utf8'));
+await page.goto('https://desk.zoho.com/agent/techegysolutions/tech/tickets/list/all-cases', { waitUntil: 'domcontentloaded', timeout: 120000 }).catch(() => {}); await sleep(10000);
+const me = JSON.parse((await api('GET', B + 'myinfo')).t || '{}'); const myId = me.id;
+const ref = JSON.parse((await api('GET', B + 'tickets/1499272000000521106')).t || '{}');
+const c = await api('POST', B + 'tickets', { subject: 'QA TT Zoho F3/F4 compare (delete me)', departmentId: D, contactId: ref.contactId, status: 'Open' });
+const t = JSON.parse(c.t || '{}'); out.create = c.s + ' #' + t.ticketNumber; out.ticketId = t.id;
+require('fs').writeFileSync('zticket.json', JSON.stringify({ id: t.id, num: t.ticketNumber }));
+const now = new Date().toISOString().replace(/\.\d+Z$/, '.000Z');
+const ctrl = await api('POST', B + 'tickets/' + t.id + '/timeEntry', { executedTime: now, hoursSpent: 0, minutesSpent: 15, secondsSpent: 0, ownerId: myId, isBillable: true, description: 'QA control' });
+out['control (own agent)'] = ctrl.s + ' ' + ctrl.t.slice(0, 200).replace(/"ownerId":"\d+"/, '"ownerId":"<me>"');
+const fake = await api('POST', B + 'tickets/' + t.id + '/timeEntry', { executedTime: now, hoursSpent: 0, minutesSpent: 15, secondsSpent: 0, ownerId: '1499272000000999999', isBillable: true, description: 'QA fake agent' });
+out['fake agent'] = fake.s + ' ' + fake.t.slice(0, 400);
+const fake2 = await api('POST', B + 'tickets/' + t.id + '/timeEntry', { executedTime: now, hoursSpent: 0, minutesSpent: 15, secondsSpent: 0, ownerId: '123', isBillable: true });
+out['malformed agent'] = fake2.s + ' ' + fake2.t.slice(0, 300);
+const list = await api('GET', B + 'tickets/' + t.id + '/timeEntry'); out.list = list.s + ' count=' + ((JSON.parse(list.t || '{}').data) || []).length;

@@ -1,0 +1,12 @@
+eval(fs.readFileSync(RUN + '/out/wf-lib.js', 'utf8'));
+const o = {};
+o.rule = await mkRule('R1 recheck', 'leads', { criteria: G('leads', 'R1'), actions: [FU({ wf_3: 'R1 control' }), TASK('QA REG WF R1 task', { taskAssigneeUserId: ST.users.O }), { type: 'OwnerAssignment', ownerTargetKind: 'SpecificUser', ownerValue: ST.users.A }, { type: 'CreateRecord', targetModuleId: MOD.custom, fieldMappings: { name: sv('QA REG WF R1 custom') } }] });
+await sleep(15000);
+const r = await mk('leads', 'R1'); o.lead = r.id;
+await sleep(30000);
+const v = await get('leads', r.id); o.control = v.wf_3 || null; o.owner = v.owner === ST.users.A ? 'A (assigned)' : v.owner?.slice(0, 8);
+o.custom = (await findRecs('custom', 'QA REG WF R1')).length;
+const ex = await api('GET', `/workflow/executions?recordId=${r.id}`); o.execRows = arr(ex.j?.data).map(x => x.outcome + ' ' + (x.dispatches || []).map(d => (d.actionType || d.type) + ':' + d.status).join(','));
+const nw = await api('GET', '/workflow/executions?limit=3'); o.newestCrmExec = arr(nw.j?.data).map(x => x.evaluatedAt);
+o.lead12 = (await get('leads', WS.recs['leads:12'])).wf_2 || null;
+return o;

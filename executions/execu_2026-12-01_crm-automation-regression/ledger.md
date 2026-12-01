@@ -1,0 +1,299 @@
+- 2026-12-01T10:26:57 layout QA REG Layout RP on leads a600034b-e50a-4c60-9b72-ccadabe9df8d
+- 2026-12-01T10:27:04 layout QA REG Layout OR on leads 912edf70-d2f3-4dc8-b304-c101f1fe46fa
+- 2026-12-01T10:27:07 layout QA REG Layout RP on deals 377a91b1-c103-4e00-a72e-3423cb7da23f
+- 2026-12-01T10:27:10 layout QA REG Layout OR on deals 11c36b40-5510-439b-a07b-921241cd56f6
+- 2026-12-01T10:27:19 layout QA REG Layout OR on tasks e75960e2-3941-419b-83e8-ca555065fc2b
+- 2026-12-01T10:27:48 CRM module QA REG Custom ff3cfdfb-d6a5-4598-9574-44673d07e619
+- 2026-12-01T10:27:59 record QA LF AP2 recheck 1 Dec ddd00aa5-4a32-40f2-80aa-6331aa1fa9e8 (QA LF Target)
+- 2026-12-01T10:55:39 Mahmoud Samy reporting manager set to Mahmoud Mohamed (was none) - restore at cleanup
+- 2026-12-01T10:59:00 WF record leads QA REG WF 05 a 02a93415-0c24-436f-90df-52eb513d7769
+- 2026-12-01T11:01:04 approval process QA REG AP L1 b423d58e-cb7f-48f3-91cc-7c15e18f9d5a (screen)
+- 2026-12-01T11:01:24 assignment rule QA REG AR P1 probe 5bd32173-7e05-475b-aac0-0b948f801ac1
+- 2026-12-01T11:03:04 WF rule QA REG WF 05 oncreate 9e5099d4-348c-4729-8786-cc320467bfd9
+- 2026-12-01T11:03:27 record QA REG AR P1 api 6062f35c-3942-4851-86fd-87a2db11aa78 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:03:31 WF record leads QA REG WF 05 a 8bb3881a-8610-46e3-b808-3aafbd5a8a27
+- 2026-12-01T11:03:42 record QA REG AR P1x nomatch api 59b46d62-fd2f-470d-8577-473ff0cfabb9 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:04:36 import ar-p1-norule session 6e1fc09c-3a41-4f6c-af15-daafe62f2a2b (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:04:40 WF record leads QA REG WF 05 b 6fb84407-7b47-4bea-9062-ffc4f03158ed
+- 2026-12-01T11:04:50 import ar-p1-rule session 3615b2d6-d224-4b46-8008-1147a699c6c0 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:05:49 record QA REG AR P1 api2 389b09ea-ba19-454b-9e2d-00d60830c977 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:06:10 import ar-p1-rule2 session 80f33206-6406-4084-8838-6f5af97c9986 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:07:01 WF rule QA REG WF 07 onedit 40c4bc01-c27b-4965-ba16-6b8c0090f557
+- 2026-12-01T11:07:07 WF rule QA REG WF 08 recurring 12d11780-554b-48e8-96bb-e25ba8558b78
+- 2026-12-01T11:07:08 WF rule QA REG WF 09 onetime e89437a1-dc10-4d79-9937-11cc9e454a38
+- 2026-12-01T11:07:11 WF rule QA REG WF 10 fieldchg 73a75be5-fa53-4cea-8fe1-f76949364abe
+- 2026-12-01T11:07:15 WF rule QA REG WF 11 ondelete f8d863ee-45ec-402f-b167-77a801f0e548
+- 2026-12-01T11:07:16 WF rule QA REG WF 12 date d4fe4ba7-b8bf-429d-80a2-02ee60c927f1
+- 2026-12-01T11:07:34 WF record leads QA REG WF 07 d931d176-d33c-49a2-929c-23e2e60a7509
+- 2026-12-01T11:07:37 WF record leads QA REG WF 08 bd0505ea-ee5d-4ec8-a27e-aecebf27ab0d
+- 2026-12-01T11:07:39 WF record leads QA REG WF 09 d43c16d4-f61f-43d3-b62b-88f5af7f6e15
+- 2026-12-01T11:07:41 WF record leads QA REG WF 10 0ea8fabe-8b86-4a1f-80ad-a33dbf5fb698
+- 2026-12-01T11:07:43 WF record leads QA REG WF 11 10939321-116c-43ab-a154-443f00f5358a
+- 2026-12-01T11:07:45 WF record leads QA REG WF 12 02886e43-e96f-4e87-8dca-cfca7fa966fa
+- 2026-12-01T11:08:38 assignment rule QA REG AR P2 fallback 138205a1-37e6-4332-943a-eb7e742b7020
+- 2026-12-01T11:08:52 import ar-r1-p1 session c1cde3ca-646c-4523-8605-8bcbfda911a4 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:09:01 import ar-r1-p2 session 05a8c5c0-8add-4c66-b31f-6d3f45102864 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:09:05 record QA REG AR P2 hit api e9f8f72d-1859-4ccd-944f-37de3ce563e4 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:11:46 BP lane paused (limit 3 agents); no BP items created; see out/pause-BP.md
+- 2026-12-01T11:12:43 AP lane: record QA REG AP 04 screen 162bb1f8-376c-43a0-89cd-744a671f5be4 (leads), earlier a64f72e7 (not submitted, criteria on last_name)
+- 2026-12-01T11:13:02 assignment rule QA REG AR P3 import only c97abb91-6758-4c97-8fd6-9a6d740f04b6
+- 2026-12-01T11:13:15 assignment rule QA REG AR P4 api only 87de9178-2c8b-45b0-b93a-f22020ec0b09
+- 2026-12-01T11:13:23 assignment rule QA REG AR P5 two entries 933b020e-11dc-42f7-bb0d-4cd32e522116
+- 2026-12-01T11:13:24 assignment rule QA REG AR P6 round robin e0fa4bdf-780b-4d46-8dcb-04ef04c2e868
+- 2026-12-01T11:13:28 assignment rule QA REG AR P7 leave unassigned 4e76efbd-0e8a-40fb-99af-267980c7d19c
+- 2026-12-01T11:13:29 assignment rule QA REG AR P8 inactive 1fb75e88-5f5c-4999-b734-2854d7ae0992
+- 2026-12-01T11:13:32 record QA REG AR P2 hit api O 9f2133af-3b40-4205-93c6-d6049e09be13 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:13:35 record QA REG AR P3 api O 55bc6062-ff92-4e03-90bf-08a273674cad (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:13:37 record QA REG AR P4 api O 1936d0ab-80a7-4470-8ba2-0772b37d0ad2 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:13:46 import ar-r2-p4 session eb31e38b-9c7a-451c-b624-e9f1d303b372 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:13:58 import ar-r2-p5 session 069e607e-c747-4cb7-9811-c753a0f18620 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:14:10 import ar-r2-p6 session a1351c77-0957-437a-be14-785c0d470a78 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:14:23 import ar-r2-p7 session 4ce078f8-7168-4fc9-9df7-752bd43549ef (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:14:32 import ar-r2-p8 session 95b8c2fb-3632-41cd-b3da-058823d1c427 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:16:17 WF rule QA REG WF 21 task+fu 1f11a482-d605-44c4-bcf3-83897328c06f
+- 2026-12-01T11:16:35 WF record leads QA REG WF 21 c2fbe9ac-82e7-4aaa-aaa8-4661d508db3d
+- 2026-12-01T11:20:15 WF rule QA REG WF 08b recurring 17086e45-7373-4716-8923-807193f9e3ca
+- 2026-12-01T11:20:16 WF rule QA REG WF 09b onetime 5a4bd44c-4ed4-426a-952b-ee967631a16d
+- 2026-12-01T11:20:16 WF rule QA REG WF 10b fieldchg 0a2eae14-6002-4f11-ada5-70ba8438a5c9
+- 2026-12-01T11:20:17 WF rule QA REG WF 15a eq 33e32417-5e1d-4c33-89e4-bc6cd8dfeb9c
+- 2026-12-01T11:20:19 WF rule QA REG WF 15b or e269a2f5-0087-43db-b422-7d5bd055047b
+- 2026-12-01T11:20:19 WF rule QA REG WF 15c date ce25b31f-1996-4ac6-afc0-f805f73b0778
+- 2026-12-01T11:20:20 WF rule QA REG WF 15e not 1872a65b-1df0-41b4-9eb0-9626c66542ff
+- 2026-12-01T11:20:22 WF rule QA REG WF 16 owner cdbccccc-2738-4408-a8ac-14af5430e53a
+- 2026-12-01T11:20:28 WF rule QA REG WF 18 types 78c7474d-844f-4770-b62d-62aacb3c6183
+- 2026-12-01T11:20:29 WF rule QA REG WF 18 address 434d2a5f-3782-4bea-938b-501c072c47d2
+- 2026-12-01T11:20:31 WF rule QA REG WF 25 owner aabb3ee4-aee7-473d-af94-1ff27ed89e74
+- 2026-12-01T11:20:32 WF rule QA REG WF 35b 15e5b49a-6e73-4221-a3ca-ae4f76b121d7
+- 2026-12-01T11:20:33 WF rule QA REG WF 36 loop 77ce26a7-1c1e-477b-b870-3e46e546f5f1
+- 2026-12-01T11:20:34 WF rule QA REG WF 37a e84a3f6c-6948-4307-8a35-74f8b0196cda
+- 2026-12-01T11:20:35 WF rule QA REG WF 37b 31c3b9f0-7982-4813-81ea-c090585e92d7
+- 2026-12-01T11:20:54 WF record leads QA REG WF 08b 5bfd0343-7f1d-4423-983e-0a9f89286b38
+- 2026-12-01T11:20:56 WF record leads QA REG WF 09b c4e9305b-a87d-4ccd-a00c-effe1abf6b52
+- 2026-12-01T11:20:57 WF record leads QA REG WF 10b e0a7471f-a91d-4b14-a9d2-6ecfb34a6981
+- 2026-12-01T11:20:59 WF record leads QA REG WF 15a web 8241c7b1-f349-408a-a382-4598f0049b53
+- 2026-12-01T11:20:59 review process QA REG RP Leads main ededb349-52fa-497e-8bf9-b5a40cc4353c (screen-built)
+- 2026-12-01T11:21:00 WF record leads QA REG WF 15a chat ef521d17-7c64-47c7-b522-f5f84d07bc8a
+- 2026-12-01T11:21:02 WF record leads QA REG WF 15b acme a2a7617f-5619-4ed2-af49-3221fe3b729c
+- 2026-12-01T11:21:03 WF record leads QA REG WF 15b num 6e3e2059-be3d-45f9-b1bc-1c9e54ac8a24
+- 2026-12-01T11:21:05 WF record leads QA REG WF 15b none 8cedcdc1-bc29-4143-b407-ec25c84aa256
+- 2026-12-01T11:21:07 WF record leads QA REG WF 15c late 49cb3c40-29eb-446b-8db5-a43a58e8a5f8
+- 2026-12-01T11:21:09 WF record leads QA REG WF 15c early adf3c2b6-e33c-4cc6-93fc-fb668b0c69ee
+- 2026-12-01T11:21:11 WF record leads QA REG WF 15d empty 24dd85d0-75f9-4b58-9f46-0b01bed5dc43
+- 2026-12-01T11:21:13 WF record leads QA REG WF 15d full ac0e9bcf-e85d-44c3-bfa0-4b709788d2a3
+- 2026-12-01T11:21:15 WF record leads QA REG WF 15e chat 4aa38992-037f-400d-8d08-584b157d1e8a
+- 2026-12-01T11:21:16 WF record leads QA REG WF 15e web f89742c8-27ae-478e-8d6b-937e39f56c87
+- 2026-12-01T11:21:17 WF record leads QA REG WF 15f o1 2c75e07e-1043-487c-a54c-924417a30ffc
+- 2026-12-01T11:21:19 WF record leads QA REG WF 15f o2 099bd507-a18d-46da-81c4-be8c9f30347d
+- 2026-12-01T11:21:20 WF record leads QA REG WF 16 b3a28245-7aa4-45d7-b5b1-ee8b8b37baee
+- 2026-12-01T11:21:22 WF record leads QA REG WF 18 262a27f9-7e5d-4b70-9aac-3dbd1eb49fde
+- 2026-12-01T11:21:24 WF record leads QA REG WF 18addr 822f26a2-c15e-4930-b008-11a228d84ed1
+- 2026-12-01T11:21:25 WF record leads QA REG WF 25 d3094622-8cc8-4733-b15c-2d2340d0a326
+- 2026-12-01T11:21:26 WF record leads QA REG WF 35 8e0e4dc4-6955-44a3-aa7e-f9c8a62d6dd8
+- 2026-12-01T11:21:28 WF record leads QA REG WF 36 af57b5c7-ba3c-4846-b40b-67a31ff9ff0a
+- 2026-12-01T11:21:30 WF record leads QA REG WF 37 f7398ec1-1b23-47fe-a651-38b965b7b37f
+- 2026-12-01T11:24:52 WF rule QA REG WF 18 addr3 e3f3ce55-4773-4af3-a7ea-09f77708dbfb
+- 2026-12-01T11:24:55 WF rule QA REG WF 35a2 e5e85c70-f635-4ed4-bb56-3526bf4c0f0b
+- 2026-12-01T11:24:58 WF rule QA REG WF 44 deals 16c3f7bc-c236-488a-b813-e5b0e43bc62c
+- 2026-12-01T11:24:59 WF rule QA REG WF 44 tasks 6563168f-439b-4c27-8ffb-2dd62f41187c
+- 2026-12-01T11:25:03 WF rule QA REG WF 45 custom 70faf496-895f-41be-8888-16abfea23f42
+- 2026-12-01T11:25:04 WF rule QA REG WF 19 formula f336d926-fa49-492d-8786-8668dc0af451
+- 2026-12-01T11:25:29 WF record leads QA REG WF 15f o1 287cfc75-646f-484e-b545-38daa8d07bbc
+- 2026-12-01T11:25:34 WF record leads QA REG WF 15f o2 c60f86a0-557c-463e-bb14-56959277bf1f
+- 2026-12-01T11:25:40 WF record leads QA REG WF 18a2 3b06baea-b78c-4ed2-8278-df05aa12ff24
+- 2026-12-01T11:25:47 WF record leads QA REG WF 18a3 820c658f-8f56-4cb3-a0ac-2e815051ecfa
+- 2026-12-01T11:25:52 WF record leads QA REG WF 35 452962c0-5366-43a3-8d76-7fdd239c185e
+- 2026-12-01T11:25:57 WF record leads QA REG WF 25b 148dee4c-b3f4-4dbb-a583-c51b62afaa1a
+- 2026-12-01T11:26:02 WF record leads QA REG WF 26 1f3b7d79-aeac-44a5-a54e-62e416ce8fb3
+- 2026-12-01T11:26:06 WF record deals QA REG WF 44 6695978e-5a0c-499b-9584-3ac179ba3f9d
+- 2026-12-01T11:26:16 WF record tasks QA REG WF 44 aa4d9acf-5543-4d92-ab6c-91a69fb805b1
+- 2026-12-01T11:26:21 WF record custom QA REG WF 45 e02f5094-e3b0-4a3b-a3f1-ddc0270c74dc
+- 2026-12-01T11:26:27 WF record tasks QA REG WF 19 aba358db-ab17-4318-ba87-0dd62454b8c4
+- 2026-12-01T11:26:49 lead QA REG RP 03 inactive e2cd846d-6c54-4021-b2ba-aadeea1e8a65 by Mahmoud Samy
+- 2026-12-01T11:26:57 lead QA REG XP 06 nomatch 011a1e4b-22ad-484d-95a2-1a8da4e5a1ea by Mahmoud Samy
+- 2026-12-01T11:27:05 lead QA REG RP 24 api 8b594c00-e140-4a29-918b-122d5e6815bb by Mahmoud Samy
+- 2026-12-01T11:27:16 lead QA REG RP 05 api manual 55d34447-6dd0-466b-9b45-9691daf71bb3 by Mahmoud Samy
+- 2026-12-01T11:27:24 WF record leads QA REG WF 37 9d58bd60-c427-4aaf-9cfe-5bb9018b66f1
+- 2026-12-01T11:28:05 lead QA REG RP 05 owner api ec4a105e-3be7-4f87-8688-96e2e1c35065 by ndc-staging-owner
+- 2026-12-01T11:28:27 assignment rule QA REG AR UI01 screen rule fa9ebb02-d0bd-4ff3-a036-59c5c56c01b0 (made on screen)
+- 2026-12-01T11:31:35 tag QA REG WF tag bc0fcc5a-46ce-410c-803f-f77706587fb2 on leads
+- 2026-12-01T11:31:37 WF rule QA REG WF 26 tags 01881d84-c16f-490e-a8bb-f361d1818313
+- 2026-12-01T11:31:38 WF rule QA REG WF 26r untag 2bce4527-6990-4b6a-ad48-97aec3184a7a
+- 2026-12-01T11:31:39 WF rule QA REG WF 18 addr4 ad921059-260b-49ff-b2fa-70f0eacad753
+- 2026-12-01T11:31:40 WF rule QA REG WF 19 ctrl 03af928a-c110-44c5-8eda-438f14b55978
+- 2026-12-01T11:32:04 WF record leads QA REG WF 26 f6c4c75c-5504-4a9b-8caf-131f55d263ad
+- 2026-12-01T11:32:09 WF record leads QA REG WF 18a4 0bc69dc9-8a13-4d39-a86e-ca9a69c2341f
+- 2026-12-01T11:32:14 WF record leads QA REG WF 37 46616b79-d440-430e-955d-1667fc9c95e7
+- 2026-12-01T11:32:19 WF record leads QA REG WF 25 2328f2a6-ff34-4560-8f0c-8cecf029f9b1
+- 2026-12-01T11:32:21 WF record leads QA REG WF 35 8247368d-fe66-4395-a77f-c6f9c35f3cd7
+- 2026-12-01T11:32:24 WF record deals QA REG WF 44 a6df8ab0-9c70-4af5-874d-a10a49a37c0a
+- 2026-12-01T11:32:31 WF record tasks QA REG WF 19c 7d0a288c-5e95-444b-a4b7-e14d92778a58
+- 2026-12-01T11:34:30 WF rule QA REG WF 22 badstatus 5ee73208-e0bc-4d3c-b328-2e1115e177e4
+- 2026-12-01T11:34:36 WF rule QA REG WF 29 delayedFU 8855600d-ab5a-4f0f-9045-b1503ab5fac3
+- 2026-12-01T11:34:38 WF rule QA REG WF 30 cancel abb275e0-a8f3-4772-a156-00fb2b1d3861
+- 2026-12-01T11:34:39 WF rule QA REG WF 13 before 2f49b345-1f64-4847-8d65-b3089aebee3e
+- 2026-12-01T11:34:41 WF saved action QA REG WF 33 saved FU bb16a163-e7f0-48b8-b2aa-7a9e3c32c435
+- 2026-12-01T11:36:49 WF saved action QA REG WF 33 saved FU bb16a163-e7f0-48b8-b2aa-7a9e3c32c435
+- 2026-12-01T11:36:52 WF rule QA REG WF 33a 933f0bc2-6ce9-4df8-ad63-da88f1afcf10
+- 2026-12-01T11:36:53 WF rule QA REG WF 33b 0c6fae01-05c2-4d7e-bc46-dc19d292dd2a
+- 2026-12-01T11:37:17 WF record leads QA REG WF 37 ff11c360-89ef-4048-93dc-abdea0fb6286
+- 2026-12-01T11:37:21 WF record leads QA REG WF 25 c4dfe84c-2006-4fe8-b09c-fded0900a25c
+- 2026-12-01T11:37:23 WF record leads QA REG WF 35 fe87037d-5795-4fca-9873-473ac9736591
+- 2026-12-01T11:37:27 WF record leads QA REG WF 29 1d0b7694-1286-436c-a6d7-80fa6110bca1
+- 2026-12-01T11:37:30 WF record leads QA REG WF 30 22deed39-6744-442c-881d-8f019e54d03a
+- 2026-12-01T11:37:34 WF record leads QA REG WF 33a 1923d927-0545-48d3-9d62-b26d7b3945a4
+- 2026-12-01T11:37:39 WF record leads QA REG WF 33b d6dc1ef6-28c8-4844-955c-ab39bba76e71
+- 2026-12-01T11:37:44 WF record leads QA REG WF 22 4dd950e2-bb14-4aa1-9aff-023cd14baccb
+- 2026-12-01T11:37:48 WF record leads QA REG WF 23 32fe3952-a2c7-44dd-9c51-927f31c32740
+- 2026-12-01T11:37:52 WF record leads QA REG WF 13 df79cae4-9f9a-4c9e-89d6-ef8d5713268c
+- 2026-12-01T11:38:38 WF record leads QA REG WF 33a e8d49619-35b8-4268-a883-05a595061997
+- 2026-12-01T11:38:42 WF record leads QA REG WF 33b f5613485-3228-464e-a392-98c245b020d9
+- 2026-12-01T11:39:55 import rp22 session 41124549-f869-42f4-a66f-0636c10c02de (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:40:09 import rp23 session 3a8784c4-8ff3-4b6d-9804-c1e8a5ade12f (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:41:13 lead QA REG XQ 13 plain b993e531-9e7b-49fe-92e0-e57842e5b1d6 by Mahmoud Samy
+- 2026-12-01T11:41:38 import ar-r3-off session fa5534a4-e927-4fd3-bd8a-b80de62c8dd4 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T11:42:22 workflow rule QA REG RP WF create child e74e15a9-c311-4b48-9b60-7f02afbffd49
+- 2026-12-01T11:42:29 lead QA REG XP 25 parent b8ceb4da-55d3-41f9-b807-886704f74c7c by Mahmoud Samy
+- 2026-12-01T11:43:00 WF rule QA REG WF 38 massupd dd4bec6b-a2e5-4c5d-8e1f-c4e735bb2934
+- 2026-12-01T11:43:05 WF rule QA REG WF 41 import c280eb10-e814-40fd-a247-99653c955455
+- 2026-12-01T11:53:44 WF rule QA REG WF 20 email d289b8fa-d033-4b3a-b5f2-3a732bc9dfaf
+- 2026-12-01T11:55:31 AR results batch 1 recorded (13 cases)
+- 2026-12-01T11:56:21 AR lane stopped: staging API down; 18 cases NOT RUN, AR-05 partial
+- 2026-12-01T11:57:24 WF lane: deactivated QA REG WF rules {"500":42,"action get":500}
+- 2026-12-01T11:59:39 WF rule QA REG WF R1 recheck e4332306-9dfa-4e0c-b569-bd2d17566d0e
+- 2026-12-01T12:00:08 WF record leads QA REG WF R1 b6174d71-ca88-40c9-aef7-edcc4a14e4fa
+- 2026-12-01T12:01:04 AP lane lead QA REG AP 13 edit-only 7fe34675-eb2a-478b-a71c-ff25fdc28559
+- 2026-12-01T12:01:08 WF rule created by User profile (should not be allowed) c6de6cc9-7239-452e-b85a-8930863df9e8
+- 2026-12-01T12:01:11 WF rule QA REG WF 19 formula2 8f752083-cc29-4575-a393-c7fb3457c608
+- 2026-12-01T12:01:13 WF rule QA REG WF 27 webhook d5b3085f-67b1-4254-aab2-35a54a2b86fa
+- 2026-12-01T12:01:25 AP lane lead QA REGX 13 create-only 49f069a3-d28c-4cba-be09-101ba7b74327
+- 2026-12-01T12:01:33 WF record leads QA REG WF 37 9d75c91b-2bf2-4c73-9de4-e5952f69eeb8
+- 2026-12-01T12:01:37 WF record leads QA REG WF 33a 63a5239e-b4aa-4606-b83b-34d1c3cf34e8
+- 2026-12-01T12:01:43 WF record leads QA REG WF 20 a38e3af6-efe7-4bfd-b124-d045d29fcd4c
+- 2026-12-01T12:01:44 AP lane lead QA REG AP 13 create-only new bf842319-ac5a-4b9d-aebf-5103a5d26583
+- 2026-12-01T12:01:46 WF record leads QA REG WF 38 1 830d77fc-70db-4f70-81fa-6efc191599dd
+- 2026-12-01T12:01:49 WF record leads QA REG WF 38 2 0553b54f-434b-45ed-9c89-d2fc4c68eabe
+- 2026-12-01T12:01:52 WF record leads QA REG WF 38 3 84ee916a-1a16-4ac5-ac3e-211ebb0f4f17
+- 2026-12-01T12:02:29 AP lane lead QA REG AP 13 edit-only b 79d94f32-3de1-47e6-92f0-e002039a12d1
+- 2026-12-01T12:02:36 import qa-reg-wf41-on session 89edde73-9b11-4eca-a36f-092e9d2a8e2b (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T12:02:45 AP lane lead QA REGX 13 create-only b bdb20bf1-9830-4ebc-8304-9a4b45ef26b4
+- 2026-12-01T12:02:50 import qa-reg-wf41-off session 7f4f1723-8a7b-4ad4-8e03-f22a8330ebe2 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T12:03:05 AP lane lead QA REG AP 13 create-only new b ecfb25e7-afb2-43cc-bf5b-8db257bf85fb
+- 2026-12-01T12:03:14 AP lane lead QA REG AP 10 locked e992f850-fa39-464b-8c5e-7fcdee46ab97
+- 2026-12-01T12:03:24 AP lane lead QA REG AP 11 specific dce0cbfd-9a51-4861-a70d-2b90c83925f5
+- 2026-12-01T12:03:28 WF record tasks QA REG WF 19b f683e922-f41b-4f95-ae14-01b4043d3d9f
+- 2026-12-01T12:03:34 WF record tasks QA REG WF 19ctl 988ff057-2287-461b-aaa1-1f53c482ec95
+- 2026-12-01T12:03:37 WF record leads QA REG WF 27 f43c9a37-53e8-42b6-9cb4-b381501b896f
+- 2026-12-01T12:04:42 WF record leads QA REG WF 37 b58bc1a2-b7e5-4b63-b83d-3594333582e5
+- 2026-12-01T12:04:57 WF rule QA REG WF 19 formula3 ed9ef932-b569-4bbc-98b0-1c411266b59b
+- 2026-12-01T12:05:18 WF record tasks QA REG WF 19d be54dfb3-fbca-4f08-9d63-86ff196275cb
+- 2026-12-01T12:05:24 WF record tasks QA REG WF 19e 8fc76b02-eb10-418b-9fcc-151e06eb4173
+- 2026-12-01T12:13:00 AP lane lead QA REG AP 03 inactive 6e605734-1c31-4179-ac1a-dd8f2cb18422
+- 2026-12-01T12:17:29 approval process QA REG AP DEALS 6d302609-be29-49d6-86c2-0fe4bda2f0ba
+- 2026-12-01T12:17:32 approval process QA REG AP TASKS 36be1674-8757-4272-9a91-7e13c67b2512
+- 2026-12-01T12:17:55 AP lane deal QA REG AP 31 deal d43f9578-ff14-4556-95db-685717126a88
+- 2026-12-01T12:17:57 AP lane task QA REG AP 32 task 8cc5440e-6996-4f58-bdd7-0db282da5fef
+- 2026-12-01T12:18:38 AP lane lead QA REG AP 04 recheck 6d5d45b5-d80c-4e83-9eee-ed63f8a47d45
+- 2026-12-01T12:19:04 AP lane: QA REG AP L1/DEALS/TASKS deactivated
+- 2026-12-01T12:19:56 BP-01 PASS blueprint QA REG BP 01 Leads screen 33060a93
+- 2026-12-01T12:23:43 import ar-08a session b972b3bd-cc3c-4a9a-a8ca-22c58a4b2c69 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T12:24:05 WF rule QA REG WF 17 probe (deactivated at once) 521daebc-c6e5-4c4e-8036-f012e311c75d
+- 2026-12-01T12:24:07 WF rule QA REG WF 17 multi 40bbbbb6-5655-4aa4-8c14-3b3530b48193
+- 2026-12-01T12:24:52 WF record leads QA REG WF 17 web 2219bb92-1019-4875-a1bf-d1b8b5b59358
+- 2026-12-01T12:25:16 WF record leads QA REG WF 17 chat 7346111a-6a02-48c2-b0ad-ad14cd86861b
+- 2026-12-01T12:29:31 WF lane deactivate pass {"403":48}
+- 2026-12-01T12:29:47 BP lane stopped: staging sign-in 502; BP-01 PASS; findings-BP.md written
+- 2026-12-01T12:31:46 AR-05 PASS recorded; AR lane stopped again: staging auth 502 during resume
+- 2026-12-01T12:41:35 deactivated leftover QA REG rules after outage: wf 16, ar 8, rp 1
+- 2026-12-01T12:42:53 deactivated 32 more QA REG workflow rules (beyond the first 50 of the list)
+- 2026-12-01T12:56:27 import ar-08a session 511f41ff-8926-4e6a-843e-8c5aefa6457c (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T12:57:46 import ar-08b session 05eb77df-4873-45e0-a0ac-e443417ecc6f (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T12:57:57 import ar-04b session 26bcb14d-1ee6-4a88-a7ca-773e59ca3cd3 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T12:58:03 record QA REG AR P2 hit manual bc8733c7-05d4-4fb7-ac6f-6e7d7281d67d (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T12:58:45 import ar-14 session f2c71426-02d9-4b13-8423-cde47d1ec8d8 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T12:59:36 import ar-18 session ea626364-2f99-4a93-9cc0-25ca9129d80d (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T12:59:46 import ar-25 session a749abf8-be79-438a-9cc8-a7fa8e71aa9d (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:02:00 record QA REG BP 01 lead v1 41755638-9420-4682-951b-0aa8ec457a8e (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:02:42 record QA REG BP 01 lead v1b d374ca44-e090-4251-abd1-4853dafe381e (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:02:57 WF record leads QA REG WF 37 56dae264-46c1-4d21-854a-5b2144b12443
+- 2026-12-01T13:03:27 WF record leads QA REG WF 37 900f6927-812a-4ae2-b0d5-ea46daa92015
+- 2026-12-01T13:04:35 record QA REG BP 01 lead v1c 351d3ce5-2bfe-48ac-9873-510b811251c7 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:05:26 assignment rule QA REG AR P9 operators c9b4c32b-35f3-46f1-bf50-7e223cc99946
+- 2026-12-01T13:05:29 assignment rule QA REG AR P10 deals 09f7ea56-7951-4cc2-a112-73c288d95c06
+- 2026-12-01T13:05:29 assignment rule QA REG AR P11 tasks 98c179e1-845c-4596-9f9c-e2cb19e400ba
+- 2026-12-01T13:05:31 assignment rule QA REG AR P12 custom 5c513800-f37f-4123-acd8-82afa7b9ea77
+- 2026-12-01T13:05:31 assignment rule QA REG AR P13 suspended 23e40d15-594b-4615-a2b9-e07b3744945f
+- 2026-12-01T13:05:32 assignment rule QA REG AR P14 online 159db92d-abff-4838-ba12-8935b1944eb0
+- 2026-12-01T13:05:36 assignment rule created by U (AR-31) 7fce112b-18b3-4cd4-92f9-66ecafdba0f7
+- 2026-12-01T13:08:08 import ar-23 session ac22a2ab-5e4d-498b-a99b-ff6e1f428146 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:08:56 blueprint QA REG BP 03 api 558cbedc-9716-4593-bc9a-ba1d36f301d6 (accepted by API)
+- 2026-12-01T13:09:13 import ar-15 session 7487df4c-d223-4eed-922a-691a7a1b927a (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:10:12 test user 1 suspended for AR-21 (reactivate after)
+- 2026-12-01T13:10:13 blueprint QA REG BP 05 Leads runtime 230cd676-a196-42c1-8532-627c8c447eba (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:11:23 record QA REG BP 05 a c47385e9-1c27-401c-a55b-70e4d0286013 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:11:38 import ar-21 session 44d55f06-9226-48e5-be3c-63e8fc38071f (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:11:38 test user 1 reactivated 204
+- 2026-12-01T13:11:59 import ar-22 session ea51180f-60df-47cd-a088-a71c8847cf8b (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:12:04 record QA REG AR P10 deal api 54c1443f-301c-4636-814e-eefaccd49ed0 (module f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430)
+- 2026-12-01T13:12:10 import ar-27 session 798d2564-73c0-4a68-8966-a15815b1ad3e (module f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430)
+- 2026-12-01T13:12:15 record QA REG AR P11 task api 19d08479-f9f1-40e6-a8ce-2518f7022624 (module a9d87b62-b704-4c2e-b2d5-1b745d7c2065)
+- 2026-12-01T13:12:36 import ar-28 session cec63f1c-ff56-4751-852b-d567fd51ddbf (module a9d87b62-b704-4c2e-b2d5-1b745d7c2065)
+- 2026-12-01T13:13:06 import ar-29 session 4c81aa16-6e66-4cc2-8f13-a4fea64f3e59 (module ff3cfdfb-d6a5-4598-9574-44673d07e619)
+- 2026-12-01T13:13:10 record QA REG AR P12 custom api d7eb8f0d-e2ec-446c-a6b7-a13dc50d8c8f (module ff3cfdfb-d6a5-4598-9574-44673d07e619)
+- 2026-12-01T13:15:45 assignment rule QA REG AR P15 reporting manager dafbf3d9-fadb-4aed-82ec-d7c36f14b242 (made on screen)
+- 2026-12-01T13:15:45 WF rule QA REG WF 01 screen (built on screen) 3fe5e82c-4a03-4713-ad9c-8cf2c2e033a4
+- 2026-12-01T13:16:08 WF record leads QA REG WF 01 x 413036e1-487c-48f9-9b0b-038fec68aae3
+- 2026-12-01T13:16:42 WF record leads QA REG WF 07 inline b8916c51-1f8b-4b2f-bede-c7ecab656b35
+- 2026-12-01T13:18:48 BP-05,07,08,09,10,11,14,21,32 recorded (lead c47385e9)
+- 2026-12-01T13:43:51 blueprint QA REG BP 13 note attach 1dea7601-f160-4de8-a728-2e370f6c7dfe (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:43:56 blueprint QA REG BP 23 parallel 9fa7fdf9-3b83-473a-8d44-32adb7737228 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:43:59 blueprint QA REG BP 24 automatic dbb068c2-6827-44ee-be87-9eb7cdbdd3ec (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:44:01 blueprint QA REG BP 25 sla 535fb230-f01b-44c9-a801-69324fda8795 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:44:03 blueprint QA REG BP 27 first cafa86ea-cb56-47c7-8d10-e7eebd32543b (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:44:05 blueprint QA REG BP 27 second b6b8deb8-1ade-42a1-bd27-ee4c2213673e (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:44:45 record QA REG BX 06 nomatch 27624d4a-6427-45b4-a135-0cb5c36a3e6c (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:44:49 record QA REG BP 13 a e88c06f2-dc19-4c12-b84f-9713a287b23e (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:44:54 record QA REG BP 23 a e9bcc4f2-0630-48e6-b7d4-5de9c71425cf (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:45:00 WF record leads QA REG WF 07 inline2 eaa8be53-1d03-47e1-ab47-fca4516152cb
+- 2026-12-01T13:45:02 record QA REG BP 24 a 8de8046c-0a78-4173-9825-42a72590edb0 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:45:07 record QA REG BP 25 a 014d865d-6712-47ee-981c-97a8843d6837 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:45:12 record QA REG BP 27 a 77394f92-f7e7-4c68-bf7f-77eb22d27d2f (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:46:17 blueprint QA REG BP 28 Deals stage 8b5754e8-9ed3-4ac0-a0ca-2ed19cb2017f (module f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430)
+- 2026-12-01T13:46:20 blueprint QA REG BP 29 Tasks priority 5c934094-1f7f-454b-b06a-08d5eb1cf72a (module a9d87b62-b704-4c2e-b2d5-1b745d7c2065)
+- 2026-12-01T13:46:25 blueprint QA REG BP 30 Custom stage 0adae4f5-f67a-4619-80eb-b7288bdbee92 (module ff3cfdfb-d6a5-4598-9574-44673d07e619)
+- 2026-12-01T13:46:49 record QA REG BP 28 deal 7fb19362-8b06-453a-baa8-66bf22d10c3c (module f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430)
+- 2026-12-01T13:46:57 record QA REG BP 29 task 94b3b57a-2506-4b41-8d56-4f20166dfe28 (module a9d87b62-b704-4c2e-b2d5-1b745d7c2065)
+- 2026-12-01T13:47:02 record QA REG BP 30 rec d0da04fe-d68a-40e7-a261-3e2259f97205 (module ff3cfdfb-d6a5-4598-9574-44673d07e619)
+- 2026-12-01T13:47:12 AR results batch 2 recorded (8 cases)
+- 2026-12-01T13:47:57 blueprint QA REG BP 19 c863dafe-6fa1-4116-817b-6116a28e626e (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:48:00 blueprint QA REG BP 20 6f293896-fd60-400f-8abb-5352a99ebb2d (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:48:06 CRM workflow rule QA REG BP 19 WF title 41e2fe79-ebc6-400d-9f8e-706e0e50f033
+- 2026-12-01T13:48:09 CRM workflow rule QA REG BP 20 WF send back 280e4ad0-0ada-4ad5-a2f5-f804316bd804
+- 2026-12-01T13:48:12 import ar-16 session 58abb022-532f-46cb-8646-2a4e4efd55df (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:48:16 record QA REG BP 19 a 4f6abace-da7f-4222-92c5-0fbc8f7d78ff (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:48:19 record QA REG BP 20 a bcc2798c-1087-4cdf-a9e1-88c4fb6eeb6c (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:48:55 WF lane final: deactivated {"204":1}, still active: 0
+- 2026-12-01T13:49:25 record QA REG BP 19 b 24011d6f-88a5-4b32-897b-2e16e806317f (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:50:55 lead QA REG RP F1 recheck e74d97ef-9a8c-430f-9589-5c78b987bc4d by Mahmoud Samy
+- 2026-12-01T13:51:18 lead QA REG XQ F2 plain f4fa5c6e-a714-4c9d-91d9-32c62ed1052e by Mahmoud Samy
+- 2026-12-01T13:51:46 lead QA REG XP 25 parent b d0c53ba8-cd32-40c5-98e9-2aebc193e4d3 by Mahmoud Samy
+- 2026-12-01T13:52:07 record QA REG BP 05 b 3edf5d0d-6264-4306-a101-61f7918f319e (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:52:50 AR results batch 3 recorded (6 cases)
+- 2026-12-01T13:54:20 import ar-32 session 86c28c40-0302-4ee3-9105-027267dfda83 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T13:54:44 lead QA REG XP 25 parent c d5202f8f-44f5-41f0-af71-8b9abb66a4a2 by ndc-staging-owner
+- 2026-12-01T13:57:49 review process QA REG RP Deals 0fcd6e71-cc70-46a1-9152-89977f0f68de
+- 2026-12-01T13:58:01 deal QA REG RP 06 deal manual off bc920b30-555c-4c60-a43a-125ef146c9d8
+- 2026-12-01T13:58:17 deal QA REG RP 30 deal 04fa3ba0-9abc-4525-802e-dfc8143bf3de
+- 2026-12-01T13:58:50 deal QA REG RP 30 deal b c649f7df-2380-4e1d-b518-8b08cfa0be15
+- 2026-12-01T13:59:29 deal QA REG RP 30 deal c a10e0a70-b904-49d2-8119-d9b8937baab2
+- 2026-12-01T14:00:20 deal QA REG RP 30 deal d 347d9c3d-8461-4c7a-8412-0e0f3e6f8d9d
+- 2026-12-01T14:03:21 blueprint QA REG BP 03 api 558cbedc deleted (BP-04 delete test)
+- 2026-12-01T14:09:04 import ar-23b session eec3d24b-1f76-470e-a457-886d38d241a2 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T14:09:46 BP-06,13,19(F),20,22,23,24,25,27,28,29,30,34,04(F) recorded; BP 03 api blueprint deleted
+- 2026-12-01T14:21:15 BP lane stopped: staging 502; 27/36 recorded; QA REG BP blueprints + 2 WF rules still ACTIVE (switch off when back)
+- 2026-12-01T14:22:45 AR results batch 4 recorded; lane stopped: staging fetch failed ~14:15 UTC; UI01b may still be ACTIVE (r9 switched it on)
+- 2026-12-01T14:37:43 switched off QA REG BP leftovers: 0 blueprints, 0 WF rules
+- 2026-12-01T14:43:09 switched off QA REG BP leftovers: 12 blueprints, 2 WF rules
+- 2026-12-01T14:43:18 switched off QA REG AR leftovers: QA REG AR UI01b screen rule 200
+- 2026-12-01T14:44:44 validation rule QA REG BP 12 VR amount de851192-9962-4749-87e8-7cfabb2a69f5 (QA REG Custom)
+- 2026-12-01T14:44:46 blueprint QA REG BP 12 custom validation 2d27753a-a231-47dc-bbed-04b47cebf577 (module ff3cfdfb-d6a5-4598-9574-44673d07e619)
+- 2026-12-01T14:44:57 record QA REG BP 12 rec 9dedf627-19ef-4855-9945-46e3b9269c02 (module ff3cfdfb-d6a5-4598-9574-44673d07e619)

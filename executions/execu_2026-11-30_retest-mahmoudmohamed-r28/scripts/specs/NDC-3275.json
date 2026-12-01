@@ -1,0 +1,131 @@
+{
+ "out": "NDC-3275-retest-PASS.png",
+ "ticket": "NDC-3275",
+ "title": "Modules and Fields | a record with a Rollup Summary field can be edited",
+ "verdict": "PASS",
+ "date": "30 Nov 2026",
+ "env": "staging-crm + staging-desk.taviportal.com · NDC-Staging · owner · API (+ Edge)",
+ "panels": [
+  {
+   "img": "card-3275.png",
+   "caption": "Requests and responses (tokens omitted)",
+   "crop": [
+    0,
+    0,
+    1600,
+    343
+   ],
+   "full": true,
+   "boxes": [
+    {
+     "b": [
+      32,
+      96,
+      1568,
+      160
+     ],
+     "n": 1
+    },
+    {
+     "b": [
+      32,
+      164,
+      1568,
+      207
+     ],
+     "n": 2
+    },
+    {
+     "b": [
+      32,
+      211,
+      1568,
+      275
+     ],
+     "n": 3
+    },
+    {
+     "b": [
+      32,
+      279,
+      1568,
+      322
+     ],
+     "n": 4
+    }
+   ]
+  },
+  {
+   "img": "3275-crm-wait-after-save.png",
+   "caption": "CRM: record after Save (Last modified 30/11/2026)",
+   "crop": [
+    290,
+    80,
+    1280,
+    210
+   ],
+   "boxes": [
+    {
+     "b": [
+      1300,
+      205,
+      1545,
+      250
+     ],
+     "n": "A"
+    }
+   ]
+  },
+  {
+   "img": "3275-desk-wait-after-reload.png",
+   "caption": "Desk: record after Save + reload (Modified time 30/11/2026 11:04 AM)",
+   "crop": [
+    418,
+    100,
+    1030,
+    260
+   ],
+   "boxes": [
+    {
+     "b": [
+      940,
+      310,
+      1080,
+      352
+     ],
+     "n": "B"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  [
+   1,
+   "CRM — QA FX Matrix › \"edge values\" › Edit › In URL → http://qa-rt28.example › Save",
+   "Record saved",
+   "PATCH 200 · toast \"Record updated successfully\" · value kept after reload",
+   "PASS"
+  ],
+  [
+   2,
+   "Body — PATCH body",
+   "Rollup not sent (or ignored)",
+   "still contains in_rollup_summary — server now ignores it",
+   "INFO"
+  ],
+  [
+   3,
+   "Desk — QA FX Matrix Desk › same record › Edit › Save",
+   "Record saved",
+   "PATCH 200 · value kept after reload; save took ~40 s → toast \"Request timed out after 30s\"",
+   "PASS"
+  ],
+  [
+   4,
+   "Restore — PATCH in_url = http://a.b (both)",
+   "—",
+   "200",
+   "INFO"
+  ]
+ ]
+}

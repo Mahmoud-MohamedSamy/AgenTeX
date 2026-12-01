@@ -1,0 +1,14 @@
+const TK = '88e8ea44-1658-4df3-9930-d0902b91073d', CS = '7e1ac409-58b0-41ab-97e1-0e7d5c8c5158', OWNER = '97be04b6-0a08-4883-aa51-e1650b11cab7'; const t = made.tk; const res = {}; res.t0 = new Date().toISOString();
+const fl = L((await api('GET', `/modules/${TK}/fields`)).j?.data);
+if (!fl.find(f => f.fieldName === 'fx_rt28_med')) { const r = await api('POST', `/modules/${TK}/fields`, { fields: [fdef('fx_rt28_med', 'QA RT28 fx_rt28_med', 'formula', { expression: 'priority = "Medium"', return_kind: 'boolean' })] }); res.fcreate = r.s; if (r.s === 201) { t.fields.push('fx_rt28_med'); keep(); led('Desk Tickets formula field fx_rt28_med'); } }
+const rules = L((await api('GET', '/desk/assignment-rules?type=direct')).j?.data?.rules); const mine = rules.find(x => x.id === t.rules[0]);
+const body = { type: 'direct', name: mine.name, description: mine.description, is_active: true, execute_on: mine.execute_on, version: mine.version, targets: [{ criteria: { conditions: [{ field_key: 'subject', operator: 'starts_with', value: 'QA RT28 I8' }, { field_key: 'fx_rt28_med', operator: 'equals', value: true }], pattern: '1 and 2' }, coming_to_department_id: CS, move_to_department_id: null, assign: { kind: 'agent', user_id: OWNER, team_id: null } }] };
+const u = await api('PUT', '/desk/assignment-rules/' + mine.id, body); res.put = E(u).slice(0, 300);
+const s0 = (await api('GET', '/desk/assignment/notification-settings')).j.data; const out = {};
+try { if (!s0.direct_rules_enabled) { await api('PUT', '/desk/assignment/notification-settings', { ...s0, direct_rules_enabled: true }); led('Desk direct switch ON (d5)'); }
+  for (const [k, p] of [['g', 'Medium'], ['h', 'Low']]) { const x = await api('POST', `/modules/${TK}/records`, { data: data({ subject: 'QA RT28 I8 ' + k, description: 'QA RT28 retest - delete', status: 'Open', department: CS, priority: p, channel: 'web' }) }); if (x.j?.data?.id) { t.tickets.push(x.j.data.id); keep(); led('Desk ticket QA RT28 I8 ' + k + ' ' + x.j.data.id); out[k] = x.j.data.id; } }
+  await sleep(12000);
+} finally { if (!s0.direct_rules_enabled) { const p = await api('PUT', '/desk/assignment/notification-settings', { ...(await api('GET', '/desk/assignment/notification-settings')).j.data, direct_rules_enabled: false }); res.restored = p.s; led('Desk direct switch restored OFF ' + p.s); } }
+for (const [k, id] of Object.entries(out)) { const v = await getRec(TK, id); const a = await api('GET', `/desk/tickets/${id}/activity`); const ev = L(a.j?.data?.items || a.j?.data).filter(e => e.action === 'ticket.auto_assigned').map(e => ({ rule: e.summary?.rule_id, name: e.summary?.rule_name, owner: e.summary?.owner_id }));
+  res[k] = { id, num: v.ticket_number, priority: v.priority, fx_rt28_med: v.fx_rt28_med, owner: v.owner ?? null, ev }; }
+fs.writeFileSync(RUN + '/out/d5.json', JSON.stringify(res, null, 1)); log(JSON.stringify(res, null, 1));

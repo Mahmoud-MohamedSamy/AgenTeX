@@ -1,0 +1,13 @@
+eval(require('fs').readFileSync(require('path').join(process.cwd(), 'zlib.js'), 'utf8'));
+const z = JSON.parse(require('fs').readFileSync('zticket.json', 'utf8'));
+const reqs = []; page.on('request', r => { const u = r.url(); if (/supportapi/.test(u) && r.method() !== 'GET') reqs.push(r.method() + ' ' + u.replace(/^.*\/api\/v1/, '').replace(/\d{16,}/g, '{id}') + ' ' + (r.postData() || '').slice(0, 200)); });
+await page.goto('https://desk.zoho.com/agent/techegysolutions/tech/tickets/details/' + z.id, { waitUntil: 'domcontentloaded', timeout: 120000 }).catch(() => {}); await sleep(18000); await notNow();
+await page.locator('[data-id="timerPlay"]').first().click(); await sleep(95000);
+const tv = page.locator('[data-id="timerValue"]').first();
+out.headerBefore = await tv.innerText().catch(() => '');
+await page.getByText('Close Ticket', { exact: true }).last().click(); await sleep(2500);
+out.headerAtDialog = await tv.innerText().catch(() => '');
+out.dialog = (await page.locator('[role=dialog], [class*="alert" i], [class*="popup" i], [class*="modal" i]').allInnerTexts().catch(() => [])).join(' || ').replace(/\s+/g, ' ').slice(0, 800);
+await shot('zf4-close-dialog');
+const tm = await api('GET', B + 'tickets/' + z.id + '/timer'); out.timerApiAtDialog = tm.s + ' ' + tm.t.slice(0, 200);
+out.reqs = reqs;

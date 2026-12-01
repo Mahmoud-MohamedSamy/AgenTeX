@@ -1,0 +1,11 @@
+await go('/settings/automation/workflow-rules');
+await page.getByText('QA REG WF', { exact: false }).first().waitFor({ timeout: 60000 }).catch(() => log('no QA rows'));
+await sleep(2000);
+const t = (await text()).replace(/\s+/g, ' ');
+const i = t.indexOf('QA REG WF'); log('list', t.slice(Math.max(0, i - 600), i + 600));
+await shot('../WF/wf-01-list');
+await page.getByRole('button', { name: 'New' }).first().click(); await sleep(4000);
+log('editor', (await text()).replace(/\s+/g, ' ').slice(0, 2500));
+log('inputs', await page.locator('input,select,textarea').evaluateAll(es => es.map(e => (e.tagName + ':' + (e.name || e.id || e.placeholder || e.getAttribute('aria-label') || '')).slice(0, 60))));
+await shot('../WF/wf-01-editor');
+return 'ok';

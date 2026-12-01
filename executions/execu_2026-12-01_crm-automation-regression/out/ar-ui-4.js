@@ -1,0 +1,13 @@
+await go('/settings/automation/assignment-rules/new?moduleId=841043e1-c078-41f9-8d6e-dfd61bee45c3'); await sleep(3000);
+await page.getByPlaceholder('e.g. Enterprise inbound').fill('QA REG AR UI01 screen rule').catch(() => {});
+await page.getByRole('button', { name: 'Create Rule Entry' }).click(); await sleep(4000);
+await page.getByText('Records matching certain conditions').click(); await sleep(800);
+await page.getByRole('button', { name: 'Add condition' }).click(); await sleep(1500);
+const ctl = async () => await page.locator('main input:visible, main select:visible, main [role=combobox]:visible, main button:visible').evaluateAll(es => es.map(e => (e.tagName + '|' + (e.getAttribute('placeholder') || '') + '|' + (e.getAttribute('aria-label') || '') + '|' + (e.type || '') + '|' + (e.innerText || e.value || '').slice(0, 30))).filter(s => !/Setup Home|GENERAL|SECURITY|CUSTOM|AUTOMATION|PROCESS|INTEGR|STORAGE/.test(s)));
+const c1 = (await ctl()).slice(-25);
+await shot('ar-ui4-cond');
+await page.getByRole('button', { name: 'Select Users' }).click(); await sleep(2000);
+await shot('ar-ui4-users');
+const dlg = await page.locator('[role=dialog]:visible').last().innerText().catch(() => 'NO DIALOG');
+const c2 = (await ctl()).slice(-25);
+return { c1, dlg: dlg.slice(0, 1500), c2 };

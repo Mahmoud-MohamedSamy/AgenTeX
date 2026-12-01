@@ -51,7 +51,7 @@ Zoho = live techegysolutions (read-only) + help.zoho.com.
 | P-09 | PASS | close_children: all closed |
 | P-10 | PASS on screen / FINDING | Screen + /close: 422 "still has N open child tickets"; **records API status=Closed (field update / mass update path) closes the parent with children open** |
 | P-11 | PASS | Parent closes after last child |
-| P-12 | PASS on screen / FINDING | Screen Reopen → parent reopens (= Zoho). **Child set to Open through the status field does not reopen the parent** (also seen 13 Nov); the same /reopen call from the API script did not reopen it either (2/2) |
+| P-12 | PASS on screen / FINDING | Retest 29 Nov with "Do not close while a child is open" + auto-close: Reopen action reopens the parent; **child set to Open through the Status field does not** (parent stays Closed with an open child) |
 | P-13 | PASS | Delete child → restore from bin → link back |
 | P-14 | PASS (fixed) | W3-35: C now 403 desk:ticket_settings:manage |
 | P-15 | PASS | Merged child closes and stays listed as Closed child |

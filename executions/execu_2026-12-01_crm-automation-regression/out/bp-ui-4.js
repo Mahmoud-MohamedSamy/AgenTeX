@@ -1,0 +1,16 @@
+var NAME = 'QA REG BP 01 Leads screen', MOD = 'Leads', LAYOUT = 'Standard', FIELD = 'Lead Source';
+await go('/settings/blueprints'); await sleep(4000);
+await page.getByRole('button', { name: 'New blueprint' }).click(); await sleep(2000);
+var dlg = page.locator('[role=dialog]:has-text("Create new Blueprint")').first();
+await dlg.locator('input').first().fill(NAME);
+var pick = async (i, label) => { for (let k = 0; k < 25; k++) { const opts = await dlg.locator('select').nth(i).locator('option').allInnerTexts(); const m = opts.find(o => o.trim() === label); if (m) { await dlg.locator('select').nth(i).selectOption({ label: m }); return m; } await sleep(700); } throw new Error('no option ' + label + ' in select ' + i); };
+await pick(0, MOD); await sleep(1500); await pick(1, LAYOUT); await sleep(1500); await pick(2, FIELD);
+await dlg.getByRole('button', { name: 'Next' }).click(); await page.waitForURL(/\/blueprints\/.+\/new/, { timeout: 30000 }); await sleep(3000);
+const btn = n => page.getByRole('button', { name: n, exact: true });
+await btn('chat').click(); await sleep(800); await btn('web').click(); await sleep(1200);
+await page.getByRole('button', { name: 'Create a transition' }).click(); await sleep(1500);
+await page.getByLabel('Transition name').fill('QA REG go web'); await sleep(800);
+await shot('BP/bp-01-transition-panel');
+log('panel: ' + (await text()).slice(400, 2600));
+log('buttons: ' + (await page.locator('button:visible').allInnerTexts()).filter(Boolean).join(' | ').slice(0, 1500));
+return 1;

@@ -1,0 +1,15 @@
+const posts = []; page.on('request', r => { if (/assignment-rules/.test(r.url()) && r.method() !== 'GET') posts.push(r.method() + ' ' + r.url().split('/api/v1')[1] + ' ' + (r.postData() || '').slice(0, 80)); });
+await go('/settings/automation/assignment-rules'); await sleep(4000);
+const row = page.locator('tr', { hasText: 'QA REG AR UI01b screen rule' }).first();
+await row.locator('[role=switch]').click(); await sleep(2500);
+const on = await row.locator('[role=switch]').getAttribute('aria-checked');
+const r2 = page.locator('tr', { hasText: 'QA REG AR UI01 screen rule' }).first();
+await r2.getByRole('button', { name: /Actions for/ }).click(); await sleep(1200);
+const menu = (await page.locator('[role=menuitem]:visible, [role=menu] button:visible').allInnerTexts()).filter(Boolean);
+await page.getByRole('menuitem', { name: /Delete/i }).first().click(); await sleep(1500);
+await shot('ar-ui12-delete-confirm');
+const dlg = await page.locator('[role=dialog]:visible, [role=alertdialog]:visible').last().innerText().catch(() => '');
+await page.locator('[role=dialog]:visible, [role=alertdialog]:visible').last().getByRole('button', { name: /Delete/i }).click(); await sleep(3000);
+const still = await page.locator('tr', { hasText: 'QA REG AR UI01 screen rule' }).count();
+await shot('ar-ui12-after-delete');
+return { on, menu, dlg: dlg.slice(0, 300), still, posts };

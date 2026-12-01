@@ -184,3 +184,5 @@
 - 2026-11-26T15:04:40 P7 expiry: {"c":"409 TIA_ACTION_EXPIRED","leads":0,"fresh":0,"deleted":8}
 - 2026-11-26T15:05:04Z P7 expiry UI: expired card vanishes from reopened chat (no card/no expired note; text still says 'If you confirm'); fresh card shows Confirm/Cancel in reopened chat (cancelled); API confirm expired -> 409 TIA_ACTION_EXPIRED; no leads; all test chats deleted (only user 'hello' left).
 - 21:52 Filed P7-1 → NDC-3370, P7-2 → NDC-3371 (Low, CRM, Sprint 17). Comments C6 on NDC-3336, C7 on NDC-3358 posted (201).
+- 2026-11-29 08:07 NDC-3370: attached expired-card-gone + unexpired-card-shown screenshots (EXP-before.png was a duplicate of EXP-after.png, not attached). C6/C7 already posted 26 Nov, not reposted.
+- 2026-11-29 08:11 NDC-3370 description: evidence bullet added (PATCH 200, backup out/ndc-3370-desc-before.html); drafts report line updated.

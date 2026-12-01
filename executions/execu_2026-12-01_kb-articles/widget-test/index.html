@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help Widget Test Page (NDC-Staging)</title>
+<style>
+  body { font-family: system-ui, Segoe UI, Arial, sans-serif; margin: 0; color: #1f2933; background: #f5f7fa; }
+  header { background: #1e3a8a; color: #fff; padding: 18px 32px; }
+  header h1 { margin: 0; font-size: 20px; }
+  main { max-width: 860px; margin: 24px auto; padding: 0 24px; }
+  section { background: #fff; border: 1px solid #e4e7eb; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
+  button { padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd2d9; background: #fff; cursor: pointer; margin-right: 8px; }
+  #status { font-weight: 600; }
+</style>
+</head>
+<body>
+<header><h1>Help Widget Test Page</h1></header>
+<main>
+  <section>
+    <h2>What this page is</h2>
+    <p>A plain website with the NDC-Staging <strong>Test Help Widget</strong> embedded. The launcher button should appear in the bottom corner.</p>
+    <p>Widget status: <span id="status">loading…</span></p>
+  </section>
+  <section>
+    <h2>Things to try</h2>
+    <ul>
+      <li>Open the launcher. <strong>Home</strong> should list recently updated articles.</li>
+      <li><strong>Articles</strong>: two categories, <em>IT Help &amp; Troubleshooting</em> and <em>Booking Systems &amp; Customer Tech Support</em>.</li>
+      <li>Search: <code>password</code>, <code>vpn</code>, <code>e-ticket</code>, <code>confirmation</code>, <code>cache</code>.</li>
+      <li><code>two-step</code> must not return "Turn on two-step verification" (signed-in users only).</li>
+      <li><strong>Tickets</strong>: submit a ticket. It should go to the Tech department.</li>
+      <li><strong>Community</strong>: topics load.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Page error capture</h2>
+    <p>The widget has "page errors" turned on. Use this button, then open a ticket form and see if the error is attached.</p>
+    <button onclick="setTimeout(() => { throw new Error('Test page error from widget test page'); })">Throw a JavaScript error</button>
+    <button onclick="console.error('Test console error from widget test page')">Log a console error</button>
+  </section>
+</main>
+<!-- Snippet from Desk › Settings › Self Service › Help widgets › Test Help Widget › Install -->
+<script src="https://staging-crm.taviportal.com/embed/help/hw1.a7a7a7a7000000000000000000000004.W0WEDjlD_sZG6HobUzK6D58WuITvc3S3bilS1fpixp4.js" async></script>
+<script>
+  // Shows whether the widget added anything to the page.
+  const start = Date.now();
+  const t = setInterval(() => {
+    // The widget adds its own element (with a closed shadow root) directly under <body>.
+    const found = [...document.body.children].some(e => !['HEADER', 'MAIN', 'SCRIPT'].includes(e.tagName));
+    const s = document.getElementById('status');
+    if (found) { s.textContent = 'loaded'; s.style.color = '#15803d'; clearInterval(t); }
+    else if (Date.now() - start > 15000) { s.textContent = 'not loaded after 15 s, check the browser console'; s.style.color = '#b91c1c'; clearInterval(t); }
+  }, 500);
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+# CRM automation regression: progress
+Plan: docs/crm-automation-regression/plan-crm-automation-regression.md (v2). Runner: `node scripts/run.js out/<x>.js` (CRM via the desk host, x-app-key crm). State: out/state.json. Ledger: ledger.md.
+
+## Phase 0: DONE 1 Dec 2026
+- **Accounts:**
+  - 👤O = ndc-staging-owner (Owner)
+  - 👤A = Mahmoud Mohamed (CRM Admin)
+  - 👤S = mahmoud.mahamed1515 (Manager)
+  - 👤U = **Mahmoud Samy (User profile)**, because the old QA Owner (test user 1) has no password in the credentials file
+  - All four signed in once. Nobody has a reporting manager set.
+- **Baselines:** out/baseline-crm.json and out/baseline-desk.json (modules, assignment, review, approval, workflow rules, actions, blueprints).
+  - Assignment, review and approval lists are the same with the desk and crm app keys.
+  - Workflow rules (CRM 41 / Desk 50), actions and blueprints are separate per app.
+- **Teammates' active items that could touch QA REG records:**
+  - Leads assignment rules:
+    - "AssignmentRule-Leads-Approval" (API + Import, First Name contains B04, otherwise leave unassigned)
+    - "test" (Import, **no condition** → test user 1, fallback Mahmoud Mohamed)
+    - "AEX-01" (Import, AEX-01)
+  - Deals:
+    - approval "AEX-01" (Amount ≥ 10000, create + edit)
+    - approval "test blueprint + approval" (edit, Type = New Business)
+    - workflow "Big Deal Rule" (Amount ≥ 1000 and Probability = 100)
+    - **blueprint "AEX-01" on Stage, Standard layout, no entry criteria**, which governs every Standard-layout deal
+  - Leads: approval AEO-01 and blueprint AEO-01 (AEX-01); approval Assignment-RecordOwner (B04)
+  - Tasks: "uae visits audit" (date rule, Completed)
+  - **Run rules:** QA deals use the QA REG layouts and keep Amount < 1000 and Type ≠ New Business. Never put B04, AEX or AP in names. Before each import, check whether the teammate "test" rule is applied automatically (AR group).
+- **QA setup made:**
+  - Layouts QA REG Layout RP and OR on Leads (a600034b, 912edf70) and Deals (377a91b1, 11c36b40; each with its own Standard pipeline 770eb094 / d7c21180)
+  - QA REG Layout OR on Tasks (e75960e2)
+  - Module **QA REG Custom** (fields reg_stage pick New/Working/Done, reg_city, reg_amount, reg_due, reg_email, reg_note; layout Default 76f8e845)
+- **NDC-3388 still fails (1 Dec):** a new QA LF AP2 record has approval state "none", and the newest queue item is still 28 Nov 19:47 UTC.
+- **Leftovers from earlier runs found:** QA AEO SG G-12 AR/appr/WF/BP/RP (Deals); QA AEO Layout SG/SH/V7 layouts; action "QA AEO V7 WH-07"; and all the QA LF items. Added to the final cleanup list (needs the user's OK).
+- 👤U (User profile) gets 200 on GET /workflow/rules. Whether that's only a read is checked in AR-31 and WF-46.
+
+## Phase 1: STARTED 1 Dec 2026 (5 parallel agents: AR, RP, WF, AP, BP)
+- Mahmoud Samy's reporting manager set to Mahmoud Mohamed (`PATCH /iam/users/{id}/reporting-manager {reporting_manager_id}` → 204). Restore it to none at cleanup.
+- run.js now shares tokens across processes: it re-reads the store and refreshes under a lock.
+- Results go to out/results.jsonl (one line per case: id, verdict PASS/FAIL/BLOCKED/INCONCLUSIVE/NOT RUN, note). Evidence goes to evidence/<GRP>/. Each group writes its own findings to findings-<GRP>.md.
+- 1 Dec: user limited parallel lanes to 3. AP and BP paused at a safe point (pause-AP.md / pause-BP.md); resume them when AR, RP or WF finishes.
+- **RP lane ended at 11:50 UTC because of a sign-in outage:**
+  - Results: 12 PASS, 2 FAIL (findings-RP.md), 1 INCONCLUSIVE, 15 BLOCKED.
+  - RP-F1: no review request is created, the same pattern as NDC-3388.
+  - Still active: review process "QA REG RP Leads main" ededb349 and workflow rule e74e15a9 "QA REG RP WF create child".
+  - Locked leads can't be released until reviews work.
+- **AP lane paused:**
+  - AP-01 PASS, AP-04 FAIL (NDC-3388), AP-03 partly done.
+  - Process QA REG AP L1 b423d58e is still active on Leads.
+- **BP lane paused** with 0 cases; nothing created.
+- **11:54 UTC:** /iam/auth/refresh returns 502 (sign-in service down). AR and WF were told not to retry sign-ins.
+- **AR lane stopped about 13:55 local because staging was down (auth 502, API 500):**
+  - Results: 10 PASS, 2 FAIL (AR-F1, no owner on import), 20 NOT RUN.
+  - Still active: QA REG AR P1 to P7 and UI01b, guarded by "QA REG AR".
+- **WF lane stopped about 12:00 UTC (outage):**
+  - Results: 17 PASS, 9 FAIL, 4 BLOCKED, 3 INCONCLUSIVE, about 15 NOT RUN.
+  - Main finding F-WF-1: only Field Update and Tags run in CRM since 28 Nov 19:47. It shares a likely cause with NDC-3388 and RP-F1.
+  - Still active: 42 QA REG WF rules (deactivate at cleanup).
+  - run.js now retries a refresh 5xx 12× (10 s apart) before falling back to sign-in.
+- **Sign-ins:** 4 failed attempts during the outage (3 owner, 1 Mahmoud Samy), no 429.
+- **Phase 1 is on hold until staging is back** (a background check is watching auth).
+- 11:59 UTC: staging back (auth 401 on a bogus token, API 200). Resumed AP, BP and WF (3 lanes). Queued next: the rest of AR, then the rest of RP.
+- 12:19 UTC: **AP lane DONE**: 10 PASS, 1 FAIL (NDC-3388), 23 BLOCKED, no new findings. Processes deactivated. Leads stuck in pending need a status reset before cleanup. Notes: the approval list has no reorder on screen; Full Name on the Leads form saves into First Name. AR lane resumed (slot freed).
+- **~12:25 UTC: outage back** (auth 502; at 12:30 the API times out).
+  - **BP lane:** only BP-01 PASS. Possible findings BP-C1 (an existing blueprint sometimes opens as an empty "New blueprint") and BP-C2 (the assistant button covers Publish). Blueprint "QA REG BP 01 Leads screen" 33060a93 is inactive.
+  - **Baseline gap:** the blueprints API needs ?includeInactive=true, so retake the blueprint baseline before cleanup.
+  - **WF lane:** F-WF-1 confirmed after the first outage, and also affects webhooks. New F-WF-4: duplicate-condition check depends on order. WF-46 needs a user decision (User profile holds workflow:rule:manage). WF-02, 03, 40 and 43 not run. About 48 QA REG WF rules still active (deactivate got 403).
+  - The WF lane cleared saved editor drafts from the shared browser session file.
+- 12:39 UTC: staging back. Every QA REG rule is now off: WF 48 + RP WF 1, AR 8, RP process 1; AP processes were already off. Note: GET /workflow/rules ignores page= and returns only the first 50. Waiting for the user before resuming Phase 1.
+- 13:42 UTC: the session restarted at about 13:18 and the lanes stopped (BP had BP-05,07–11,14,21,32 PASS by then). Staging up. Resumed BP, AR and WF.
+- 13:49 UTC: **WF lane DONE**: 26 PASS, 10 FAIL, 6 BLOCKED, 4 INCONCLUSIVE; all rules off. New F-WF-5 (rules list API returns 50 and pages only with skip/take; screen fine; API-only, may defer). NDC-2321 fixed for WF field updates. RP lane resumed for RP-06, 25, 27, 28, 30 plus rechecks of F1 and F2.
+- WF-46 → PASS (user: workflow access is per profile by design).
+- **RP lane DONE:**
+  - RP-06 PASS, RP-25 BLOCKED (Create Record action = F-WF-1), RP-27 INCONCLUSIVE, RP-28 PASS (setup), RP-29 BLOCKED, RP-30 FAIL (RP-F1 also on Deals). F1 and F2 rechecked: still fail.
+  - Gaps 2.7 and 2.8 look built: per-process rejection reasons, and review event functions on screen.
+  - The lane's "everything on create stopped" claim is too broad: WF-01 and WF-05 Field Updates on create ran today. What stopped is the execution log, plus Task, Create Record, Owner and Webhook actions, plus approval and review requests.
+- **14:18 UTC: staging hangs again.** The QA REG RP processes ("Leads main", "Deals") may still be on; a background job switches them off when staging is back.
+- **BP lane stopped about 14:00 UTC (outage):**
+  - 25 PASS, 2 FAIL (BP-04 → F-BP-2, BP-19 → F-BP-1), 9 NOT RUN (12, 15, 16, 17, 18, 26, 31, 33, 35, 36).
+  - F-BP-1 (High): no workflow runs after any transition, a regression of NDC-2420. F-BP-3: Tia button covers Publish.
+  - Blueprint After actions, the 1-minute SLA and the timed transition work, so blueprints aren't hit by the 28 Nov break.
+  - Still active: 12 QA REG BP blueprints and 2 BP workflow rules. off4.js is queued to switch them off when staging is back.
+- **AR lane stopped about 14:15 UTC (outage):**
+  - 25 PASS (incl. AR-31 by user decision), 2 FAIL (F1, no owner on import), 4 INCONCLUSIVE (22, 23 FAIL candidate follow-up task, 32), AR-12 NOT RUN (web form needs a layout).
+  - Retests fixed: NDC-2419, 2714, 2298, 2411, 2321.
+  - "UI01b" may still be on (off5.js queued). Test user 1 was suspended and reactivated.
+  - Executions log has a row 1 Dec 13:15 UTC, the first since 28 Nov. Recheck F-WF-2 in Phase 3.
+- 14:41 UTC: API fully back. All leftovers switched off (RP 2, BP 12 + 2 WF, AR UI01b). Resumed BP (10 cases) and AR (12, 23, 32, 15).

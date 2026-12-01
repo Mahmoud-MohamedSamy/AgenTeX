@@ -1,0 +1,14 @@
+eval(require('fs').readFileSync(process.cwd() + '/out/rp-ui-open.js', 'utf8'));
+const o = {};
+await go('/settings/process-management/review-processes/ededb349-52fa-497e-8bf9-b5a40cc4353c');
+await page.getByText('Entry criteria').waitFor({ timeout: 90000 }); for (let i = 0; i < 40; i++) { if (!(await page.getByText('Loading fields').count())) break; await sleep(3000); } await sleep(2500); log('settings access', await page.getByText("You don't have access to Settings").count());
+await page.getByRole('button', { name: /Clear all fields/ }).click(); await sleep(1500);
+o.fieldMenu = (await page.locator('[role=menuitemcheckbox], [role=option], [role=menu] label, [role=dialog] label').allInnerTexts()).slice(0, 60);
+await shot('rp-28-fieldset'); await page.keyboard.press('Escape'); await sleep(800);
+let t = await text(); o.notReviewable = (t.match(/\d+ fields are listed but cannot be reviewed[^\n]*/) || [''])[0];
+await page.getByRole('button', { name: 'Configure reasons' }).click(); await sleep(2500);
+const d = page.getByRole('dialog'); o.reasons = (await d.innerText().catch(() => '')).slice(0, 1200); await shot('rp-27-reasons');
+await page.keyboard.press('Escape'); await sleep(1000);
+t = await text(); o.webhook = (t.match(/Webhook[\s\S]{0,400}/) || [''])[0];
+await page.getByRole('button', { name: 'Configure functions' }).click(); await sleep(2000); o.functions = (await page.getByRole('dialog').innerText().catch(() => '')).slice(0, 600); await shot('rp-29-functions');
+return o;

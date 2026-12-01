@@ -1,0 +1,12 @@
+const posts = []; page.on('request', r => { if (/assignment-rules/.test(r.url()) && r.method() !== 'GET') posts.push(r.method() + ' ' + (r.postData() || '')); });
+await go('/settings/automation/assignment-rules/0efcc5c9-9b1a-4301-a99b-3b56f32fbdf7');
+await page.getByText('Rule Entries').first().waitFor({ timeout: 60000 }); await sleep(2000);
+await page.locator('main [aria-label*="Edit" i], main button[title*="Edit" i]').first().click(); await sleep(4000);
+await page.getByRole('button', { name: 'Add Task' }).click(); await sleep(2000);
+await page.getByLabel('Task title').fill('QA REG AR follow-up for ${first_name}');
+await page.getByLabel('Description').fill('AR-23 follow-up task');
+await shot('ar-ui16-task-filled', { fullPage: true });
+await page.getByRole('button', { name: 'Save Rule Entry' }).click(); await sleep(3000);
+await page.getByRole('button', { name: 'Save', exact: true }).evaluate(b => b.click()); await sleep(5000);
+const fu = posts.map(p => { const i = p.indexOf('followUpTask'); return p.slice(i, i + 500); });
+return { posts: posts.length, fu };

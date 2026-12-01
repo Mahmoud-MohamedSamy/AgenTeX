@@ -1,0 +1,18 @@
+const M = '841043e1-c078-41f9-8d6e-dfd61bee45c3', id = 'c47385e9-1c27-401c-a55b-70e4d0286013'; const o = {};
+await page.goto(H + `/modules/${M}/records/${id}`, { waitUntil: 'domcontentloaded' });
+await page.locator('button', { hasText: 'QA REG 05 go web' }).first().waitFor({ timeout: 120000 }); await sleep(2000);
+o.buttons = (await page.locator('button:visible').allInnerTexts()).filter(t => /QA REG/.test(t));
+o.lockText = ((await text()).match(/(Governed by blueprint|controlled by a blueprint|blueprint)[^\n]{0,80}/i) || [''])[0];
+await shot('BP/bp-07-record-before', { fullPage: true });
+await page.locator('button', { hasText: 'QA REG 05 go web' }).first().click(); await sleep(2500);
+o.dialog = (await page.locator('[role=dialog]').allInnerTexts()).join(' || ').slice(0, 700);
+await shot('BP/bp-07-dialog');
+const ex = page.locator('[role=dialog] button').filter({ hasText: /^Execute$/ }).first();
+await ex.click(); await sleep(2500); o.emptyExecute = (await page.locator('[role=dialog]').allInnerTexts()).join(' || ').slice(0, 400);
+await shot('BP/bp-11-required-empty');
+const em = page.locator('[role=dialog] input[type=email], [role=dialog] input[name=email], [role=dialog] input').first();
+await em.fill('qa.reg.bp05@qa.test'); await sleep(500);
+await ex.click(); await sleep(8000);
+await shot('BP/bp-07-after', { fullPage: true });
+o.after = ((await text()).match(/CURRENT STATE[\s\S]{0,80}/) || [''])[0];
+return o;

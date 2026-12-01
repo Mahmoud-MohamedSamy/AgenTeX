@@ -1,0 +1,128 @@
+{
+ "out": "NDC-3227-retest-PARTIAL.png",
+ "ticket": "NDC-3227",
+ "title": "Formula field | pick-list rename, same-version layout saves, aria link",
+ "verdict": "PARTIAL",
+ "date": "30 Nov 2026",
+ "env": "staging-crm.taviportal.com · NDC-Staging · owner · Edge + API",
+ "panels": [
+  {
+   "img": "card-3227.png",
+   "caption": "Requests and responses (tokens omitted)",
+   "crop": [
+    0,
+    0,
+    1600,
+    322
+   ],
+   "full": true,
+   "boxes": [
+    {
+     "b": [
+      32,
+      96,
+      1568,
+      139
+     ],
+     "n": 1
+    },
+    {
+     "b": [
+      32,
+      143,
+      1568,
+      207
+     ],
+     "n": 2
+    },
+    {
+     "b": [
+      32,
+      211,
+      1568,
+      254
+     ],
+     "n": 3,
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      32,
+      258,
+      1568,
+      301
+     ],
+     "n": 4,
+     "kind": "FAIL"
+    }
+   ]
+  },
+  {
+   "img": "3227-aria-error.png",
+   "caption": "5 · Expression box with an error; the message is linked (aria-describedby)",
+   "crop": [
+    1140,
+    250,
+    460,
+    150
+   ],
+   "boxes": [
+    {
+     "b": [
+      1160,
+      276,
+      1580,
+      364
+     ],
+     "n": 5
+    },
+    {
+     "b": [
+      1155,
+      368,
+      1370,
+      390
+     ],
+     "n": 5
+    }
+   ]
+  }
+ ],
+ "rows": [
+  [
+   1,
+   "Tab 1 save — PUT layout rowVersion 2, description \"tab 1\"",
+   "200",
+   "200 · rowVersion 3",
+   "PASS"
+  ],
+  [
+   2,
+   "Tab 2 save (stale) — PUT layout rowVersion 2, description \"tab 2\"",
+   "Second save gets a conflict",
+   "409 LAYOUT_VERSION_CONFLICT This layout was changed by someone else since you opened it (current version 3).",
+   "PASS"
+  ],
+  [
+   3,
+   "Rename in builder — QA Pick option Navy → Teal (Edit Properties › Options), Save",
+   "Warning, or formula updated to the new text",
+   "stored values migrated (Navy record now Teal) · no warning",
+   "FAIL"
+  ],
+  [
+   4,
+   "Formula after — fx_navy = qa_pick = \"Navy\"",
+   "Formula follows the rename",
+   "expression still \"Navy\" · old record stale true · new Teal record false",
+   "FAIL"
+  ],
+  [
+   5,
+   "Expression box in error (qa_num # 2)",
+   "aria-describedby points to the message",
+   "aria-describedby=\"formula-expression-error\" → \"Unexpected character '#' at position 7.\"",
+   "PASS"
+  ]
+ ]
+}

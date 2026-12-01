@@ -1,0 +1,10 @@
+await go('/settings/blueprints'); await sleep(4000);
+await shot('BP/bp-00-list2');
+await page.getByRole('button', { name: 'New blueprint' }).click(); await sleep(2500);
+await shot('BP/bp-01-dialog');
+const dlg = page.locator('[role=dialog]').last();
+log(await dlg.innerText().catch(() => 'no dialog'));
+const sels = await dlg.locator('select').count(); log('selects ' + sels);
+for (let i = 0; i < sels; i++) log('select ' + i + ': ' + (await dlg.locator('select').nth(i).locator('option').allInnerTexts()).join(' | '));
+log('inputs: ' + (await dlg.locator('input,textarea').evaluateAll(es => es.map(e => (e.name || e.placeholder || e.getAttribute('aria-label') || e.type)))).join(' | '));
+return 1;

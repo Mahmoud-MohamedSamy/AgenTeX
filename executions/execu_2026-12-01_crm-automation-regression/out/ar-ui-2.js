@@ -1,0 +1,13 @@
+await go('/settings/automation/assignment-rules'); await sleep(2500);
+await page.getByRole('button', { name: 'Create Assignment Rule' }).click(); await sleep(2000);
+await page.getByRole('button', { name: 'Select a module' }).click(); await sleep(1500);
+const opts = (await page.locator('[role=option], [role=menuitem], li').allInnerTexts()).filter(Boolean).slice(0, 40);
+await page.getByRole('option', { name: 'Leads', exact: true }).first().click().catch(async () => { await page.getByText('Leads', { exact: true }).last().click(); });
+await sleep(1000);
+await page.getByPlaceholder('e.g. Enterprise inbound').fill('QA REG AR UI01 screen rule');
+await page.getByRole('button', { name: 'Next' }).click(); await sleep(3500);
+await shot('ar-ui2-step2');
+const t = await text(); const s = t.indexOf('QA REG AR UI01');
+const inputs = await page.locator('input, select, textarea, [role=combobox], [role=checkbox], [role=switch], [role=radio]').evaluateAll(es => es.map(e => (e.tagName + '|' + (e.getAttribute('name') || '') + '|' + (e.getAttribute('placeholder') || '') + '|' + (e.getAttribute('aria-label') || '') + '|' + (e.type || '') + '|' + (e.getAttribute('role') || '') + '|' + (e.closest('label')?.innerText || '').slice(0, 40))));
+const btns = (await page.locator('button').allInnerTexts()).filter(Boolean);
+return { url: page.url(), opts, t: t.slice(t.indexOf('Loading assignment') > 0 ? t.indexOf('Loading assignment') : 0).slice(0, 3500), inputs: inputs.slice(0, 60), btns: btns.slice(btns.indexOf('Create Assignment Rule')).slice(0, 80) };

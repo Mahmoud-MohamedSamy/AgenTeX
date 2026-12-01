@@ -1,0 +1,10 @@
+await go('/settings/automation/assignment-rules/new?moduleId=841043e1-c078-41f9-8d6e-dfd61bee45c3');
+await page.getByRole('button', { name: 'Create Rule Entry' }).waitFor({ timeout: 60000 }); await sleep(1500);
+await page.getByRole('button', { name: 'Create Rule Entry' }).click(); await sleep(4000);
+await page.getByText('Users matching certain conditions').click(); await sleep(1500);
+const adds = page.getByRole('button', { name: 'Add condition' }); await adds.last().click(); await sleep(1500);
+const sel = page.getByRole('button', { name: '— select field —' });
+const n = await sel.count(); await sel.last().click(); await sleep(1500);
+const opts = (await page.locator('[role=option]:visible, [cmdk-item]:visible, [role=listbox] *:visible').allInnerTexts()).filter(Boolean).slice(0, 40);
+await shot('ar-16-user-fields');
+return { n, opts };

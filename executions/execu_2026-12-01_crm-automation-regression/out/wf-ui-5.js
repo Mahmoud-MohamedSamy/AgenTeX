@@ -1,0 +1,16 @@
+const vis = async () => (await page.locator('button,[role=option],[role=radio],[role=tab],label').evaluateAll(es => es.filter(e => e.offsetParent).map(e => e.innerText.trim()).filter(Boolean))).slice(0, 120);
+await go('/settings/automation/workflow-rules');
+await page.getByRole('button', { name: /New Rule/ }).first().click(); await sleep(2500);
+const dlg = page.getByRole('dialog');
+await dlg.getByText('Select a module').click(); await sleep(1500);
+const opt = page.getByRole('option', { name: /^Leads$/ }); log('leads opts', await opt.count());
+if (await opt.count()) await opt.first().click(); else await page.getByText('Leads', { exact: true }).last().click();
+await sleep(1000);
+await dlg.locator('input[placeholder^="e.g. High-Value"]').fill('QA REG WF 01 screen');
+await dlg.getByRole('button', { name: /Next/ }).click(); await sleep(4000);
+log('step2', (await text()).replace(/\s+/g, ' ').split('Workflow Rules Automate')[0].slice(-200));
+const t = (await page.getByRole('dialog').innerText().catch(() => '')).replace(/\s+/g, ' ');
+log('dialog', t.slice(0, 2500));
+log('vis', await vis());
+await shot('../WF/wf-01-step2', { fullPage: true });
+return 'ok';

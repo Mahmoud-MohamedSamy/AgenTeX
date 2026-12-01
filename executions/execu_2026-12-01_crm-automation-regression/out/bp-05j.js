@@ -1,0 +1,13 @@
+eval(fs.readFileSync(RUN + '/out/bp-h.js', 'utf8'));
+const id = SB.l05a, o = {};
+const ids = d => (d.transitions || []).map(t => t.transitionId);
+o.offeredU_web = ids((await bps(LEADS, id, 'Mahmoud Samy')).d);
+o.offeredA_web = ids((await bps(LEADS, id, 'Mahmoud Mohamed')).d);
+o.runT1byU = await run(LEADS, id, 't1', {}, 'Mahmoud Samy');
+await sleep(2000);
+const r = await rec(LEADS, id); const s = await bps(LEADS, id, 'Mahmoud Samy');
+o.after = { ls: r.lead_source, title: r.title, terminal: s.d?.states?.[0]?.isTerminal, states: s.d?.states?.length, offered: ids(s.d || {}) };
+o.editFinal = await upd(LEADS, id, { lead_source: 'chat' }, 'Mahmoud Samy');
+o.editOtherFinal = await upd(LEADS, id, { title: 'QA REG BP05 final edit' }, 'Mahmoud Samy');
+o.lsNow = (await rec(LEADS, id)).lead_source;
+return o;

@@ -1,0 +1,119 @@
+{
+ "out": "NDC-3228-retest-PASS.png",
+ "ticket": "NDC-3228",
+ "title": "Formula field | Desk assignment rules accept formula fields in conditions",
+ "verdict": "PASS",
+ "date": "30 Nov 2026",
+ "env": "staging-desk.taviportal.com · NDC-Staging · owner · Edge + API",
+ "panels": [
+  {
+   "img": "card-3228.png",
+   "caption": "Requests and responses (tokens omitted)",
+   "crop": [
+    0,
+    0,
+    1600,
+    343
+   ],
+   "full": true,
+   "boxes": [
+    {
+     "b": [
+      32,
+      96,
+      1568,
+      160
+     ],
+     "n": 1
+    },
+    {
+     "b": [
+      32,
+      164,
+      1568,
+      207
+     ],
+     "n": 2
+    },
+    {
+     "b": [
+      32,
+      211,
+      1568,
+      275
+     ],
+     "n": 3
+    },
+    {
+     "b": [
+      32,
+      279,
+      1568,
+      322
+     ],
+     "n": 4
+    }
+   ]
+  },
+  {
+   "img": "3228-field-picker.png",
+   "caption": "Edit Direct Assignment rule: field picker offers the Ticket formulas; condition 2 = QA RT28 fx_rt28_med is Yes",
+   "crop": [
+    960,
+    440,
+    640,
+    300
+   ],
+   "boxes": [
+    {
+     "b": [
+      1032,
+      560,
+      1283,
+      668
+     ],
+     "n": "A"
+    },
+    {
+     "b": [
+      1030,
+      676,
+      1500,
+      710
+     ],
+     "n": "B"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  [
+   1,
+   "Save — POST /desk/assignment-rules · Subject starts with \"QA RT28 I8\" AND fx_rt28_hi = true",
+   "Rule saves",
+   "201 (was 400 unknown_field)",
+   "PASS"
+  ],
+  [
+   2,
+   "Update — PUT rule · condition fx_rt28_med (priority = \"Medium\") = true",
+   "Rule saves",
+   "200",
+   "PASS"
+  ],
+  [
+   3,
+   "Runs — Direct switch on briefly · ticket #7746 Medium / #7747 Low in Customer Support",
+   "Matching ticket assigned, other not",
+   "#7746 auto-assigned by \"QA RT28 formula criteria\" → owner · #7747 not assigned",
+   "PASS"
+  ],
+  [
+   4,
+   "Note — Formula created a minute earlier",
+   "—",
+   "first PUT 400 unknown_field; accepted ~1 min later",
+   "INFO"
+  ]
+ ]
+}

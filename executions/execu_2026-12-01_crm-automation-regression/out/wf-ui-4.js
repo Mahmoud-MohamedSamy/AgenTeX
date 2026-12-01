@@ -1,0 +1,10 @@
+await go('/settings/automation/workflow-rules');
+await page.getByRole('button', { name: /New Rule/ }).first().waitFor({ timeout: 60000 });
+await page.getByRole('button', { name: /New Rule/ }).first().click(); await sleep(4000);
+const t = (await text()).replace(/\s+/g, ' ');
+const i = t.indexOf('Workflow Rules Automate'); log('editor', t.slice(t.indexOf('STORAGE')).slice(0, 3000));
+log('url', page.url());
+log('fields', await page.locator('input,select,textarea,[role=combobox]').evaluateAll(es => es.filter(e => e.offsetParent).map(e => (e.tagName + ':' + (e.name || e.id || e.placeholder || e.getAttribute('aria-label') || e.innerText || '')).slice(0, 70))));
+log('buttons', (await page.locator('button').evaluateAll(es => es.filter(e => e.offsetParent).map(e => e.innerText.trim()).filter(Boolean))).slice(0, 60));
+await shot('../WF/wf-01-editor');
+return 'ok';

@@ -1,0 +1,10 @@
+eval(fs.readFileSync(RUN + '/out/rp-h.js', 'utf8').replace(/^const /gm, 'var '));
+const o = {};
+let r = await api('PATCH', `/workflow/review-processes/${PL}/active`, { isActive: false }); o.deact = E(r);
+let L = await mkLead('Mahmoud Samy', 'QA REG RP 03 inactive'); await sleep(3000); o.rp03inactive = { s: L.s, err: L.err, id: L.id, st: await rstate(L.id) };
+r = await api('PATCH', `/workflow/review-processes/${PL}/active`, { isActive: true }); o.react = E(r);
+L = await mkLead('Mahmoud Samy', 'QA REG XP 06 nomatch'); await sleep(3000); o.rp06 = { s: L.s, id: L.id, st: await rstate(L.id) };
+L = await mkLead('Mahmoud Samy', 'QA REG RP 24 api', {}, LRP, { source: 'api' }); await sleep(3000); o.rp24 = { s: L.s, id: L.id, keys: Object.keys(L.d || {}), st: await rstate(L.id) };
+L = await mkLead('Mahmoud Samy', 'QA REG RP 05 api manual'); await sleep(3000); o.rp05api = { s: L.s, id: L.id, st: await rstate(L.id), recFlags: short(Object.fromEntries(Object.entries(L.d || {}).filter(([k]) => /review|lock|source|status/i.test(k))), 300) };
+RS.leads = { ...(RS.leads || {}), r03: o.rp03inactive.id, r06: o.rp06.id, r24: o.rp24.id, r05api: o.rp05api.id }; saveRS();
+return o;

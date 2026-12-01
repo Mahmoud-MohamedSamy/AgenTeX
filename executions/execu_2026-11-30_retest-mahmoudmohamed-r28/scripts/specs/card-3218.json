@@ -1,0 +1,32 @@
+{
+ "out": "card-3218.png",
+ "title": "NDC-3218 · delete a field used by a formula (QA K4 ← fx_k4 = qa_k4 + 1)",
+ "host": "staging-crm + staging-desk",
+ "date": "30 Nov 2026",
+ "rows": [
+  [
+   "Usage check",
+   "GET /modules/{QA RT28 FX}/fields/{qa_k4}/usage",
+   "200 · formula_fields: [{ field_name: fx_k4, label: \"QA RT28 fx_k4\" }]",
+   "ok"
+  ],
+  [
+   "Delete",
+   "DELETE /modules/{QA RT28 FX}/fields/{qa_k4}",
+   "409 FIELD_IN_USE_BY_WORKFLOW \"qa_k4\" is used by formula field(s): QA RT28 fx_k4. Remove the field from those before deleting it.",
+   "ok"
+  ],
+  [
+   "After",
+   "GET fields",
+   "qa_k4 still active · fx_k4 = qa_k4 + 1 unchanged",
+   "ok"
+  ],
+  [
+   "Desk",
+   "Same on QA RT28 FX Desk",
+   "usage lists fx_k4 · DELETE 409 (same message)",
+   "ok"
+  ]
+ ]
+}

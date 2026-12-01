@@ -1,0 +1,32 @@
+{
+ "out": "card-3227.png",
+ "title": "NDC-3227 · stale layout save and pick-list rename",
+ "host": "staging-crm",
+ "date": "30 Nov 2026",
+ "rows": [
+  [
+   "Tab 1 save",
+   "PUT layout rowVersion 2, description \"tab 1\"",
+   "200 · rowVersion 3",
+   "ok"
+  ],
+  [
+   "Tab 2 save (stale)",
+   "PUT layout rowVersion 2, description \"tab 2\"",
+   "409 LAYOUT_VERSION_CONFLICT This layout was changed by someone else since you opened it (current version 3).",
+   "ok"
+  ],
+  [
+   "Rename in builder",
+   "QA Pick option Navy → Teal (Edit Properties › Options), Save",
+   "stored values migrated (Navy record now Teal) · no warning",
+   "bad"
+  ],
+  [
+   "Formula after",
+   "fx_navy = qa_pick = \"Navy\"",
+   "expression still \"Navy\" · old record stale true · new Teal record false",
+   "bad"
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+var NAME = 'QA REG BP 03 invalid', MOD = 'Leads', LAYOUT = 'Standard', FIELD = 'Lead Source';
+await go('/settings/blueprints'); await sleep(4000);
+await page.getByRole('button', { name: 'New blueprint' }).click(); await sleep(2000);
+var dlg = page.locator('[role=dialog]:has-text("Create new Blueprint")').first();
+await dlg.locator('input').first().fill(NAME);
+var pick = async (i, label) => { for (let k = 0; k < 25; k++) { const opts = await dlg.locator('select').nth(i).locator('option').allInnerTexts(); const m = opts.find(o => o.trim() === label); if (m) { await dlg.locator('select').nth(i).selectOption({ label: m }); return m; } await sleep(700); } throw new Error('no option ' + label + ' in select ' + i); };
+await pick(0, MOD); await sleep(1500); await pick(1, LAYOUT); await sleep(1500); await pick(2, FIELD);
+await dlg.getByRole('button', { name: 'Next' }).click(); await page.waitForURL(/\/blueprints\/.+\/new/, { timeout: 30000 }); await sleep(3000);
+const reqs = []; page.on('request', r => { if (/blueprints/.test(r.url()) && r.method() !== 'GET') reqs.push(r.method() + ' ' + r.url()); });
+const btn = n => page.getByRole('button', { name: n, exact: true });
+if (await page.getByRole('button', { name: 'Discard' }).count()) { await page.getByRole('button', { name: 'Discard' }).click(); await sleep(1000); }
+const pb = page.getByRole('button', { name: 'Publish' });
+log('no states: publish disabled=' + await pb.isDisabled() + ' issues=' + ((await text()).match(/Resolve the issues[\s\S]{0,120}/) || [''])[0].replace(/\n/g, ' / '));
+await btn('chat').click(); await sleep(800); await btn('web').click(); await sleep(1200);
+log('unnamed: publish disabled=' + await pb.isDisabled() + ' issues=' + ((await text()).match(/Resolve the issues[\s\S]{0,120}/) || [''])[0].replace(/\n/g, ' / '));
+await shot('BP/bp-03-unnamed');
+await pb.evaluate(b => b.click()); await sleep(2000);
+log('after forced publish click: requests=' + reqs.length + ' url=' + page.url());
+await page.getByRole('button', { name: 'Cancel' }).click().catch(() => {}); await sleep(1500);
+const leave = page.locator('[role=dialog] button:has-text("Leave"), [role=dialog] button:has-text("Discard")'); if (await leave.count()) await leave.last().click();
+return 1;

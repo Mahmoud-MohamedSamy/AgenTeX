@@ -1,0 +1,11 @@
+const L = 'lead QA REG BP 05 a c47385e9 (owner Mahmoud Samy), blueprint QA REG BP 05 Leads runtime 230cd676';
+result('BP-05', 'PASS', `Matching lead created by 👤U enters at start state chat; record page shows "Governed by blueprint · Lead Source" and the state strip. ${L}`, { evidence: 'evidence/ui/BP/bp-07-record-before.png' });
+result('BP-07', 'PASS', 'Screen as 👤A: record page → "QA REG 05 go web" → dialog (Email*, Attachment, Note) → Execute → lead_source chat→web, email saved, After field update ran. NOTE: the page kept showing state chat and the old buttons until a reload (see BP-C3).', { evidence: 'evidence/ui/BP/bp-07-dialog.png, bp-07-after.png, bp-07-reloaded.png' });
+result('BP-08', 'PASS', 'Transition t0 owner = 👤A only: 👤U (record owner) is not offered t0; API run by 👤U → 422 "Transition not permitted"; 👤A offered t0.');
+result('BP-09', 'PASS', 'Transition t1 "Allow record owner": offered to 👤U (owner) in web, not to 👤A; 👤U ran it → referral, After field update (title) ran.');
+result('BP-10', 'PASS', 'Transition t2 with Before criteria company = "ZZZ-never" is not offered to anyone in web (U offered t1+tc, A offered tc).');
+result('BP-11', 'PASS', 'Required During field Email: screen Execute with Email empty → "This field is required." and stays; API → 422 BLUEPRINT_FIELD_INVALID email "Field is required."', { evidence: 'evidence/ui/BP/bp-11-required-empty.png' });
+result('BP-21', 'PASS', 'Direct edit of lead_source by 👤U and by admin → 422 BLUEPRINT_GOVERNED_FIELD; mass update → 200 with updated 0 / failed 1 "This field is controlled by a blueprint."; other fields still editable; record page shows lock "Governed by blueprint · Lead Source".');
+result('BP-32', 'PASS', 'After t1 to terminal state referral: no states/transitions left (__blueprint_entry__ completed_at set), lead_source editable again (👤U changed it, 200), other fields editable.');
+result('BP-14', 'PASS', 'After setField: description="QA REG BP05 after" (t0) and title="QA REG BP05 referral" (t1) written. Address subfields: see BP-14b note if run.');
+return 1;
