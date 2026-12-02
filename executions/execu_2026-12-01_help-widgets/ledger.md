@@ -109,3 +109,20 @@
 - 2026-12-02T10:13:16 CLEANUP R2 PROD: {"widgetDelete":204,"A17_sessionAfterDelete":404,"A17_loaderAfterDelete":200,"tickets":["89:204","88:204","87:204","86:204","85:204"],"art_ce5c":204,"art_41ce":204,"art_85ed":204,"cat":204,"contacts":["qa2.rate3@example.com:204","qa2.rate2@example.com:204","qa2.rate@example.com:204","qa2.user1@example.com:204"],"accounts":["QA HW Org 1 (qa-hw-1202):204"],"i4convs":["QA Team 1 missed","ndc-staging-owner missed"],"convDelete":"{\"success\":true,\"data\":{\"succeeded\":[\"9701b6b0-83ca-486e-b60a-3e5b645d583e\",\"7fd22912-aa1f-4e4d-b9c8-c90709a55420\"],\"fai","offline_own":200,"offline_ag":200}
 - 2026-12-02T10:14:09 CLEANUP R2 PROD purge+dept: {"purge":"200 {\"success\":true,\"data\":{\"succeeded\":[\"ff5bb9ce-3466-478f-b2f7-e08ffb807b7c\",\"da96cff9-2523-4697-9e97-a7ad9fe3c625\",\"7a591a13-bcb8-498e-9d6b-c92aaead9a","dept":"200 ","qaDepts":[]}
 - 2026-12-02T10:15:11 CLEANUP R2 STG: {"widget":204,"tech":200,"techChat":null,"close":200,"convDel":200,"tickets":["7802:204"],"contacts":["qa.wt.visitor1@example.com:204","qa.hw.wtguest@example.com:204"],"accounts":["QA Outside Co (qa-wt-1202):204"]}
+- 2026-12-02T11:05:58 PROD R3: mahmoud Desk Agent profile — REMOVE
+- 2026-12-02T11:06:05 PROD R3: Support agents [OWN, mahmoud] — REVERT [OWN]
+- 2026-12-02T11:06:14 PROD R3: direct rule a0fafaf7-984a-4b8a-bd90-6e525858b95f — DELETE
+- 2026-12-02T11:06:28 PROD R3: RR rule 537e488b-d384-4d5e-a46e-eccb372b5f3d — DELETE
+- 2026-12-02T11:07:30 PROD R3: ticket #90 "QA HW DIRECT 1 (WT)"
+- 2026-12-02T11:07:54 PROD R3: ticket #91 "QA HW RRS 1 (WT)"
+- 2026-12-02T11:08:03 PROD R3: ticket #92 "QA HW RRS 2 (WT)"
+- 2026-12-02T11:08:14 PROD R3: ticket #93 "QA HW RRS 3 (WT)"
+- 2026-12-02T11:08:33 PROD R3: ticket #94 "QA HW RRS 4 (WT)"
+- 2026-12-02T11:17:05 PROD R3: salesIQ mahmoud departments + Support — REVERT to ["826efb89-0230-44d8-aab5-b81091138144","8ee74f34-0ea5-4518-b43c-3d6482235765"]
+- 2026-12-02T11:24:51 PROD R3: reply on #91 to WT owner email
+- 2026-12-02T11:25:21 PROD R3: chats []
+- 2026-12-02T11:29:00 PROD R3: chats ["3f23b5e1-382b-4ef3-b878-3bd2a5c8d7ff","61eda2be-41ae-4146-ae92-e8e5d0db6f6f"]
+- 2026-12-02T11:29:04 PROD R3: chats ["3f23b5e1-382b-4ef3-b878-3bd2a5c8d7ff","61eda2be-41ae-4146-ae92-e8e5d0db6f6f"]
+- 2026-12-02T11:34:04 PROD R3: salesIQ routing rule 3fe4043a-7941-4341-8ca7-6d7533c92f18 — DELETE
+- 2026-12-02T11:40:07 CLEANUP R3: {"direct":204,"rr":204,"supportAgents":200,"profile":204,"presence_own":204,"avail_own":200,"presence_ag":403,"avail_ag":200,"routeRule":204,"mahDepts":200,"convs":["QA Team 1 11:38","QA Team 1 11:25","QA Team 1 11:30","ndc-staging-owner 11:28"],"convDel":200,"tickets":["90:204","91:204","92:204","93:204","94:204"]}
+- 2026-12-02T11:40:33 CLEANUP R3 purge: {"found":["desk_tickets@11:40","desk_tickets@11:40","desk_tickets@11:40","desk_tickets@11:40","desk_tickets@11:40","conversation@11:40","conversation@11:40","conversation@11:40","conversation@11:40"],"purge":200}

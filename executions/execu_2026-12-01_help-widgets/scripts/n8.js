@@ -1,0 +1,2 @@
+const O=P('owner');const H={'x-app-key':'salesiq'};o={};o.set=(await O('PUT','/salesiq/operators/me/availability',{status:'online'},H)).t.slice(0,200);await sleep(5000);
+const ops=arr((await O('GET','/salesiq/operators',undefined,H)).j?.data).filter(x=>[OWNID,AGID].includes(x.user_id));o.ops=ops.map(x=>({n:x.display_name,connected:x.is_connected,status:x.current_status,manual:x.manual_status}));return o;

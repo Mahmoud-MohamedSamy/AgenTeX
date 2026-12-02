@@ -1,0 +1,10 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/pub.js'),'utf8').replace(/^const /gm,'var ').replace(/^(async )?function (\w+)/gm,(m,a,n)=>'var '+n+'='+(a||'')+'function '));
+const O=P('owner');const WT=S('ndc-staging-owner');const o={};const T=JSON.parse(fs.readFileSync(RUN+'/out/r3-tickets.json','utf8')).find(x=>x.n==='91');
+const bell=async()=>{const c=await WT('GET','/notifications/unread-count');const l=await WT('GET','/notifications?limit=5');return {count:c.j?.data,latest:arr(l.j?.data?.items||l.j?.data).slice(0,3).map(n=>(n.title||n.type||'')+' | '+String(n.body||n.message||'').slice(0,60)+' | '+(n.created_at||'').slice(11,19))}};
+const widget=async()=>{const s=await wtSignIn(WT);const r=await hcApi(s,'GET','tickets?tab=mine&status=all',undefined,s.origin);const t=arr(r.j?.data?.tickets).find(x=>String(x.ticket_number||x.number)==='91');return t?{unread:t.unread,status:t.status,keys:Object.keys(t).join(',')}:'not found'};
+o.before={bell:await bell(),widget:await widget()};
+const rep=await O('POST',`/desk/tickets/${T.id}/replies`,{to:['ndc-staging-owner@anyware.software'],subject:'Re: QA HW RRS 1 (WT)',body_html:'<p>QA HW R3: agent reply to check the submitter notification (test).</p>'});
+o.reply=rep.s;const rd=rep.j?.data?.reply||{};o.replyFields=JSON.stringify(Object.fromEntries(Object.entries(rd).filter(([k])=>/status|deliver|email|sent|to|message|channel|direction|is_public/i.test(k)))).slice(0,600);ledger(`PROD R3: reply on #91 to WT owner email`);
+await sleep(20000);o.after={bell:await bell(),widget:await widget()};
+const rl=await O('GET',`/desk/tickets/${T.id}/replies?limit=5`);o.replyListed=rl.s+' '+JSON.stringify(arr(rl.j?.data?.replies||rl.j?.data).map(x=>({dir:x.direction,status:x.status||x.delivery_status||x.email_status,sent:x.sent_at}))).slice(0,400);
+return o;

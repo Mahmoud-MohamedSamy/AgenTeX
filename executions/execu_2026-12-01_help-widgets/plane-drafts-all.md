@@ -1,4 +1,4 @@
-# Help Widgets — Plane texts (all 17 filed: NDC-3418..3429, NDC-3437..3441; screenshot bug NDC-3407)
+# Help Widgets — Plane texts (all filed: NDC-3418..3429, NDC-3437..3443; screenshot bug NDC-3407)
 
 **FILED 2 Dec 2026** (state Bug, Sprint 18, Desk, assignees MahmoudMohamed + Hegazy + mfathy): 1→NDC-3418, 2→NDC-3419, 3→NDC-3420, 4→NDC-3421, 5→NDC-3422, 6→NDC-3423, 7→NDC-3424, 8→NDC-3425, 9→NDC-3426, 10→NDC-3427, 11→NDC-3428, 12→NDC-3429. Screenshot bug → NDC-3407.
 
@@ -198,3 +198,13 @@ Run 1–2 Dec 2026. Same format as NDC-3407 (compact labeled paragraphs). Alread
 <p><strong>Expected result:</strong> If only one widget can run per page, the second loader logs a clear console warning naming the widget that is already running.</p>
 <p><strong>Actual result:</strong> Only the first widget appears. No error or warning is logged for the second.</p>
 <p><strong>Environment:</strong> http://localhost:8788 with a desk.anyware.software widget and a Wonder Travel widget, Chromium, 2 December 2026.</p>
+
+---
+
+# Round 3 findings (2 Dec 2026) — FILED: NDC-3442 (Medium), NDC-3443 (High) (Bug, Sprint 18, Desk, MahmoudMohamed + Hegazy + mfathy). Full text is in Plane and in the report.
+
+## 18. Help Widget | A reply on a ticket sends no in-app notification to the person who submitted it
+**Priority:** Medium · **Filed:** NDC-3442
+
+## 19. Help Widget | A chat reply while the widget is closed shows no toast, no unread "1" on the help icon and plays no sound
+**Priority:** High · **Filed:** NDC-3443

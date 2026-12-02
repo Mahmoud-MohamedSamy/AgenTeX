@@ -1,0 +1,1 @@
+const A=P('agent');const H={'x-app-key':'salesiq'};const o={};for(const id of ['61eda2be-41ae-4146-ae92-e8e5d0db6f6f','3f23b5e1-382b-4ef3-b878-3bd2a5c8d7ff'])o[id.slice(0,8)]=(await A('POST',`/salesiq/conversations/${id}/close`,{},H)).s;return o;

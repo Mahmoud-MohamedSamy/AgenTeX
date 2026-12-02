@@ -1,0 +1,4 @@
+const O=P('owner');const H={'x-app-key':'salesiq'};const o={};const cs=JSON.parse(fs.readFileSync(RUN+'/out/r3-chats.json','utf8'));
+for(const c of cs){const a=await O('GET',`/salesiq/conversations/${c.id}/audit`,undefined,H);o[c.v]=a.s+' '+JSON.stringify(arr(a.j?.data?.items||a.j?.data).slice(0,8).map(x=>[x.action||x.event||x.type,x.reason||x.details?.reason||'',JSON.stringify(x.details||x.payload||'').slice(0,160),(x.created_at||x.at||'').slice(11,19)])).slice(0,1400)}
+const ops=arr((await O('GET','/salesiq/operators',undefined,H)).j?.data).filter(x=>[OWNID,AGID].includes(x.user_id));o.ops=ops.map(x=>({n:x.display_name,status:x.current_status,connected:x.is_connected,limit:x.effective_concurrent_chat_limit,active:x.active_chat_count,can:x.can_take_chats,depts:x.department_ids.length,primary:x.primary_department_id?.slice(0,8)}));
+return o;

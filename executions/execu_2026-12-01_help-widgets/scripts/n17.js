@@ -1,0 +1,3 @@
+const O=P('owner');const H={'x-app-key':'salesiq'};await sleep(4000);const l=arr((await O('GET','/salesiq/conversations?limit=10',undefined,H)).j?.data).filter(c=>/^2026-12-02T11:(3[7-9]|4|5)|^2026-12-02T12/.test(c.created_at||''));
+const out=[];for(const c of l){const a=await O('GET',`/salesiq/conversations/${c.conversation_id}/audit`,undefined,H);out.push({id:c.conversation_id,v:c.visitor_display_name,op:c.assigned_operator_id===OWNID?'Owner':c.assigned_operator_id===AGID?'Mahmoud':(c.assigned_operator_id||'none'),at:c.created_at.slice(11,19),audit:arr(a.j?.data?.items||a.j?.data).slice(0,3).map(x=>(x.action||x.event)+':'+(x.reason||''))})}
+fs.writeFileSync(RUN+'/out/r3-route-chats.json',JSON.stringify(out));return out;

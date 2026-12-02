@@ -1,0 +1,3 @@
+const O=P('owner');const H={'x-app-key':'salesiq'};const r=await O('GET','/salesiq/settings/chat-routing',undefined,H);const l=arr(r.j?.data?.rules||r.j?.data);
+const ops=(await O('GET','/salesiq/operators',undefined,H)).j;const dept=(await O('GET','/salesiq/departments',undefined,H));
+return {s:r.s,n:l.length,keys:Object.keys(l[0]||{}),rules:JSON.stringify(l).slice(0,1500),ops:JSON.stringify(arr(ops?.data).map(o=>[o.user_id?.slice(0,8),o.display_name||o.name,o.status||o.availability,o.department_ids?.length])).slice(0,600),depts:dept.s+' '+JSON.stringify(arr(dept.j?.data).map(d=>[d.id?.slice(0,8),d.name,d.routing_mode||d.routing])).slice(0,600)};
