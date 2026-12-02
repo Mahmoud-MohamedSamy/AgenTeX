@@ -1,1 +1,4 @@
-const A=P('agent');const O=P('owner');return {ag:(await A('GET','/desk/agents/me/presence')).t.slice(0,300),own:(await O('GET','/desk/agents/me/presence')).t.slice(0,300)};
+const WT=S('ndc-staging-owner');const t=(await WT('GET','/iam/permission-tree?app_key=desk')).j.data;const o={groups:[]};const all=[];
+const walk=(n,path)=>{if(Array.isArray(n)){n.forEach(x=>walk(x,path));return}if(n&&typeof n==='object'){const nm=n.label||n.name||n.title||n.key;if(n.key||n.permission_key||n.permission)all.push({k:n.key||n.permission_key||n.permission,l:n.label||n.name||'',p:path});for(const [k,v] of Object.entries(n))if(v&&typeof v==='object')walk(v,path+(nm&&k!=='label'?'':'')+(n.label&&!n.key?' > '+n.label:''))}};
+for(const g of t.groups){o.groups.push(g.label||g.name||g.key);walk(g,g.label||g.name||'')}
+o.total=all.length;o.help=all.filter(x=>/help|widget|self|portal|center/i.test(x.k+' '+x.l)).map(x=>x.k+' | '+x.l+' | '+x.p).slice(0,40);o.sample=all.slice(0,5).map(x=>JSON.stringify(x));return o;

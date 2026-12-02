@@ -1,0 +1,27 @@
+{
+ "saveJwt": "200 ",
+ "afterSave": {
+  "auth": "jwt",
+  "ns": null,
+  "secret": "none",
+  "accessTabRule": "jwt && namespace → false"
+ },
+ "J1_noSecret": "401 secret_missing",
+ "J2_generate": "200 len=43",
+ "J2_valid": "200 SIGNED-IN keys=account acct={\"email\":\"qa.jwt.a@example.com\",\"first_name\":null,\"last_name\":\"QA JWT A\",\"phone\":null,\"language\":\"en\",\"two_step\":null,\"company_tickets\":false}",
+ "J3_sameEmailOtherSub": "200 SIGNED-IN keys=account acct={\"email\":\"qa.jwt.a@example.com\",\"first_name\":null,\"last_name\":\"QA JWT A\",\"phone\":null,\"language\":\"en\",\"two_step\":null,\"company_tickets\":false}",
+ "J3_sameSubOtherEmail": "200 SIGNED-IN keys=account acct={\"email\":\"qa.jwt.b@example.com\",\"first_name\":null,\"last_name\":\"QA JWT B\",\"phone\":null,\"language\":\"en\",\"two_step\":null,\"company_tickets\":false}",
+ "J4_noOrg": "200 SIGNED-IN keys=account",
+ "J4_workspaces": "200 []",
+ "J5_refusals": {
+  "expired": "401 expired",
+  "badSig": "401 bad_signature",
+  "unverified": "401 email_unverified"
+ },
+ "J5_log": [
+  "email_unverified/qa.jwt.f@example.com",
+  "bad_signature/-",
+  "expired/qa.jwt.d@example.com",
+  "secret_missing/-"
+ ]
+}

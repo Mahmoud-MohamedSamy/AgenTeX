@@ -1,4 +1,4 @@
-# Help Widgets — Plane texts (all filed: NDC-3418..3429, NDC-3437..3443; screenshot bug NDC-3407)
+# Help Widgets — Plane texts (all filed: NDC-3418..3429, NDC-3437..3443, NDC-3449..3450; screenshot bug NDC-3407)
 
 **FILED 2 Dec 2026** (state Bug, Sprint 18, Desk, assignees MahmoudMohamed + Hegazy + mfathy): 1→NDC-3418, 2→NDC-3419, 3→NDC-3420, 4→NDC-3421, 5→NDC-3422, 6→NDC-3423, 7→NDC-3424, 8→NDC-3425, 9→NDC-3426, 10→NDC-3427, 11→NDC-3428, 12→NDC-3429. Screenshot bug → NDC-3407.
 
@@ -208,3 +208,44 @@ Run 1–2 Dec 2026. Same format as NDC-3407 (compact labeled paragraphs). Alread
 
 ## 19. Help Widget | A chat reply while the widget is closed shows no toast, no unread "1" on the help icon and plays no sound
 **Priority:** High · **Filed:** NDC-3443
+
+---
+
+# Security tab findings (2 Dec 2026) — FILED: 20→NDC-3449 (Medium), 21→NDC-3450 (Low) (Bug, Sprint 18, Desk, MahmoudMohamed + Hegazy + mfathy)
+
+## 20. Help Widget | Leaving the widget editor with unsaved changes gives no warning and the changes are lost
+**Priority:** Medium · **Suggested:** Bug · Sprint 18 · Desk
+
+<p><strong>Summary:</strong> In the help widget editor, if you change a setting and then leave the page with the "← Help widgets" link, the page closes straight away. There is no warning, and the unsaved changes are lost.</p>
+<p><strong>Steps to reproduce:</strong> 1. Open Settings › Self Service › Help widgets and open a widget. 2. On the Security tab, change "How visitors sign in" (the page shows "Unsaved changes"). 3. Click "← Help widgets" at the top.</p>
+<p><strong>Expected result:</strong> A prompt asks whether to leave and lose the changes, or stay. The Discard button is the only way to drop changes without being asked.</p>
+<p><strong>Actual result:</strong> The page goes back to the widget list with no prompt. The changes are gone.</p>
+<p><strong>Environment:</strong> staging-desk.taviportal.com, Wonder Travel "Test Help Widget", Chromium, 2 December 2026. Nothing was saved during the test.</p>
+
+## 21. Help Widget | Allowed domains accept an address with no real host, such as "qa-bad"
+**Priority:** Low · **Suggested:** Bug · Sprint 18 · Desk
+
+<p><strong>Summary:</strong> The Allowed domains field accepts a value with no dot and no real host name. Typing "qa-bad" adds "https://qa-bad", and the server saves it.</p>
+<p><strong>Steps to reproduce:</strong> 1. Open a widget's Security tab. 2. In Allowed domains, type qa-bad and press Enter (or Add). 3. Save.</p>
+<p><strong>Expected result:</strong> Refused with "Use a website address such as https://example.com.", as for other invalid values. localhost stays allowed for testing.</p>
+<p><strong>Actual result:</strong> The chip "https://qa-bad" is added and the widget saves with it in its allowed domains.</p>
+<p><strong>Environment:</strong> staging-desk.taviportal.com (Wonder Travel), UI and API, 2 December 2026. The value was removed after the test.</p>
+
+# Permissions + JWT findings (2 Dec 2026) — FILED: 22→NDC-3452, 23→NDC-3453 (Medium, Bug, Sprint 18, Desk, images attached)
+
+## 22. Help Widget | "Manage Help Center" without "View Help Center" can still create and change widgets
+Suggested: Medium · Desk · Sprint 18
+Summary: A profile with Manage Help Center but not View Help Center cannot open Help widgets in the UI. Through the API, the same user can still create widgets, save them (including allowed domains), generate secrets and disable widgets. The Permissions page lets an admin pick Manage without View, because the two are separate checkboxes.
+Steps to reproduce: 1. In Desk › Settings › Permissions, make a profile with Manage Help Center ticked and View Help Center unticked, and give it to an agent. 2. Sign in as that agent and open Settings › Self Service › Help widgets. 3. Send the same requests the editor sends: create a widget, save a widget, and generate a secret.
+Expected result: Either Manage turns on View (the Permissions page links them), or every widget request needs View as well, so the API and the page agree.
+Actual result: The page says "You cannot open help widgets". GET widgets returns 403, but POST widgets returns 201, and PUT widget, POST jwt-secret and POST disable all return 200.
+Environment: staging-desk.taviportal.com (NDC-Staging, Wonder Travel), test profile copied from Desk Agent, 2 December 2026.
+
+## 23. Help Widget | In JWT mode a signed-out visitor is sent to the Help Center sign-in window
+Suggested: Medium · Desk · Sprint 18
+Summary: When a widget is set to "Your site signs them in (JWT)", a visitor who is not signed in still gets the Help Center sign-in. In JWT mode the website signs visitors in, so the widget should not offer its own sign-in.
+Steps to reproduce: 1. Set a widget to "Your site signs them in (JWT)", generate a secret and add the site to Allowed domains. 2. Open the site without calling AnywareHelp.login(). 3. Open the widget and go to Tickets.
+Expected result: The widget says to sign in on the website (or tells the site through an event), and does not open the Help Center sign-in window.
+Actual result: The widget shows "Sign in to submit a ticket · Sign in · Sign-in opens in a new window on our Help Center". The Sign in button opens /help/{key}/sign-in in a popup, as for Help Center accounts mode.
+Notes for the team: The widget's sign-in function does not check auth_mode. We could not check whether the server accepts a Help Center sign-in on a JWT widget, because no Wonder Travel Help Center account is available (sign-up needs a CAPTCHA).
+Environment: staging-desk.taviportal.com, Wonder Travel "Test Help Widget" (temporarily JWT), localhost:8789 host page, 2 December 2026.

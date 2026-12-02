@@ -1,0 +1,1 @@
+const WT=S('ndc-staging-owner');const t=(await WT('GET','/iam/permission-tree?app_key=desk')).j.data;const s=JSON.stringify(t);const i=s.indexOf('desk:help_center:manage');return [s.slice(Math.max(0,i-700),i+500)];

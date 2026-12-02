@@ -1,0 +1,14 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/pub.js'),'utf8').replace(/^const /gm,'var ').replace(/^(async )?function (\w+)/gm,(m,a,n)=>'var '+n+'='+(a||'')+'function '));
+const WT0=S('ndc-staging-owner');const WT=async(m,p,b)=>{let r;for(let i=0;i<4;i++){r=await WT0(m,p,b);if(r.s<500)return r;await sleep(4000)}return r};
+const o={};const HCW='e74f2abb-e28d-400e-908c-f2c54862e389',WID='8235ca39-3348-4039-9190-134f6f76a0a0';const OR='http://localhost:8789';const sec=JSON.parse(fs.readFileSync(FR+'/wt-jwt-secret.json','utf8')).cur;
+const w=(await WT('GET',`/help-centers/${HCW}/widgets/${WID}`)).j.data;
+const s1=await sfetch('POST',`/widgets/${encodeURIComponent(w.key)}/session`,{origin:OR});const ws=s1.j?.data?.session,hk=s1.j?.data?.help_center_key;
+const C={sub:'qa-jwt-t1',email:'qa.jwt.ticket@example.com',name:'QA JWT Ticket'};const l=await sfetch('POST',`/widgets/${encodeURIComponent(w.key)}/sessions/jwt`,{origin:OR,ws,body:{token:sign(claims(C),sec)}});o.login=reason(l);
+const sess={ws,hk,hc:l.hc,origin:OR};const H=(m,p,b)=>sfetch(m,`/${encodeURIComponent(hk)}/${p}`,{origin:OR,ws,hc:l.hc,body:b});
+const fm=await H('GET','forms');const forms=(fm.j?.data?.departments||[]).flatMap(d=>d.forms);o.forms=forms.map(f=>f.name+' '+f.id.slice(0,8));const form=forms[0];if(!form)return {...o,formsRaw:fm.s+' '+fm.t.slice(0,300),login:o.login};
+const tbody={submission_id:crypto.randomUUID(),values:{subject:'QA HW JWT ticket 1',description:'QA help widgets run — JWT mode ticket, will be deleted.',priority:null,classification:null},file_ids:[],captcha_token:null,consent:false,honeypot:'',elapsed_ms:4200,language:'en'};
+const t=await H('POST',`forms/${form.id}/submissions`,tbody);o.submit=t.s+' #'+(t.j?.data?.ticket_number??t.t.slice(0,200));if(t.j?.data?.ticket_number)ledger(`STG JWT: ticket #${t.j.data.ticket_number} "QA HW JWT ticket 1" contact qa.jwt.ticket@example.com — DELETE`);
+await sleep(4000);const mine=await H('GET','tickets?limit=10');o.myTickets=mine.s+' '+JSON.stringify(arr(mine.j?.data).map(x=>'#'+(x.ticket_number||x.number)+' '+x.subject)).slice(0,200);
+const rec=arr((await WT('GET',`/modules/${TMOD}/records?q=${encodeURIComponent('QA HW JWT ticket 1')}&limit=5`)).j?.data);const r0=rec[0];
+o.deskTicket=r0?JSON.stringify(flat(r0)).match(/"(ticket_number|subject|email|contact_name|department_id|channel|owner_id|status)":("[^"]*"|\d+|null)/g)?.slice(0,10):'not found';
+return o;

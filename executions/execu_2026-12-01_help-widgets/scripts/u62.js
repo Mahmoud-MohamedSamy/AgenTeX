@@ -1,0 +1,4 @@
+const r={};const WID='8235ca39-3348-4039-9190-134f6f76a0a0';const U='/settings/self-service/help-widgets/'+WID+'?tab=security';await go(U);if(/login/.test(page.url())){await signIn();await go(U)}
+for(let i=0;i<15;i++){if(await page.getByText('Recent refused sign-ins').count())break;await sleep(2000)}const t=await text();
+r.tabs=await page.locator('[role=tab]').allInnerTexts();r.deployment=t.match(/Deployment[^\n]*\n[^\n]*/)?.[0]?.replace(/\n/g,' | ');r.secret=t.match(/(A secret is set|Generated [^\n]*|Every sign-in is refused[^\n]*)/g);r.refusedRows=(t.match(/(Signed with another secret|Token expired|Email not verified|Not a valid token[^\n]*|No secret[^\n]*|expired|unverified)/gi)||[]).slice(0,6);
+r.domains=t.match(/http:\/\/localhost:87\d\d/g);await page.screenshot({path:RUN+'/evidence/jwt/j-editor-jwt.png',fullPage:true});return r;

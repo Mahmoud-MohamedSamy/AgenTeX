@@ -126,3 +126,39 @@
 - 2026-12-02T11:34:04 PROD R3: salesIQ routing rule 3fe4043a-7941-4341-8ca7-6d7533c92f18 — DELETE
 - 2026-12-02T11:40:07 CLEANUP R3: {"direct":204,"rr":204,"supportAgents":200,"profile":204,"presence_own":204,"avail_own":200,"presence_ag":403,"avail_ag":200,"routeRule":204,"mahDepts":200,"convs":["QA Team 1 11:38","QA Team 1 11:25","QA Team 1 11:30","ndc-staging-owner 11:28"],"convDel":200,"tickets":["90:204","91:204","92:204","93:204","94:204"]}
 - 2026-12-02T11:40:33 CLEANUP R3 purge: {"found":["desk_tickets@11:40","desk_tickets@11:40","desk_tickets@11:40","desk_tickets@11:40","desk_tickets@11:40","conversation@11:40","conversation@11:40","conversation@11:40","conversation@11:40"],"purge":200}
+- 2026-12-02T12:07:54 STG SEC: temp widget f2c4b954-ec89-4e4b-bd45-e4e340fcded5 — DELETE
+- 2026-12-02T12:15:02 STG SEC: Test Help Widget origins [localhost:8789] (c15/16) — REVERT []
+- 2026-12-02T12:15:14 STG SEC: Test Help Widget origins restored []
+- 2026-12-02T12:40:36 STG SEC: WT HC guest_captcha off (c5 sign-up) — REVERT
+- 2026-12-02T12:40:48 STG SEC: WT HC guest_captcha restored
+- 2026-12-02T12:41:16 STG SEC: WT HC guest_captcha off (c5 sign-up) — REVERT
+- 2026-12-02T12:41:22 STG SEC: HC account qa.hw.hcacct@example.com sign-up attempt 422
+- 2026-12-02T12:41:27 STG SEC: WT HC guest_captcha restored
+- 2026-12-02T12:42:08 STG SEC: WT HC open + captcha off (c22) — REVERT
+- 2026-12-02T12:42:49 STG SEC: WT HC access restored (sign_in_to_submit, captcha on)
+- 2026-12-02T12:50:02 CLEANUP SEC: {"tempDelete":204,"contacts":["qa-sec-1202:qa-sec-7:204","qa-sec-1202:qa-sec-6:204","qa-sec-1202:qa-sec-3:204","qa-sec-1202:qa-sec-2:204","qa-sec-1202:qa-sec-1:204"],"accounts":["QA Outside Co (qa-sec-1202):204"],"widgetEqualsBaseline":true,"hcAccessEqualsBaseline":true}
+- 2026-12-02T13:19:03 STG PERM: profile "QA HW Perm Test" 77310c80-0fd0-4288-9ae9-037e14a08f88 — DELETE
+- 2026-12-02T13:19:12 STG PERM: user CES2 9d182dfa-05f3-4af7-9685-8615a2fbe537 → QA HW Perm Test (replace) — RESTORE Desk Agent
+- 2026-12-02T13:19:55 STG PERM: temp widget 01c7451e-3a60-42e1-a56f-c987d3c00d53 — DELETE
+- 2026-12-02T13:24:06 STG PERM: deleted widget created by user 3296e86d-74b5-4de8-aa97-5e91a7397f5d
+- 2026-12-02T13:25:23 STG PERM: deleted widget created by user e9fafaf5-3bd8-4a9b-a592-5c6606306997
+- 2026-12-02T13:25:59 STG PERM: deleted widget created by user 9c6d61c6-6154-4ba5-9407-9fe848413d5e
+- 2026-12-02T13:26:42 STG PERM: deleted widget created by user 0d37defb-8b87-4326-b872-1084b29c2761
+- 2026-12-02T13:37:01 CLEANUP PERM: {"restoreAgent":204,"userNow":"Desk Agent","deleteProfile":204,"tempWidget":204,"qaPermWidgetsLeft":0,"widgets":["Test Help Widget"]}
+- 2026-12-02T13:37:37 STG JWT: Test Help Widget → JWT (no namespace), origins 8789+8787 — REVERT to anonymous []
+- 2026-12-02T13:44:56 CLEANUP JWT: {"myTickets":"200 {\"tickets\":[{\"id\":\"ac9fb521-0724-415e-9f84-d0f00383abb7\",\"number\":\"7815\",\"subject\":\"QA HW JWT ticket 1\",\"status\":\"open\",\"overdue\":false,\"department\":{\"id\":\"19510fdc-91f3-4a7a-8888-153f1318b765\",\"name\":\"Tech\"},\"relation\":\"requester\",\"created_at\":\"2026-12-02T13:42:43.13106+00:00\",\"last_activity_at\":\"2","tickets":["#7815:204"],"contacts":["qa.jwt.ticket@example.com:204","qa.jwt.ui@example.com:204","qa.jwt.c@example.com:204","qa.jwt.b@example.com:204","qa.jwt.a@example.com:204"],"accounts":[],"revert":"200 ","now":{"auth":"anonymous","origins":[],"ns":null},"baseline":{"auth":"anonymous","origins":[],"ns":null},"secretFileRemoved":true}
+- 2026-12-02T13:45:11 CLEANUP PERM/JWT bin: {"found":["?"],"purge":200}
+- 2026-12-02T13:45:32 CLEANUP bin 2: {"purged":["desk_contacts: QA JWT A","desk_contacts: QA JWT B","desk_contacts: QA JWT UI","desk_contacts: QA JWT Ticket"],"s":200}
+- 2026-12-02T13:46:01 CLEANUP bin 3: qa.jwt.c contact purged 200
+- 2026-12-02T13:58:58 STG PERM2: profile "QA HW Perm Test 2" 117c9dde-652f-4a6a-8610-8f6d9fff15ac — DELETE
+- 2026-12-02T13:59:00 STG PERM2: user CES2 → QA HW Perm Test 2 (manage only) — RESTORE Desk Agent
+- 2026-12-02T14:02:21 STG PERM2: temp widget e600b898-9e26-4161-a8ae-88e09c5f85b2 — DELETE
+- 2026-12-02T14:02:47 CLEANUP PERM2: {"restoreAgent":204,"userNow":"Desk Agent","deleteProfile":204,"deleted":["QA PERM2 created by agent:204","QA PERM2 changed by agent:204"],"widgets":["Test Help Widget"],"binPurge":"none in bin"}
+- 2026-12-02T14:34:27 PROD G6: Ministry HC access.colleague_tickets → true — REVERT false
+- 2026-12-02T14:34:52 PROD G6: widget "QA HW G6 widget" 3a8aac09-d4cd-45fa-b6f4-404061b05156 — DELETE
+- 2026-12-02T14:36:20 PROD G6: ticket #95 "QA HW G6 colleague ticket" (qa.hw.g6user) — DELETE
+- 2026-12-02T14:37:00 PROD G6: Ministry HC colleague_tickets reverted false 200
+- 2026-12-02T14:37:22 PROD G6: colleague_tickets → true (reply check) — REVERT
+- 2026-12-02T14:37:27 PROD G6: colleague_tickets reverted false 200
+- 2026-12-02T14:37:48 PROD G6 UI: colleague_tickets → true — REVERT
+- 2026-12-02T14:40:12 CLEANUP G6: {"revert":200,"accessEqualsBaseline":true,"tickets":["#95:204"],"contacts":["qa.hw.g6empty@example.com:204","qa.hw.g6user@example.com:204","qa.hw.g6admin@example.com:204","qa.hw.g6other@example.com:204"],"accounts":["QA HW G6 Empty Org (qa-hw-g6):204","QA HW G6 Other Org (qa-hw-g6) · 9d6930371cb7:204","QA HW G6 Org (qa-hw-g6):204","QA HW G6 Other Org (qa-hw-g6):204"],"widget":204,"binPurge":"200 desk_accounts:QA HW G6 Other Org (qa-hw-g6), desk_accounts:QA HW G6 Org (qa-hw-g6), desk_accounts:QA HW G6 Other Org (qa-hw-g6) · 9d6930371cb7, desk_accounts:QA HW G6 Empty Org (qa-hw-g6), desk_contacts:QA G6 Other, desk_contacts:QA G6 Admin, desk_contacts:QA G6 User, desk_contacts:QA G6 Empty, desk_tickets:#95 QA HW G6 colleague ticket","widgetsLeft":["Tavi support","Tavi support (staging apps)"]}

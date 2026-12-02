@@ -1,0 +1,7 @@
+const r={};const E=RUN+'/evidence/jwt';fs.mkdirSync(E,{recursive:true});await go('/qa-host-wt.html');await sleep(8000);
+r.guest=await page.evaluate(()=>window.AnywareHelp.open().then(()=>'opened',e=>'refused '+JSON.stringify(e)));await sleep(5000);let fr=page.frames().find(f=>f.url().includes('embed/help/app'));
+if(fr){await fr.getByText('Tickets',{exact:true}).last().click().catch(()=>{});await sleep(3000);r.guestTickets=(await fr.evaluate(()=>document.body.innerText)).replace(/\n+/g,' | ').slice(0,160)}await page.screenshot({path:E+'/j6-guest.png'});
+r.login=await page.evaluate(()=>window.AnywareHelp.login(()=>fetch('/token?sub=qa-jwt-ui&email=qa.jwt.ui@example.com&name=QA%20JWT%20UI&org=a7a7a7a7-0000-0000-0000-000000000099&orgName=QA%20Outside%20Co').then(x=>x.text())).then(()=>'ok',e=>'fail '+JSON.stringify(e)));await sleep(5000);
+fr=page.frames().find(f=>f.url().includes('embed/help/app'));await fr.getByText('Tickets',{exact:true}).last().click().catch(()=>{});await sleep(4000);r.signedTickets=(await fr.evaluate(()=>document.body.innerText)).replace(/\n+/g,' | ').slice(0,220);await page.screenshot({path:E+'/j6-signed-in.png'});
+r.logout=await page.evaluate(()=>window.AnywareHelp.logout().then(()=>'ok',e=>'fail '+JSON.stringify(e)));await sleep(4000);r.afterLogout=(await fr.evaluate(()=>document.body.innerText)).replace(/\n+/g,' | ').slice(0,160);
+r.badLogin=await page.evaluate(()=>window.AnywareHelp.login(()=>Promise.resolve('not.a.token')).then(()=>'ok',e=>'refused '+JSON.stringify(e)));return r;

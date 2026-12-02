@@ -1,0 +1,1 @@
+const t=fs.readFileSync(RUN+'/security-tab-results.md','utf8').split('\n').filter(l=>/^\| \d+ \|/.test(l));for(const l of t){const c=l.split('|').map(x=>x.trim());result('SEC-'+c[1],c[3],c[2]+' — '+c[4])}return t.length;

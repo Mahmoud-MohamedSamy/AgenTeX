@@ -1,0 +1,8 @@
+const { chromium } = require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/node_modules/playwright');const fs=require('fs'),path=require('path');const RUN=path.resolve(__dirname,'..');const A=RUN+'/evidence/ann';
+const specs=[{src:RUN+'/evidence/sec/c17-18-domains.png',out:'ndc3450-domain-no-host.png',boxes:[[112,496,126,28]],labels:[[260,470,'"qa-bad" was accepted as https://qa-bad (no real host). The server saves it too.']]},
+ {src:RUN+'/evidence/sec/c40-leave2.png',out:'ndc3449-unsaved-leave.png',boxes:[[112,146,108,22],[372,184,112,20]],labels:[[520,140,'1  The page shows "Unsaved changes"'],[520,178,'2  Clicking ← Help widgets leaves at once: no warning, edits lost']]}];
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});
+ for(const s of specs){const img='data:image/png;base64,'+fs.readFileSync(s.src).toString('base64');
+  const html=s.boxes.map(([x,y,w,h])=>`<div class=bx style="left:${x-4}px;top:${y-4}px;width:${w+8}px;height:${h+8}px"></div>`).join('')+s.labels.map(([x,y,t])=>`<div class=lb style="left:${x}px;top:${y}px">${t.replace(/</g,'&lt;')}</div>`).join('');
+  await p.setContent(`<html><body style="margin:0"><div style="position:relative;width:1440px;height:900px;background:url(${img}) no-repeat;background-size:1440px 900px">${html}</div><style>.bx{position:absolute;border:3px solid #e11d48;border-radius:6px;box-shadow:0 0 0 3px rgba(225,29,72,.25)}.lb{position:absolute;max-width:440px;background:#e11d48;color:#fff;font:600 14px/1.35 Segoe UI,Arial;padding:6px 9px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.3)}</style></body></html>`);
+  await p.screenshot({path:A+'/'+s.out});console.log('ok',s.out)}await b.close()})();

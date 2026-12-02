@@ -1,0 +1,11 @@
+const O=P('owner');const o={};const F='C:/Users/Dell/AppData/Local/Temp/claude/f6c7cad13fb47571/b3516140-4abf-42a7-894a-b4372328826f/scratchpad/frame/g6-widget.json';const g=JSON.parse(fs.readFileSync(F,'utf8'));
+let h=(await O('GET',`/help-centers/${HC}`)).j.data;o.revert=(await O('PUT',`/help-centers/${HC}`,{...h,access:{...h.access,colleague_tickets:false}})).s;
+const B=JSON.parse(fs.readFileSync(RUN+'/out/live-hc-baseline-g6.json','utf8'));h=(await O('GET',`/help-centers/${HC}`)).j.data;o.accessEqualsBaseline=JSON.stringify(h.access)===JSON.stringify(B.access);
+const mods=arr((await O('GET','/modules?app_key=desk')).j?.data);const T=mods.find(m=>m.moduleKey==='desk_tickets').id,CON=mods.find(m=>m.moduleKey==='desk_contacts').id,ACC=mods.find(m=>m.moduleKey==='desk_accounts').id;
+o.tickets=[];for(const f of arr((await O('GET',`/modules/${T}/records?limit=10&q=${encodeURIComponent('QA HW G6')}`)).j?.data).map(flat))o.tickets.push('#'+f.ticket_number+':'+(await O('DELETE',`/modules/${T}/records/${f.id}`)).s);
+o.contacts=[];for(const f of arr((await O('GET',`/modules/${CON}/records?limit=30&q=qa.hw.g6`)).j?.data).map(flat).filter(f=>/^qa\.hw\.g6[a-z]+@example\.com$/.test(f.email||'')))o.contacts.push(f.email+':'+(await O('DELETE',`/modules/${CON}/records/${f.id}`)).s);
+o.accounts=[];for(const f of arr((await O('GET',`/modules/${ACC}/records?limit=20&q=${encodeURIComponent('QA HW G6')}`)).j?.data).map(flat).filter(f=>/^QA HW G6/.test(f.account_name||'')))o.accounts.push(f.account_name+':'+(await O('DELETE',`/modules/${ACC}/records/${f.id}`)).s);
+o.widget=(await O('DELETE',`/help-centers/${HC}/widgets/${g.id}`)).s;
+await sleep(3000);const bin=arr((await O('GET','/audit/recycle-bin/items?limit=100')).j?.data).filter(x=>/QA HW G6|qa\.hw\.g6|QA G6/i.test(x.record_label||''));o.binPurge=bin.length?(await O('POST','/audit/recycle-bin/delete',{ids:bin.map(x=>x.id)})).s+' '+bin.map(x=>x.module_key+':'+x.record_label).join(', '):'none';
+o.widgetsLeft=arr((await O('GET',`/help-centers/${HC}/widgets?state=active`)).j?.data).map(x=>x.name);
+fs.unlinkSync(F);ledger('CLEANUP G6: '+JSON.stringify(o));return o;

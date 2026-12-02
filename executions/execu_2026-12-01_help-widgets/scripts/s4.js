@@ -1,5 +1,6 @@
-const O=P('owner');const o={};
-for(const [id,name] of [['974ffbe3-cff4-41b8-b011-4feaeb35edc9','QA HW Dept Public'],['13289b68-9af3-4a7b-ae9b-a32af7ebfaed','QA HW Dept Inactive']]){const r=await O('PATCH',`/desk/departments/${id}`,{name,visibility:'public'});o[name]=r.s+' '+(r.s<300?'vis='+r.j?.data?.visibility+' active='+r.j?.data?.is_active:r.t.slice(0,300))}
-const s=await O('GET',`/help-centers/${HC}/served-departments`);o.served=s.j?.data?.department_ids?.filter(x=>/^(974f|de1f|1328)/.test(x));
-const A=P('agent');o.agentDepts=(await A('GET','/desk/departments?limit=5')).s;
+eval(fs.readFileSync(path.join(RUN,'scripts/pub.js'),'utf8').replace(/^const /gm,'var ').replace(/^(async )?function (\w+)/gm,(m,a,n)=>'var '+n+'='+(a||'')+'function '));
+const WT=S('ndc-staging-owner');const T=JSON.parse(fs.readFileSync(RUN+'/out/sec-temp.json','utf8')).id;const TWB=`/help-centers/e74f2abb-e28d-400e-908c-f2c54862e389/widgets/${T}`;const o={};
+const w=(await WT('GET',TWB)).j.data;for(let i=0;i<60&&!fs.existsSync(RUN+'/out/sec-c37-ready.json');i++)await sleep(3000);await sleep(3000);
+const s=await sfetch('POST',`/widgets/${encodeURIComponent(w.key)}/session`,{origin:'http://localhost:8789'});const r=await sfetch('POST',`/widgets/${encodeURIComponent(w.key)}/sessions/jwt`,{origin:'http://localhost:8789',ws:s.j?.data?.session,body:{token:'c37.live.refusal'}});o.c37_refusalSent=reason(r)+' at '+new Date().toISOString().slice(11,19);
+const p=await WT('PUT',TWB,{name:w.name,department_id:null,auth_mode:'jwt',show_in_help_center:false,allowed_origins:['http://localhost:8789','https://qa-bad'],identity_namespace:w.identity_namespace,config:w.config,row_version:(await WT('GET',TWB)).j.data.row_version});o.c18_serverNoDot=p.s+' '+(p.s>=300?p.t.slice(0,200):JSON.stringify(p.j?.data?.allowed_origins));
 return o;

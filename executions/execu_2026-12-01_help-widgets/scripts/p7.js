@@ -1,0 +1,3 @@
+const WT=S('ndc-staging-owner');const st=JSON.parse(fs.readFileSync(RUN+'/out/perm-setup.json','utf8'));const KEYS=['desk:help_center:view','desk:help_center:manage','desk:help_center:domains','iam.support_help.use'];const want=(process.env.PERMS||'').split(',').filter(Boolean);
+for(const k of KEYS){for(let i=0;i<3;i++){const r=want.includes(k)?await WT('POST',`/iam/profiles/${st.PID}/permissions`,{permission_key:k,effect:'GRANT'}):await WT('DELETE',`/iam/profiles/${st.PID}/permissions/${encodeURIComponent(k)}`);if(r.s<500)break;await sleep(3000)}}
+const eff=JSON.stringify((await WT('GET',`/iam/profiles/${st.PID}/effective`)).j?.data);return KEYS.filter(k=>eff.includes(k));

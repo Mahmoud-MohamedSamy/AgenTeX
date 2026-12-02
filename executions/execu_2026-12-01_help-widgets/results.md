@@ -1,6 +1,6 @@
 # Help Widgets run — results (1–2 Dec 2026)
 
-Spec: docs/desk-help-widgets/spec-desk-help-widgets.md (131 scenario ids — all run except G6/G7, which wait for a decision). Main tenant desk.anyware.software (tenant Test), Wonder Travel = NDC-Staging. API first, UI checks with Playwright (Chromium). Secrets as lengths only.
+Spec: docs/desk-help-widgets/spec-desk-help-widgets.md (131 scenario ids — all run; G6/G7 run 2 Dec after the user approved turning colleague tickets on). Main tenant desk.anyware.software (tenant Test), Wonder Travel = NDC-Staging. API first, UI checks with Playwright (Chromium). Secrets as lengths only.
 
 **Totals (by result id):** Pass 116 · Finding 5 · Fail 2 · Note 5 · Skipped 2 · Inconclusive 3 · Confirmed 8 · Dropped 4 · Partial 1
 
@@ -84,7 +84,7 @@ Spec: docs/desk-help-widgets/spec-desk-help-widgets.md (131 scenario ids — all
 | H5 | Pass | visitor ends chat ("You have ended this chat session"); chat-to-Desk-ticket exists in Omnichannel but is off on this tenant (integration_disabled) |
 | H6 | Pass | end-of-chat feedback form: rate chat, resolved yes/no, satisfaction, comment, optional email (covers Z9 chat side) |
 | G3 | Pass | Customer workspace card on #78: Wonder Travel, Internal plan, On, person + Workspace admin + role, reported app/build/time, can-use list, tenant ID, people seen, first/last seen; Help journey names the widget. Page/browser from host_reported not shown |
-| G6 | Skipped | needs Help Center colleague_tickets on (live Help Center) — user decision pending |
+| G6 | Pass | Ministry HC colleague_tickets on (then off): company admin sees colleague ticket #95 (Mine / Company tabs), read-only ("only they can reply or close it", reply 403 HELP_CENTER_READ_ONLY, close 403), plain user has no Company tab and colleagues=0, other company admin 0, empty company shows "No tickets from your company yet" |
 | E9-claims | Note | IAM widget token for WT owner: sub tenant:user, org_admin true, email_verified FALSE, ttl 300 s |
 | J1 | Pass | Wonder Travel own widget (anonymous, any origin) on localhost: KB shows only Wonder Travel categories/articles (5 guest-visible; #16 registered-only hidden); main-tenant search "vault" returns nothing |
 | J2 | Pass | guest tickets #7791–#7796 created in Wonder Travel Desk (Tech, web, help_center), none on main tenant. Needed HC access open + guest captcha off for the API run (restored) |
@@ -145,7 +145,7 @@ Spec: docs/desk-help-widgets/spec-desk-help-widgets.md (131 scenario ids — all
 | A17 | Pass | QA Help Widget 2 deleted: its session route returns 404 so the snippet can no longer start the widget (the loader script itself is still served) |
 | E10 | Note | IAM support config answers enabled=true with the same 5 origins for any app name, including an unknown one; help cannot be switched off for a test (shared IAM) |
 | E11 | Pass | revert diff: Wonder Travel row equals baseline (round 1); round 2 changes (tier) reverted |
-| G7 | Skipped | depends on G6 |
+| G7 | Pass | same admin, next token without org_admin: company_tickets false, colleagues 0; the old admin session also drops to 0 and the ticket 404 at once; setting off → admin colleagues 0 |
 | G10 | Inconclusive | no acknowledgement email check possible (example.com contacts, no mailbox access); agent reply email sent (#86 reply 201) |
 | H7 | Pass | no user_hash in the 3 messages the widget posts to the host page, nor in host globals or local/session storage |
 | I4 | Inconclusive | two chats (Wonder Travel owner, QA Team 1) with Owner + Mahmoud set online by API → both "nobody available" (missed); routing needs an operator console open |
@@ -159,6 +159,6 @@ Spec: docs/desk-help-widgets/spec-desk-help-widgets.md (131 scenario ids — all
 
 ## Open
 
-- G6, G7: company tab needs Help Center colleague_tickets on (live Help Center) — user decision.
+- G6, G7: run 2 Dec (temporary JWT widget "QA HW G6 widget", Ministry HC colleague_tickets on then back off; access equals baseline).
 - Inconclusive: J3 (Wonder Travel assignment state), I4 (operators online by API not routed), G10 (no mailbox).
 - New findings not filed yet: F6 no article feedback in the widget; A16 misleading origin_not_allowed when disabled; J4 chat goes to the chat widget department and pre-chat asks identity again; E10 IAM config accepts unknown app; J6 second snippet silently ignored.

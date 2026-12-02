@@ -1,0 +1,1 @@
+const WT=S('ndc-staging-owner');const items=arr((await WT('GET','/audit/recycle-bin/items?limit=100')).j?.data).filter(x=>x.id.startsWith('ffee379d')&&x.record_label==='QA HW User 1');const d=await WT('POST','/audit/recycle-bin/delete',{ids:items.map(x=>x.id)});ledger('CLEANUP bin 3: qa.jwt.c contact purged '+d.s);return {n:items.length,s:d.s};

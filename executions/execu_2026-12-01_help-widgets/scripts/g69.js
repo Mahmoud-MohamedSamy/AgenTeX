@@ -1,0 +1,1 @@
+const O=P('owner');let h=(await O('GET',`/help-centers/${HC}`)).j.data;const s=(await O('PUT',`/help-centers/${HC}`,{...h,access:{...h.access,colleague_tickets:true}})).s;ledger('PROD G6 UI: colleague_tickets → true — REVERT');return s;

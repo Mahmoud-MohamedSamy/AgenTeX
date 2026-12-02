@@ -1,0 +1,4 @@
+const WT=S('ndc-staging-owner');const o={};const ps=arr((await WT('GET','/iam/profiles?app_key=desk')).j?.data);const ag=ps.find(p=>p.name==='Desk Agent');o.agent=ag&&{id:ag.profileId,base:ag.baseProfileId,parent:ag.parentProfileId};
+const eff=await WT('GET',`/iam/profiles/${ag.profileId}/effective`);const keys=JSON.stringify(eff.j?.data);o.agentHas={view:keys.includes('desk:help_center:view'),manage:keys.includes('desk:help_center:manage'),domains:keys.includes('desk:help_center:domains'),supportHelp:keys.includes('iam.support_help.use')};
+const adm=ps.find(p=>p.name==='Desk Administrator');const e2=JSON.stringify((await WT('GET',`/iam/profiles/${adm.profileId}/effective`)).j?.data);o.adminHas={view:e2.includes('desk:help_center:view'),manage:e2.includes('desk:help_center:manage'),domains:e2.includes('desk:help_center:domains'),supportHelp:e2.includes('iam.support_help.use')};
+o.effShape=JSON.stringify(eff.j?.data).slice(0,300);return o;

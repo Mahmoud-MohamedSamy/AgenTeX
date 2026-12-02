@@ -1,0 +1,1 @@
+const r={};for(const u of ['/settings/profiles','/settings/security/profiles','/settings/permissions','/settings/security/permissions','/settings/users/profiles']){await go(u);if(/login/.test(page.url())){await signIn();await go(u)}await sleep(5000);r[u]=page.url()+' | '+(await text()).replace(/\s+/g,' ').slice(0,140)}return r;

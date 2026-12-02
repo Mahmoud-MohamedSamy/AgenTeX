@@ -1,0 +1,9 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/pub.js'),'utf8').replace(/^const /gm,'var ').replace(/^(async )?function (\w+)/gm,(m,a,n)=>'var '+n+'='+(a||'')+'function '));
+const O=P('owner');const o={};const G6=JSON.parse(fs.readFileSync(FR+'/g6-widget.json','utf8'));const ORG={id:'11111111-2222-4333-8444-5555555556c8',name:'QA HW G6 Org'};
+let h=(await O('GET',`/help-centers/${HC}`)).j.data;o.on=(await O('PUT',`/help-centers/${HC}`,{...h,access:{...h.access,colleague_tickets:true}})).s;ledger('PROD G6: colleague_tickets → true (reply check) — REVERT');
+const a=await signIn(G6.key,{sub:'qa-g6-admin',email:'qa.hw.g6admin@example.com',name:'QA G6 Admin',org:ORG,org_admin:true},G6.cur);const tk=((await hcApi(a,'GET','tickets?tab=colleagues&status=all')).j?.data?.tickets||[]).find(x=>x.number==='95');
+const r=await hcApi(a,'POST',`tickets/${tk.id}/replies`,{client_reply_id:crypto.randomUUID(),body_text:'QA G6 admin reply attempt',upload_ids:[]});o.adminReply=r.s+' '+r.t.slice(0,200);
+const cm=await hcApi(a,'POST',`tickets/${tk.id}/comments`,{body_html:'<p>QA G6 admin comment attempt</p>'});o.adminComment=cm.s+' '+cm.t.slice(0,160);
+const u=await signIn(G6.key,{sub:'qa-g6-user',email:'qa.hw.g6user@example.com',name:'QA G6 User',org:ORG,org_admin:false},G6.cur);const ur=await hcApi(u,'POST',`tickets/${tk.id}/replies`,{client_reply_id:crypto.randomUUID(),body_text:'QA G6 requester reply (control)',upload_ids:[]});o.requesterReply=ur.s;
+h=(await O('GET',`/help-centers/${HC}`)).j.data;o.off=(await O('PUT',`/help-centers/${HC}`,{...h,access:{...h.access,colleague_tickets:false}})).s;ledger('PROD G6: colleague_tickets reverted false '+o.off);
+const B=JSON.parse(fs.readFileSync(RUN+'/out/live-hc-baseline-g6.json','utf8'));o.accessEqualsBaseline=JSON.stringify((await O('GET',`/help-centers/${HC}`)).j.data.access)===JSON.stringify(B.access);return o;

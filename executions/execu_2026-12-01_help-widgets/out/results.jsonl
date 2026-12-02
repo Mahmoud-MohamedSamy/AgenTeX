@@ -158,3 +158,68 @@
 {"id":"R3-3 reply email","verdict":"Pass","note":"agent reply on #91 sent to the submitter email (reply status \"sent\", direction outbound); inbox not checked","at":"2026-12-02T11:39:08"}
 {"id":"R3-3 reply in-app notification","verdict":"Fail","note":"after the reply: Wonder Travel app bell unread count unchanged (61), no new notification; widget ticket list has no unread flag for the reply","at":"2026-12-02T11:39:08"}
 {"id":"R3-4 chat reply while closed","verdict":"Fail","note":"widget closed (help button only) → operator reply at 11:32:14 → 60 s: no toast, no \"1\" on the help icon, no sound (no audio play in host, widget or chat frames), no browser notification. Loader code has no unread/badge/toast/sound; unread count only on the widget Chat tab","at":"2026-12-02T11:39:08"}
+{"id":"SEC-1","verdict":"Pass","note":"New widget defaults to Help Center accounts — API: created temp widget → auth_mode anonymous, no domains","at":"2026-12-02T12:50:28"}
+{"id":"SEC-2","verdict":"Pass (note)","note":"Switching to JWT shows JWT fields — UI: clicked JWT → Deployment, Secret key, \"Required for JWT\" shown; \"Recent refused sign-ins\" appears only once JWT is saved","at":"2026-12-02T12:50:28"}
+{"id":"SEC-3","verdict":"Pass","note":"Back to Help Center accounts hides JWT fields — UI: clicked back → Deployment/Secret gone, domains kept","at":"2026-12-02T12:50:28"}
+{"id":"SEC-4","verdict":"Pass","note":"JWT with no domain refused — API: PUT jwt + [] → 400 \"List the websites that sign visitors in.\"","at":"2026-12-02T12:50:28"}
+{"id":"SEC-5","verdict":"Blocked","note":"Help Center accounts sign-in window — Sign-up needs a CAPTCHA even with guest CAPTCHA off; no account available","at":"2026-12-02T12:50:28"}
+{"id":"SEC-6","verdict":"Partial","note":"Wrong password / locked / window closed — API: wrong password → 401 \"The email or password is not correct.\"; lock and window close not run","at":"2026-12-02T12:50:28"}
+{"id":"SEC-7","verdict":"Pass","note":"Empty list → any site — API: widget session from random-site.example.org and localhost:8787 → 200","at":"2026-12-02T12:50:28"}
+{"id":"SEC-8","verdict":"Pass","note":"Valid https domain — API PUT → saved","at":"2026-12-02T12:50:28"}
+{"id":"SEC-9","verdict":"Pass","note":"localhost / IP with port — API PUT → saved","at":"2026-12-02T12:50:28"}
+{"id":"SEC-10","verdict":"Pass","note":"No scheme / wildcard refused — API PUT → 400 \"Use a website address such as https://example.com.\"","at":"2026-12-02T12:50:28"}
+{"id":"SEC-11","verdict":"Pass","note":"Path trimmed, duplicate merged — API PUT → stored as origin, one entry","at":"2026-12-02T12:50:28"}
+{"id":"SEC-12","verdict":"Pass","note":"10 allowed, 11 refused — API PUT → 10 saved; 11 → \"List at most 10 websites.\"","at":"2026-12-02T12:50:28"}
+{"id":"SEC-13","verdict":"Pass","note":"IDN to punycode — API PUT → https://xn--mgbh0fb.example.com","at":"2026-12-02T12:50:28"}
+{"id":"SEC-14","verdict":"Fail (NDC-3424)","note":"Plain http:// accepted — API PUT http://plain.example.com → saved","at":"2026-12-02T12:50:28"}
+{"id":"SEC-15","verdict":"Pass","note":"Listed domain: other site refused — API: Test Help Widget origins [localhost:8789] → session from 8787 and random site → 404; restored []","at":"2026-12-02T12:50:28"}
+{"id":"SEC-16","verdict":"Pass","note":"Listed domain: that site works — API: session from localhost:8789 → 200","at":"2026-12-02T12:50:28"}
+{"id":"SEC-17","verdict":"Pass","note":"Remove domain with × — UI: × removed the chip; list text updated","at":"2026-12-02T12:50:28"}
+{"id":"SEC-18","verdict":"Pass (finding)","note":"Add disabled when empty; Enter adds — UI: Add disabled empty, enabled with text, Enter added chip. Finding: \"qa-bad\" becomes https://qa-bad and the server saves it (no real host check)","at":"2026-12-02T12:50:29"}
+{"id":"SEC-19","verdict":"Note","note":"Refused sites listed — No blocked-domain list exists; JWT refusals show in Recent refused sign-ins (origin_not_allowed); Help Center accounts mode records nothing","at":"2026-12-02T12:50:29"}
+{"id":"SEC-20","verdict":"Pass","note":"Screenshots off removes option — Earlier C12 (QA widget UI) + API save false on this widget","at":"2026-12-02T12:50:29"}
+{"id":"SEC-21","verdict":"Pass","note":"Screenshots on shows option — UI host page: \"Add a screenshot\" in the form","at":"2026-12-02T12:50:29"}
+{"id":"SEC-22","verdict":"Pass","note":"Screenshot picker attaches — UI host page localhost:8789 (fake media UI): click → \"Screenshot 1\" added; frame allows display-capture (unlike NDC-3407 in the JWT Help menu)","at":"2026-12-02T12:50:29"}
+{"id":"SEC-23","verdict":"Pass","note":"Toggle saves and reads back — API: false → read false; true → read true","at":"2026-12-02T12:50:29"}
+{"id":"SEC-24","verdict":"Pass","note":"Namespace 2–40 valid — API: \"ab\", 40 chars saved","at":"2026-12-02T12:50:29"}
+{"id":"SEC-25","verdict":"Pass","note":"Invalid namespaces refused — API: 1, 41, caps, underscore, space → \"Use 2 to 40 lowercase letters, digits and hyphens.\"","at":"2026-12-02T12:50:29"}
+{"id":"SEC-26","verdict":"Pass (note)","note":"Namespace in use refused — API: uniqueness is per Help Center (\"tavi-staging\" allowed here); a namespace used by a deleted widget stays reserved","at":"2026-12-02T12:50:29"}
+{"id":"SEC-27","verdict":"Pass","note":"Locked after first sign-in — API: signed in, then change → 409","at":"2026-12-02T12:50:29"}
+{"id":"SEC-28","verdict":"Fail (NDC-3426)","note":"Lock message wording — API message talks about \"another widget\"","at":"2026-12-02T12:50:29"}
+{"id":"SEC-29","verdict":"Pass","note":"Generate shows secret once — API: secret in POST only (43 chars); GET shows state \"set\" only","at":"2026-12-02T12:50:29"}
+{"id":"SEC-30","verdict":"Pass","note":"Rotate with 1–30 days — API: today/31/past → \"Pick a time within the next 30 days.\"; 30 days → old and new both sign in","at":"2026-12-02T12:50:29"}
+{"id":"SEC-31","verdict":"Pass","note":"Rotate now: old refused — API: old → bad_signature, new → signed in","at":"2026-12-02T12:50:29"}
+{"id":"SEC-32","verdict":"Pass","note":"Retire old secret — API: DELETE previous → old → bad_signature","at":"2026-12-02T12:50:29"}
+{"id":"SEC-33","verdict":"Pass","note":"\"Save your changes first\" — UI: unsaved change → \"Save your changes before you generate a secret\"","at":"2026-12-02T12:50:29"}
+{"id":"SEC-34","verdict":"Pass","note":"Secret never in responses — API: none of 3 secrets in widget/list responses","at":"2026-12-02T12:50:29"}
+{"id":"SEC-35","verdict":"Pass","note":"Reasons listed with email/domain/IP — API + UI: replayed, expired, bad_signature, malformed listed; UI shows \"Not a valid token, or a bad email\"","at":"2026-12-02T12:50:29"}
+{"id":"SEC-36","verdict":"Pass","note":"Newest 50 only — API: 55 more refusals → list 50; UI hint \"The newest 50\"","at":"2026-12-02T12:50:29"}
+{"id":"SEC-37","verdict":"Pass","note":"Updates without reload — UI open, refusal sent at 12:24 → top row within 25 s, no reload","at":"2026-12-02T12:50:29"}
+{"id":"SEC-38","verdict":"Pass","note":"Preview label follows edits — UI: unsaved → \"Unsaved changes\" + edited preview; Discard → \"Saved version\"","at":"2026-12-02T12:50:29"}
+{"id":"SEC-39","verdict":"Pass","note":"Preview matches sign-in-to-submit — UI: preview Tickets tab → \"Sign in to submit a ticket\"","at":"2026-12-02T12:50:29"}
+{"id":"SEC-40","verdict":"Partial (finding)","note":"Unsaved changes: Discard / leave warning — UI: Discard works; leaving with \"← Help widgets\" navigates away with no warning, edits lost","at":"2026-12-02T12:50:29"}
+{"id":"SEC-41","verdict":"Pass","note":"Agent without permission — API (Desk Agent): list/get/put/secret → 403; UI: \"You cannot open help widgets. Ask an administrator for the Help Center view permission.\"","at":"2026-12-02T12:50:29"}
+{"id":"PM-1","verdict":"pass","note":"no perms: all 403, page blocked, no Get help","at":"2026-12-02T13:48:14"}
+{"id":"PM-2","verdict":"pass","note":"view: read-only","at":"2026-12-02T13:48:14"}
+{"id":"PM-3","verdict":"pass","note":"view+manage: full","at":"2026-12-02T13:48:14"}
+{"id":"PM-4","verdict":"pass","note":"domains perm does not gate widget origins","at":"2026-12-02T13:48:14"}
+{"id":"PM-5","verdict":"pass","note":"support_help: Get help only","at":"2026-12-02T13:48:14"}
+{"id":"PM-6","verdict":"fail","note":"manage without view: API writes allowed, page blocked (F-PM6)","at":"2026-12-02T13:48:14"}
+{"id":"J-1","verdict":"pass","note":"JWT without namespace saves","at":"2026-12-02T13:48:14"}
+{"id":"J-2","verdict":"pass","note":"no Access tab without namespace","at":"2026-12-02T13:48:14"}
+{"id":"J-3","verdict":"pass","note":"secret_missing","at":"2026-12-02T13:48:14"}
+{"id":"J-4","verdict":"pass","note":"generate secret","at":"2026-12-02T13:48:14"}
+{"id":"J-5","verdict":"pass","note":"valid token","at":"2026-12-02T13:48:14"}
+{"id":"J-6","verdict":"pass","note":"same email other sub = same account","at":"2026-12-02T13:48:14"}
+{"id":"J-7","verdict":"pass","note":"same sub other email = new account","at":"2026-12-02T13:48:14"}
+{"id":"J-8","verdict":"pass","note":"no org","at":"2026-12-02T13:48:14"}
+{"id":"J-9","verdict":"pass","note":"refusals","at":"2026-12-02T13:48:14"}
+{"id":"J-10","verdict":"pass","note":"refused list","at":"2026-12-02T13:48:14"}
+{"id":"J-11","verdict":"fail","note":"guest in JWT mode offered Help Center sign-in window (F-J11)","at":"2026-12-02T13:48:14"}
+{"id":"J-12","verdict":"pass","note":"login()","at":"2026-12-02T13:48:14"}
+{"id":"J-13","verdict":"pass","note":"logout()","at":"2026-12-02T13:48:14"}
+{"id":"J-14","verdict":"pass","note":"malformed","at":"2026-12-02T13:48:14"}
+{"id":"J-15","verdict":"pass","note":"ticket #7815 on WT","at":"2026-12-02T13:48:14"}
+{"id":"J-16","verdict":"pass","note":"my tickets","at":"2026-12-02T13:48:14"}
+{"id":"G6","verdict":"pass","note":"company tab, read-only, user no tab, other org 0, empty message","at":"2026-12-02T14:40:24"}
+{"id":"G7","verdict":"pass","note":"org_admin removed -> tab gone at once, old session too","at":"2026-12-02T14:40:24"}

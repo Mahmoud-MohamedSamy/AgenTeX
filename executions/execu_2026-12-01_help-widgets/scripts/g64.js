@@ -1,0 +1,4 @@
+const O=P('owner');const base=`/help-centers/${HC}/widgets`;const F='C:/Users/Dell/AppData/Local/Temp/claude/f6c7cad13fb47571/b3516140-4abf-42a7-894a-b4372328826f/scratchpad/frame/g6-widget.json';const g=JSON.parse(fs.readFileSync(F,'utf8'));
+const w=(await O('GET',`${base}/${g.id}`)).j.data;const mods=[{kind:'kb',enabled:true},{kind:'tickets',enabled:true},{kind:'community',enabled:false},{kind:'chat',enabled:false}];
+const p=await O('PUT',`${base}/${g.id}`,{name:w.name,department_id:null,auth_mode:'jwt',show_in_help_center:false,allowed_origins:['http://localhost:8787','http://localhost:8788'],identity_namespace:'qa-hw-g6',config:{...w.config,modules:mods},row_version:w.row_version});
+const w2=(await O('GET',`${base}/${g.id}`)).j.data;return {put:p.s+(p.s>=300?' '+p.t.slice(0,300):''),auth:w2.auth_mode,ns:w2.identity_namespace,secretLen:(g.cur||'').length};

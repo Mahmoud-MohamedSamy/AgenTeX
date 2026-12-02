@@ -1,0 +1,1 @@
+const WT=S('ndc-staging-owner');const items=arr((await WT('GET','/audit/recycle-bin/items?limit=100')).j?.data);return {n:items.length,keys:Object.keys(items[0]||{}),recent:items.slice(0,8).map(x=>JSON.stringify(x).slice(0,160))};

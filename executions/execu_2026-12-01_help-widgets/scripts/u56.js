@@ -1,0 +1,4 @@
+const r={};const WID='8235ca39-3348-4039-9190-134f6f76a0a0';const U='/settings/self-service/help-widgets/'+WID+'?tab=security';await go(U);if(/login/.test(page.url())){await signIn();await go(U)}
+await page.getByText('Preview',{exact:true}).first().scrollIntoViewIfNeeded().catch(()=>{});let pf=null;for(let i=0;i<30&&!pf;i++){await sleep(2000);for(const f of page.frames()){if(f===page.mainFrame())continue;const t=await f.evaluate(()=>document.body?document.body.innerText:'').catch(()=>'');if(/Tickets/.test(t)){pf=f;break}}}
+r.frameUrl=pf?pf.url().replace(/hw1\.[\w.-]+/,'<k>').slice(0,90):'none';if(pf){await sleep(3000);await pf.getByText('Tickets',{exact:true}).last().click().catch(e=>r.err=e.message.slice(0,80));await sleep(4000);r.c39=(await pf.evaluate(()=>document.body.innerText)).replace(/\n+/g,' | ').slice(0,200)}
+await page.screenshot({path:RUN+'/evidence/sec/c39-preview-tickets.png'});return r;

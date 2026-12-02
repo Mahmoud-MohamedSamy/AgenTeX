@@ -1,0 +1,3 @@
+const WT=S('ndc-staging-owner');const o={};const t=await WT('GET','/iam/permission-tree?app_key=desk');o.s=t.s;
+const hits=[];const walk=(n,p='')=>{if(!n)return;if(Array.isArray(n))return n.forEach(x=>walk(x,p));if(typeof n==='object'){const k=n.key||n.permission||n.code||n.id;const lab=n.label||n.name||n.title;if(k&&/help|widget|self.?service|portal/i.test(k+' '+(lab||'')))hits.push(k+' | '+(lab||'')+' | '+p);for(const [kk,v] of Object.entries(n))if(typeof v==='object')walk(v,(lab||p))}};walk(t.j?.data);
+o.matches=[...new Set(hits)].slice(0,40);o.topKeys=Object.keys(t.j?.data||{}).slice(0,10);return o;

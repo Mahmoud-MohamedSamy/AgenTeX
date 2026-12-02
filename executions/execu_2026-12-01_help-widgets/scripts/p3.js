@@ -1,0 +1,11 @@
+const WT=S('ndc-staging-owner');const o={};const B='/help-centers/e74f2abb-e28d-400e-908c-f2c54862e389/widgets';const WID='8235ca39-3348-4039-9190-134f6f76a0a0';
+const C=JSON.parse(fs.readFileSync(path.join(RUN,'../../docs/Credentials/TAVI Desk Credentials.csv'),'utf8').split(/\r?\n/).find(l=>l.startsWith('Customer Experience Specialists 2,'))?'{}':'{}');
+const rows=fs.readFileSync(path.join(RUN,'../../docs/Credentials/TAVI Desk Credentials.csv'),'utf8').split(/\r?\n/);const em=rows.find(l=>l.startsWith('Customer Experience Specialists 2,')).split(',')[1].trim().toLowerCase();
+const u=arr((await WT('GET','/iam/users?limit=300')).j?.data).find(x=>(x.email||'').toLowerCase()===em);o.user={id:u.userId,profiles:u.profileNames,ou:u.orgUnitId};
+const ps=arr((await WT('GET','/iam/profiles?app_key=desk')).j?.data);const ag=ps.find(p=>p.name==='Desk Agent');
+const c=await WT('POST','/iam/profiles',{name:'QA HW Perm Test',parent_profile_id:ag.parentProfileId,rank:(ag.rank||0)+1,is_tenant_wide:false,source_profile_id:ag.profileId,app_key:'desk'});o.create=c.s+' '+(c.s<300?c.j?.data?.profile_id:c.t.slice(0,300));
+const PID=c.j?.data?.profile_id;if(!PID)return o;ledger(`STG PERM: profile "QA HW Perm Test" ${PID} — DELETE`);
+const before=arr((await WT('GET',`/iam/users/${u.userId}/profiles`)).j?.data);
+fs.writeFileSync(RUN+'/out/perm-setup.json',JSON.stringify({PID,user:u.userId,ou:u.orgUnitId,agentId:ag.profileId,profilesBefore:u.profileNames}));
+const a=await WT('POST',`/iam/users/${u.userId}/profiles`,{profile_id:PID,scope_id:u.orgUnitId,replace:true});o.assign=a.s+' '+(a.s>=300?a.t.slice(0,300):'');ledger(`STG PERM: user CES2 ${u.userId} → QA HW Perm Test (replace) — RESTORE Desk Agent`);
+const u2=arr((await WT('GET','/iam/users?limit=300')).j?.data).find(x=>x.userId===u.userId);o.userNow=u2.profileNames;return o;
