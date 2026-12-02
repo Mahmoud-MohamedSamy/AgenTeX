@@ -1,0 +1,6 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/pub.js'),'utf8').replace(/^const /gm,'var ').replace(/^(async )?function (\w+)/gm,(m,a,n)=>'var '+n+'='+(a||'')+'function '));
+const O=P('owner');const WT=S('ndc-staging-owner');const o={};const I=JSON.parse(fs.readFileSync(RUN+'/out/i6.json','utf8'));const TID=I.ctl;
+for(const b of [{body_html:'<p>QA HW: agent reply from Tavi support (test).</p>',is_public:true},{content:'<p>QA HW: agent reply from Tavi support (test).</p>'},{body:'<p>QA HW: agent reply from Tavi support (test).</p>',to:[]}]){const r=await O('POST',`/desk/tickets/${TID}/replies`,b);o['try_'+Object.keys(b)[0]]=r.s+' '+r.t.slice(0,250);if(r.s<300)break}
+await sleep(3000);const s=await wtSignIn(WT);const tl=await hcApi(s,'GET','tickets?tab=mine&status=all',undefined,s.origin);const mine=arr(tl.j?.data?.tickets).find(x=>String(x.ticket_number||x.number)===String(I.nums[1]));o.listed=mine?JSON.stringify({n:mine.ticket_number,status:mine.status,last:mine.last_reply_at||mine.updated_at,unread:mine.unread}).slice(0,200):'not in list';
+if(mine){const d=await hcApi(s,'GET','tickets/'+mine.id,undefined,s.origin);o.thread=d.s+' '+JSON.stringify(d.j?.data?.thread||d.j?.data?.replies||d.j?.data?.conversation||Object.keys(d.j?.data||{})).slice(0,500)}
+return o;

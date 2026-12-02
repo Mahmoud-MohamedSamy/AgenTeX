@@ -37,11 +37,45 @@
   </section>
   <section>
     <h2>Page error capture</h2>
-    <p>The widget has "page errors" turned on. Use this button, then open a ticket form and see if the error is attached.</p>
+    <p>The widget only gets page errors that this page hands it with <code>AnywareHelp.offerDiagnostics()</code>. This page collects its own errors and offers them. Make an error, then open <strong>Tickets › Submit a ticket</strong> and use <strong>Include page errors</strong>.</p>
+    <p>Note: Wonder Travel's Help Center is set to "sign in to submit", so sign in from the widget first or the ticket form will not open.</p>
     <button onclick="setTimeout(() => { throw new Error('Test page error from widget test page'); })">Throw a JavaScript error</button>
+    <button onclick="Promise.reject(new Error('Test unhandled promise rejection from widget test page'))">Reject a promise</button>
     <button onclick="console.error('Test console error from widget test page')">Log a console error</button>
+    <p>Offered to the widget: <span id="diag-status">waiting for the widget…</span></p>
+    <p>Errors collected on this page (<span id="err-count">0</span>):</p>
+    <ol id="err-list"><li id="err-empty" style="color:#616e7c">None yet.</li></ol>
   </section>
 </main>
+<script>
+  // Collects this page's errors and shows them; the widget reads them through offerDiagnostics (items: {id, label, text}).
+  const pageErrors = [];
+  function recordError(label, text) {
+    const at = new Date();
+    pageErrors.push({ id: 'err-' + at.getTime() + '-' + pageErrors.length, label: label + ' · ' + at.toLocaleTimeString(), text: String(text).slice(0, 2000) });
+    const empty = document.getElementById('err-empty'); if (empty) empty.remove();
+    const li = document.createElement('li'); li.textContent = label + ' at ' + at.toLocaleTimeString() + ': ' + String(text).split('\n')[0];
+    document.getElementById('err-list').appendChild(li);
+    document.getElementById('err-count').textContent = pageErrors.length;
+  }
+  window.addEventListener('error', e => recordError('JavaScript error', (e.error && e.error.stack) || e.message));
+  window.addEventListener('unhandledrejection', e => recordError('Unhandled promise rejection', (e.reason && e.reason.stack) || e.reason));
+  const origConsoleError = console.error.bind(console);
+  console.error = (...args) => { recordError('Console error', args.map(a => (a && a.stack) || String(a)).join(' ')); origConsoleError(...args); };
+  // Offer the errors to the widget once its API is there.
+  const diagStart = Date.now();
+  const diagTimer = setInterval(() => {
+    const s = document.getElementById('diag-status');
+    if (window.AnywareHelp && typeof window.AnywareHelp.offerDiagnostics === 'function') {
+      clearInterval(diagTimer);
+      window.AnywareHelp.offerDiagnostics(() => pageErrors.slice(-20))
+        .then(() => { s.textContent = 'yes'; s.style.color = '#15803d'; })
+        .catch(err => { s.textContent = 'refused: ' + JSON.stringify(err); s.style.color = '#b91c1c'; });
+    } else if (Date.now() - diagStart > 20000) {
+      clearInterval(diagTimer); s.textContent = 'widget API not found after 20 s'; s.style.color = '#b91c1c';
+    }
+  }, 500);
+</script>
 <!-- Snippet from Desk › Settings › Self Service › Help widgets › Test Help Widget › Install -->
 <script src="https://staging-crm.taviportal.com/embed/help/hw1.a7a7a7a7000000000000000000000004.W0WEDjlD_sZG6HobUzK6D58WuITvc3S3bilS1fpixp4.js" async></script>
 <script>

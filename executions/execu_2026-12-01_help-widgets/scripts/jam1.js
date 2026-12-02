@@ -1,0 +1,5 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/pub.js'),'utf8').replace(/^const /gm,'var ').replace(/^(async )?function (\w+)/gm,(m,a,n)=>'var '+n+'='+(a||'')+'function '));
+const WT=S('ndc-staging-owner');const s=await wsession(KEYS.live,'https://staging-crm.taviportal.com');const c=s.j?.data?.config||{};
+const w=await wtSignIn(WT,'https://staging-crm.taviportal.com');const cfg=await pfetch('GET',`/widgets/${encodeURIComponent(KEYS.live)}/config`,{origin:'https://staging-crm.taviportal.com',ws:w.ws,hc:w.hc});
+const O=P('owner');const lw=(await O('GET',`/help-centers/${HC}/widgets/${LIVE}`)).j.data;
+return {loaderSessionConfig:{screenshots:c.screenshots,page_errors:c.page_errors,keys:Object.keys(c)},signedInFrameConfig:cfg.s+' screenshots='+JSON.stringify(cfg.j?.data?.screenshots??cfg.j?.data?.config?.screenshots)+' caps='+JSON.stringify(cfg.j?.data?.capabilities||cfg.j?.data?.workspace?.capabilities||'').slice(0,200),adminWidget:{configScreenshots:lw.config.screenshots,cap:lw.widget_capabilities.screenshots}};

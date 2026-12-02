@@ -1,0 +1,73 @@
+Guided help 3: AI answers for signed-in customers
+"Ask our assistant" opens salesIQ's chat in agent mode inside the help widget. The AI receives the path the customer chose in the question tree and the articles they opened, answers from Desk articles and links them, at any hour. The step hides when the tenant's AI is not available. Size L. Needs guided help 2.
+Revised 2026-11-25. Guided help 2 replaced the typed description with a question tree, so this ticket no longer sends a description. Decided by the product owner from sketches:
+- "Ask our assistant" is the first button on the "We have no ready answer" panel, which a dead end and "I still need help" both reach. The same action is a link under the first question ("What do you need help with?").
+- The chosen path and the opened articles reach the AI as hidden context. The chat shows them in a "From your help visit" note. A fixed greeting asks what is happening, and the customer types the first message. The AI answers only after that.
+The live test on tavi on 2026-11-23 (tenant anywarestg) already proved that agent mode answers inside the widget's Chat tab, in English in 19 seconds and in Arabic in 8 seconds, with an article card under the answer.
+What the live test found
+- Setup took five objects built by hand: a Desk category and its article, a mapping from that category to the salesIQ department, an agent that reads Desk articles, and a web bot that starts at the AI card.
+- The article card opens salesIQ's own viewer inside the chat.
+- Three defects inside the chat frame, fixed in this ticket. The typing label shows the chat widget's internal name. The message box is too narrow. "Connect with operator" duplicates the flow's own button.
+Customer screens
+- Button. "Ask our assistant" leads the "We have no ready answer" panel, above "Talk to a person" and "Submit a ticket", and shows as a link under the first question. Both show only while the assistant is available.
+- Normal. The chat opens with the "From your help visit" note (the chosen path, then "Read:" and the opened article titles) and the greeting "Tell us what's happening and we'll answer from our help articles." The customer types, and the AI answers with the context in mind, without repeating an article already read unless asked. Cited articles show as rows, and a row opens the Help Center article in the widget, with Back to the chat.
+- After the first answer, a strip asks "Did this answer your question?" with "Yes, thanks" and "No". "Yes, thanks" ends the visit as solved by the AI. "No" shows "Talk to a person" and "Submit a ticket".
+- An older chat is still open. The chat asks "Continue that chat" or "Start a new chat". The help visit context goes only into a new chat.
+- Loading. The typing indicator, labelled with the Help Center's name.
+- Outside working hours. The AI still answers when the bot is set to serve outside hours. The offline form does not show.
+- AI not available at the press. "The assistant isn't available right now", with the panel's other buttons. No chat starts.
+- Guest. The button shows and opens sign-in. Guest AI comes in guided help 5.
+- Chat fails to load. "The assistant can't load right now" with Try again and the panel's other buttons.
+- Help Center "Get help" page. The button opens the Help Center's own help widget on the assistant, in the same visit. A Help Center without its widget (custom domain) shows no assistant.
+- Every screen in English and Arabic, light and dark, at 360 pixels wide.
+Settings (Desk, Help Center settings, "AI assistant")
+A switch, the chat department the assistant uses, and a checklist of seven facts. Each failing row links to the page that fixes it.
+- The tenant has the AI agents feature and it is switched on.
+- The tenant has AI credits.
+- The chat department has a web bot that reaches the AI agent card.
+- The card names a deployed agent, or lets the router pick one.
+- That agent reads Desk articles.
+- Knowledge base categories are mapped to the chat department, and at least one article is published there.
+- The chat widget is on, and the bot is set to serve outside working hours.
+"Set up for me" asks for the agent, then creates the web bot and adds the department's categories to the article mapping, keeping every other mapping. It refuses, naming the bot, when another web bot already serves that department. The block shows a placeholder while it loads, shows a refusal under its field, and keeps the typed values on a failed save.
+A department widget uses its own department. Existing Help Centers start with the assistant off and new ones on.
+Desk agent screens
+- Help journey card: "Asked the assistant" with the number of AI answers.
+- Knowledge Base dashboard: the "Solved by the AI" tile counts visits confirmed with "Yes, thanks".
+Decisions
+- D5. In the Help Center, the AI step opens in the Help Center's own help widget, so there is one chat host.
+- D6. The AI step is the chat frame in agent mode, with no new AI endpoint.
+- D7 is dropped with the description.
+- D8. The help visit context never goes into an older chat that is still open.
+- D9. The button shows only while the seven facts hold, and the widget checks again, without a cache, at the press.
+- D10. "Set up for me" creates the web bot and the mapping for the chosen department, and the admin picks the agent.
+- D11. The AI step does not depend on operators being online.
+- D18. A citation opens the Help Center article in the widget's own viewer.
+- D19. Desk asks salesIQ to sync after any knowledge base write, at most once a minute for each tenant.
+Changes (contract: plans/guided-help/phase-3/spec.md)
+- client-engine apps/salesiq-widget, base staging. Bridge messages start-guided, conversation, ai-answer, open-article. The context on the first send. The note and greeting. In the help widget: no "Connect with operator", no emoji button, the Help Center's name on the typing label, online while a bot serves.
+- anyware.salesIQ, base staging. The context stored on the conversation and passed to the AI on every turn. The Desk article id on citation rows. "Bot serves now" on start-up. An AI answer marker. Internal readiness, set-up and sync-now routes.
+- anyware.ai, base staging. An internal agent readiness read, and one prompt line that tells the model what the help visit context is.
+- desk, base main. Sync-now after knowledge base writes, at most once a minute per tenant. The ai_started visit event. AI fields on the Help journey.
+- anyware.metadata-engine, base staging. access.ai_step and access.ai_department_id. The public availability read, cached for 60 seconds and read fresh at the press. The admin checklist and set-up routes.
+- client-engine apps, base staging. The assistant step, the confirm strip, citations, AnywareHelp.startGuided, the settings block, the card line, strings.
+Deploy order
+salesIQ, anyware.ai and Desk, then metadata-engine with its new settings, then the chat frame, help-widget, help-center and desk-web. Deployed to tavi together with guided help 4.
+Tests
+- The button is absent when any one of the seven facts fails. Each fact has its own test.
+- A fact that fails between drawing the button and the press gives the "not available" message and starts no chat.
+- The help visit context never goes into an older open chat.
+- An article that is unpublished, restricted or moved to a private category leaves salesIQ's copy within two minutes.
+- A visit that moves from the Help Center page to the widget stays one row.
+- Live on tavi. An English and an Arabic question that an article answers, one that no article answers, a citation that opens the article, a chat outside working hours, and credits set to zero and restored.
+Risks
+- A tenant's AI setup is incomplete, so the step never shows. The checklist and "Set up for me" limit it.
+- A Help Center on a custom domain gets no AI step. The follow-up under NDC-1992 removes it.
+- The AI answers only from public articles in their source language. Translation sync and registered-only answers are follow-up tickets.
+Done when
+A signed-in customer who presses "Ask our assistant" gets an AI answer with article links that takes the chosen path into account, at any hour, and the step hides when AI is not available.
+How every phase runs
+- Start with a spec pass and a claim check at the branch head.
+- One adversarial review before the pull requests open.
+- Unit and integration tests in each repo, 15 to 20 mutations on the rules that matter, and one live pass on tavi. Tests alone do not close the phase.
+- This phase deploys to tavi together with guided help 4 (NDC-3192), after both have merged. Nothing goes to NDC or Ashtar before in-app support 12.

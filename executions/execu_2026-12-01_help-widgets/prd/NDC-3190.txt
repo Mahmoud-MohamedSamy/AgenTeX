@@ -1,0 +1,108 @@
+Guided help 2: the guided flow as a question tree, the Help journey card and the report
+The guided flow without AI, as questions, choices and buttons. The customer picks from a question tree that admins build in Desk, reads the articles at the end of the path, confirms a solve, or reaches a person or a ticket. It runs in the help widget's home and on a Help Center "Get help" page. Desk records each visit with the path chosen, shows a Help journey card on the ticket, and reports the outcomes, the most chosen paths and where visitors leave. Size L. Needs guided help 1.
+Redesigned on 2026-11-24 after the first build went live with a typing step. The customer types only in chat or in the ticket form. In this phase "Talk to a person" opens the widget's existing Chat tab, and the visit counts as a chat at that click. The AI step comes in guided help 3.
+The flow's states
+The flow is one state machine in libs/guided-help. Both hosts render the same states.
+- question shows one question and its choices. A choice leads to another question, to articles, or to handoff.
+- articles lists the articles at the end of the path, then "I still need help". It leaves to article or handoff.
+- article shows one article, with "This answered my question" and "I still need help". It leaves to solved or handoff.
+- handoff is a dead end or "I still need help". It offers "Talk to a person" when the widget has chat, and "Submit a ticket". It leaves to person or ticket.
+- ticket shows the department's form with the path as its subject, and the list of what is attached. It leaves to filed.
+- solved and filed show a short closing screen, then start a new visit.
+Back works on every step except the first question and the closing screens. Going back and choosing again replaces the path.
+Customer screens
+Question, on the widget home and the Help Center "Get help" page. The Help Center links to the page from its header and from "Submit a ticket".
+- Normal. The question, then one full-width list of choices, each with its label, an optional grey line under it, and a chevron. From the second question on, the path chosen so far shows above the question as chips, with a Back link. In the widget, the first question sits above the home cards, and the header banner keeps its search box.
+- Empty. A Help Center or widget whose tree has no choice for this reader shows no question: the widget shows its home as before, and the Help Center page goes to the ticket form.
+- Loading. Placeholder rows where the choices go.
+- Error. The widget shows its home as before. The Help Center page goes to the ticket form.
+Articles.
+- Normal. "These articles may help", the articles with their summaries, then "I still need help".
+- Customers never see a choice that leads nowhere for them. A choice whose articles are all deleted, unpublished, private or in another department is not drawn.
+Article in the flow.
+- Normal. The article, then a bar with "This answered my question" and "I still need help".
+- Loading. The title from the list, with a placeholder body.
+- Error or article gone. "This article is no longer available" and Back.
+- After "This answered my question". The closing screen says thanks and offers "Ask something else".
+Handoff. "We have no ready answer for this", "Our team can help.", then "Talk to a person" (widget with chat only) and "Submit a ticket".
+Ticket step.
+- Normal. The department picker when the widget covers all departments, then that department's form. The subject holds the path, for example "Account and sign-in › I forgot my password", cut to the subject's limit. A form without a subject gets the path in its description. The description is empty for the customer to write. Under the form, "We also send" lists the articles opened.
+- Signing in from the widget's ticket step returns to the same form with the subject kept.
+- Loading and field errors. As the form does today, with errors under each field.
+- Submit refused or failed. The form stays filled. One line above it says what to fix or to try again.
+- Filed. The ticket number, and "View my tickets" when signed in. A submission held for review shows the form's existing "received" message.
+Desk agent screens
+Help journey card on the ticket's properties rail (libs/desk-tickets-ui), drawn only when the ticket came from the flow.
+- Normal. Where the visit started (the Help Center page or which widget, and the language), the path chosen, the articles suggested, and the articles opened in order.
+- Empty. The card is not drawn for a ticket with no visit. A visit from the first build has no Path line.
+- Loading. Three placeholder rows.
+- Error. "Help journey can't load" with Retry. The rest of the ticket is unaffected.
+Guided help report on Knowledge Base, Dashboard, inside the existing insights cards and sharing their date range.
+- Normal. Visits, solved by an article, solved by the AI, ended in a chat, ended in a ticket, and probably solved with its two parts. A trend by day, and filters for widget and language. A visit is counted where it started. Tables list the articles that most often solved a visit, the ones most often followed by a ticket, the most chosen paths with their outcomes, and where visitors left (they chose, opened nothing and left).
+- Empty. "No guided visits in this range" with a link to turn the flow on when it is off.
+- Loading. Placeholder tiles.
+- Error. "The report can't load" with Retry.
+Question tree editor, a "Guided help" tab in the Help Center settings.
+- Normal. "Tree for" picks the Help Center's tree or a widget's. A widget uses the Help Center's tree until an admin gives it its own. The outline on the left shows each question, articles choice and dead end with its count, "Arabic missing" in amber, and problems in red. It reorders by drag and by each row's menu. The pane on the right edits the selected node: English and Arabic labels, the grey line, the question, what picking it does (ask another question, show articles, offer a person or a ticket), and the linked articles with "Link an article".
+- First open. The tree already exists, copied from the Knowledge Base categories and sections and published, so the flow works before anyone edits it. "Copy from the Knowledge Base again" replaces the draft.
+- Draft. Changes save by themselves and do not reach customers until "Publish". The header shows "Unpublished changes", "Preview" (the customer screens at 360 px from the draft), "Discard changes" and "Publish".
+- Publish refused. The problems list, each opening its node. Publish with warnings, such as Arabic labels missing, succeeds and lists them.
+- Saving failed. "Couldn't save" with Retry. When someone else saved first: "Someone else changed this tree. Reload to see their changes".
+- Loading. A placeholder outline.
+Settings. A "Guided help" switch on the help widget editor's Set up tab, with a preview of the new home and a line saying which tree the widget uses. A "Guided help page" switch in the Help Center settings. Every settings block shows a placeholder while it loads, shows a refusal under its field, and keeps the typed values on a failed save.
+Decisions
+- D4. Every new customer-facing switch reads as off on existing Help Centers and widgets, and is created on for new ones. A save that leaves a switch out keeps the stored value.
+- D5. The flow is one client library. In the Help Center, the steps are Help Center pages. The AI and person steps open in the Help Center's own help widget (guided help 3 and 4).
+- D14. A ticket from the flow uses the department's normal form. After the submit, metadata-engine links the visit.
+- D15. A submission held for review is linked by a job that looks for released submissions every few minutes and repeats until the link holds.
+- D24. Visits are stored in a Desk table and shown on the Knowledge Base dashboard.
+- D25. The furthest step reached wins. A ticket beats a chat, and a chat beats a confirmed solve. "Probably solved" is every visit that left without filing, split into "read an article" and "opened nothing".
+- D26. "This answered my question" is a visit event, not an article vote.
+- D27. The Desk ticket shows a "Help journey" card.
+- Redesign. The tree lives in Desk, one per Help Center, with an optional tree per widget. It starts as a one-time copy of the Knowledge Base and never changes when the Knowledge Base does. Customers read only the newest published version, and each visit records the version it walked. Arabic labels are optional and fall back to English. A visit starts at the first choice, not when the widget opens.
+Changes
+- desk, base main. The tree tables and their versions, the seed from the Knowledge Base, the internal tree read and the "chose" event, the editor's routes, the path on the visit, the report's path and drop-off lists, and the path on the Help journey card. The "shown" event is removed.
+- anyware.metadata-engine, base staging. The public tree read, the tree and version on the visit start, the "chose" event. The ticket suggestions route no longer admits the guided flow.
+- client-engine, base staging. libs/guided-help rebuilt on questions and choices, the widget home and the Help Center "Get help" page, the ticket step with the path as subject, the sign-in fix, the tree editor, the report's lists, the card's Path line, strings. The describe box and its states are removed.
+Data shapes
+Tree content (draft and each published version)
+  { "schema": 1, "prompt": { "en", "ar" }, "choices": [Node] }
+  Node: { id, label { en, ar }, hint { en, ar } | null, kind: "question",  prompt { en, ar }, choices [Node] }
+        { id, label, hint, kind: "articles", articles: ["<article id>", ...] }
+        { id, label, hint, kind: "dead_end" }
+  Limits: depth 6, 15 choices per question, 10 articles per choice, 400 nodes,
+          label 80 and prompt and hint 120 characters per language.
+desk_guided_trees           help_center_id, widget_id (null for the Help Center's tree), draft, draft_revision,
+                            published_version
+desk_guided_tree_versions   tree_id, version, content, published_at, published_by
+desk_help_visits gains
+  tree_id, tree_version     the tree the visit walked
+  path jsonb                ["<node id>", ...], the first choice to the last, at most 6
+GET  .../public/{hcKey}/guided/tree?language=     -> the published tree for this reader, in the language
+POST .../public/{hcKey}/guided/visits             { visitor, language, tree_id, tree_version } -> { "id": "..." }
+POST .../public/{hcKey}/guided/visits/{id}/events
+  { "type": "chose",  "node": "<node id>" }
+  { "type": "opened", "article": "<reference>" }
+  { "type": "solved", "by": "article", "article": "<reference>" }
+  { "type": "chat_started" }
+The visit stores no text. "Probably solved" is computed when the report is read: outcome is null and last_event_at is more than 30 minutes old. The ticket submit carries guided_visit_id, and metadata-engine links the visit once the ticket exists. An event never sets a ticket.
+Deploy order
+Desk, then metadata-engine, then help-center, help-widget and desk-web.
+Tests
+- The seed leaves out hidden, binned and empty categories, follows a department widget's scope, and turns sections into questions.
+- The first read of a Help Center creates and publishes one tree, even when two readers arrive at once. A draft does not reach customers until published.
+- A choice whose articles this reader cannot see is not drawn. An admin's dead end always is.
+- Each limit refuses on save, publish refuses an incomplete tree, and a stale save gets a conflict.
+- A "chose" event outside the visit's tree is refused, and choosing again after Back replaces the path.
+- Outcome rules. A ticket after a confirm counts as a ticket. "Probably solved" splits into its two parts.
+- A held submission is linked after its release, and a link that fails once is made on the job's next run.
+- The ticket subject holds the path, cut to the subject's limit. A form without a subject gets it in the description.
+- Sign-in from the widget's ticket step returns to the same form.
+- Live on tavi. One full visit for each outcome in the widget and on the Help Center page, in both languages, light and dark, at 360 px. The report's numbers and path lists match, and the card shows the path.
+Done when
+An admin can edit and publish a question tree for a Help Center and for a widget, a tenant can turn the flow on for a widget and for the Help Center, a customer reaches an answer, a person or a ticket by choices alone, the ticket shows the Help journey card with the path, and the report shows each outcome, the most chosen paths and where visitors leave.
+How every phase runs
+- Start with a spec pass and a claim check at the branch head. They fix field names, limits and error codes.
+- One adversarial review before the pull requests open.
+- Unit and integration tests in each repo, 15 to 20 mutations on the rules that matter, and one live pass on tavi. The live pass measures customer and agent screens in English and Arabic, in light and dark, and at 360 pixels wide. Tests alone do not close the phase.
+- One tavi deploy at the end of the phase, by the team path. Check the running build before the live pass, because a teammate's rebuild from an older tree has dropped fixes before. Nothing goes to NDC or Ashtar before in-app support 12.

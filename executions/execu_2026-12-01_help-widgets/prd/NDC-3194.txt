@@ -1,0 +1,53 @@
+In-app support 6: accounts keyed by deployment, tenant and user
+An account that signs in through a namespaced help widget is keyed by the deployment, the tenant and the user, never by email. Two people who share an email address get two accounts, two Desk contacts and two ticket histories, and a tenant admin sees the company's tickets. Size L. Needs nothing from the guided flow.
+Revised 2026-11-26 after the spec pass. The 2026-11-23 wrong binding has two possible causes in code: the merge step (HelpCenterMergeFollower) moves an account to the surviving contact whatever its address, and the rebind after a deleted contact matches by email over four email keys. This phase closes both for namespaced accounts, and closes the merge cause for every account: a merge now moves an email account only to a contact that holds its address, otherwise the account is unbound and rebinds by its own address at the next sign-in. The marked-contact skip is one rule in metadata-engine's shared contact match, which every Desk channel uses. The key is external_key, because external_ref already exists and agents edit it.
+Words
+A deployment is one running copy of the platform on one server. NDC and Ashtar are one deployment each. The envs/tavi folder runs on more than one server, so tavi is more than one deployment.
+A namespace is a short name for a deployment, such as ndc. It is stored on that deployment's widget and is part of every account key. Lowercase letters, digits and hyphens, 2 to 40 characters.
+A marked contact is a Desk contact that belongs to one account from a namespaced widget. It carries an external key, and nothing may find it by email or phone.
+Screens
+desk-app, help widget editor, Security tab. The namespace field, for JWT mode. It is fixed once an account exists ("namespace in use"). Up to ten allowed origins.
+Help widget, My tickets. A tenant admin sees a second, read-only tab with the company's tickets, with no reply box. It reads "No tickets from your company yet" when empty.
+Decisions
+D30. A widget may list ten origins, up from five.
+D31. A deployment that the control plane manages uses its environment key as its namespace. Two servers must never share a namespace.
+D33. An account from a namespaced widget is keyed by Help Center, namespace and sub. Its sign-in email is empty, and its address is kept as a display field. It has no password and cannot change its email. Sign-up, sign-in, forgot password, the reset code, single sign-on, invitations, the customer's email change and an agent's email change never reach it. Auto-invite and contact-page invitations refuse a marked contact.
+D34. A namespaced account never sees a ticket only because its address is copied on it.
+D35. A namespaced account is tied to a Desk contact created for it. If that contact is deleted, a new one is created.
+D36. No path may find a marked contact by email or phone: web forms and guest tickets, inbound mail and its spam "known sender" check, CC contacts, chat tickets, chat context, Send As Email, Collaboration tickets, CRM lead pages, telephony, the find-by-email route and the CRM sync. A merge that includes one is refused, and so is its preview. A marked contact does not sync to CRM.
+D37. The external key (external_key) is a value in the contact's and the account's record, written only by Desk.
+D38. The token's org finds or creates a Desk account by its external key, never by name, named "<org name> (<namespace>)", with a short suffix of the org id if an agent's account already has that name. org_admin sets the "show other contacts' tickets" flag on the contact's account link on each sign-in, and takes effect at once.
+Data shapes
+Widget JWT, HS256, at most 600 seconds, one use
+{ "sub": "7c1e...:3fa9...", "email": "sara@example.com", "email_verified": true, "name": "Sara Ali",
+  "org": { "id": "7c1e...", "name": "Example Ministry" }, "org_admin": true,
+  "iat": 1795000000, "exp": 1795000600, "jti": "..." }
+help_widgets              + identity_namespace text null        fixed once an account exists
+help_center_accounts      + identity_namespace, external_subject, display_email
+                          unique (help_center_id, identity_namespace, external_subject)
+                          email becomes nullable and is empty for a namespaced account
+Desk contact record       + external_key  "<namespace>:<sub>"      written only by Desk
+Desk account record       + external_key  "<namespace>:<org id>"   written only by Desk
+Changes
+anyware.metadata-engine, base staging. The widget namespace and ten origins. sub, org and org_admin in the JWT. The account lookup by namespace and subject, the nullable email with a display address, the D33 refusals, the D34 flag. The marked-contact skip in the shared contact match. The merge gate and the merge step fix. The company tab flag on the signed-in card.
+desk, base main. An internal route that creates or finds the marked contact and the account by their keys, names the account, sets the contact's account, and sets the colleague flag. The CRM sync skips marked contacts.
+client-engine, base staging. The namespace field and ten origins on the widget's Security tab in desk-app. The read-only company tab in the widget's My tickets. Strings.
+Deploy order
+metadata-engine, then Desk, then desk-web and help-widget. Deployed to tavi with guided help 5.
+Tests
+Two tokens with one email and two subjects produce two accounts, two contacts and two ticket lists.
+Each sign-in, password, invitation and email change path never reaches a namespaced account. Each path has its own test.
+A deleted contact is replaced by a new contact. An email to the desk, a guest ticket, a web form and a chat ticket with the same address or the same phone create or use an unmarked contact. A merge that includes a marked contact is refused. A merge moves an email account only to a contact holding its address.
+Two accounts with one address do not see each other's copied-on tickets.
+Two tenants with one name in two deployments get two Desk accounts.
+An admin token sees the company's tickets in the widget. The next token without org_admin does not, at once.
+A widget without a namespace behaves as today.
+Risks
+A match by email or phone joins two tenants' users on the shared desk. The shared match rule, a test for each path, and a security review limit it.
+Done when
+The facts above hold on tavi for two test tenants that share a user email.
+How every phase runs
+Start with a spec pass and a claim check at the branch head.
+One adversarial security review before the pull requests open.
+Unit and integration tests, 15 to 20 mutations on the rules that matter, and one live pass on tavi.
+This phase deploys to tavi together with guided help 5 (NDC-3193). Both move to Ready For Test after that pass. Nothing goes to NDC or Ashtar before phase 12.

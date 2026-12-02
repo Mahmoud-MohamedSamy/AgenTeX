@@ -1,0 +1,153 @@
+{"id":"A2","verdict":"Pass","note":"Created with KB+Tickets on, Community+Chat off, anonymous, policy listed, launcher on; last change by test-owner","at":"2026-12-02T07:01:36"}
+{"id":"A3","verdict":"Pass","note":"empty→\"Enter a name.\", 100 ok, 101→\"Use at most 100 characters.\", duplicate→409 HELP_WIDGET_NAME_TAKEN, Arabic/emoji ok, HTML stored as text (render check in UI pending)","at":"2026-12-02T07:01:36"}
+{"id":"A5","verdict":"Pass","note":"all off→\"Turn on at least one module.\"; reorder stored in order","at":"2026-12-02T07:01:36"}
+{"id":"B1","verdict":"Pass","note":"public+active dept is served and accepted","at":"2026-12-02T07:01:36"}
+{"id":"B2","verdict":"Pass","note":"private dept refused: not_served \"Pick a department the Help Center serves.\"","at":"2026-12-02T07:01:36"}
+{"id":"B3","verdict":"Pass","note":"inactive (even if ticked) not served, refused","at":"2026-12-02T07:01:36"}
+{"id":"B4","verdict":"Finding","note":"Unticking Display in Help Center on a department a widget uses: widget keeps the id but department name comes back null (list + detail); editor shows no department and a save in that state silently clears it to All departments; no warning on the department page. Re-tick restores the name. Runtime routing while unticked: see G","at":"2026-12-02T07:01:36"}
+{"id":"B5","verdict":"Pass","note":"re-ticked dept served and can be picked again","at":"2026-12-02T07:01:36"}
+{"id":"B9","verdict":"Pass","note":"API refuses private/inactive dept with not_served; Support accepted","at":"2026-12-02T07:01:36"}
+{"id":"A-chat","verdict":"Pass","note":"Chat module on with a department that has no enforce-mode chat → \"Chat needs a department whose salesIQ chat widget verifies visitors (identify in enforce mode).\"","at":"2026-12-02T07:01:36"}
+{"id":"C1","verdict":"Pass","note":"JWT with no domain → \"List the websites that sign visitors in.\"","at":"2026-12-02T07:05:03"}
+{"id":"C2","verdict":"Pass","note":"https/localhost/IDN(punycode)/10 ok; 11→\"List at most 10 websites.\"; no scheme/wildcard→\"Use a website address such as https://example.com.\"; path stripped to origin; duplicate de-duplicated silently. Note: plain http:// origins (not only localhost) accepted for JWT sign-in","at":"2026-12-02T07:05:03"}
+{"id":"C3","verdict":"Pass","note":"anonymous + empty list saved","at":"2026-12-02T07:05:03"}
+{"id":"C4","verdict":"Pass","note":"session from a non-listed origin refused (404 NOT_FOUND); note ACAO echoes the bad origin on the 404","at":"2026-12-02T07:05:03"}
+{"id":"C5","verdict":"Pass","note":"\"a\"/41/caps/underscore/space → \"Use 2 to 40 lowercase letters, digits and hyphens.\"; tavi-staging → \"Another widget uses this namespace.\"; ab/40/qa-hw-1201 saved","at":"2026-12-02T07:05:03"}
+{"id":"C7","verdict":"Pass","note":"secret generated, length 43, returned once (keys secret,set_at), detail shows state \"set\" only","at":"2026-12-02T07:05:03"}
+{"id":"C11","verdict":"Fail","note":"valid→signed in; replayed/bad_signature/expired/601s/malformed/HS512/none/no exp/future iat refused with reason and logged in sign-in-failures. BUT email_verified:false (and missing email_verified) is accepted and signs in — build has reason email_unverified and the docs say email must be verified","at":"2026-12-02T07:05:03"}
+{"id":"C11-jti","verdict":"Pass","note":"token without jti: first use ok, re-use refused \"replayed\"","at":"2026-12-02T07:05:03"}
+{"id":"D2","verdict":"Pass","note":"listed policy: new org → workspace row created OFF, sign-in refused workspace_not_allowed, logged","at":"2026-12-02T07:05:03"}
+{"id":"D7","verdict":"Pass","note":"PATCH status on (row_version) → on; same token flow then signs in","at":"2026-12-02T07:05:03"}
+{"id":"D3","verdict":"Pass","note":"policy Every workspace: new org created ON and signs in","at":"2026-12-02T07:06:10"}
+{"id":"D4","verdict":"Pass","note":"defaults chat+community off → next new org gets them off; existing rows unchanged","at":"2026-12-02T07:06:10"}
+{"id":"D5","verdict":"Pass","note":"valid add → 201 (starts ON); bad id/zero UUID → \"Use the tenant id, a UUID such as…\"; empty name → \"Enter the workspace's name.\"; duplicate → 409 \"This workspace is already in the list.\"","at":"2026-12-02T07:06:10"}
+{"id":"D6","verdict":"Pass","note":"search by name and by tenant id, filter on/off with counts; limit>max refused 400","at":"2026-12-02T07:06:10"}
+{"id":"D8","verdict":"Pass","note":"caps/tier/department/notes saved; notes max 1000 (\"Use at most 1000 characters.\"); HTML stored as text (render check in UI); history lists each change with actor","at":"2026-12-02T07:06:10"}
+{"id":"D9","verdict":"Pass","note":"API stores chat on for a widget with chat off; effective capability is the intersection (UI shows \"Off for this widget\")","at":"2026-12-02T07:06:10"}
+{"id":"D10","verdict":"Pass","note":"stale row_version → 409 \"Someone saved this workspace since you opened it. Reload and try again.\"","at":"2026-12-02T07:06:10"}
+{"id":"D11","verdict":"Pass","note":"workspace department private/inactive/unknown → not_served","at":"2026-12-02T07:06:10"}
+{"id":"D12","verdict":"Pass","note":"agent (no manage permission) gets 403 on workspaces list and PATCH","at":"2026-12-02T07:06:10"}
+{"id":"A18","verdict":"Pass","note":"agent gets 403 on widget list/get/put/secret","at":"2026-12-02T07:06:10"}
+{"id":"K6","verdict":"Pass","note":"status \"yes\", caps string, tier gold, notes object, missing row_version → 400 with field problem","at":"2026-12-02T07:06:10"}
+{"id":"C6","verdict":"Pass","note":"namespace locked after first sign-in (identity_namespace_locked true); change refused 409 namespace_in_use. Nit: message says \"no other widget may use it\" while the admin is changing this widget","at":"2026-12-02T07:06:36"}
+{"id":"C8","verdict":"Pass","note":"keep_previous_until today/past/31 days → \"Pick a time within the next 30 days.\"; 30 days ok; old and new secret both sign in during overlap","at":"2026-12-02T07:06:36"}
+{"id":"C9","verdict":"Pass","note":"rotate with no overlap → old secret refused bad_signature at once","at":"2026-12-02T07:06:36"}
+{"id":"C10","verdict":"Pass","note":"retire previous → old secret refused bad_signature; new works","at":"2026-12-02T07:06:36"}
+{"id":"C13","verdict":"Pass","note":"pattern validation: non-allowed host/no {org_id}/http/>200 refused with one combined message; valid allowed-host case not run (control-plane host list not known)","at":"2026-12-02T07:06:36"}
+{"id":"C14","verdict":"Pass","note":"secret only in the generate response; widget detail shows state/set_at only; refused-sign-in rows show email, origin, IP, reason (no token)","at":"2026-12-02T07:06:36"}
+{"id":"G1-qa","verdict":"Pass","note":"QA widget tickets #58–#77 created on the main tenant in the widget department (QA HW Dept Public), channel web, source help_center, ticket number returned to the visitor","at":"2026-12-02T07:17:13"}
+{"id":"G2-qa","verdict":"Pass","note":"contact keyed by namespace:sub (external_key qa-hw-1201:qa-user-1), account \"QA HW Org 1 (qa-hw-1201)\" keyed namespace:org id; not matched by email (same email + other sub → separate contact). Note: ticket record itself carries no account field","at":"2026-12-02T07:17:13"}
+{"id":"I1","verdict":"Pass","note":"QA round-robin rule (OWN, AG2): #71 OWN, #72 AG2, #73 OWN, #74 AG2","at":"2026-12-02T07:17:13"}
+{"id":"I2","verdict":"Pass","note":"QA rule subject starts \"QA HW RULE\" → AG2 (#62, #63, #68) once agents may receive tickets","at":"2026-12-02T07:17:13"}
+{"id":"I3","verdict":"Pass","note":"with assign_to_offline_agents=false and both agents offline, rule/RR tickets stay unassigned, then backlog assignment picks them up when offline assignment is allowed (#62/#63)","at":"2026-12-02T07:17:13"}
+{"id":"I7","verdict":"Pass","note":"RR rule inactive → #75 unassigned; rule back on","at":"2026-12-02T07:17:13"}
+{"id":"I-dept-rr","verdict":"Finding","note":"Department routing \"Round robin\" with no round-robin rule assigns nothing on any channel (widget #64–#67 and Desk-created control #69/#70). Not widget-specific. Support has no rules, so Wonder Travel tickets there will not auto-assign","at":"2026-12-02T07:17:13"}
+{"id":"K1","verdict":"Pass","note":"same email, other sub → own contact (1dbaa98b), own My tickets list (#76 only), 404 on the other user's ticket","at":"2026-12-02T07:17:13"}
+{"id":"K2","verdict":"Note","note":"same sub + same email in another org shares the contact and ticket list; by design sub is tenant:user (D33), so only a misbehaving issuer could cause it","at":"2026-12-02T07:17:13"}
+{"id":"K3","verdict":"Pass","note":"other user (other sub) gets 404 NOT_FOUND on a ticket id that is not theirs","at":"2026-12-02T07:17:13"}
+{"id":"G6-qa","verdict":"Pass","note":"non-admin (org_admin false) colleagues tab returns 0 tickets","at":"2026-12-02T07:17:13"}
+{"id":"E1","verdict":"Pass","note":"WT owner IAM token → signs in to live staging-apps widget from staging-desk origin (API); UI check pending","at":"2026-12-02T07:29:45"}
+{"id":"E2","verdict":"Pass","note":"sign-in works from staging crm/omnichannel/analytics/archive origins; non-listed origin refused origin_not_allowed (logged)","at":"2026-12-02T07:29:45"}
+{"id":"E3","verdict":"Pass","note":"OWN PATCH Wonder Travel off → 200, History row \"Status on→off\" with actor; off 5 s","at":"2026-12-02T07:29:45"}
+{"id":"E4","verdict":"Pass","note":"new sign-in refused workspace_not_allowed (logged in refused sign-ins); UI message pending","at":"2026-12-02T07:29:45"}
+{"id":"E5","verdict":"Pass","note":"already-open session: next search/tickets/forms calls refused 403 capability_off \"This is not available for your workspace.\"","at":"2026-12-02T07:29:45"}
+{"id":"E6","verdict":"Pass","note":"back ON → sign-in works again; History row","at":"2026-12-02T07:29:45"}
+{"id":"E7","verdict":"Pass","note":"articles off → kb 403 only; tickets off → tickets+forms 403 only; other caps (chat, community, ai, guided, screenshots, page_errors) do not change API; UI tab check pending; each restored","at":"2026-12-02T07:29:45"}
+{"id":"E8","verdict":"Pass","note":"all caps off with status on → kb/tickets/forms 403; restored; caps equal baseline","at":"2026-12-02T07:29:45"}
+{"id":"F1","verdict":"Pass","note":"shared widget KB categories are the main tenant's (Analytics, Archive, Billing, CRM, Desk, Omnichannel, …)","at":"2026-12-02T07:29:45"}
+{"id":"F2","verdict":"Pass","note":"search password/vault returns main-tenant articles only","at":"2026-12-02T07:29:45"}
+{"id":"G1","verdict":"Pass","note":"WT ticket #78 created on the main tenant in Support, channel web, source help_center; nothing created in Wonder Travel Desk (no QA HW tickets there)","at":"2026-12-02T07:29:45"}
+{"id":"G5","verdict":"Pass","note":"WT owner My tickets lists #79, #78 (+ older #57)","at":"2026-12-02T07:29:45"}
+{"id":"G8","verdict":"Pass","note":"Wonder Travel row department = QA HW Dept Public → next ticket #79 lands there. Note: the widget form list still names \"Support\" while the ticket goes to the workspace department","at":"2026-12-02T07:29:45"}
+{"id":"I5","verdict":"Pass","note":"#79 in workspace department assigned by that department's RR rule (OWN)","at":"2026-12-02T07:29:45"}
+{"id":"I2-live","verdict":"Pass","note":"Support rule (subject QA HW RULE → AG2): #80 → AG2 when AG2 online; #78 backlog → AG2","at":"2026-12-02T07:29:45"}
+{"id":"I3-live","verdict":"Pass","note":"agents offline + Support assign_to_offline_agents=false → #78 stayed unassigned until AG2 came online","at":"2026-12-02T07:29:45"}
+{"id":"I-dept-rr-live","verdict":"Finding","note":"#81 (no rule match) unassigned in Support although Support routing is Round robin — same as I-dept-rr","at":"2026-12-02T07:29:45"}
+{"id":"E1-ui","verdict":"Pass","note":"staging Desk › Get help opens the shared widget signed in (\"Hi, this is Tavi support\"), tabs Home/Articles/Tickets/Chat/Community, main-tenant articles. Note: Get help button spins ~30 s before it is ready","at":"2026-12-02T07:42:17"}
+{"id":"E-community","verdict":"Finding","note":"Live staging-apps widget has Community on but the Help Center community endpoints return 404 → Community tab shows \"This is not available. It may have moved, or you may need to sign in.\"","at":"2026-12-02T07:42:17"}
+{"id":"H1","verdict":"Pass","note":"signed-in WT user gets a chat identity for the MAIN tenant Omnichannel widget (enforce, identify 204); guest gets no chat identity. Chat pane needs ~40 s to load","at":"2026-12-02T07:42:17"}
+{"id":"H2","verdict":"Pass","note":"WT chat created on main tenant Omnichannel (conversation 1f90e2f4, dept Support, visitor ndc-staging-owner)","at":"2026-12-02T07:42:17"}
+{"id":"H3","verdict":"Pass","note":"AG2 picked up and replied; visitor sees reply with operator name. Note: operator sees display name only — visitor email null, no workspace shown","at":"2026-12-02T07:42:17"}
+{"id":"H4","verdict":"Pass","note":"no operator online → \"Sorry — nobody from our team is available right now. Your request has been recorded…\"; conversation status missed (covers Z6)","at":"2026-12-02T07:42:17"}
+{"id":"H5","verdict":"Pass","note":"visitor ends chat (\"You have ended this chat session\"); chat-to-Desk-ticket exists in Omnichannel but is off on this tenant (integration_disabled)","at":"2026-12-02T07:42:17"}
+{"id":"H6","verdict":"Pass","note":"end-of-chat feedback form: rate chat, resolved yes/no, satisfaction, comment, optional email (covers Z9 chat side)","at":"2026-12-02T07:42:17"}
+{"id":"G3","verdict":"Pass","note":"Customer workspace card on #78: Wonder Travel, Internal plan, On, person + Workspace admin + role, reported app/build/time, can-use list, tenant ID, people seen, first/last seen; Help journey names the widget. Page/browser from host_reported not shown","at":"2026-12-02T07:45:52"}
+{"id":"G6","verdict":"Inconclusive","note":"org_admin=true in IAM token but company tab off: Help Center setting colleague_tickets=false on the live support Help Center gates it; turning it on changes the live HC for all customers — needs user decision","at":"2026-12-02T07:45:52"}
+{"id":"E9-claims","verdict":"Note","note":"IAM widget token for WT owner: sub tenant:user, org_admin true, email_verified FALSE, ttl 300 s","at":"2026-12-02T07:45:52"}
+{"id":"J1","verdict":"Pass","note":"Wonder Travel own widget (anonymous, any origin) on localhost: KB shows only Wonder Travel categories/articles (5 guest-visible; #16 registered-only hidden); main-tenant search \"vault\" returns nothing","at":"2026-12-02T07:57:13"}
+{"id":"J2","verdict":"Pass","note":"guest tickets #7791–#7796 created in Wonder Travel Desk (Tech, web, help_center), none on main tenant. Needed HC access open + guest captcha off for the API run (restored)","at":"2026-12-02T07:57:13"}
+{"id":"J3","verdict":"Inconclusive","note":"no assignment in Wonder Travel Tech for any channel: widget tickets AND a Desk-created control ticket stay unassigned, even with thresholds off, offline assignment on and a QA rule first. Tenant assignment state, not the widget","at":"2026-12-02T07:57:13"}
+{"id":"J4","verdict":"Inconclusive","note":"chat on WT own widget: Tech linked to an enforce-mode salesIQ widget → widget chat module could be turned on; guest sees \"Sign in to chat … Submit a ticket as a guest\"; signed-in chat not run (needs a Help Center account with a real mailbox). Reverted","at":"2026-12-02T07:57:13"}
+{"id":"J7","verdict":"Pass","note":"WT served departments = public+active only (5); private QA NDC departments not served","at":"2026-12-02T07:57:13"}
+{"id":"Z5","verdict":"Confirmed gap","note":"guest on widget Chat → \"Sign in to chat\"; no guest chat","at":"2026-12-02T07:57:13"}
+{"id":"K4","verdict":"Pass","note":"WT IAM token on \"Tavi support\" (non-staging) widget → bad_signature","at":"2026-12-02T07:59:06"}
+{"id":"K7","verdict":"Pass","note":"workspaces API with no auth → 401; with WT admin token on main host → 404","at":"2026-12-02T07:59:06"}
+{"id":"K8","verdict":"Pass","note":"session from non-allowed origin refused (404). Note: CORS preflight echoes any Origin in Access-Control-Allow-Origin","at":"2026-12-02T07:59:06"}
+{"id":"E9","verdict":"Pass","note":"non-admin WT user (no org_admin claim) signs in and sees own tickets only (0)","at":"2026-12-02T07:59:06"}
+{"id":"Z11-routeTo","verdict":"Fail","note":"after sign-in AnywareHelp.modules() stays [\"kb\"] (guest list) while the widget shows Tickets; routeTo(\"tickets\") and routeTo(\"ticket.form\") refused module_off, also after reload","at":"2026-12-02T07:59:06"}
+{"id":"A1","verdict":"Pass","note":"list with Active/Inactive, department, sign-in, last change. NDC-3389 still reproduces: last row ⋯ menu clipped by the table","at":"2026-12-02T07:59:06"}
+{"id":"B-ui","verdict":"Pass","note":"Set up › Department lists All departments + active ticked departments only (QA Private / QA Inactive absent)","at":"2026-12-02T07:59:06"}
+{"id":"K5","verdict":"Pass","note":"XSS workspace name and widget name shown as text in Access tab and editor; no dialog fired","at":"2026-12-02T07:59:06"}
+{"id":"D1","verdict":"Pass","note":"Access tab shown for JWT + namespace widget","at":"2026-12-02T07:59:06"}
+{"id":"C11-ui","verdict":"Pass","note":"Recent refused sign-ins table shows reason text (\"Signed with another secret\", \"Token used twice\"), email, domain, IP","at":"2026-12-02T07:59:06"}
+{"id":"Z1","verdict":"Confirmed gap","note":"Header pattern: None/Dots/Waves/Grid/Diagonal/Circles, no upload","at":"2026-12-02T07:59:06"}
+{"id":"Z2","verdict":"Confirmed gap","note":"Header logo: \"The Help Center has no logo… Change it in Rebranding\" — no per-widget logo","at":"2026-12-02T07:59:06"}
+{"id":"Z3","verdict":"Confirmed gap","note":"no per-platform module switches","at":"2026-12-02T07:59:06"}
+{"id":"Z4","verdict":"Confirmed gap","note":"no accessibility control seen in the widget (QA and live widgets)","at":"2026-12-02T07:59:06"}
+{"id":"Z6","verdict":"Dropped","note":"no operator → visitor told the request is recorded; conversation status missed","at":"2026-12-02T07:59:06"}
+{"id":"Z8","verdict":"Dropped","note":"chat → Desk ticket exists in Omnichannel (desk-ticket options), off on this tenant (integration_disabled)","at":"2026-12-02T07:59:06"}
+{"id":"Z9","verdict":"Dropped (chat side)","note":"end-of-chat rating + resolution survey exists; mapping to ticket happiness not checked","at":"2026-12-02T07:59:06"}
+{"id":"Z11","verdict":"Confirmed gap (narrowed)","note":"routeTo has home, kb.article, kb.search, ticket.form, tickets, community, chat; setPreferences sets theme/language/brand; events open/close/ready. Missing: category/topic pages, logged-in/out events, form prefill","at":"2026-12-02T07:59:06"}
+{"id":"Z7","verdict":"Not run","note":"Omnichannel routing settings not reviewed","at":"2026-12-02T07:59:06"}
+{"id":"Z10","verdict":"Not run","note":"layout rules on the widget form not run","at":"2026-12-02T07:59:07"}
+{"id":"Z12","verdict":"Confirmed gap","note":"no mobile SDK in build","at":"2026-12-02T07:59:07"}
+{"id":"A4","verdict":"Pass","note":"department picker = Group B results (served departments only)","at":"2026-12-02T09:46:28"}
+{"id":"A6","verdict":"Pass","note":"launcher off: nothing rendered on the host page; AnywareHelp.open() opens the widget","at":"2026-12-02T09:46:28"}
+{"id":"A7","verdict":"Pass","note":"one widget at a time: second widget refused \"QA Help Widget 2 already shows in the Help Center. Turn it off there first.\"; flag on for seconds, then off","at":"2026-12-02T09:46:28"}
+{"id":"A8","verdict":"Note","note":"guided help on (config.guided.enabled true) but the home shows no questions — Help Center guided_help is off / no question tree; no change made to the live Help Center","at":"2026-12-02T09:46:28"}
+{"id":"A9","verdict":"Pass","note":"strict CSP page (script-src nonce + crm.taviportal.com, frame-src, connect-src): widget loads and opens, no CSP violations","at":"2026-12-02T09:46:28"}
+{"id":"A10","verdict":"Pass","note":"theme_color #abc / \"red\" → \"Use a color such as #0F6CBD.\"; offsets -1/201 → \"Use a whole number from 0 to 200.\", 200 ok; color_mode/pattern enums enforced; unknown key → \"This setting does not exist.\"","at":"2026-12-02T09:46:28"}
+{"id":"A11","verdict":"Pass","note":"phone width 360 px: widget opens full screen (evidence r2/a11-phone-360.png)","at":"2026-12-02T09:46:28"}
+{"id":"A12","verdict":"Pass","note":"AR greeting max 100 (\"Use at most 100 characters.\"), empty second line falls back to the default line, Arabic UI right-to-left. Not run: turning a Help Center language off (would change the live Help Center)","at":"2026-12-02T09:46:28"}
+{"id":"A13","verdict":"Pass","note":"home cards reorder/empty saved; deleted custom widget → \"This custom widget does not exist.\"; \"Not shown while Community is off\" shown in UI","at":"2026-12-02T09:46:28"}
+{"id":"A14","verdict":"Pass","note":"stale row_version save → 409 \"Someone saved this widget since you opened it. Reload and try again.\"","at":"2026-12-02T09:46:28"}
+{"id":"A15","verdict":"Pass","note":"two saves at once with the same version → one 200, one 409","at":"2026-12-02T09:46:28"}
+{"id":"A16","verdict":"Pass","note":"disable → Inactive list, host page cannot open it, enable keeps all settings. Finding: while disabled the host page gets reason \"origin_not_allowed\" (misleading)","at":"2026-12-02T09:46:28"}
+{"id":"A19","verdict":"Pass","note":"list shows \"Last change\" date + user after each save","at":"2026-12-02T09:46:28"}
+{"id":"B6","verdict":"Pass","note":"workspace panel Department lists the same served (ticked + active) departments plus \"The widget's department\"","at":"2026-12-02T09:46:28"}
+{"id":"B7","verdict":"Pass","note":"widget with All departments: ticket form lists only served departments (8)","at":"2026-12-02T09:46:28"}
+{"id":"B8","verdict":"Pass","note":"covered by J7 (Wonder Travel serves public+active only)","at":"2026-12-02T09:46:28"}
+{"id":"C12","verdict":"Pass","note":"widget screenshots off → \"Add a screenshot\" gone from the form; on → shown","at":"2026-12-02T09:46:28"}
+{"id":"F3","verdict":"Pass","note":"registered-only article hidden from guest (search + home), shown to signed-in user","at":"2026-12-02T09:46:28"}
+{"id":"F4","verdict":"Pass","note":"draft article not shown","at":"2026-12-02T09:46:28"}
+{"id":"F5","verdict":"Pass","note":"publishing the draft makes it appear in search immediately","at":"2026-12-02T09:46:28"}
+{"id":"F6","verdict":"Finding","note":"article page in the widget has no \"Was this helpful?\" and no related articles (only \"Open in Help Center\"); the feedback API exists but the widget never calls it","at":"2026-12-02T09:46:28"}
+{"id":"F7","verdict":"Pass","note":"setPreferences({language:\"ar\"}) → Arabic strings, dir=rtl","at":"2026-12-02T09:46:28"}
+{"id":"G4","verdict":"Pass","note":"page errors offered by the host page; \"Include page errors\" lists them; ticket #85 has 1 attachment; control #86 (not chosen) has none","at":"2026-12-02T09:46:28"}
+{"id":"G9","verdict":"Pass","note":"widget tickets: channel \"web\", source \"help_center\", created by \"Help Center user\"","at":"2026-12-02T09:46:28"}
+{"id":"E2E-1","verdict":"Pass","note":"grant → article → ticket → rule assigns to AG2 (#80) → agent reply → customer sees the reply in My tickets (reply checked on QA widget #86, same mechanism)","at":"2026-12-02T10:12:32"}
+{"id":"E2E-2","verdict":"Pass","note":"chat from Wonder Travel → AG2 reply → visitor sees it → end chat → rating form","at":"2026-12-02T10:12:32"}
+{"id":"E2E-3","verdict":"Pass","note":"off with an open session → calls refused → on → works; earlier tickets still in My tickets","at":"2026-12-02T10:12:32"}
+{"id":"E2E-4","verdict":"Partial","note":"Wonder Travel own widget: guest reads its articles (J1) → ticket in Wonder Travel Desk (J2) → not assigned (J3 inconclusive) → operator reply proven for chat (J4)","at":"2026-12-02T10:12:32"}
+{"id":"E2E-5","verdict":"Pass","note":"listed → new org off → turned on → signs in → rotate with overlap → old works → retire → refused","at":"2026-12-02T10:12:32"}
+{"id":"A17","verdict":"Pending","note":"QA Help Widget 2 deleted at cleanup; snippet check recorded there","at":"2026-12-02T10:12:32"}
+{"id":"E10","verdict":"Note","note":"IAM support config answers enabled=true with the same 5 origins for any app name, including an unknown one; help cannot be switched off for a test (shared IAM)","at":"2026-12-02T10:12:32"}
+{"id":"E11","verdict":"Pass","note":"revert diff: Wonder Travel row equals baseline (round 1); round 2 changes (tier) reverted","at":"2026-12-02T10:12:32"}
+{"id":"G6","verdict":"Skipped","note":"needs Help Center colleague_tickets on (live Help Center) — user decision pending","at":"2026-12-02T10:12:32"}
+{"id":"G7","verdict":"Skipped","note":"depends on G6","at":"2026-12-02T10:12:32"}
+{"id":"G10","verdict":"Inconclusive","note":"no acknowledgement email check possible (example.com contacts, no mailbox access); agent reply email sent (#86 reply 201)","at":"2026-12-02T10:12:32"}
+{"id":"H7","verdict":"Pass","note":"no user_hash in the 3 messages the widget posts to the host page, nor in host globals or local/session storage","at":"2026-12-02T10:12:32"}
+{"id":"I4","verdict":"Inconclusive","note":"two chats (Wonder Travel owner, QA Team 1) with Owner + Mahmoud set online by API → both \"nobody available\" (missed); routing needs an operator console open","at":"2026-12-02T10:12:32"}
+{"id":"I6","verdict":"Pass","note":"tier Priority → Wonder Travel ticket #87 priority High; Standard → #88 no priority. Tier restored","at":"2026-12-02T10:12:32"}
+{"id":"J3","verdict":"Inconclusive","note":"WT own widget → Customer Support (active \"All Tickets\" round-robin rule) → #7802 unassigned; same for Tech (round 1). Tenant assignment state","at":"2026-12-02T10:12:32"}
+{"id":"J4","verdict":"Pass","note":"temporary JWT widget on Wonder Travel Help Center: signed-in chat goes to Wonder Travel Omnichannel (widget key …0004), WT operator reply sent, nothing on the main tenant. Finding: chat lands in the chat widget's department \"Complain\", not the Help widget department \"Tech\"; pre-chat form asks name/email again although the visitor is identified","at":"2026-12-02T10:12:32"}
+{"id":"J5","verdict":"Pass","note":"localhost removed from allowed domains → session refused 404; empty list refused for JWT (\"List the websites that sign visitors in.\"); restored","at":"2026-12-02T10:12:32"}
+{"id":"J6","verdict":"Note","note":"two widget snippets on one page: only the first loads; the second loader is ignored without a console warning","at":"2026-12-02T10:12:32"}
+{"id":"K9","verdict":"Pass","note":"Desk ticket #89 with the same email as a widget (marked) contact does not attach to that contact","at":"2026-12-02T10:12:32"}
+{"id":"K10","verdict":"Pass","note":"rate limit 120 calls/minute per signed-in account → 429; guest and another user from the same IP unaffected","at":"2026-12-02T10:12:32"}
+{"id":"K11","verdict":"Pass","note":"NDC-3384 reproduced: first JWT sign-in on a new widget → 503 HELP_CENTER_UNAVAILABLE (reason desk); next try signs in","at":"2026-12-02T10:12:32"}
+{"id":"Z6","verdict":"Dropped","note":"see H4 (missed chat recorded)","at":"2026-12-02T10:12:32"}
+{"id":"Z7","verdict":"Dropped","note":"Omnichannel has routing choices: specific operators, last attendee, CRM owner, one-by-one, least loaded, simultaneous, best skill match, routing criteria","at":"2026-12-02T10:12:32"}
+{"id":"Z10","verdict":"Confirmed gap","note":"widget ticket form response has no layout rules and the widget has no rule logic; \"Apply to Help Center\" rules are not applied in the widget","at":"2026-12-02T10:12:32"}
+{"id":"D13","verdict":"Pass","note":"Wonder Travel row read on the live widget: Internal plan, status on, first seen 30/11, last seen 02/12, people seen 2, history rows (also on the ticket card G3); unchanged","at":"2026-12-02T10:16:14"}
+{"id":"A17","verdict":"Pass","note":"QA Help Widget 2 deleted: its session route returns 404 so the snippet can no longer start the widget (the loader script itself is still served)","at":"2026-12-02T10:16:14"}

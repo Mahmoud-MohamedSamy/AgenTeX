@@ -1,0 +1,51 @@
+Help widget P2: identity and My tickets
+Phase 2 of NDC-1995, size L. The host site signs its visitors in with a JWT. Signed-in visitors see My tickets and reply, and "Open in Help Center" carries the sign-in to the Help Center tab with a one-time handoff code. Build to spec revision 3.2 (plans/ndc-1995/spec.md); where the spec and the plan differ, the spec wins. Starts after P1 (NDC-2817) is live on tavi.
+Design
+Mock: client-engine design/ndc-1995-widget.
+- Setup page: Setup, Self Service, Help widgets (/settings/self-service/help-widgets), one scrolling editor page. P2 builds panel 3 (Security).
+- Widget: the banner home. P2 adds My tickets and JWT sign-in.
+Checks copied from NDC-1995
+Story 1, Create the widget
+- 1.5 Given JWT sign-in is on, when I enter up to 5 allowed domains in the "Secure your help widget" tab, then the widget appears only on those domains.
+Story 4, Sign visitors in with JWT
+- 4.1 Given I open the widget's "Secure your help widget" tab, when I choose JWT, then I can enter our site's JWT endpoint, copy a secret key and enter up to 5 allowed domains.
+- 4.2 Given the website passes a valid token, when the widget loads, then the visitor is signed in, sees My Tickets and can reply. Opening the Help Center signs them in too.
+- 4.3 Given a token is older than 10 minutes, wrongly signed or for another domain, when the widget loads, then sign-in is refused, the visitor stays anonymous and the reason is logged for the admin.
+- 4.4 Given the email in the token has no contact yet, when sign-in succeeds, then a contact is created.
+How we read these checks (spec 13, deliberate deviations)
+- 1.5: allowed domains apply to every widget, not only JWT ones. P1 already checks the page's origin against the list; P2 adds the panel where the admin enters it. A JWT widget needs at least one domain.
+- 4.1: there is no JWT endpoint field. The host page passes the token, as in Zoho's current model.
+- 4.2: "Opening the Help Center signs them in too" works through "Open in Help Center" and the handoff, which asks "Continue as {email}?". A visitor who types the Help Center's address in a new tab is not signed in.
+- JWT sign-in on the Help Center page itself, without a widget, is out of scope.
+Spec sections built
+- 2.3 help_widget_token_uses and 2.4 help_widget_sign_in_failures, in migration AddHelpWidgetSignIn.
+- 3.4 JWT secret, 3.5 handoff code.
+- 4 admin routes: POST jwt-secret and GET sign-in-failures.
+- 5.2 POST /sessions/jwt, 5.3 sign-in refusal reasons, 5.4 POST /handoffs.
+- The plan's D6 account table for widget_jwt accounts, and the contact binder on a new account.
+- 9.4 messages: jwt, jwt-result, logout.
+- 9.6 frame views: My tickets (list, detail, reply with attachments, close) and JWT sign-in.
+- 9.8 JS API: login, logout, and the login and logout events.
+- 9.9 setup page: panel 3, Security (sign-in mode, allowed domains, the secret, recent refusals). HelpCenterAuthenticationPage turns its JWT "coming soon" row into a link to that panel.
+Tests (spec 12, P2)
+Write each test first.
+- The exchange, one test per reason code in section 5.3.
+- Zoho-shaped tokens with millisecond times and no jti.
+- alg: none and RS256 headers are refused.
+- The account table in D6, one test per status.
+- The binder runs for a new account.
+- Handoff single use under two concurrent redeems; the preview route consumes nothing.
+- Replay with the same header.payload and a re-encoded signature is refused.
+- A token signed with the UTF-8 bytes of the shown secret verifies, and one signed with the decoded bytes does not.
+- Regenerating the secret refuses the old one on the very next exchange.
+- The two failure-log caps: exchange refusals stop at 60 a minute, origin_not_allowed rows stop at 10, and a flood of the second never displaces the first.
+- Logout ends the Help Center tab's session too.
+- Secret rotation makes the state unreadable.
+Integration tests run against throwaway Postgres, Redis and Kafka. Repeat the step 5 pass (a host page on a second *.localtest.me name, in Chrome, Safari and Firefox strict mode) for JWT sign-in and the handoff. Before the PRs, run an adversarial review of the JWT exchange.
+Repos and PR bases
+- metadata-engine: staging.
+- client-engine: staging. Never run prettier on existing files.
+Deploy order
+- metadata-engine: the migration, the exchange, the handoff, the two admin routes.
+- client-engine: the frame views, the loader API, the Security panel.
+Deploy to tavi only after approval, and never to ndc or ashtar-prod. The phase is done when every check above passes on tavi in a browser.

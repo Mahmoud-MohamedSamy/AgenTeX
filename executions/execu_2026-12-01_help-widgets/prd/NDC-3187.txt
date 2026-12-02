@@ -1,0 +1,39 @@
+Guided help flow for the help widget and the Help Center
+Gives every tenant a guided help flow in the help widget and in the Help Center. "Tavi in-app support" (Part B) points the same flow at Anyware's own support desk and adds no second flow.
+What the customer gets
+They describe the problem in their own words, in one box.
+Matching articles show up while they type.
+An article that answers them ends the visit, and we count that as solved.
+If the articles don't help, they can ask an AI agent. It answers from the tenant's knowledge base and links the articles it used.
+If the AI doesn't help, they can talk to a person when one is available.
+They can file a ticket at any step. The ticket already holds their description and any AI conversation.
+"Talk to a person" and "Submit a ticket" stay visible at every step. Nobody is forced through the AI.
+Every customer and Desk agent screen works in English and Arabic with right-to-left layout, in light and dark themes, and on a 360-pixel-wide phone with no sideways scrolling.
+How it is built
+One flow, two hosts. A new client library, libs/guided-help, holds the flow's states and screens. The help widget shows the flow as its home when the widget's guided switch is on, and its tabs stay. The Help Center shows the flow as a "Get help" page when the Help Center's guided switch is on.
+Describe, then suggestions. The customer types in one box. Desk matches the words with Postgres full-text search and applies its one visibility rule, KbVisibility, so nobody sees an article they could not open. The same route feeds a suggestions list under the subject of every ticket form.
+AI step. The AI step is salesIQ's chat, shown inside the help widget, in agent mode. The widget starts it with the description as the first message. The step shows only while the tenant's AI is active and the chat's bot, agent and articles are set up. Desk shows the admin a checklist and can create the bot and the article mapping.
+Person step. "Talk to a person" asks salesIQ for an operator in the same conversation, so the operator reads the AI transcript. The button shows "offline" when nobody is available, and it asks a guest to sign in.
+Ticket step. "Submit a ticket" opens the department's own form with the description filled in. After the submit, metadata-engine links the ticket to the visit, and salesIQ attaches the conversation transcript.
+Measurement. Desk stores one row for each visit. The Knowledge Base dashboard counts visits solved by an article, solved by the AI, ended in a chat, ended in a ticket, and probably solved, for each widget and language.
+Phases
+The phases run in order. Each ends with one tavi deploy and a live pass on tavi. Nothing in Part A goes to NDC or Ashtar.
+Guided help 1: article suggestions on ticket forms. Size M. Ships alone.
+Guided help 2: the guided flow, the Help journey card and the report. Size L.
+Guided help 3: AI answers for signed-in customers. Size L.
+Guided help 4: hand-off to a person and to a ticket with the conversation. Size L.
+Guided help 5: AI for guests behind the captcha and limits. Size L.
+M is two to three days of focused work, and L is four to six. Part A adds up to 18 to 27 days.
+Where the plan differs from the request
+Suggestions were to be built like Community's similar-topics list, sharing code. That list never renders in a production build and calls a server route that does not exist. The plan builds a shared list and hook that Community can adopt later.
+The existing article search, kb/search, matches the whole query as one phrase and returns nothing above 100 characters, so it cannot match a sentence. The plan adds a matcher in Desk and leaves kb/search unchanged.
+On an existing Help Center, ticket form suggestions appear after the tenant turns them on, so NDC's live site does not change before NDC chooses. New Help Centers start with them on.
+The AI answers from public articles in their source language, through salesIQ's copy of the Desk articles. A signed-in customer gets no AI answer from a registered-only article, and an Arabic reader sees source-language titles in the chat's citation rows.
+In the Help Center, the AI and person steps open in the Help Center's own help widget. They need a widget marked "Show in Help Center" with chat on. A Help Center on a custom domain loads no help widget today, so it offers the describe, article and ticket steps only.
+A tenant has one Help Center today. The visit row carries the Help Center id, so the counts split by Help Center once NDC-1992 allows more than one.
+Follow-up tickets, outside these phases
+Sync article translations to the AI.
+AI answers from registered-only articles for signed-in customers.
+The help widget on custom-domain Help Centers, under NDC-1992.
+A reporting grain for visits in anyware.reporting.
+Community's adoption of the shared suggestions list.

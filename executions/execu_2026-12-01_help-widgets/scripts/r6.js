@@ -1,0 +1,18 @@
+const R=[['E1','Pass','WT owner IAM token → signs in to live staging-apps widget from staging-desk origin (API); UI check pending'],
+['E2','Pass','sign-in works from staging crm/omnichannel/analytics/archive origins; non-listed origin refused origin_not_allowed (logged)'],
+['E3','Pass','OWN PATCH Wonder Travel off → 200, History row "Status on→off" with actor; off 5 s'],
+['E4','Pass','new sign-in refused workspace_not_allowed (logged in refused sign-ins); UI message pending'],
+['E5','Pass','already-open session: next search/tickets/forms calls refused 403 capability_off "This is not available for your workspace."'],
+['E6','Pass','back ON → sign-in works again; History row'],
+['E7','Pass','articles off → kb 403 only; tickets off → tickets+forms 403 only; other caps (chat, community, ai, guided, screenshots, page_errors) do not change API; UI tab check pending; each restored'],
+['E8','Pass','all caps off with status on → kb/tickets/forms 403; restored; caps equal baseline'],
+['F1','Pass','shared widget KB categories are the main tenant\'s (Analytics, Archive, Billing, CRM, Desk, Omnichannel, …)'],
+['F2','Pass','search password/vault returns main-tenant articles only'],
+['G1','Pass','WT ticket #78 created on the main tenant in Support, channel web, source help_center; nothing created in Wonder Travel Desk (no QA HW tickets there)'],
+['G5','Pass','WT owner My tickets lists #79, #78 (+ older #57)'],
+['G8','Pass','Wonder Travel row department = QA HW Dept Public → next ticket #79 lands there. Note: the widget form list still names "Support" while the ticket goes to the workspace department'],
+['I5','Pass','#79 in workspace department assigned by that department\'s RR rule (OWN)'],
+['I2-live','Pass','Support rule (subject QA HW RULE → AG2): #80 → AG2 when AG2 online; #78 backlog → AG2'],
+['I3-live','Pass','agents offline + Support assign_to_offline_agents=false → #78 stayed unassigned until AG2 came online'],
+['I-dept-rr-live','Finding','#81 (no rule match) unassigned in Support although Support routing is Round robin — same as I-dept-rr']];
+for(const r of R)result(...r);return R.length;

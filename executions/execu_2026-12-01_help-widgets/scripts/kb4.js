@@ -1,0 +1,2 @@
+const O=P('owner');const a=(await O('GET','/desk/kb/articles/ac011668-baa7-4488-ad2a-88cf6ab6405e')).j.data;const b=(await O('GET','/desk/kb/articles/eccdb040-a567-44e8-87bc-badf2c48fa74')).j.data;
+return {keys:Object.keys(a),a:{title:a.title,summary:a.summary,tags:a.tags,section:a.section_id,body:String(a.body_html).slice(0,1800),owner:a.owner_user_id,translations:a.translations?Object.keys(a.translations):null},b:{title:b.title,body:String(b.body_html).slice(0,900)}};

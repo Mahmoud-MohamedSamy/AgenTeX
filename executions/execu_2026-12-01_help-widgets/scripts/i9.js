@@ -1,0 +1,10 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/pub.js'),'utf8').replace(/^const /gm,'var ').replace(/^(async )?function (\w+)/gm,(m,a,n)=>'var '+n+'='+(a||'')+'function '));
+const A=P('agent');const O=P('owner');const WT=S('ndc-staging-owner');const o={};
+o.on=(await A('PUT','/desk/agents/me/presence',{channels:{email:true,chat:true,phone:false}})).s;o.hb=(await A('POST','/desk/agents/me/presence/heartbeat',{active:true})).s;
+o.presence=JSON.stringify((await A('GET','/desk/agents/me/presence')).j?.data).slice(0,120);
+const s=await wtSignIn(WT);const t=await fileTicket(s,'974e6155-3cf8-45fc-a151-db8fc3a20f42','QA HW RULE WT 3 (agent online)');o.ticket=t.s+' #'+t.num;if(t.num)ledger(`PROD: ticket #${t.num} from Wonder Travel (Support, rule test)`);
+await A('POST','/desk/agents/me/presence/heartbeat',{active:true});await sleep(6000);
+const t2=await fileTicket(s,'974e6155-3cf8-45fc-a151-db8fc3a20f42','QA HW WT 4 no rule match');if(t2.num)ledger(`PROD: ticket #${t2.num} from Wonder Travel (Support, no rule)`);await sleep(6000);
+const tk=await ticketsByNum(O,[t.num,t2.num,'78']);o.res=Object.values(tk).map(f=>f.ticket_number+' '+f.subject+' → '+(f.owner===OWNID?'OWN':f.owner===AGID?'AG2':(f.owner||'unassigned')));
+o.off=(await A('POST','/desk/agents/me/presence/sign-out',{})).s;
+return o;

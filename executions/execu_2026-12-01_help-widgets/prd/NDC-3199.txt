@@ -1,0 +1,46 @@
+In-app support 10: known issues
+A known issue posted from the control plane shows in the help widget and the Help Center before people file. Known issues are Help Center notices, a new small feature that any tenant can use. Size M. Needs guided help 2 and in-app support 9.
+A notice
+A notice has a kind (issue, maintenance or information), a title and text in English and Arabic, an optional link, a start, an end and an audience. The text is plain text, drawn with the shared Alert component. A notice with an audience shows only to accounts whose namespace or company is in it, so an NDC incident does not show to Ashtar users.
+Customer screens
+- The widget and the Help Center show an active notice above the describe box and above the ticket form.
+- "This is my problem" ends the visit as "known issue".
+- When no notice is active, nothing is drawn. When the notices cannot be read, nothing is drawn and the flow works as without them.
+Desk screens
+- Help Center settings. A notices list with add, edit and end now. The block shows a placeholder while it loads, shows a refusal under its field, and keeps the typed values on a failed save.
+- Guided help report. It adds "ended at a known issue".
+Control plane screens
+Post a known issue. A form on the environment page, prefilled from an alert, with title and text in English and Arabic, an end time, and the deployments it applies to. "Resolve" ends it. Every write carries the actor headers and a reason, as rule CP5 asks.
+- Saving. The button is disabled.
+- Refused. The refusal shows under its field, and the typed values stay.
+- Support desk not answering. "Couldn't post. Try again", and nothing is posted.
+Decisions
+- D45. Notices are written through metadata-engine's Help Center routes, because the Help Center lives in metadata-engine.
+- D47. Known issues are Help Center notices, managed inside the Help Center settings page. No existing feature has an end time, two languages, an audience and a service write route. Community announcements would need the same four additions, need Community switched on, and can be replied to.
+Data shapes
+help_center_notices   id, help_center_id, kind, title {en, ar}, body {en, ar}, link_url,
+                      starts_at, ends_at, audience { namespaces[], org_ids[] } | null, created_by, ended_by
+POST  /api/v1/help-center/integration/notices          metadata-engine checks the caller's key
+PATCH /api/v1/help-center/integration/notices/{id}
+Changes
+- anyware.metadata-engine, base staging. help_center_notices, the admin routes, the public read filtered by audience, the integration write routes behind the caller's key.
+- anyware.api-gateway, base staging. The same two settings for the notices integration prefix.
+- client-engine, base staging. The notice in the widget and the Help Center, "This is my problem", the notices list in the Help Center settings page, strings.
+- desk, base main. The notice outcome on the report.
+- anyware.controlPlane, base staging. "Post a known issue" and "Resolve" on the environment page.
+Deploy order
+Desk, metadata-engine and the gateway, then the client-engine apps, then the control plane.
+Tests
+- A notice for one namespace is not served to an account in another, or to a guest.
+- A notice disappears at its end time without a deploy.
+- A customer's page never executes markup from a notice.
+- A wrong or missing caller's key cannot post a notice.
+Open question
+Is there a control plane that can reach tavi on 41.128.143.171 for the live pass? The production console sits on the NDC host.
+Done when
+An issue posted from the control plane shows in the widget for that deployment's users before they file.
+How every phase runs
+- Start with a spec pass and a claim check at the branch head. They fix field names, limits and error codes.
+- One adversarial review before the pull requests open. This phase changes who can read what, so the review is a security review.
+- Unit and integration tests in each repo, 15 to 20 mutations on the rules that matter, and one live pass on tavi. The live pass measures customer and agent screens in English and Arabic, in light and dark, and at 360 pixels wide, and control plane screens in the console's own languages and themes. Tests alone do not close the phase.
+- This phase deploys to tavi together with in-app support 11 (NDC-3200), by the team path, after both have merged. It still has its own review, tests, pull requests and merge. If it changes a wire that an older service refuses, such as a config key, deploy the service that accepts it as soon as this phase merges. Check the running build before the live pass, because a teammate's rebuild from an older tree has dropped fixes before. Nothing goes to NDC or Ashtar before phase 12.

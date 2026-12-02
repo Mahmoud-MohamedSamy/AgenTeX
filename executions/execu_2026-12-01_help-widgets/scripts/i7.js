@@ -1,0 +1,2 @@
+const O=P('owner');const out=[];for(let pg=1;pg<=5;pg++){const r=await O('GET',`/modules/${TMOD}/records?limit=200&page=${pg}`);const l=arr(r.j?.data);for(const x of l){const f=flat(x);if(/^QA HW/.test(f.subject||''))out.push([f.ticket_number,f.subject,f.owner===OWNID?'OWN':f.owner===AGID?'AG2':f.owner,f.source,f.id])}if(l.length<200)break}
+return out.sort((a,b)=>a[0]-b[0]).map(x=>x.slice(0,4).join(' | '));

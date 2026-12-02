@@ -1,0 +1,10 @@
+const WT=S('ndc-staging-owner');const H={'x-app-key':'salesiq'};const o={};const TECH='19510fdc-91f3-4a7a-8888-153f1318b765';const FR='C:/Users/Dell/AppData/Local/Temp/claude/f6c7cad13fb47571/b3516140-4abf-42a7-894a-b4372328826f/scratchpad/frame';
+const K=JSON.parse(fs.readFileSync(FR+'/qawt-keys.json','utf8'));o.widget=(await WT('DELETE',`/help-centers/e74f2abb-e28d-400e-908c-f2c54862e389/widgets/${K.id}`)).s;
+const base0=JSON.parse(fs.readFileSync(RUN+'/out/tech-channels-baseline.json','utf8')).map(c=>({channel_type:c.channel_type,is_enabled:c.is_enabled,configuration:c.configuration}));
+o.tech=(await WT('PUT',`/desk/departments/${TECH}/channels`,{channels:[...base0,{channel_type:'chat',is_enabled:false,configuration:{}}]})).s;o.techChat=(await WT('GET',`/desk/departments/${TECH}`)).j.data.live_chat_widget_id;
+const C=JSON.parse(fs.readFileSync(RUN+'/out/j4-conv.json','utf8')).C;o.close=(await WT('POST',`/salesiq/conversations/${C}/close`,{},H)).s;o.convDel=(await WT('POST','/salesiq/conversations/bulk/delete',{conversation_ids:[C]},H)).s;
+const mods=arr((await WT('GET','/modules?app_key=desk')).j?.data);const T=mods.find(m=>m.moduleKey==='desk_tickets').id,CON=mods.find(m=>m.moduleKey==='desk_contacts').id,ACC=mods.find(m=>m.moduleKey==='desk_accounts').id;
+const tk=arr((await WT('GET',`/modules/${T}/records?limit=10&q=QA%20HW%20R2`)).j?.data).map(flat);o.tickets=[];for(const f of tk)o.tickets.push(f.ticket_number+':'+(await WT('DELETE',`/modules/${T}/records/${f.id}`)).s);
+o.contacts=[];for(const q of ['qa.wt.visitor1','qa.hw.wtguest']){for(const f of arr((await WT('GET',`/modules/${CON}/records?limit=10&q=${q}`)).j?.data).map(flat).filter(f=>(f.email||'').startsWith(q)))o.contacts.push(f.email+':'+(await WT('DELETE',`/modules/${CON}/records/${f.id}`)).s)}
+o.accounts=[];for(const f of arr((await WT('GET',`/modules/${ACC}/records?limit=10&q=QA%20Outside`)).j?.data).map(flat).filter(f=>/qa-wt-1202/.test(f.external_key||f.account_name||'')))o.accounts.push(f.account_name+':'+(await WT('DELETE',`/modules/${ACC}/records/${f.id}`)).s);
+ledger('CLEANUP R2 STG: '+JSON.stringify(o).slice(0,600));return o;

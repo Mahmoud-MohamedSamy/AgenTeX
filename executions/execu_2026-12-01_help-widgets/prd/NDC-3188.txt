@@ -1,0 +1,40 @@
+Tavi in-app support
+A Help menu inside the Tavi apps opens the guided help flow (the parent "Guided help flow for the help widget and the Help Center") on one Anyware support desk, and the control plane shows the tickets next to each tenant's health. This adds no second flow. It adds identity, context and control plane screens on top of the guided flow.
+What it does
+- A user in any Tavi tenant clicks "Help" in CRM, Desk or salesIQ and gets the guided flow on Tavi's own articles.
+- Their ticket reaches the Anyware support desk with the context attached.
+- Our team works it in Desk and sees it in the control plane next to that tenant's health.
+- It is configuration, not a fork. Every widget and Help Center feature it adds can be used by any tenant.
+How it is built
+- The support desk is a new tenant with Desk, a Help Center, salesIQ and the Tavi docs. It is built on tavi first and created again in production in the last phase. It is not the control plane's house tenant.
+- One widget for each deployment. The support Help Center holds one help widget for each deployment that turns Help on. The widget lists that deployment's app origins, has its own secret, and carries the deployment's namespace, a short name such as ndc.
+- IAM signs the token. A new IAM route signs a ten-minute widget token for the logged-in user. The apps read the loader address and the on or off switch from IAM too, so no host name is built into an app.
+- Accounts are keyed by deployment, tenant and user. The widget's namespace names the deployment, the token's org names the tenant, and its sub names the user. Two people who share an email address get two accounts, two Desk contacts and two ticket histories. Every match by email is removed for these accounts and contacts.
+- Context is split by trust. Tenant and user come from the signed token, and the deployment from the widget. App, page path, build and request ids come from the page and are shown as reported, not proven. Screenshots and page errors are added only when the user chooses them, after a review list.
+- Control plane. The control plane reads the support desk over HTTPS with its own key, through new routes. It never reads the support database. Each tenant page gets an Issues tab, and the environment page lists the tickets filed during an alert.
+- Known issues are Help Center notices, a new small feature, because no existing feature has an end time, two languages and an audience.
+Phases and order
+- In-app support 6: accounts keyed by deployment, tenant and user. Size L. Needs nothing from the guided flow and can run beside guided help 2.
+- In-app support 7: a Help menu in the Tavi apps. Size L. Needs guided help 2 and phase 6.
+- In-app support 8: ticket context and opt-in diagnostics. Size M. Needs phase 7.
+- In-app support 9: control plane Issues tab and alert tickets. Size L. Needs phase 7.
+- In-app support 10: known issues. Size M. Needs guided help 2 and phase 9.
+- In-app support 11: Plane hand-off. Size L, uncertain. Needs phases 8 and 9.
+- In-app support 12: production rollout. Size M, mostly operations. Needs phase 10 and does not wait for phase 11. Needs an explicit yes from the product owner and from the server owner.
+The support desk turns on its AI step once guided help 3 is live. Part B adds up to 22 to 33 days.
+Where the plan differs from the request
+- The host was to be chosen from the control plane's environment seed. The seed in the repo holds a dev row and two lab rows, so the choice rests on the deploy repo.
+- Help is configured and accounts are keyed for each deployment, not each environment, because the envs/tavi folder runs on more than one server. For NDC and Ashtar the two words mean the same thing.
+- The Help menu goes into the five apps that share SharedLayout: CRM, Desk, salesIQ, Analytics and Archive. Vault, the two portals and the mobile app do not use that layout and are left out.
+- The browser is read by the widget frame, so the app does not send it.
+- Alerts have no stored end today, so the plan first stores alert episodes before it can list tickets filed during an alert.
+- Tickets are read through Desk's routes. Notices are written through metadata-engine, where the Help Center lives.
+- No existing Help Center feature fits known issues, so the plan adds notices.
+- The control plane's main branch stopped on 2026-11-14 and CI runs on staging, so control plane pull requests target staging.
+- The production rollout is the last phase, but it does not wait for the Plane hand-off. If phase 11 runs long, phase 12 starts once phase 10 is live.
+Open questions
+- Where does the support desk run in production? The plan recommends a host of its own (phase 12).
+- Who tells NDC and Ashtar that their users' tickets leave their deployment, and is their agreement needed before Help is turned on there? (phase 12)
+- Is there a control plane that can reach tavi on 41.128.143.171 for the live passes of phases 9 and 10? The production console sits on the NDC host.
+- Who owns the second tavi server, 102.206.132.183? Committing the support tenant's line in the tavi tenants file waits on them, and so does whether that server gets Help (phase 7).
+- Which Plane project should phase 11 write to, and which Plane state means "released"? This can wait until phase 11 starts.

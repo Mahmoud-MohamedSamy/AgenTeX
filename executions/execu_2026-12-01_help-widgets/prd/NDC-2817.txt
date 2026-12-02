@@ -1,0 +1,78 @@
+Help widget P1: shell, articles and submit
+Phase 1 of NDC-1995, size L. An admin creates a widget and pastes one script tag on their site. Visitors then search and read articles and submit tickets from the widget. Build to spec revision 3.2 (plans/ndc-1995/spec.md); where the spec and the plan differ, the spec wins.
+Design
+Mock: client-engine design/ndc-1995-widget.
+- Setup page: Setup, Self Service, Help widgets (/settings/self-service/help-widgets). A list with Active and Inactive tabs, a first-run introduction, and an editor that is one scrolling page with the live preview beside it. P1 builds panels 1 (Set up) and 2 (Install).
+- Widget home: the banner home, a header in the theme color with the search box across its lower edge.
+Checks copied from NDC-1995
+Story 1, Create the widget
+- 1.1 Given I am an administrator and open Setup → Self Service → ASAP, when I click Create New Widget, then I can enter a display name and map it to All Departments or a Specific Department.
+- 1.2 (the switches) Given the form, when I choose modules, then I can turn on Knowledge Base, Community, Chat and Ticket one by one.
+- 1.3 Given I click Generate, then the widget is created, I see a preview in the bottom-right corner and I get a snippet to paste into our website. The Launcher toggle shows or hides the widget on the site.
+Story 2, Articles inside the widget
+- 2.1 Given the widget is open, when I type in search, then matching articles appear as I type.
+- 2.2 Given I browse categories, when I open an article, then it opens inside the widget.
+- 2.3 Given an article is hidden from me in the Help Center (registered users only or a user group), when I open the widget, then it is hidden there too.
+Story 3, Submit a ticket from the widget
+- 3.1 Given I open Submit Ticket, when I choose a department, then I see that department's form.
+- 3.2 Given I submit with an attachment, then a ticket is created and I see its number.
+- 3.3 Given I am anonymous, when I submit, then the ticket is created, but I cannot see my ticket history in the widget.
+Story 5, Chat in the widget
+- 5.2 Given a module is turned off, when I open the widget, then its tab is not shown.
+How we read these checks
+- 1.1: our menu entry is Setup, Self Service, Help widgets (spec 9.9).
+- 1.2: P1 ships all four switches. The Community and Chat switches say "available soon" and the server refuses them until P3 (NDC-2819).
+- 1.4 is P4 (NDC-2820). P1 saves the default appearance and home cards.
+Spec sections built
+- 2.1 help_widgets: migration AddHelpWidgets creates every column, and the P2 and P4 columns stay at their defaults. The allowed_origins column and its check ship now; P2 adds the panel that edits it.
+- 2.2 the config document, 2.5 housekeeping.
+- 3.1 widget key, 3.2 widget session, 3.3 Help Center session.
+- 4 admin routes: list, create, read, update, enable, disable, delete.
+- 5.1 POST /session.
+- 6 widget scope on the existing Help Center routes.
+- 7 Desk: KB department scope, and the Self Service section with its Help widgets card in the settings manifest.
+- 9.1 libraries (the first PR, no change in behavior), 9.2 the new apps/help-widget, 9.3 loader, 9.4 messages (P1 rows), 9.5 frame session.
+- 9.6 frame views: Home, Knowledge Base, Submit ticket, and Sign in with the Help Center's own sign-in in a popup on our origin, so "sign in to submit" Help Centers can take tickets.
+- 9.8 JS API: ready, open, close, on, and the ticket_submitted event.
+- 9.9 setup page: list, first run, panels 1 and 2, live preview. desk-app adds the route to DESK_SETTINGS_ROUTES.
+- 10 deploy: both nginx copies, $aw_csp_help_widget and $aw_csp_help_widget_top.
+- 11 error codes.
+Tests (spec 12, P1)
+Write each test first.
+metadata-engine
+- key round trip;
+- config validation, including unknown keys and the P1 refusal of Community and Chat;
+- name uniqueness and the limit of 20;
+- the session route's origin rule: empty list, listed, unlisted, the Help Center's own origin, a missing origin;
+- the widget session expiring and being revoked by disable;
+- module gating, one test per row of the table in section 6, export.csv included;
+- department scope on forms and kb;
+- a guest submit under each access mode;
+- the housekeeping record.
+Desk
+- KbVisibility with a department reader, including categories with no department; the department parameter on each route.
+client-engine
+- loader specs: no style or script element added, one fetch, iframe URL without the session, the second-boot guard, the ready stub queue drained, origin checks on messages;
+- a strict-CSP host page (script-src 'nonce-…', style-src 'self') in the step 5 pass, with no CSP report;
+- the sign-in popup posts only to its opener's origin, and the frame ignores a session message from any other window;
+- preview refuses config from any origin but the Desk console's;
+- nginx: /embed/help/f/ answers frame-ancestors 'none', and /help/ sends no Cross-Origin-Opener-Policy;
+- frame specs for each view;
+- desk-app page specs on MSW;
+- the lib extraction leaves apps/help-center and apps/feedback-widget specs green.
+Integration tests run against throwaway Postgres, Redis and Kafka. Then the step 5 pass: embed the widget on a host page on a second *.localtest.me name and run it in Chrome, Safari and Firefox strict mode. Before the PRs, run an adversarial review of the origin checks.
+Repos and PR bases
+- settings-gateway (repo setting): staging. Adds the self_service value to ModuleCategory. The spec missed this repo: an unknown Setup category fails the whole Desk manifest sync, so it deploys before Desk.
+- Desk: main.
+- api-gateway: staging. Only the "Self Service" and "Help widgets" labels, in English and Arabic, in SettingsHubMapper.
+- metadata-engine: staging.
+- client-engine: staging. Never run prettier on existing files.
+- anware-deploy: main. Check that the "Deploy (dev)" workflow is disabled before merging.
+Deploy order
+- settings-gateway: the self_service category. It must be live before Desk.
+- Desk: the department parameter and the manifest card.
+- api-gateway: the hub labels.
+- metadata-engine: the migration, admin routes and public routes.
+- client-engine: apps/help-widget, the desk-app page, nginx.
+- anware-deploy: the web nginx copy.
+Deploy to tavi only after approval, and never to ndc or ashtar-prod. The phase is done when every check above passes on tavi in a browser.

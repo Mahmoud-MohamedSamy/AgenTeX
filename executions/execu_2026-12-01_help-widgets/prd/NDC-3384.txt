@@ -1,0 +1,12 @@
+Help widget sign-in fails with 503 under load: metadata-engine cannot update the visitor's Desk contact
+Where: QA server (crm.taviportal.com), tenant "test", support help widget "Tavi support". Seen 2026-11-30 around 10:00 to 11:00 UTC.
+What happens: The first sign-ins to the help widget answered 503 while the server was busy. When a signed-in customer opens the widget, metadata-engine updates (PATCH) the visitor's Desk contact. That update failed with:
+The association between ModulePublish and Record has been severed
+The error comes from RecordHandlers.cs lines 2378 to 2390 in metadata-engine. Trying again worked.
+Steps to reproduce:
+- Put load on the QA server (several people signed in, other requests running).
+- Sign in to an app on crm.taviportal.com and open Help, then Get help.
+- The widget sign-in answers 503. Reopening the widget usually works.
+Expected: The widget opens on the first try, and the contact update never fails because of how the record is tracked.
+Actual: The first try fails with 503, and a retry succeeds.
+Evidence: metadata-engine logs on QA for the widget sign-in requests. The full trail is in plans/guided-help/support-tenant/move-trail.tsv.

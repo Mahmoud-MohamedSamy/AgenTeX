@@ -1,0 +1,49 @@
+In-app support 9: control plane Issues tab and alert tickets
+The control plane reads the support desk over HTTPS with its own key. Each tenant page gets an Issues tab, the environment page lists the tickets filed during a health alert, and each Desk ticket links back to its tenant's page. The control plane never reads the support database. Size L. Needs in-app support 7. The app column on the Issues tab fills once in-app support 8 is live.
+When this phase starts, confirm the control plane's pull request base with the console's owner. main stopped on 2026-11-14, feature work lands on kubernetes-control-plane-management and merges into staging, and the plan targets staging. Tell the console's owner too that the planned churn signals should read the support tenant, not the house tenant, as their ticket source.
+Control plane screens
+Control plane screens follow the console's own languages and themes.
+- Issues tab on the tenant page (web/src/pages/ops/TenantDetailPage.tsx). Open tickets first, then tickets closed in the last 30 days. Each row shows number, subject, state, priority, age and the app it came from, and links to the ticket in the support desk. Empty: "No tickets from this tenant". Loading: placeholder rows. Support desk not answering: "Unavailable", as rule CP2 asks, and never a cached list.
+- Tickets during an alert on the environment page (EnvironmentHealthPage.tsx). Each firing or recent alert episode shows a count and a list of the tickets filed from that deployment between its start and its end. Each ticket names its tenant and links to that tenant's Issues tab. Empty: "No tickets were filed during this alert". Loading: a placeholder count. Support desk not answering: "Unavailable" beside the episode, and the health data still shows.
+- No screen for the support pointer. The support desk's address, key and tenant are environment variables, as the house CRM pointer is.
+Desk screens
+- The Help journey card gains "Open in the control plane", which lands on the ticket's tenant page.
+- The help widget editor's Security tab gains the control plane address pattern.
+Decisions
+- D44. The control plane reaches the support desk over HTTPS, through one new pointer, PlatformSupport, set by environment variables as the house CRM pointer is. The routes check a key for each caller themselves and take the support tenant from their own configuration. The gateway passes them through by two settings and adds no internal key. Desk has no ticket list route, the gateway blocks /internal, a Docker network join does not work across hosts, and the gateway's own key scheme accepts only billing and messaging.
+- D45. Tickets are read through Desk's routes.
+- D46. The control plane stores alert episodes with a start and an end, and opens and closes them after each host import. Alerts are computed on each read and have no end time today, and samples arrive through the host import.
+- D48. The Help journey card links to the tenant's page in the control plane, through an address pattern set on the widget. The support agent works in Desk, not in the control plane.
+Data shapes
+GET /api/v1/desk/integration/support/tickets?namespace=ndc&org_id=...&created_from=...&created_to=...&state=open
+    Desk checks the caller's key.
+controlplane.alert_episodes   environment_key, code, subject, severity, started_at, ended_at
+PlatformSupport               BaseUrl, CallerKey, TenantId    (control plane environment variables)
+help_widgets                  + company_link_pattern text null
+Changes
+- desk, base main. GET /api/v1/desk/integration/support/tickets. Desk checks the caller's key, takes the support tenant from its own configuration and ignores any tenant header, limits the rate and writes an audit line for each call. The route is exempt from user sign-in.
+- anyware.api-gateway, base staging. Two settings for the integration prefix, a public route and a key pass-through. No code change.
+- anyware.metadata-engine, base staging. The control plane address pattern on the widget.
+- client-engine, base staging. "Open in the control plane" on the Help journey card, and the address pattern field on the widget's Security tab.
+- anyware.controlPlane, base staging. The PlatformSupport pointer. PlatformCrmRequest becomes a shared core with two callers, and the CLAUDE.md rule that allows one request outside PlatformClient is amended to name both. The Issues tab. alert_episodes, written after each host import. The tickets list on the environment page.
+- anware-deploy, one pull request into staging and its copy into main. The caller's key on the support deployment and in the control plane's environment variables.
+Deploy order
+anware-deploy's key, then Desk, the gateway and metadata-engine, then desk-web, then the control plane.
+Tests
+- A wrong key, a missing key and a tenant other than the support tenant are refused. The route answers nothing that an internal route would.
+- The Issues tab reads "unavailable" when Desk does not answer.
+- A ticket created inside an alert window appears under that episode, and one created after its end does not.
+- "Open in the control plane" on a ticket lands on that ticket's tenant page.
+Risks
+- The control plane cannot reach the support desk, and it cannot reach Ashtar's services today. The route is public HTTPS with a key from the start, and in-app support 12 tests it from the console's host.
+- The integration key guards a public route. A key for each caller, the tenant taken from the service's own configuration, a rate limit, an audit line for each call, and a security review limit it.
+- The control plane's two active branches drift, and a staging pull request conflicts. Confirm the base with the console's owner when this phase starts.
+Open question
+Is there a control plane that can reach tavi on 41.128.143.171 for the live pass? The production console sits on the NDC host.
+Done when
+A tenant page lists that tenant's tickets, an alert episode lists the tickets filed during it, and a Desk ticket links to its tenant.
+How every phase runs
+- Start with a spec pass and a claim check at the branch head. They fix field names, limits and error codes.
+- One adversarial review before the pull requests open. This phase changes who can read what, so the review is a security review.
+- Unit and integration tests in each repo, 15 to 20 mutations on the rules that matter, and one live pass on tavi. The live pass measures Desk screens in English and Arabic, in light and dark, and at 360 pixels wide, and control plane screens in the console's own languages and themes. Tests alone do not close the phase.
+- This phase deploys to tavi together with in-app support 8 (NDC-3197), by the team path, once this phase merges. One live pass after that deploy checks both tickets, and both move to Ready For Test after it. Check the running build before the live pass, because a teammate's rebuild from an older tree has dropped fixes before. Nothing goes to NDC or Ashtar before phase 12.

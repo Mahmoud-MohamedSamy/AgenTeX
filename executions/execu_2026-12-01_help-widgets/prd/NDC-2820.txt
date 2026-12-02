@@ -1,0 +1,46 @@
+Help widget P4: look and reach, with Help Center widgets
+Phase 4 of NDC-1995, size L. Admins set the widget's look, greeting and home cards. Help Center widgets arrive: one catalogue of default and custom widgets for the Help Center's pages and the help widget's home, like Zoho's "Manage Widgets". The phase also adds Show in Help Center and the rest of the JS API. Build to spec revision 3.2 (plans/ndc-1995/spec.md); where the spec and the plan differ, the spec wins. Starts after P3 (NDC-2819) is live on tavi.
+Design
+Mock: client-engine design/ndc-1995-widget.
+- Setup page: Setup, Self Service, Help widgets (/settings/self-service/help-widgets), one scrolling editor page. P4 builds panel 4 (Appearance and greeting) and panel 5 (Home cards, in Zoho's layout with a switch between pre-built cards and the Help Center's custom widgets).
+- Widget: the banner home, now in the admin's theme.
+- Help Center Widgets page: /settings/channels/help-center/widgets, in the Site group after Customization, with the tabs Pages, Default widgets, Custom widgets and Trash.
+Checks copied from NDC-1995
+Story 1, Create the widget
+- 1.4 Given I open the widget's "Customize your widget's appearance" tab, when I set the theme colour, pattern, header logo, window size (small or big) and the launcher icon, shape and position, and click Update, then the preview shows them.
+How we read these checks (spec 13)
+- 1.4: the header logo is the Help Center's logo; the widget has no logo upload of its own. Pattern and icon uploads are out; the admin picks from the built-in ones.
+- NDC-1995 has no story for Help Center widgets. Section 16 and its tests below decide when that part is done.
+Spec sections built
+- 2.1 show_in_help_center, at most one per Help Center. 2.2 config: appearance, greetings, home_cards.
+- 9.4 the route message. 9.8 JS API: show, hide, routeTo. 9.9 panels 4 and 5.
+- 10 deploy: the Help Center CSP ($aw_csp_help_center) gains frame-src 'self' for Show in Help Center.
+- 16 Help Center widgets:
+- the Widgets page and its four tabs;
+- help_center_custom_widgets and help_centers.page_widgets, in migration AddHelpCenterWidgets; page_widgets saves with the Help Center's draft and publishes with it;
+- the design sanitizer on content_html, on save and again on render;
+- the custom-widget admin routes, and the 30-day trash sweep;
+- zones with custom content inline in the public page answers and in the widget session's home cards;
+- the {{widgets.main}} and {{widgets.side}} blocks in libs/help-center-designs.
+Tests (spec 12 for P4, and spec 16)
+Write each test first.
+- Appearance validation and contrast.
+- One show_in_help_center per Help Center.
+- The Help Center CSP allows the frame.
+- routeTo for each page.
+- Placement rules per page.
+- Trash hides at once and restore puts back.
+- Purge only from the trash.
+- The sweep after 30 days.
+- Sanitizer cases for each dropped element and attribute.
+- A help widget home with a trashed custom card renders without it.
+Integration tests run against throwaway Postgres, Redis and Kafka. Repeat the step 5 pass (a host page on a second *.localtest.me name, in Chrome, Safari and Firefox strict mode) for Show in Help Center and the JS API.
+Repos and PR bases
+- metadata-engine: staging.
+- client-engine: staging. Never run prettier on existing files.
+- anware-deploy: main. Check that the "Deploy (dev)" workflow is disabled before merging.
+Deploy order
+- metadata-engine: the migration, the custom-widget routes, appearance and placement validation.
+- client-engine: panels 4 and 5, the Widgets page, the design blocks, the JS API, nginx.
+- anware-deploy: the web nginx copy with the Help Center's frame-src 'self'.
+Deploy to tavi only after approval, and never to ndc or ashtar-prod. The phase is done when every check above passes on tavi in a browser.

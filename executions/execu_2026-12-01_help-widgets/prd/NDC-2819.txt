@@ -1,0 +1,44 @@
+Help widget P3: Community and chat
+Phase 3 of NDC-1995, size M. The widget gains the Community module (guests read; signed-in visitors post, reply and follow), the recent topics and announcements cards, and chat that opens in Omnichannel. Chat is for signed-in visitors only. It identifies the visitor with salesIQ's identify hash and only runs for departments in enforce mode. Build to spec revision 3.3 (plans/ndc-1995/spec.md); where the spec and the plan differ, the spec wins. Starts after P2 (NDC-2818) is live on tavi.
+Design
+Mock: client-engine design/ndc-1995-widget.
+- Setup page: Setup, Self Service, Help widgets (/settings/self-service/help-widgets), one scrolling editor page. P3 turns on the Community and Chat switches in panel 1 and lists the widget's chat departments.
+- Widget: the banner home. P3 adds the Community and Chat tabs. A guest who opens Chat sees "Sign in to chat", with the guest ticket form as the fallback when tickets are on.
+Checks copied from NDC-1995
+Story 1, Create the widget
+- 1.2 (the Community and Chat modules) Given the form, when I choose modules, then I can turn on Knowledge Base, Community, Chat and Ticket one by one.
+Story 5, Chat in the widget
+- 5.1 Given Chat is on, when I start a chat, then a conversation opens in Omnichannel for an operator.
+How we read these checks
+- 1.2: P1 (NDC-2817) ships the four switches, with Community and Chat marked "available soon". P3 makes those two work.
+- 5.1: "I" is a signed-in visitor. Guests must sign in before they can chat (decided 2026-11-08), so every chat carries the visitor's identity.
+- 5.1: the Chat switch stays unavailable until at least one department's salesIQ widget runs identify in enforce mode (spec 8, plan D10). In off or warn mode salesIQ merges an unverified identify, so anyone could claim a registered visitor's chat history.
+Spec sections built
+- 2.2 config: Community and Chat can be turned on; config.chat.department_ids in the session answer; the admin answer lists the widget's chat departments.
+- 5.5 POST /chat-identity, which refuses guests.
+- 7 Desk: Community department scope. ME's Community port gains the optional departmentId.
+- 8 salesIQ: the internal identify-hash route, and the bootstrap admits our frame's origin as a page origin.
+- 9.6 frame views: Community, Chat, and the sign-in prompt on Chat for guests. 9.7 chat: salesIQ's chat frame nested inside ours, so the host page never sees user_hash. An all-departments widget asks for a department first.
+- 10 deploy: frame-src gains salesIQ's widget origin, taken from SALESIQ_URL through a template variable.
+Tests (spec 12, P3)
+Write each test first. The 9.7 spike comes before any other P3 work.
+- Desk Community scope: list, single read, posting.
+- The salesIQ hash route against IdentifyHashVerifier.
+- The spike from section 9.7, first.
+- The chat-identity route refuses guests, and no host-page message ever carries user_hash (a loader spec).
+- A guest who opens the Chat tab sees the sign-in prompt, and no salesIQ frame loads.
+- The setup page's enforce gate, and config.chat.department_ids leaving out departments not in enforce mode.
+- The Chat tab's department picker in an all-departments widget; a department widget skips it.
+Integration tests run against throwaway Postgres, Redis and Kafka. Repeat the step 5 pass (a host page on a second *.localtest.me name, in Chrome, Safari and Firefox strict mode) for Community and chat.
+Repos and PR bases
+- Desk: main.
+- salesIQ: staging, merged with a merge commit.
+- metadata-engine: staging.
+- client-engine: staging. Never run prettier on existing files.
+- anware-deploy: main. Check that the "Deploy (dev)" workflow is disabled before merging.
+Deploy order
+- Desk (Community department scope) and salesIQ (identify-hash, the frame origin), in either order.
+- metadata-engine: chat-identity, Community scope through the port.
+- client-engine: the Community and Chat views, the enforce gate on the setup page, nginx.
+- anware-deploy: the web nginx copy with salesIQ's frame-src.
+Deploy to tavi only after approval, and never to ndc or ashtar-prod. The phase is done when every check above passes on tavi in a browser.

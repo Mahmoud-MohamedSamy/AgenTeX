@@ -1,0 +1,44 @@
+Guided help 1: article suggestions on ticket forms
+Shows matching articles under the subject of every ticket form while the customer types, in the Help Center (NewTicketPage) and in the help widget (TicketViews). Ships alone. Size M.
+What the customer sees
+Normal. Up to five articles under the subject, each with its title and one line of summary. They follow the subject and, when the form has one, the description. A click opens the article beside the form in the Help Center and as an overlay inside the form in the widget, so the typed values stay.
+Empty. Nothing is drawn, with no heading and no "no results" line.
+Loading. The previous list stays until the new one arrives, so the form does not jump.
+Error or over the rate limit. Nothing is drawn. The form works as today.
+Every screen is built for English and Arabic with right-to-left layout, for light and dark themes, and for a 360-pixel-wide phone with no sideways scrolling.
+Settings. "Suggest articles on the ticket form" in the Help Center settings. The block shows a placeholder while it loads, shows a refusal under its field, and keeps the typed values on a failed save.
+Decisions
+D1. Suggestions use a new Desk matcher on Postgres full-text search, not kb/search. kb/search matches the whole query as one phrase, returns nothing above 100 characters, and has no index, so a sentence would match nothing.
+D2. The suggestions route is a POST with its own rate limit, and it never writes the search log. A description can hold personal data, the addresses of GET requests reach access logs, and typing would fill the "top searches" report with half-typed words.
+D3. Nothing is shared with Community's similar-topics list. SimilarTopics never renders in a production build, and the server route it calls does not exist. This phase builds one shared suggestions hook and list, which Community can adopt when its phase 2 ships.
+D4. Existing Help Centers read the new switch as off, and new ones are created with it on. A save that leaves the switch out keeps the stored value. NDC's Help Center is live in production, so nothing there changes before the tenant chooses.
+Changes
+desk, base main. kb_fold, the two search_doc columns with their triggers and indexes, a customer suggestions query that starts from KbVisibility, and the internal route POST /api/v1/desk/internal/help-center/kb/suggestions. Desk's existing KbSuggestService serves agents, skips KbVisibility and stays unchanged.
+anyware.metadata-engine, base staging. The public route, the rate limit help-center-suggest, the reader mapping that kb/search uses, and access.ticket_suggestions.
+client-engine, base staging. The client call and useArticleSuggestions in libs/help-center-api, a shared list component, the list under the subject in NewTicketPage and TicketViews, the Desk settings switch, English and Arabic strings.
+Data shape
+POST /api/v1/help-center/public/{hcKey}/kb/suggestions      own rate limit, never written to kb_search_log
+{ "text": "I can't export leads to excel, the button is grey", "language": "en", "department": null }
+200
+{ "items": [ { "reference": "...", "title": "...", "summary": "...", "language": "en" } ] }   at most 5
+Desk keeps a search_doc tsvector on the articles table and a second one on the translations table. Each is built from the title, summary, tags and stripped body through one folding function, kb_fold, and has a GIN index. A trigger keeps each column current. A translation has no tags of its own, so its document takes them from its article.
+kb_fold lowercases. For Arabic it removes diacritics and tatweel, folds the alef forms, alef maqsura, taa marbuta and the hamza carriers, and drops a leading definite article.
+The query takes at most 12 distinct words of three letters or more after stop words, joins them with OR, starts from KbVisibility on the article, searches the article and its translation in the reader's language, and ranks both together by ts_rank_cd with the title weighted highest.
+The migration adds the columns, the function, the triggers and the indexes while the columns are empty, which is instant. A background job then fills the rows in batches. Desk migrates each tenant database at startup through PgBouncer, so a long fill inside the migration would hold up the tenant's start.
+Deploy order
+Desk, then metadata-engine, then help-center, help-widget and desk-web.
+Tests
+Desk. A set of real questions in English and Arabic with the article each must return. The visibility guard test (KbVisibilityIsTheOnlyAudienceRuleTests) still passes. A registered-only article, a group article and another department's article are never returned to the wrong reader. A translated article is found by words in its translation.
+metadata-engine. Guest and signed-in readers, a department widget, the rate limit refusal, and "nothing is written to kb_search_log".
+client-engine. The request fires when the word set changes, not on each key. Empty, loading and error states. The typed values survive opening an article in the widget. The catalog parity specs pass.
+Live on tavi. A guest and a customer in each language, a restricted article that must not appear, and a query plan check on the largest tenant's knowledge base.
+Risks
+The matcher returns weak results in Arabic, because Postgres has no Arabic stemming in the simple config. The folding function, prefix matching, and a question set with expected articles that gates the phase limit it.
+Filling search_doc on a large knowledge base slows the articles table. The fill runs in batches after the migration, and the query plan is checked on the largest tenant.
+Done when
+A customer who types a subject sees matching articles on both forms, and no article appears that the customer could not open.
+How every phase runs
+Start with a spec pass and a claim check at the branch head. They fix field names, limits and error codes.
+One adversarial review before the pull requests open.
+Unit and integration tests in each repo, 15 to 20 mutations on the rules that matter, and one live pass on tavi. The live pass measures customer and agent screens in English and Arabic, in light and dark, and at 360 pixels wide. Tests alone do not close the phase.
+One tavi deploy at the end of the phase, by the team path. Check the running build before the live pass, because a teammate's rebuild from an older tree has dropped fixes before. Nothing goes to NDC or Ashtar before in-app support 12.

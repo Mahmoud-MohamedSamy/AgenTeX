@@ -1,0 +1,60 @@
+In-app support 7: a Help menu in the Tavi apps
+A Help menu in CRM, Desk, salesIQ, Analytics and Archive opens the support desk's help widget with the user already signed in, on Tavi's own articles. IAM signs the token, each deployment can turn Help off, and no host name is built into an app. Builds the support tenant on tavi. Size L. Needs guided help 2 and in-app support 6.
+Screens
+Help menu. The ? icon in SharedLayout opens a small menu in CRM, Desk, salesIQ, Analytics and Archive. "Get help" opens the support widget. "Keyboard shortcuts" appears in CRM as today. When Help is off for the deployment, or the app's origin is not on the list, the other four apps show no icon and CRM shows its shortcuts only.
+First click. The app loads the loader script, asks IAM for a token, and calls AnywareHelp.login once the script has loaded. While this runs, the menu item shows a spinner. If any step fails, the item shows "Help can't load right now" with Try again, and the app is unaffected.
+The widget opens on the guided home with Tavi's own articles. The floating launcher is hidden, because the menu opens the widget.
+Help widget editor, Security tab in desk-app. "Rotate secret" and "Retire the old secret".
+Decisions
+D28. The support tenant is a new tenant, not the control plane's house tenant. Desk tickets link to Desk's own accounts, not to the house CRM's accounts, so the house tenant offers nothing to reuse. The house CRM runs on a tavi stack, and no tool moves a tenant across hosts.
+D30. The support Help Center holds one widget for each deployment that turns Help on, and a widget lists the app origins of that one deployment. One widget for each deployment also limits a leaked secret to that deployment.
+D32. A deployment's widget secret lives in the .env on that deployment's server. A new guard keeps it out of the shared encrypted file, because the encrypted file of an environment folder can carry one server's values to another server. A lost secret is not recovered. It is rotated.
+D39. A widget keeps a current and a previous secret. The previous one works until a date the admin sets, at most 30 days ahead. A widget has one secret today, and a new one cuts the deployment off at once. The secret is read in one place, so a second slot is a local change.
+D40. IAM signs the token and serves the Help settings, which include the app origins. An app hides the menu when its own origin is not on that list. A browser sends no Origin on a same-origin read, so the app compares its own address. The apps load the widget on the first Help click, not at start, which keeps a large office behind one address inside the rate limits.
+D41. The ? icon in SharedLayout becomes a Help menu in all five apps that use that layout. Only CRM uses the icon today, for shortcuts, and they move inside the menu. Vault, the two portals and the mobile app do not use that layout and are left out.
+Calls from a signed-in customer are counted against that customer's account, not against the shared address. An office behind one address shares 120 calls a minute and 15 form uploads an hour today.
+Data shapes
+GET  /api/v1/iam/support/config
+     -> { "enabled": true, "loader_url": "https://.../embed/help/hw1.....js", "app_origins": ["https://..."] }
+POST /api/v1/iam/support/widget-token    -> { "token": "...", "expires_at": "..." }
+In each server's own .env, kept out of the shared encrypted file:
+  SUPPORT_HELP_ENABLED, SUPPORT_HELP_LOADER_URL, SUPPORT_HELP_JWT_SECRET, SUPPORT_HELP_APP_ORIGINS
+help_widgets  + jwt_secret_previous, jwt_secret_previous_until
+IAM's access token carries no email, so the token route reads the user row. The token takes the email and name from the user row, the tenant's name from the company profile, and org_admin from the iam.tenant.admin permission. Every signed-in user may ask for a token. IAM refuses to sign while a setting is blank. The token's claims are listed on in-app support 6.
+Changes
+Iam, base staging. GET /api/v1/iam/support/config and POST /api/v1/iam/support/widget-token, as above.
+anyware.metadata-engine, base staging. The two secret slots with the 30-day cap. The rate limiter reads the customer's sign-in first on every public Help Center route and on form uploads, so a signed-in customer is counted on their own account.
+client-engine, base staging. The Help menu in SharedLayout for the five apps, the loader on first click, login after the script loads, the hidden launcher, "Rotate secret" on the widget's Security tab, strings. A script-src placeholder for the support origin in all three nginx copies.
+anware-deploy, one pull request into staging and its copy into main. The four settings in each server's own .env. A guard that keeps those four keys out of the shared encrypted file. The support origin for nginx, derived from the loader address so the host is set once. The nginx copies.
+Setup on tavi, with a list of everything created
+A support tenant, created with add-tenant, which also restarts the services a new tenant needs. Its line in the tavi tenants file is not committed before the owner of the second tavi server, 102.206.132.183, agrees.
+Its Desk departments, its Help Center with colleague_tickets on, and a first set of Tavi articles.
+Its salesIQ brand and chat widget. Once guided help 3 is live, an AI agent that reads Desk articles, "Set up for me", and AI credits from the control plane's existing grant. Once guided help 4 is live, "signed-in visitors only" on.
+One help widget for the tavi deployment, with its five app origins, its namespace and its secret.
+Rotating a secret
+In the support desk, press "Rotate secret" on the deployment's widget and set how long the old secret stays valid. The new secret is shown once.
+Put the new secret in SUPPORT_HELP_JWT_SECRET in that server's .env, and restart IAM.
+Open Help in one app on that deployment and check the sign-in.
+Press "Retire the old secret", or let it expire.
+Deploy order
+anware-deploy's settings, then IAM and metadata-engine, then the client-engine apps.
+Tests
+With SUPPORT_HELP_ENABLED off, no app shows "Get help" and no request goes to the support host. The same holds on an app origin that is not on the list.
+The secret never appears in a response, a page or a log. The guard keeps it out of the encrypted file.
+A token is refused after ten minutes and on second use.
+The old secret works until its end date and not after.
+Live on tavi. A user in each of two tenants opens Help in each of the five apps, files a ticket, and sees only their own tickets. A tenant admin sees both users' tickets.
+Risks
+Until guided help 4 is live, an anonymous visitor who finds the support chat widget's key can start a chat. The chat widget is created without operators until "signed-in visitors only" exists.
+An office behind one address exhausts the rate limits. Signed-in customers are counted on their own account, and the widget loads on click.
+A leaked widget secret lets someone mint tokens for a deployment's users. One secret for each deployment, the namespace fixed on the widget, storage on that deployment's server only, and the two-slot rotation limit it.
+The app pages' content policy starts to block the loader when it is enforced. It only reports today. The support origin is in script-src from this phase on, derived from the one loader setting.
+Open question
+Who owns the second tavi server, 102.206.132.183? Committing the support tenant's line in the tavi tenants file waits on them, and so does whether that server gets Help.
+Done when
+A tavi user reaches the guided flow on Tavi's articles from all five apps with no second sign-in.
+How every phase runs
+Start with a spec pass and a claim check at the branch head. They fix field names, limits and error codes.
+One adversarial review before the pull requests open. This phase changes who can read what, so the review is a security review.
+Unit and integration tests in each repo, 15 to 20 mutations on the rules that matter, and one live pass on tavi. The live pass measures customer and agent screens in English and Arabic, in light and dark, and at 360 pixels wide. Tests alone do not close the phase.
+This phase deploys to tavi on its own, by the team path. Check the running build before the live pass, because a teammate's rebuild from an older tree has dropped fixes before. Nothing goes to NDC or Ashtar before phase 12.

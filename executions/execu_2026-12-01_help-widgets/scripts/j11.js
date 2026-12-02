@@ -1,0 +1,2 @@
+const WT=S('ndc-staging-owner');const c=arr((await WT('GET','/salesiq/channels')).j?.data);
+const web=c.filter(x=>/web|site|widget/i.test(x.channel_key));return {keys:c.map(x=>x.channel_key),web:web.map(x=>JSON.stringify({id:x.id,key:x.channel_key,name:x.name,cfgKeys:Object.keys(x.config||{}),identify:x.config?.identify||x.config?.identity||x.config?.identify_mode,dept:x.department_id}).slice(0,600))};

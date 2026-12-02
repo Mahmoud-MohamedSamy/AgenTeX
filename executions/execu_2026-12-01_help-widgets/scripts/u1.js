@@ -1,0 +1,1 @@
+const r={};r.login=await signIn();r.url=page.url();await go('/settings/self-service/help-widgets').catch(e=>r.goErr=e.message);await sleep(4000);r.url2=page.url();r.text=(await text()).slice(0,1500);await shot('ui/a1-list');return r;

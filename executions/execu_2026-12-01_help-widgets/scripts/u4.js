@@ -1,0 +1,10 @@
+const r={dialogs:[]};page.on('dialog',async d=>{r.dialogs.push(d.message());await d.dismiss()});
+await go('/?x=1');await sleep(3000);
+r.login=await page.evaluate(()=>window.AnywareHelp.login(()=>fetch('/token?sub=qa-user-1').then(x=>x.text())).then(()=>'ok',e=>'fail '+JSON.stringify(e)));
+await page.evaluate(()=>window.AnywareHelp.open());await sleep(4000);
+const fr=page.frames().find(f=>/embed\/help/.test(f.url()));r.home=(await fr.evaluate(()=>document.body.innerText)).slice(0,600);await shot('ui/rt-signed-in-home');
+r.routeTickets=await page.evaluate(()=>window.AnywareHelp.routeTo('tickets').then(()=>'ok',e=>'refused '+JSON.stringify(e)));await sleep(3000);r.tickets=(await fr.evaluate(()=>document.body.innerText)).slice(0,700);await shot('ui/rt-my-tickets');
+r.routeForm=await page.evaluate(()=>window.AnywareHelp.routeTo('ticket.form').then(()=>'ok',e=>'refused '+JSON.stringify(e)));await sleep(3000);r.form=(await fr.evaluate(()=>document.body.innerText)).slice(0,900);await shot('ui/rt-ticket-form');
+r.dark=await page.evaluate(()=>window.AnywareHelp.setPreferences({theme:'dark'}).then?'promise':'sync');await sleep(1500);await shot('ui/rt-dark');
+r.a11y=/accessib|text size|contrast|dyslexi|reading guide/i.test(r.home+r.form);
+return r;

@@ -1,0 +1,31 @@
+In-app support 12: production rollout
+Stands up the Anyware support desk in production and turns Help on in each deployment whose customer agrees. This phase needs an explicit yes from the product owner and from the server owner before it starts. Size M, mostly operations. Needs in-app support 10, and does not wait for in-app support 11.
+Open questions
+- Where does the support desk run in production? The plan recommends a host of its own.
+- Who tells NDC and Ashtar that their users' tickets leave their deployment, and is their agreement needed before Help is turned on there?
+Where the support desk runs
+The control plane's environment seed names no production host, so the choice rests on the deploy repo. The compose file caps the services this desk needs at about 34 GiB of memory in total, and it leaves metadata-engine, desk-api and the data stores without a cap. NDC's server has 31 GB.
+- A new tenant inside NDC's production deployment. No new server. It adds a tenant's load to a server whose three busiest services have no memory cap, and the control plane is on the same host. Every customer's tickets sit in one customer's database and on its server. An NDC outage or maintenance window takes our desk down for all customers, NDC's included. Our desk releases become NDC production deploys. NDC's server owner must agree to host other customers' data.
+- A new tenant inside Ashtar's production deployment. No new server. The same four costs, with Ashtar in NDC's place. The control plane cannot reach Ashtar's services today.
+- A host of its own for the support desk (recommended, D29). One server. A server of NDC's size, 31 GB, is the upper bound by the compose caps. A one-tenant desk should need much less, and in-app support 7 measures its real use on tavi before anything is bought. Also a domain and certificate, and one more deployment to deploy, back up, monitor and rotate secrets for. It is the most work. Support stays up when a customer deployment is down, and no customer's server holds another customer's tickets. It must run on compose, because the Kubernetes nginx copy serves no help widget.
+Repos
+anware-deploy, one pull request into staging and its copy into main, for the new deployment's folder and each deployment's guard list. No product code.
+Steps, each with a rollback
+- Stand up the support deployment, with backups proven by one restore.
+- Create the support tenant and repeat the in-app support 7 setup list: departments, Help Center, docs, salesIQ brand, chat widget, AI agent, bot and article mapping, and one help widget for each deployment.
+- Install each deployment's widget secret and Help settings on that deployment's server only. Rotate each secret once to prove the rotation.
+- Point the control plane's PlatformSupport at the support desk, and test the call from the console's host.
+- Grant the support tenant its AI credits through the console's existing manual grant, with a reason. Credits are always charged to the tenant that owns the widget, so customer tenants are never charged for asking us.
+- Turn Help on in tavi against the production desk, then in each production deployment after its customer agrees.
+Before step 6, each customer whose users' tickets leave their deployment is told what leaves (name, email, tenant, page path, build, request ids, and anything the user chooses to attach) and where it is stored.
+Tests
+- A restore of the support database brings back a test ticket.
+- From each deployment, a token signs in, and a user of one tenant cannot see another tenant's ticket.
+- With Help off on a deployment, its apps show no Help menu.
+- The control plane lists a test tenant's ticket, and a customer tenant's AI wallet is unchanged after a test chat.
+Risks
+- NDC and Ashtar users' tickets leave their deployment and are stored on Anyware's desk, and the customer may need to agree. The data list above is sent before Help is turned on, and Help stays off in a deployment until its customer agrees.
+- A deployment on the Kubernetes chart cannot serve the widget. The support desk runs on compose, and apps on the chart only load the widget from the support host.
+- The control plane cannot reach Ashtar's services today. Step 4 tests the call from the console's host.
+Done when
+A user on each agreed deployment files a ticket that the support team sees in Desk and in the control plane.

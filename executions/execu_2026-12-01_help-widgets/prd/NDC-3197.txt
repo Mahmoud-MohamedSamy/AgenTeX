@@ -1,0 +1,45 @@
+In-app support 8: ticket context and opt-in diagnostics
+A ticket from a Tavi app carries the tenant, deployment, app, page path, browser, build and request ids. A screenshot or page errors are added only when the user chooses them, after a review list that shows exactly what will be sent. Size M. Needs in-app support 7.
+Screens
+Screenshot and page errors on the ticket step. It shows "Add a screenshot" and "Include page errors". The screenshot button opens the browser's capture prompt. The capture appears as a thumbnail that opens full size, with Remove. Page errors appear as a numbered list of text items, each with Remove. Nothing is sent before Submit.
+- Capture cancelled or refused. Nothing is added, and the button stays.
+- Upload failed. The item shows "Couldn't attach" with Retry and Remove, and the form can still be submitted.
+- A browser without screen capture shows "Attach a file" only.
+"We also send" under the form lists the page details.
+Help journey card on the Desk ticket. It gains the tenant, deployment, app, page, browser, build and request ids. Signed values and reported values sit under separate headings.
+Help widget editor, Security tab. The screenshot switch.
+Decisions
+- D42. Tenant and user come from the signed token, and the deployment from the widget. App, page path, build and request ids come from a new setContext call. The widget frame reads the browser itself. The browser can change anything it sends, so the ticket shows the two groups apart.
+- D43. A screenshot uses the browser's own screen capture prompt from the widget frame. Page errors come from the page through a new offerDiagnostics call. Both appear in a review list before anything is sent. A per-widget switch turns screenshots on. It is off by default and on for the support widgets. The browser prompt is consent the user cannot miss, and it captures what the user sees. Nothing blocks screen capture in the frame today.
+Data shapes
+AnywareHelp.setContext({ app: 'crm', page_path: '/leads/list', build: '2026.11.23-5ee5b29c',
+                         request_ids: ['...', '...'] })            at most 20 keys, 4 KB in total
+AnywareHelp.offerDiagnostics(() => [{ id: 'e1', label: 'Page error', text: 'TypeError: ...' }])
+help_visits
+  host_signed jsonb      { namespace, org_id, org_name, subject }
+  host_reported jsonb    { app, page_path, build, browser, request_ids[] }
+help_widgets
+  + screenshots bool
+metadata-engine cuts page_path at the first ? or # again on the server.
+Changes
+- client-engine apps/help-widget, base staging. setContext, offerDiagnostics, the screenshot capture with display-capture allowed on the frame, the review list with its failure states, and the screenshot switch.
+- client-engine apps and libs, base staging. A build stamp from a build argument, in the image build too. The last ten X-Correlation-Id values in libs/api. The five apps call setContext on each route change and offer their page errors.
+- anyware.metadata-engine, base staging. The signed and reported context on the visit, the limits, the second cut of page_path, and the screenshot switch on the widget.
+- desk, base main. The context on help_visits and in the Help journey read.
+- anware-deploy, one pull request into staging and its copy into main. The build argument in each web service's build.args in compose.yml.
+Deploy order
+Desk, then metadata-engine, then anware-deploy's build argument with the client-engine apps.
+Tests
+- A path with a query string and a fragment arrives without them.
+- A reported value that claims another tenant never changes the signed tenant on the card.
+- Nothing is uploaded when the user removes every item.
+- A cancelled capture, a failed upload and a browser without screen capture each leave the form usable.
+Risks
+- Screen capture is missing on phones. The button is hidden where capture is missing, and "Attach a file" always works.
+Done when
+A ticket from a Tavi app shows tenant, deployment, app, page, browser, build and request ids on the Help journey card, and a screenshot only when the user added one.
+How every phase runs
+- Start with a spec pass and a claim check at the branch head. They fix field names, limits and error codes.
+- One adversarial review before the pull requests open.
+- Unit and integration tests in each repo, 15 to 20 mutations on the rules that matter, and one live pass on tavi. The live pass measures customer and agent screens in English and Arabic, in light and dark, and at 360 pixels wide. Tests alone do not close the phase.
+- This phase deploys to tavi together with in-app support 9 (NDC-3198), by the team path, after both have merged. It still has its own review, tests, pull requests and merge. If it changes a wire that an older service refuses, such as a config key, deploy the service that accepts it as soon as this phase merges. Check the running build before the live pass, because a teammate's rebuild from an older tree has dropped fixes before. Nothing goes to NDC or Ashtar before phase 12.

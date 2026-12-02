@@ -1,0 +1,2 @@
+const WT=S('ndc-staging-owner');const c=arr((await WT('GET','/salesiq/channels')).j?.data).find(x=>x.id==='990b9ae2-2303-4523-8beb-ec3286853957');
+return JSON.stringify({iv:c.config.identify_verification,signed:c.config.signed_in_only,behaviorKeys:Object.keys(c.config.behavior||{}),origins:c.config.allowed_origins,top:Object.keys(c)}).replace(/"(secret|key|hash)[^"]*":"[^"]*"/gi,m=>m.split(':')[0]+':"<masked>"');

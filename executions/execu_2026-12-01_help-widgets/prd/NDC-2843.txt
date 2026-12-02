@@ -1,0 +1,37 @@
+Help Center: features Zoho Desk has that Desk is missing
+Summary
+We compared Desk's Help Center (customer portal) with the Zoho Desk Help Center. This ticket lists only what Desk has not built yet; the user stories are in NDC-2842. The feature spec is NDC-1990, which has no phases, so each line says where the function is already planned (NDC-1992, NDC-2264, NDC-2265) or "not in NDC-1990". Corrected on 10 November after the full test run: article translations and choosing between a department's forms are already built, so they were taken off.
+Missing — address and sites
+More than one Help Center, one per brand or department, with shared or separate customer accounts. Today an organization has one Help Center. NDC-1992.
+Your own domain (for example help.yourcompany.com) with a free SSL certificate, and up to 3 old domains that redirect to the main one. Today "Use your own domain" says Coming soon, and GET /help-centers/{id}/domains returns 404. NDC-1992.
+A short address made from the company name. Today customers get staging-crm.taviportal.com/help/hc1.<80-character key>/. Not in NDC-1990.
+Missing — languages
+More Help Center languages (Zoho has about 50). Today only English and Arabic; "Add a language" says Coming soon. Not in NDC-1990.
+Missing — look and layout
+Rename, reorder and hide the Help Center tabs (Home, Knowledge base, Community, My tickets) and pick the default tab. Today the tabs are fixed. NDC-2265.
+Custom widgets: your own content blocks on the home, Knowledge Base, article and Community pages, with a bin for deleted widgets. Today a design can only use the fixed list of building blocks. NDC-2265.
+Custom JavaScript in a design, for chat or tracking code. Today scripts are always removed. NDC-2265.
+Missing — sign-in
+Sign in with Google, Microsoft, SAML, Facebook and LinkedIn. Google, Microsoft and SAML say Coming soon; Facebook and LinkedIn are not shown. NDC-2264.
+Two-step verification (one-time code) for Help Center customers. Not in NDC-1990.
+A switch to turn off the guest captcha. Today it is always on; in Zoho it is on by default and can be turned off. Not in NDC-1990.
+Missing — tickets
+Show Contact, Account, Ticket Owner, Product, Team and other lookup or user fields in the ticket's Details panel. Today Ticket properties says "This kind of field cannot be shown yet". Not in NDC-1990.
+Missing — knowledge base
+Show the table of contents and the author's name to customers on an article. The article editor already has a TOC tab built from the headings, but the Help Center article page shows no table of contents and no author. Not in NDC-1990.
+A ticket made on its own when a reader says an article did not help. Today an agent creates or links a ticket by hand from the feedback list. Not in NDC-1990.
+Missing — search engines and reports
+XML sitemap of public articles, refreshed every 5 days. Today it says Coming soon (needs your own domain), and /help/sitemap.xml returns the app page. NDC-1992.
+Google Analytics 4 connection and a Google Analytics dashboard in Desk. Not in NDC-1990.
+Search report: most searched words and searches with no results. Today only per-article views and likes exist; GET /help-centers/{id}/stats, /reports and /analytics return 404. Not in NDC-1990.
+Missing — other
+Employee self-service portal: a separate internal portal that shows agent-only articles to staff. Not in NDC-1990.
+Could not be checked
+Self sign-up, sign-up with approval, forgot password (code and link expiry), the guest ticket and a customer posting in the Community: all need Cloudflare's check, which refuses automated browsers (the Community asks for it even when the customer is signed in). Machine translation answered "Automatic translation is not available right now". The agent notice when a customer replies: we cannot read the agent's email. Please give us a Cloudflare Turnstile test key for staging (or have a person run these), and turn on the translation service on staging.
+Additional notes
+Not gaps: Zoho has 4 fixed themes and cannot add new ones; Desk has 7 prebuilt designs plus your own HTML and CSS designs, which is more. Script blocking is always on in Desk; Zoho recommends keeping it on. Zoho has no import of Help Center users either. SMS sign-in is Zoho Enterprise for Indian numbers only. JWT sign-in belongs to the help widget (NDC-1995). The Community is its own feature. Zoho's docs do not show print or share buttons on articles. PageSense is a Zoho product. Article translations (Translations tab, manual and auto-translate, outdated status) and choosing between a department's forms ("Request type" on Submit a ticket) are built.
+Several items in NDC-2263 are already built: customer comments, reply drafts, editable ticket properties, the ticket dashboard and CSV export, "Add as End User(s)", auto-invite after the first ticket and changing the sign-in email. NDC-2263 can be updated.
+Bugs found in the 10 November run: NDC-2847, NDC-2848, NDC-2849. The 27 October suspicion about "Show tickets from other contacts" did not reproduce: colleagues' tickets show with the account as primary or secondary.
+Test spec: Desk Specs/spec-desk-help-center.md; run report: Desk Specs/run-desk-help-center-2026-11-10.md.
+Environment
+staging-desk.taviportal.com and staging-crm.taviportal.com/help (tenant …0002, Help Center "Anyware"), Chromium, 10 November 2026, admin account.

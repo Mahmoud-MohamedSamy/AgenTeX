@@ -1,0 +1,7 @@
+salesIQ identify hashes never expire and cannot be revoked per visitor
+Deferred from the NDC-2819 security review (finding rated medium).
+What it is
+A salesIQ identify user_hash is an HMAC of the user id with the widget's identify secret. It never expires. The only way to revoke one is to rotate the widget's secret, which breaks every visitor of that site at once.
+Since NDC-2819, the help widget gives each signed-in visitor their own hash. salesIQ #211 fixed the takeover, so a hash now opens only its own visitor's chats. A hash still keeps working after the visitor's Help Center account is deactivated or changes email. A site using JWT sign-in can also obtain a hash for any email it signs, which matches the JWT trust model.
+Proposal
+Add an identify variant that signs user_id|exp with a short expiry. The help widget would use it, and existing website snippets would keep the current form. This needs changes in salesIQ's identify route, the verifier, and the chat frame's bridge (client-engine apps/salesiq-widget), plus metadata-engine's chat-identity.

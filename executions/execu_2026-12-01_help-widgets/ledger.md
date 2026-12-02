@@ -1,0 +1,111 @@
+# Help Widgets run ledger (created data + live changes)
+
+- 2026-12-02T06:56:05 PROD: department "QA HW Dept Public" 974ffbe3-cff4-41b8-b011-4feaeb35edc9
+- 2026-12-02T06:56:07 PROD: department "QA HW Dept Private" de1ffd10-4899-4ec7-9320-187d6a153534
+- 2026-12-02T06:56:08 PROD: department "QA HW Dept Inactive" 13289b68-9af3-4a7b-ae9b-a32af7ebfaed
+- 2026-12-02T06:56:41 PROD: mahmoud (caf1e517) given Desk Agent profile 44444444-…402 scope b4e31587-da8f-0c43-bb9b-8a3ca119ab78 — REMOVE at cleanup
+- 2026-12-02T06:57:52 PROD: Support becb205b-e6be-4229-8575-a6c8a4fbd49c agents [OWN] -> [OWN, mahmoud] — REVERT to [0fc744eb-42a2-4382-9546-c84f77b268bc]
+- 2026-12-02T06:58:11 PROD: assignment rule "QA HW rule to mahmoud" 7f0c798a-e0bc-4d0c-8d38-bf5ff43123aa in Support — DELETE at cleanup
+- 2026-12-02T06:59:23 PROD: widget "QA Help Widget" 01e8c3f5-3beb-4f0a-88bd-6257212f57af — DELETE at cleanup
+- 2026-12-02T07:08:57 PROD: assignment rule "QA HW rule PUB to mahmoud" e024ff51-bc81-474b-8856-ddc1f8285c9a in QA HW Dept Public — DELETE
+- 2026-12-02T07:09:04 PROD: ticket #58 "QA HW RR 1" (QA widget)
+- 2026-12-02T07:09:07 PROD: ticket #59 "QA HW RR 2" (QA widget)
+- 2026-12-02T07:09:10 PROD: ticket #60 "QA HW RR 3" (QA widget)
+- 2026-12-02T07:09:13 PROD: ticket #61 "QA HW RR 4" (QA widget)
+- 2026-12-02T07:09:18 PROD: ticket #62 "QA HW RULE 1" (QA widget)
+- 2026-12-02T07:09:22 PROD: ticket #63 "QA HW RULE 2" (QA widget)
+- 2026-12-02T07:13:01 PROD: ticket #64 "QA HW RR 5" (QA widget)
+- 2026-12-02T07:13:06 PROD: ticket #65 "QA HW RR 6" (QA widget)
+- 2026-12-02T07:13:10 PROD: ticket #66 "QA HW RR 7" (QA widget)
+- 2026-12-02T07:13:15 PROD: ticket #67 "QA HW RR 8" (QA widget)
+- 2026-12-02T07:13:19 PROD: ticket #68 "QA HW RULE 3" (QA widget)
+- 2026-12-02T07:14:26 PROD: assignment rule "QA HW RR both agents" 73c34998-15d6-4246-bece-0e4e829deac0 — DELETE
+- 2026-12-02T07:14:30 PROD: ticket #71 "QA HW RRB 1"
+- 2026-12-02T07:14:36 PROD: ticket #72 "QA HW RRB 2"
+- 2026-12-02T07:14:43 PROD: ticket #73 "QA HW RRB 3"
+- 2026-12-02T07:14:48 PROD: ticket #74 "QA HW RRB 4"
+- 2026-12-02T07:15:00 PROD: ticket #75 "QA HW RRB 5 inactive"
+- 2026-12-02T07:16:22 PROD: tickets #76, #77 (K1/K2)
+- 2026-12-02T07:25:03 LIVE: Wonder Travel row OFF at 2026-12-02T07:25:03.797Z
+- 2026-12-02T07:25:07 LIVE: Wonder Travel row back ON at 2026-12-02T07:25:07.988Z (5s off)
+- 2026-12-02T07:26:31 LIVE: Wonder Travel capabilities each turned off ~3s and back on (E7)
+- 2026-12-02T07:26:39 LIVE: Wonder Travel all capabilities off ~3s and restored (E8)
+- 2026-12-02T07:27:03 LIVE: Wonder Travel row department → QA HW Dept Public (G8)
+- 2026-12-02T07:27:07 LIVE: Wonder Travel row department restored to null
+- 2026-12-02T07:27:44 PROD: ticket #78 from Wonder Travel via live widget (Support)
+- 2026-12-02T07:27:45 LIVE: Wonder Travel row department → QA HW Dept Public (G8)
+- 2026-12-02T07:27:57 PROD: ticket #79 from Wonder Travel (QA dept)
+- 2026-12-02T07:28:00 LIVE: Wonder Travel row department restored to null
+- 2026-12-02T07:29:07 PROD: ticket #80 from Wonder Travel (Support, rule test)
+- 2026-12-02T07:29:18 PROD: ticket #81 from Wonder Travel (Support, no rule)
+- 2026-12-02T07:47:22 STG: Wonder Travel Help Center access.mode sign_in_to_submit → open (J2) — REVERT
+- 2026-12-02T07:47:34 STG: Wonder Travel Help Center access.mode reverted to sign_in_to_submit (200)
+- 2026-12-02T07:47:45 STG: Wonder Travel Help Center access.mode sign_in_to_submit → open (J2) — REVERT
+- 2026-12-02T07:48:01 STG: Wonder Travel Help Center access.mode reverted to sign_in_to_submit (200)
+- 2026-12-02T07:48:16 STG: Wonder Travel Help Center access.mode sign_in_to_submit → open + guest_captcha off (J2) — REVERT
+- 2026-12-02T07:48:27 STG: ticket #7791 "QA HW WT own widget 1" via Wonder Travel own widget
+- 2026-12-02T07:48:34 STG: ticket #7792 "QA HW WT own widget 2" via Wonder Travel own widget
+- 2026-12-02T07:48:38 STG: Wonder Travel Help Center access.mode reverted to sign_in_to_submit (200)
+- 2026-12-02T07:49:45 STG: WT HC open + captcha off (J3)
+- 2026-12-02T07:49:52 STG: ticket #7793 "QA HW WT own widget 3"
+- 2026-12-02T07:49:57 STG: ticket #7794 "QA HW WT own widget 4"
+- 2026-12-02T07:50:03 STG: WT HC access reverted
+- 2026-12-02T07:50:28 STG: assignment rule "QA HW WT own widget rule" 0af5fd03-09a0-43cb-8b92-3aad91f9bf37 in Tech — DELETE
+- 2026-12-02T07:50:32 STG: Tech rule order changed (QA rule first) — restore: ["High Priority => Round Robin - Load Based - Dev Team 2 & QA Team 1","Round Robin_Sequential => QA Team 1, Dev Team 2","QA HW WT own widget rule"]
+- 2026-12-02T07:50:33 STG: WT HC open + captcha off (J3)
+- 2026-12-02T07:50:38 STG: ticket #7795 "QA HW WT own widget 5"
+- 2026-12-02T07:50:40 STG: WT HC access reverted
+- 2026-12-02T07:51:06 STG: Tech RR thresholds off (J3) — REVERT {"d":true,"a":true}
+- 2026-12-02T07:51:13 STG: ticket #7796 "QA HW WT own widget 6"
+- 2026-12-02T07:51:33 STG: Tech RR thresholds restored; WT HC access restored
+- 2026-12-02T07:52:17 STG: control ticket "QA HW WT own widget ctl (Desk API)" in Tech
+- 2026-12-02T07:54:38 STG: Tech chat channel linked to salesIQ widget 80265307 (J4) — REVERT to [{"id":"ce0b6c30-fda7-46b4-b5ee-9b72bda8df67","channel_type":"email","is_enabled":true,"configuration":{}},{"id":"00000000-0000-0000-0000-000000000000","channel_type":"community","is_enabled":true,"configuration":{}}]
+- 2026-12-02T07:55:17 STG: Tech chat channel → FlyWt salesIQ widget 990b9ae2 (enforce) (J4) — REVERT to baseline channels
+- 2026-12-02T07:55:34 STG: Test Help Widget chat module ON (J4) — REVERT
+- 2026-12-02T07:56:40 STG: J4 reverted — Tech channels baseline (200), Test Help Widget chat off (200)
+- 2026-12-02T08:01:14 CLEANUP PROD: tickets 24 deleted, chat closed, rules deleted, Support agents restored, QA widget deleted
+- 2026-12-02T08:35:24 CLEANUP PROD step 2: {"profile":"204 ","mahmoudProfilesNow":"Associate, Associate, Admin","dept_Public":"422 {\"success\":false,\"data\":null,\"error\":{\"code\":\"UNPROCESSABLE\",\"message\":\"This department still has 2 agents and 21 tickets. Choose an active department to transfer them to.\",\"details\":[{\"field\":\"transf","dept_Private":"422 {\"success\":false,\"data\":null,\"error\":{\"code\":\"UNPROCESSABLE\",\"message\":\"This department still has 1 agent. Choose an active department to transfer them to.\",\"details\":[{\"field\":\"transfer_to_department","dept_Inactive":"422 {\"success\":false,\"data\":n
+- 2026-12-02T08:51:01 CLEANUP PROD step 4: {"dept_Private":"agents 200 / delete 200 ","dept_Inactive":"agents 200 / delete 200 "}
+- 2026-12-02T08:51:36 CLEANUP STG: {"tickets":["7797:204","7796:204","7795:204","7794:204","7793:204","7792:204","7791:204"],"contacts":["qa.hw.wtguest@example.com:204"],"rule":204,"orderNow":["High Priority => Round Robin - Load Based - Dev Team 2 & QA Team 1(1)","Round Robin_Sequential => QA Team 1, Dev Team 2(2)"]}
+
+## Cleanup result (2 Dec 2026)
+- PROD deleted: QA Help Widget (+ its 5 workspace rows), 24 QA tickets #58–#81, 8 QA contacts, 3 QA accounts, QA chat 1f90e2f4, 3 QA assignment rules, departments QA HW Dept Private + QA HW Dept Inactive.
+- PROD restored: Support agents [test-owner]; mahmoud Desk Agent profile removed (profiles back to Associate, Associate, Admin); mahmoud presence signed out, Omnichannel availability offline.
+- STG deleted: tickets #7791–#7797, contact qa.hw.wtguest@example.com, rule "QA HW WT own widget rule"; Tech rule order, RR thresholds, Help Center access (sign_in_to_submit, captcha on), Test Help Widget chat module restored.
+- Revert diff (out/revert-diff.json): both live widgets and all 16 workspace rows equal the baseline; Support equal; Wonder Travel row equal (History rows remain).
+- DONE 2 Dec (user allowed purge): the 36 QA items purged from the main-tenant Recycle Bin (first call 504 but partly ran; second call purged the last 9), QA HW Dept Public deleted. No QA HW departments left.
+- LEFT (cannot delete): workspace History rows on the live staging-apps widget (Wonder Travel off/on, capability toggles, department change), refused-sign-in log rows, Tech chat channel row now present as disabled (was absent), WT Help Center "accounts" none created.
+- 2026-12-02T08:54:20 CLEANUP PROD step 5 (user allowed purge): {"ids":"36 items: {\"conversation\":1,\"desk_accounts\":3,\"desk_contacts\":8,\"desk_tickets\":24}","purge":"504 {\"success\":false,\"data\":null,\"error\":{\"code\":\"GATEWAY_TIMEOUT\",\"message\":\"The request timed out. Please try again.\"},\"meta\":null}","dept":"agents 200 / delete 422 {\"success\":false,\"data\":null,\"error\":{\"code\":\"UNPROCESSABLE\",\"message\":\"This department still has 3 tickets. Choose an active department to transfer them to.\",\"details\":[{\"field\":\"transfer_
+- 2026-12-02T08:55:08 CLEANUP PROD step 6: {"leftBefore":"9 {\"conversation\":1,\"desk_contacts\":3,\"desk_tickets\":5}","purge":"200 {\"success\":true,\"data\":{\"succeeded\":[\"9b35d9c8-d3c1-40d4-9950-de0ff03979e7\",\"d9be6b4e-991e-405e-8872-32f0725cda2b\",\"adecd1fa-6b54-43d9-be25-6cb8d94b2bc8\",\"0d243314-6bc7-4e44-a38b-0003426479c2\",\"dc1ac5","dept":"200 ","qaDeptsLeft":[]}
+- 2026-12-02T09:14:29 PROD: widget "QA HW dup tenant check" b5a9bd09-676b-4565-b057-650053a96af9 (temp, D-dup)
+- 2026-12-02T09:14:32 PROD: temp widget b5a9bd09-676b-4565-b057-650053a96af9 deleted (204)
+- 2026-12-02T09:36:40 PROD R2: department "QA HW Dept 2" 890e4d3e-4c67-4d15-9096-0f3fc989158a
+- 2026-12-02T09:36:42 PROD R2: widget "QA Help Widget 2" 69e1c698-a0a5-465d-ba26-635e3c30ec80
+- 2026-12-02T09:36:45 PROD R2: KB category "QA HW Category" a347de85-30e3-457e-9483-59d9dffb6613
+- 2026-12-02T09:36:46 PROD R2: KB article "QA HW article all users" ce5c56f5-aae3-4fcd-afa7-c5f3c69b5f7b
+- 2026-12-02T09:36:48 PROD R2: KB article "QA HW article registered only" 41cea242-4c70-45e7-bb8f-ccfb35d30370
+- 2026-12-02T09:36:52 PROD R2: KB article "QA HW article draft" 85ed6f98-f63f-453a-9bb6-9c292ced8dbd
+- 2026-12-02T09:42:40 PROD R2: tickets #85 (G4 UI), #86 (G4 control)
+- 2026-12-02T09:44:20 PROD R2: QA Help Widget 2 show_in_help_center ON (A7) — brief
+- 2026-12-02T09:44:22 PROD R2: QA Help Widget 2 show_in_help_center OFF
+- 2026-12-02T09:46:44 LIVE R2: Wonder Travel tier → priority (I6)
+- 2026-12-02T09:46:53 PROD R2: ticket #87 (I6)
+- 2026-12-02T09:46:56 LIVE R2: Wonder Travel tier → standard
+- 2026-12-02T09:47:08 PROD R2: ticket #88 (I6 control)
+- 2026-12-02T09:48:40 PROD R2: Owner + Mahmoud salesIQ availability online (I4) — set offline after
+- 2026-12-02T09:50:32 STG R2: WT widget dept → Customer Support + HC open/captcha off (J3)
+- 2026-12-02T09:50:45 STG R2: ticket #7802 (J3)
+- 2026-12-02T09:50:52 STG R2: WT widget dept → Tech, HC access restored
+- 2026-12-02T09:57:30 PROD KB (user request, keep): article "Merge duplicate tickets" ab95ba5c-3ea3-457b-b2ea-70e1375edfb3 tag app:desk
+- 2026-12-02T09:57:31 PROD KB (user request, keep): article "Close a ticket and record the resolution" d40b3e9b-8ff7-41e0-ace4-c8492a4778ac tag app:desk
+- 2026-12-02T09:57:33 PROD KB (user request, keep): article "Transfer a chat to another operator or department" 648bb1c1-6aba-4852-9dc2-17082820677a tag app:omnichannel
+- 2026-12-02T09:57:35 PROD KB (user request, keep): article "Save canned replies and use them in chats" 79298960-f4b4-4cb1-b94f-cfe6eea093f2 tag app:omnichannel
+- 2026-12-02T09:57:37 PROD guided tree de9523e2-0c20-4db6-9604-349b0799e63b (staging apps): added 4 nodes, published (user request, keep)
+- 2026-12-02T09:58:36 STG R2: Tech chat → FlyWt enforce widget (J4) — REVERT
+- 2026-12-02T09:58:38 STG R2: widget "QA WT JWT widget" 64641317-f3ab-4840-a69a-b86c5be16bfa — DELETE
+- 2026-12-02T10:04:58 STG R2: chat 08d3169d-734b-4096-998d-e8ad484bcca8 (J4) — close at cleanup
+- 2026-12-02T10:12:02 PROD R2: ticket #89 (K9)
+- 2026-12-02T10:12:10 PROD R2: ticket #89 (K9)
+- 2026-12-02T10:13:16 CLEANUP R2 PROD: {"widgetDelete":204,"A17_sessionAfterDelete":404,"A17_loaderAfterDelete":200,"tickets":["89:204","88:204","87:204","86:204","85:204"],"art_ce5c":204,"art_41ce":204,"art_85ed":204,"cat":204,"contacts":["qa2.rate3@example.com:204","qa2.rate2@example.com:204","qa2.rate@example.com:204","qa2.user1@example.com:204"],"accounts":["QA HW Org 1 (qa-hw-1202):204"],"i4convs":["QA Team 1 missed","ndc-staging-owner missed"],"convDelete":"{\"success\":true,\"data\":{\"succeeded\":[\"9701b6b0-83ca-486e-b60a-3e5b645d583e\",\"7fd22912-aa1f-4e4d-b9c8-c90709a55420\"],\"fai","offline_own":200,"offline_ag":200}
+- 2026-12-02T10:14:09 CLEANUP R2 PROD purge+dept: {"purge":"200 {\"success\":true,\"data\":{\"succeeded\":[\"ff5bb9ce-3466-478f-b2f7-e08ffb807b7c\",\"da96cff9-2523-4697-9e97-a7ad9fe3c625\",\"7a591a13-bcb8-498e-9d6b-c92aaead9a","dept":"200 ","qaDepts":[]}
+- 2026-12-02T10:15:11 CLEANUP R2 STG: {"widget":204,"tech":200,"techChat":null,"close":200,"convDel":200,"tickets":["7802:204"],"contacts":["qa.wt.visitor1@example.com:204","qa.hw.wtguest@example.com:204"],"accounts":["QA Outside Co (qa-wt-1202):204"]}

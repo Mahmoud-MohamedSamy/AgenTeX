@@ -1,0 +1,6 @@
+Help widget: saving while a Help Center language is off erases that language's greeting
+Found in the NDC-2820 tavi pass on 2026-11-12.
+Steps. Give a help widget an Arabic greeting. Switch Arabic off in the Help Center's languages. Open the widget in Desk and save it. Switch Arabic back on.
+Expected. The Arabic greeting is still there.
+Actual. The Arabic greeting is empty. The save answered 200 and stored greetings.ar as empty strings.
+Cause (metadata-engine c5fd98da). The admin read returns greetings for offered languages only (WithGreetingsIn), so Desk sends only those. HelpWidgetConfig.Parse starts from Default.Greetings, where Arabic is empty, and overwrites only the languages on the wire. The save should keep the stored greeting for a language the request leaves out.

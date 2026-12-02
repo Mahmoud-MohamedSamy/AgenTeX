@@ -1,0 +1,15 @@
+const R=[['K4','Pass','WT IAM token on "Tavi support" (non-staging) widget → bad_signature'],['K7','Pass','workspaces API with no auth → 401; with WT admin token on main host → 404'],
+['K8','Pass','session from non-allowed origin refused (404). Note: CORS preflight echoes any Origin in Access-Control-Allow-Origin'],
+['E9','Pass','non-admin WT user (no org_admin claim) signs in and sees own tickets only (0)'],
+['Z11-routeTo','Fail','after sign-in AnywareHelp.modules() stays ["kb"] (guest list) while the widget shows Tickets; routeTo("tickets") and routeTo("ticket.form") refused module_off, also after reload'],
+['A1','Pass','list with Active/Inactive, department, sign-in, last change. NDC-3389 still reproduces: last row ⋯ menu clipped by the table'],
+['B-ui','Pass','Set up › Department lists All departments + active ticked departments only (QA Private / QA Inactive absent)'],
+['K5','Pass','XSS workspace name and widget name shown as text in Access tab and editor; no dialog fired'],
+['D1','Pass','Access tab shown for JWT + namespace widget'],['C11-ui','Pass','Recent refused sign-ins table shows reason text ("Signed with another secret", "Token used twice"), email, domain, IP'],
+['Z1','Confirmed gap','Header pattern: None/Dots/Waves/Grid/Diagonal/Circles, no upload'],['Z2','Confirmed gap','Header logo: "The Help Center has no logo… Change it in Rebranding" — no per-widget logo'],
+['Z3','Confirmed gap','no per-platform module switches'],['Z4','Confirmed gap','no accessibility control seen in the widget (QA and live widgets)'],
+['Z6','Dropped','no operator → visitor told the request is recorded; conversation status missed'],['Z8','Dropped','chat → Desk ticket exists in Omnichannel (desk-ticket options), off on this tenant (integration_disabled)'],
+['Z9','Dropped (chat side)','end-of-chat rating + resolution survey exists; mapping to ticket happiness not checked'],
+['Z11','Confirmed gap (narrowed)','routeTo has home, kb.article, kb.search, ticket.form, tickets, community, chat; setPreferences sets theme/language/brand; events open/close/ready. Missing: category/topic pages, logged-in/out events, form prefill'],
+['Z7','Not run','Omnichannel routing settings not reviewed'],['Z10','Not run','layout rules on the widget form not run'],['Z12','Confirmed gap','no mobile SDK in build']];
+for(const r of R)result(...r);return R.length;
