@@ -162,3 +162,15 @@
 - 2026-12-02T14:37:27 PROD G6: colleague_tickets reverted false 200
 - 2026-12-02T14:37:48 PROD G6 UI: colleague_tickets → true — REVERT
 - 2026-12-02T14:40:12 CLEANUP G6: {"revert":200,"accessEqualsBaseline":true,"tickets":["#95:204"],"contacts":["qa.hw.g6empty@example.com:204","qa.hw.g6user@example.com:204","qa.hw.g6admin@example.com:204","qa.hw.g6other@example.com:204"],"accounts":["QA HW G6 Empty Org (qa-hw-g6):204","QA HW G6 Other Org (qa-hw-g6) · 9d6930371cb7:204","QA HW G6 Org (qa-hw-g6):204","QA HW G6 Other Org (qa-hw-g6):204"],"widget":204,"binPurge":"200 desk_accounts:QA HW G6 Other Org (qa-hw-g6), desk_accounts:QA HW G6 Org (qa-hw-g6), desk_accounts:QA HW G6 Other Org (qa-hw-g6) · 9d6930371cb7, desk_accounts:QA HW G6 Empty Org (qa-hw-g6), desk_contacts:QA G6 Other, desk_contacts:QA G6 Admin, desk_contacts:QA G6 User, desk_contacts:QA G6 Empty, desk_tickets:#95 QA HW G6 colleague ticket","widgetsLeft":["Tavi support","Tavi support (staging apps)"]}
+- 2026-12-02T14:45:59 STG CASE5: HC invitation qa.hw.case5@example.com — REVOKE/DELETE
+- 2026-12-02T14:46:29 CLEANUP HC accounts (WT staging): ["qa.hw.case5@example.com:204","qa.hw.user1@example.com:204","qa.hw.user1@example.com:204","qa.hw.user1@example.com:204","qa.hw.user1@example.com:204","qa.hw.user1@example.com:204","qa.wt.visitor1@example.com:204"]
+- 2026-12-02T15:32:57 STG CASE5: temp widget 07ee54bd-4fa5-4ea6-a105-64e57b0344bb — DELETE
+- 2026-12-03T07:46:54 CLEANUP CASE5: {"del":204,"widgets":["Test Help Widget"],"accountStatus":"active"}
+- 2026-12-03T07:50:00 STG 3 Dec: Test Help Widget set back to baseline (was jwt ["http://localhost:8789"], now anonymous []) — user asked
+- 2026-12-03T10:13:47 STG R4: ticket #7817 "QA HW mail check 3 Dec" (mmohamed HC account) — DELETE
+- 2026-12-03T10:14:29 STG R4: agent reply on #7817 201 at 2026-12-03T10:14:29.105Z
+- 2026-12-03T10:24:13 STG R4 K3: temp widget QA HW K3 ns 2910a69a-f14b-4c80-8c16-db19f23a1de9 — DELETE
+- 2026-12-03T10:24:48 STG R4 K3: temp widget QA HW K3 nons a5439a15-0cca-4f15-baee-472f83e1b3bf — DELETE
+- 2026-12-03T10:25:51 CLEANUP R4 K3: {"hcAcc":["qa.hw.k3b@example.com:204","qa.hw.k3a@example.com:204"],"contacts":["qa.hw.k3b@example.com:204","qa.hw.k3a@example.com:204"],"accounts":["QA HW K3 Org A (qa-hw-k3):204"],"widgets":["QA HW K3 nons:204","QA HW K3 ns:204"],"bin":"200 5","widgetsLeft":["Test Help Widget"]}
+- 2026-12-03T11:25:32 CLEANUP R4: ticket #7817 {"del":204,"purge":"none"} (contact mmohamed kept: real user)
+- 2026-12-03T11:27:00 CLEANUP R4 bin: {"found":["desk_tickets:#7817 QA HW mail check 3 Dec"],"purge":200}

@@ -1,0 +1,4 @@
+const {chromium}=require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/node_modules/playwright-core');const SP='C:/Users/Dell/AppData/Local/Temp/claude/f6c7cad13fb47571/b3516140-4abf-42a7-894a-b4372328826f/scratchpad/zhw';
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:false});const ctx=await b.newContext({storageState:SP+'/zstate.json',viewport:{width:1440,height:900}});const p=await ctx.newPage();
+await p.goto('https://desk.zoho.com/agent',{waitUntil:'domcontentloaded',timeout:90000}).catch(()=>{});await p.waitForTimeout(20000);
+console.log(JSON.stringify({url:p.url().replace(/[?].*/,''),title:await p.title(),text:(await p.innerText('body').catch(()=>'')).replace(/\s+/g,' ').slice(0,400)}));await p.screenshot({path:SP+'/desk1.png'});await b.close()})();

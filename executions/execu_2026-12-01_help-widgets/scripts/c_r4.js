@@ -1,0 +1,3 @@
+const WT=S('ndc-staging-owner');const t=JSON.parse(fs.readFileSync(RUN+'/out/r4-ticket.json','utf8'));const mods=arr((await WT('GET','/modules?app_key=desk')).j?.data);const T=mods.find(m=>m.moduleKey==='desk_tickets').id;
+const o={del:(await WT('DELETE',`/modules/${T}/records/${t.id}`)).s};await sleep(3000);const bin=arr((await WT('GET','/audit/recycle-bin/items?limit=100')).j?.data).filter(x=>x.record_id===t.id||/QA HW mail check 3 Dec/.test(x.record_label||''));
+o.purge=bin.length?(await WT('POST','/audit/recycle-bin/delete',{ids:bin.map(x=>x.id)})).s+' '+bin.map(x=>x.record_label).join(','):'none';ledger('CLEANUP R4: ticket #'+t.num+' '+JSON.stringify(o)+' (contact mmohamed kept: real user)');return o;

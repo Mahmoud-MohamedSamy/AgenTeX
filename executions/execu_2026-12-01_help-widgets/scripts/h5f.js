@@ -1,0 +1,5 @@
+const WT=S('ndc-staging-owner');const B='/help-centers/e74f2abb-e28d-400e-908c-f2c54862e389/widgets';const c=await WT('POST',B,{name:'QA HW Case5 widget'});const w=c.j.data;ledger('STG CASE5: temp widget '+w.id+' — DELETE');
+const p=await WT('PUT',`${B}/${w.id}`,{name:w.name,department_id:w.department?.id??null,auth_mode:'anonymous',show_in_help_center:false,allowed_origins:['http://localhost:8788'],identity_namespace:null,config:w.config,row_version:w.row_version});
+const w2=(await WT('GET',`${B}/${w.id}`)).j.data;fs.writeFileSync(RUN+'/out/case5-widget.json',JSON.stringify({id:w.id}));
+fs.writeFileSync(RUN+'/widget-host/qa-host-c5.html','<!doctype html><html><head><meta charset=utf-8><title>QA case 5 host</title></head><body><h1>QA case 5 host (Wonder Travel temp widget)</h1><script src="https://staging-crm.taviportal.com/embed/help/'+w2.key+'.js" async></script></body></html>');
+return {put:p.s+(p.s>=300?' '+p.t.slice(0,200):''),auth:w2.auth_mode,origins:w2.allowed_origins,modules:JSON.stringify(w2.config.modules)};

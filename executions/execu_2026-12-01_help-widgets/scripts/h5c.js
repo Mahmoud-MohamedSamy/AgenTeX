@@ -1,0 +1,2 @@
+const WT=S('ndc-staging-owner');const H='e74f2abb-e28d-400e-908c-f2c54862e389';const a=((await WT('GET',`/help-centers/${H}/accounts?limit=100`)).j?.data?.accounts||[]).find(x=>/^mmohamed@anyware\.software$/i.test(x.email));
+return a?{status:a.status,origin:a.origin,locked:a.locked,verified:!!a.email_verified_at,invited:a.invited_at,lastSignIn:a.last_sign_in_at,created:a.created_at,lastEmail:a.last_email_status}:'none';

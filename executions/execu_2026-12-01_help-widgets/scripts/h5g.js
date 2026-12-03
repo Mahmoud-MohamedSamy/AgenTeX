@@ -1,0 +1,2 @@
+const WT=S('ndc-staging-owner');const B='/help-centers/e74f2abb-e28d-400e-908c-f2c54862e389/widgets';const id=JSON.parse(fs.readFileSync(RUN+'/out/case5-widget.json','utf8')).id;const w=(await WT('GET',`${B}/${id}`)).j.data;
+const p=await WT('PUT',`${B}/${id}`,{name:w.name,department_id:w.department?.id??null,auth_mode:process.env.MODE,show_in_help_center:false,allowed_origins:w.allowed_origins,identity_namespace:null,config:w.config,row_version:w.row_version});return {put:p.s+(p.s>=300?' '+p.t.slice(0,200):''),auth:(await WT('GET',`${B}/${id}`)).j.data.auth_mode};

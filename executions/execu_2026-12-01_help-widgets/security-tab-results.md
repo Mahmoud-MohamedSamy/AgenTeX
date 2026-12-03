@@ -8,7 +8,7 @@ Widget: Wonder Travel "Test Help Widget" (Help Center accounts) on staging-desk;
 | 2 | Switching to JWT shows JWT fields | Pass (note) | UI: clicked JWT → Deployment, Secret key, "Required for JWT" shown; "Recent refused sign-ins" appears only once JWT is saved |
 | 3 | Back to Help Center accounts hides JWT fields | Pass | UI: clicked back → Deployment/Secret gone, domains kept |
 | 4 | JWT with no domain refused | Pass | API: PUT jwt + [] → 400 "List the websites that sign visitors in." |
-| 5 | Help Center accounts sign-in window | Blocked | Sign-up needs a CAPTCHA even with guest CAPTCHA off; no account available |
+| 5 | Help Center accounts sign-in window | Pass (3 Dec) | Temp widget (Help Center accounts, localhost:8788): guest sees "Sign in to submit a ticket"; Sign in opens the WT Help Center sign-in popup; widget waits ("Finish in the sign-in window"); after sign-in with the user's HC account the popup closes by itself and the widget is signed in (team picker, 57 tickets listed). Same popup sign-in also works when the widget is JWT → NDC-3453 confirmed as a bypass |
 | 6 | Wrong password / locked / window closed | Partial | API: wrong password → 401 "The email or password is not correct."; lock and window close not run |
 | 7 | Empty list → any site | Pass | API: widget session from random-site.example.org and localhost:8787 → 200 |
 | 8 | Valid https domain | Pass | API PUT → saved |
