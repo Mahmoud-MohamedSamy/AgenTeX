@@ -1,0 +1,11 @@
+const r={};const E='gt/';const fr=()=>page.frames().find(f=>f.url().includes('embed/help/app'));
+const T=async()=>(await fr().evaluate(()=>document.body.innerText)).split('\n').filter(Boolean).join(' | ');
+const net=[];page.on('request',q=>{const u=q.url();if(/guided|chat|assist/i.test(u))net.push(q.method()+' '+u.replace(/hw1\.[\w.-]+/,'<key>').slice(0,160))});
+page.on('response',async s=>{const u=s.url();if(/guided/i.test(u))net.push('  -> '+s.status())});
+await go('/qa-host-gt.html?guest=1');await sleep(8000);
+r.login=await page.evaluate(()=>window.AnywareHelp.login(()=>fetch('/token?sub=qa-gt-1&email=qa.gt.user1@example.com&name=QA%20GT%20User%201&org=11111111-2222-4333-8444-5555555555b2&orgName=QA%20GT%20Org').then(x=>x.text())).then(()=>'ok',e=>'refused '+JSON.stringify(e)));await sleep(5000);
+r.openChat=await page.evaluate(()=>window.AnywareHelp.open({tab:'chat'}).then(()=>'ok',e=>'refused '+JSON.stringify(e)));await sleep(6000);
+r.chat=(await T()).slice(0,700);await shot(E+'g6-signed-chat');
+r.sg=await page.evaluate(()=>window.AnywareHelp.startGuided({app:'desk',mode:'person'}).then(()=>'ok',e=>'refused '+JSON.stringify(e)));await sleep(6000);
+r.afterSg=(await T()).slice(0,700);await shot(E+'g7-signed-chat-startGuided');r.net=net.slice(0,25);
+return r;

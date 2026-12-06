@@ -1,0 +1,9 @@
+const {chromium}=require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/node_modules/playwright-core');const SP='C:/Users/Dell/AppData/Local/Temp/claude/f6c7cad13fb47571/b3516140-4abf-42a7-894a-b4372328826f/scratchpad/zhw';const fs=require('fs');const EV=process.argv[2];fs.mkdirSync(EV,{recursive:true});
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:false});const o={};try{const ctx=await b.newContext({storageState:SP+'/zstate2.json',viewport:{width:1440,height:900}});const page=await ctx.newPage();
+await page.goto('https://desk.zoho.com/agent/qaanywarehw/qa-anyware-hw/tickets/list/all-cases',{waitUntil:'domcontentloaded',timeout:90000}).catch(()=>{});await page.waitForTimeout(12000);o.url=page.url();
+const Z=JSON.parse(fs.readFileSync(SP+'/zticket.json','utf8'));
+const api=(m,p,bd)=>page.evaluate(async([m,p,bd,org])=>{const csrf=(document.cookie.match(/crmcsr=([^;]+)/)||[])[1];const r=await fetch(p,{method:m,headers:{'X-ZCSRF-TOKEN':'crmcsrfparam='+csrf,'Content-Type':'application/json',orgId:org},body:bd?JSON.stringify(bd):undefined,credentials:'include'});return{s:r.status,t:await r.text()}},[m,p,bd,String(Z.org)]);
+const B='/supportapi/zd/qaanywarehw/api/v1/';
+for(const p of ['departments','guidedConversations','gcFlows','gc/flows','helpCenters','asapApps']){const r=await api('GET',B+p);o[p]=r.s+' '+r.t.slice(0,250)}
+await page.goto('https://desk.zoho.com/agent/qaanywarehw/qa-anyware-hw/setup/gc',{waitUntil:'domcontentloaded'}).catch(()=>{});await page.waitForTimeout(10000);o.gcUrl=page.url();o.gcText=(await page.evaluate(()=>document.body.innerText)).replace(/\s+/g,' ').slice(0,700);await page.screenshot({path:EV+'/z1-gc.png'});
+fs.writeFileSync(SP+'/zstate2.json',JSON.stringify(await ctx.storageState()));}catch(e){o.err=e.message.slice(0,300)}finally{await b.close()}console.log(JSON.stringify(o,null,1))})();

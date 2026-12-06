@@ -1,0 +1,10 @@
+const r={};const E='gt/';const fr=()=>page.frames().find(f=>f.url().includes('embed/help/app'));
+const T=async()=>(await fr().evaluate(()=>document.body.innerText)).split('\n').filter(Boolean).join(' | ');
+const st=[];page.on('response',s=>{if(/guided\//.test(s.url()))st.push(s.request().method()+' '+s.url().split('/public/')[1].replace(/^[^/]+\//,'')+' '+s.status())});
+await go('/qa-host-gt.html?guest=1');await sleep(8000);
+await page.evaluate(()=>window.AnywareHelp.open());await sleep(5000);r.guestHome=(await T()).slice(0,500);await shot(E+'h1-guest-home');
+await page.evaluate(()=>window.AnywareHelp.login(()=>fetch('/token?sub=qa-gt-1&email=qa.gt.user1@example.com&name=QA%20GT%20User%201&org=11111111-2222-4333-8444-5555555555b2&orgName=QA%20GT%20Org').then(x=>x.text())));await sleep(6000);
+r.signedHome=(await T()).slice(0,500);await shot(E+'h2-signed-home');
+r.sg=await page.evaluate(()=>window.AnywareHelp.startGuided({app:'desk',mode:'person'}).then(()=>'ok',e=>'refused '+JSON.stringify(e)));await sleep(5000);
+r.afterSg=(await T()).slice(0,500);await shot(E+'h3-startGuided');r.calls=st;
+return r;

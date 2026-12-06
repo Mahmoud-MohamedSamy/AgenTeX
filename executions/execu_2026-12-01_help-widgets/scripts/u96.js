@@ -1,0 +1,12 @@
+const r={};let cap=null;
+page.on('request',q=>{if(/guided\/tree/.test(q.url())&&!cap)cap={url:q.url(),h:q.headers(),m:q.method()}});
+const st=[];page.on('response',s=>{if(/guided\/tree/.test(s.url()))st.push(s.request().method()+' '+s.status())});
+await go('/qa-host-gt.html?guest=1');await sleep(8000);
+r.guestCalls=st.slice();
+await page.evaluate(()=>window.AnywareHelp.login(()=>fetch('/token?sub=qa-gt-1&email=qa.gt.user1@example.com&name=QA%20GT%20User%201&org=11111111-2222-4333-8444-5555555555b2&orgName=QA%20GT%20Org').then(x=>x.text())));await sleep(6000);
+r.allCalls=st.slice();if(!cap)return r;
+const H={accept:'application/json',origin:'https://crm.taviportal.com'};for(const k of ['x-help-widget-session','x-help-center-session'])if(cap.h[k])H[k]=cap.h[k];
+const f=async h=>{const x=await fetch(cap.url,{headers:h});return x.status+' '+(await x.text()).slice(0,80)};
+r.replayBoth=await f(H);const a={...H};delete a['x-help-center-session'];r.replayWsOnly=await f(a);const b={...H};delete b['x-help-widget-session'];r.replayHcOnly=await f(b);
+r.hasHc=!!cap.h['x-help-center-session'];r.urlQ=cap.url.split('?')[1];
+return r;

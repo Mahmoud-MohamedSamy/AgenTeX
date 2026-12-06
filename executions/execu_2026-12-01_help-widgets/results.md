@@ -116,7 +116,7 @@ Spec: docs/desk-help-widgets/spec-desk-help-widgets.md (131 scenario ids — all
 | A4 | Pass | department picker = Group B results (served departments only) |
 | A6 | Pass | launcher off: nothing rendered on the host page; AnywareHelp.open() opens the widget |
 | A7 | Pass | one widget at a time: second widget refused "QA Help Widget 2 already shows in the Help Center. Turn it off there first."; flag on for seconds, then off |
-| A8 | Note | guided help on (config.guided.enabled true) but the home shows no questions — Help Center guided_help is off / no question tree; no change made to the live Help Center |
+| A8 | Pass (rerun 6 Dec) | guided tree shows on Home in a normal browser; the 2 Dec "no questions" was a headless-browser artefact (guided/tree answers 204 to HeadlessChrome). Full guided run: guided-results.md |
 | A9 | Pass | strict CSP page (script-src nonce + crm.taviportal.com, frame-src, connect-src): widget loads and opens, no CSP violations |
 | A10 | Pass | theme_color #abc / "red" → "Use a color such as #0F6CBD."; offsets -1/201 → "Use a whole number from 0 to 200.", 200 ok; color_mode/pattern enums enforced; unknown key → "This setting does not exist." |
 | A11 | Pass | phone width 360 px: widget opens full screen (evidence r2/a11-phone-360.png) |

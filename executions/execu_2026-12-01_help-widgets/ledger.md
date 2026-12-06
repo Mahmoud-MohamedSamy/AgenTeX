@@ -174,3 +174,17 @@
 - 2026-12-03T10:25:51 CLEANUP R4 K3: {"hcAcc":["qa.hw.k3b@example.com:204","qa.hw.k3a@example.com:204"],"contacts":["qa.hw.k3b@example.com:204","qa.hw.k3a@example.com:204"],"accounts":["QA HW K3 Org A (qa-hw-k3):204"],"widgets":["QA HW K3 nons:204","QA HW K3 ns:204"],"bin":"200 5","widgetsLeft":["Test Help Widget"]}
 - 2026-12-03T11:25:32 CLEANUP R4: ticket #7817 {"del":204,"purge":"none"} (contact mmohamed kept: real user)
 - 2026-12-03T11:27:00 CLEANUP R4 bin: {"found":["desk_tickets:#7817 QA HW mail check 3 Dec"],"purge":200}
+- 2026-12-06T08:47:39 PROD GT: widget "QA Guided Widget" 74cee84f-b05e-4f9f-b61b-c9a1222c2dc1 — DELETE at cleanup
+- 2026-12-06T08:49:18 PROD GT: KB article "QA Guided draft-only article" f2dd8c03-1612-470b-a1f4-12215097deb0 (draft) — DELETE at cleanup
+- 2026-12-06T08:49:21 PROD GT: guided tree c08a85ec-1e1b-4d6a-9460-698e912ea65a for QA Guided Widget — DELETE at cleanup
+- 2026-12-06T09:16:46 PROD GT: tickets #96 10f6b2de-03da-4fd1-a6d2-e443d259267f, #97 1d8d68da-32f0-4e83-82b1-28017478ec22 (guided dead end) — DELETE at cleanup
+- 2026-12-06T09:16:46 PROD GT: HC accounts from JWT sign-in qa.gt.user1..4@example.com — DELETE at cleanup
+- 2026-12-06T09:19:39 PROD GT: Help Center access.guided_help → false (brief test) — RESTORE true
+- 2026-12-06T09:19:43 PROD GT: Help Center access.guided_help restored true (200)
+- 2026-12-06T09:20:54 PROD GT: guided tree c08a85ec-1e1b-4d6a-9460-698e912ea65a (QA widget + Support) — DELETE at cleanup
+- 2026-12-06T09:21:00 PROD GT: guided tree c08a85ec-1e1b-4d6a-9460-698e912ea65a deleted (fallback test)
+- 2026-12-06T09:27:10 CLEANUP GT (guided help test 6 Dec): {"tickets":[204,204],"accounts":["qa.gt.user5@example.com:204","qa.gt.user4@example.com:204","qa.gt.user3@example.com:204","qa.gt.user2@example.com:204","qa.gt.user1@example.com:204"],"contacts":["df77aa0e:204","35c22775:204","c6790b81:204","405ce267:204","8d735d1d:204"],"article":204,"widget":204,"trees":["6df735d3 w=null rev=undefined chg=true","c5f701c2 w=c5a48d9a rev=undefined chg=false","de9523e2 w=8f4f83dc rev=undefined chg=false"],"binFound":["kb_article:QA Guided draft-only article","desk_contacts:QA GT User 1","desk_contacts:QA GT User 2","desk_contacts:QA GT User 2","desk_contacts:QA GT User 2","desk_contacts:QA GT User 5","desk_tickets:#97 QA guided ticket from dead end","desk_tickets:#96 QA guided ticket from dead end"],"purge":200}
+- 2026-12-06T09:42:33 ZOHO trial qaanywarehw: Enable Guided Conversations (user approved 6 Dec) — cannot be undone easily; QA flow/ASAP/ticket to DELETE after
+- 2026-12-06T09:59:39 ZOHO trial: GC flow "QA GC compare flow" 41370000000009001 (dept QA Anyware HW) — DELETE at cleanup
+- 2026-12-06T10:15:43 CLEANUP ZOHO GC: flow 41370000000009001 deleted (204, sits in GC deleted list); GC status set back to disabled (gcIntegrationStatus=disabled). Create Ticket block not saved, no connection authenticated, no ASAP/ticket created.
+- 2026-12-06T10:44:39 PLANE: filed NDC-3502 (GT finding 1); comments on NDC-3499 for GT findings 2+3 (mention mfathy)

@@ -1,0 +1,11 @@
+const r={};const E='gt/';const fr=()=>page.frames().find(f=>f.url().includes('embed/help/app'));
+const T=async()=>(await fr().evaluate(()=>document.body.innerText)).split('\n').filter(Boolean).join(' | ');
+const click=async(name,exact=true)=>{const l=fr().getByText(name,{exact});if(!(await l.count()))return 'MISSING '+name;await l.first().click();await sleep(2500);return 'ok'};
+const calls=[];page.on('response',async s=>{const u=s.url();if(/guided\/visits|\/tickets/.test(u)&&s.request().method()==='POST')calls.push(s.request().method()+' '+u.split('/public/')[1]?.replace(/^[^/]+\//,'')+' '+s.status()+' '+(s.request().postData()||'').slice(0,400))});
+await go('/qa-host-gt.html?guest=1');await sleep(8000);
+await page.evaluate(()=>window.AnywareHelp.login(()=>fetch('/token?sub=qa-gt-1&email=qa.gt.user1@example.com&name=QA%20GT%20User%201&org=11111111-2222-4333-8444-5555555555b2&orgName=QA%20GT%20Org').then(x=>x.text())));await sleep(5000);
+await page.evaluate(()=>window.AnywareHelp.open());await sleep(4000);
+await click('QA Tickets');await click('QA Something else');r.dead=(await T()).slice(0,250);
+r.sub=await click('Submit a ticket');await sleep(2000);r.form=(await T()).slice(0,600);await shot(E+'p5-ticket-form');
+const inputs=await fr().evaluate(()=>[...document.querySelectorAll('input,textarea,select')].map(i=>(i.name||i.id||i.getAttribute('aria-label')||i.type)+'='+(i.value||'').slice(0,60)));r.inputs=inputs;
+return {...r,calls};

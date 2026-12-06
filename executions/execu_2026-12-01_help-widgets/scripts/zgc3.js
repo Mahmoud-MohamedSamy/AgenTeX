@@ -1,0 +1,7 @@
+const {chromium}=require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/node_modules/playwright-core');const SP='C:/Users/Dell/AppData/Local/Temp/claude/f6c7cad13fb47571/b3516140-4abf-42a7-894a-b4372328826f/scratchpad/zhw';const fs=require('fs');const EV=process.argv[2];
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:false});const o={};const net=[];try{const ctx=await b.newContext({storageState:SP+'/zstate2.json',viewport:{width:1440,height:900}});const page=await ctx.newPage();
+page.on('response',async r=>{const u=r.url();if(/gc|guided|flow/i.test(u)&&/api|supportapi/.test(u))net.push(r.request().method()+' '+u.replace(/^https:\/\/[^/]+/,'').slice(0,150)+' '+r.status()+' '+(await r.text().catch(()=>'')).slice(0,300))});
+await page.goto('https://desk.zoho.com/agent/qaanywarehw/qa-anyware-hw/setup#setup/general/1467971000000006907/gc/flows',{waitUntil:'domcontentloaded',timeout:90000}).catch(()=>{});await page.waitForTimeout(15000);
+o.text=(await page.evaluate(()=>document.body.innerText)).replace(/\s+/g,' ');const i=o.text.indexOf('Guided Conversations',o.text.indexOf('Escalation')>0?0:0);o.text=o.text.slice(o.text.lastIndexOf('Guided Conversations'),o.text.lastIndexOf('Guided Conversations')+1500);
+await page.screenshot({path:EV+'/z3-gc-flows.png'});o.net=net.slice(0,15);
+fs.writeFileSync(SP+'/zstate2.json',JSON.stringify(await ctx.storageState()));}catch(e){o.err=e.message.slice(0,300)}finally{await b.close()}console.log(JSON.stringify(o,null,1))})();
