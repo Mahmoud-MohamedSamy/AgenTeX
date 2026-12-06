@@ -188,3 +188,5 @@
 - 2026-12-06T09:59:39 ZOHO trial: GC flow "QA GC compare flow" 41370000000009001 (dept QA Anyware HW) — DELETE at cleanup
 - 2026-12-06T10:15:43 CLEANUP ZOHO GC: flow 41370000000009001 deleted (204, sits in GC deleted list); GC status set back to disabled (gcIntegrationStatus=disabled). Create Ticket block not saved, no connection authenticated, no ASAP/ticket created.
 - 2026-12-06T10:44:39 PLANE: filed NDC-3502 (GT finding 1); comments on NDC-3499 for GT findings 2+3 (mention mfathy)
+- 2026-12-06T11:00:44 ZOHO trial: re-enable GC briefly to purge deleted QA flow 41370000000009001 (user asked), then disable
+- 2026-12-06T11:27:09 CLEANUP ZOHO GC: QA flow 41370000000009001 purged from Deleted Flows (count deleted=0, total=0); GC disabled again (gcIntegrationStatus=disabled). Zoho GC cleanup zero.

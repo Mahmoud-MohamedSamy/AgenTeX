@@ -1,0 +1,11 @@
+const {chromium}=require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/node_modules/playwright-core');const SP='C:/Users/Dell/AppData/Local/Temp/claude/f6c7cad13fb47571/b3516140-4abf-42a7-894a-b4372328826f/scratchpad/zhw';const fs=require('fs');const EV=process.argv[2];
+const txt=p=>p.evaluate(()=>document.body.innerText.replace(/\s+/g,' '));
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:false});const o={};const net=[];try{const ctx=await b.newContext({storageState:SP+'/zstate2.json',viewport:{width:1440,height:900}});const page=await ctx.newPage();
+page.on('response',async r=>{const u=r.url();const m=r.request().method();if(/\/gc\/guides/i.test(u))net.push(m+' '+u.replace(/^https:\/\/[^/]+/,'').slice(0,200)+' '+r.status()+' '+(r.request().postData()||'').slice(0,150)+' => '+(await r.text().catch(()=>'')).slice(0,120))});
+for(let t=0;t<3;t++){await page.goto('https://desk.zoho.com/agent/qaanywarehw/qa-anyware-hw/setup#setup/general/1467971000000006907/gc/flows',{waitUntil:'domcontentloaded',timeout:90000}).catch(()=>{});let ok=false;for(let i=0;i<25;i++){await page.waitForTimeout(2000);if(/FLOWS DELETED/.test(await txt(page))){ok=true;break}}if(ok)break}
+await page.keyboard.press('Escape');await page.waitForTimeout(1500);
+await page.screenshot({path:EV+'/zp3-before.png'});
+await page.locator('[data-id=deletedFlows_Tab]').first().click().catch(e=>o.d=e.message.slice(0,80));await page.waitForTimeout(5000);
+await page.getByText('QA GC compare flow').first().hover().catch(e=>o.h=e.message.slice(0,60));await page.waitForTimeout(1500);o.acts=await page.evaluate(()=>[...document.querySelectorAll('[data-title],[aria-label],button,[data-id]')].filter(e=>e.offsetParent).map(e=>(e.getAttribute('data-title')||e.getAttribute('aria-label')||e.getAttribute('data-id')||'')+'|'+(e.innerText||'').trim().slice(0,30)).filter(x=>/restore|delete|purge|perman|more/i.test(x)).slice(0,12));let t=await txt(page);o.page=t.slice(t.indexOf('FLOWS DELETED')).slice(0,600);await page.screenshot({path:EV+'/zp4-deleted.png'});
+o.net=net.slice(-4);
+fs.writeFileSync(SP+'/zstate2.json',JSON.stringify(await ctx.storageState()));}catch(e){o.err=e.message.slice(0,300)}finally{await b.close()}console.log(JSON.stringify(o,null,1))})();
