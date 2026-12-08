@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android retest Plane drafts</title>
+<meta name="claude:search" content="A review page of draft Plane comments from a mobile app retest. Each ticket shows its result, the proposed status move, the comment text with a copy button and the evidence image. Looks like a QA test report with a summary table and ticket cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm QA report, finding first, every draft readable and copyable
+   IDEA: a test-run hand-off sheet: summary band, then one card per ticket like a Plane comment preview
+   PICTURE: the score band with pass/partial/fail meter, then the evidence images themselves
+   COLOUR and TYPE: sky #4fb3e8 band, ink #10223a, orange #ff7a1a accent; Outfit titles, Inter body
+   LAYOUT: band with title + figures, sticky ticket links, table, cards stacked in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--mut:light-dark(#4b5d73,#9fb0c4);--line:light-dark(#dde5ee,#22344c);--card:light-dark(#f7fafc,#101f33);--sky:#4fb3e8;--or:#ff7a1a;--ok:light-dark(#1d8a43,#4cc47a);--pa:light-dark(#b86200,#f2a03d);--bad:light-dark(#c62a1f,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--sky);color:#10223a}
+.top h1{font:700 clamp(28px,4vw,44px)/1.08 Outfit,sans-serif;margin:0 0 10px;text-wrap:balance;max-width:24ch}
+.top p{margin:0;max-width:70ch}
+.figs{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.fig b{display:block;font:700 clamp(30px,4vw,42px)/1 Outfit,sans-serif}.fig span{font-size:14px}
+.meter{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:18px;max-width:640px;background:#ffffff66}
+.meter i{display:block}
+.wrap{max-width:1240px;margin:0 auto}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;font-size:13px;color:var(--ink);text-decoration:none;padding:5px 9px;border:1px solid var(--line);border-radius:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--sky)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+h2{font:600 24px/1.2 Outfit,sans-serif;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut)}
+td a{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;color:#fff}
+.tag.pass{background:var(--ok)}.tag.partial{background:var(--pa)}.tag.fail{background:var(--bad)}.tag.new{background:var(--or)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:18px 0 0}
+.card{border:1px solid var(--line);border-radius:12px;margin:0 0 22px;background:var(--card);overflow:hidden;scroll-margin-top:64px}
+.card header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.card h3{font:600 20px/1.2 Outfit,sans-serif;margin:0}
+.act{font-size:14px;color:var(--mut)}
+.copy{margin-left:auto;font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+pre.txt{margin:0;padding:14px 16px;white-space:pre-wrap;font:14.5px/1.6 Inter,sans-serif;overflow-wrap:anywhere}
+figure{margin:0;padding:0 16px 16px}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+figcaption,.noimg{font-size:13px;color:var(--mut);margin-top:6px}.noimg{padding:0 16px 16px;margin:0}
+html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.copy{margin-left:0}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<section class="band top"><div class="wrap">
+<h1>Android retest, 8 Dec: 22 Plane comments and 1 new bug ready for review</h1>
+<p>Tavi CRM Android 1.0.1 (build 9) from Google Play, Android 14 emulator, NDC. Draft only: nothing has been posted, moved or attached in Plane.</p>
+<div class="figs"><div class="fig"><b>17</b><span>pass</span></div><div class="fig"><b>2</b><span>partly fixed</span></div><div class="fig"><b>3</b><span>fail</span></div><div class="fig"><b>21</b><span>evidence images</span></div></div>
+<div class="meter" aria-hidden="true"><i style="width:77.27272727272727%;background:#1d8a43"></i><i style="width:9.090909090909092%;background:#f2a03d"></i><i style="width:13.636363636363635%;background:#c62a1f"></i></div>
+</div></section>
+<nav class="scroll" aria-label="Tickets"><a href="#summary">Summary</a><a href="#NDC-3139">NDC-3139</a><a href="#NDC-3140">NDC-3140</a><a href="#NDC-3141">NDC-3141</a><a href="#NDC-3142">NDC-3142</a><a href="#NDC-3143">NDC-3143</a><a href="#NDC-3144">NDC-3144</a><a href="#NDC-3145">NDC-3145</a><a href="#NDC-3146">NDC-3146</a><a href="#NDC-3147">NDC-3147</a><a href="#NDC-3148">NDC-3148</a><a href="#NDC-3149">NDC-3149</a><a href="#NDC-3074">NDC-3074</a><a href="#NDC-3075">NDC-3075</a><a href="#NDC-3078">NDC-3078</a><a href="#NDC-3079">NDC-3079</a><a href="#NDC-3092">NDC-3092</a><a href="#NDC-3093">NDC-3093</a><a href="#NDC-3094">NDC-3094</a><a href="#NDC-3125">NDC-3125</a><a href="#NDC-3127">NDC-3127</a><a href="#NDC-3128">NDC-3128</a><a href="#NDC-3377">NDC-3377</a><a href="#new-bug">New bug</a></nav>
+<section class="band" id="summary"><div class="wrap">
+<h2>Proposed actions</h2>
+<table class="stack"><thead><tr><th>Ticket</th><th>Result</th><th>Detail</th><th>Proposed action</th><th>Image</th></tr></thead><tbody><tr><td><a href="#NDC-3139">NDC-3139</a></td><td><span class="tag pass">Pass</span></td><td>PASS</td><td>Comment + move to Done</td><td>yes</td></tr><tr><td><a href="#NDC-3140">NDC-3140</a></td><td><span class="tag pass">Pass</span></td><td>PASS</td><td>Comment + move to Done</td><td>yes</td></tr><tr><td><a href="#NDC-3141">NDC-3141</a></td><td><span class="tag pass">Pass</span></td><td>PASS small note</td><td>Comment + move to Done</td><td>yes</td></tr><tr><td><a href="#NDC-3142">NDC-3142</a></td><td><span class="tag pass">Pass</span></td><td>PASS</td><td>Comment + move to Done</td><td>yes</td></tr><tr><td><a href="#NDC-3143">NDC-3143</a></td><td><span class="tag partial">Partly fixed</span></td><td>PARTIAL</td><td>Comment + move to Bug</td><td>yes</td></tr><tr><td><a href="#NDC-3144">NDC-3144</a></td><td><span class="tag pass">Pass</span></td><td>PASS</td><td>Comment + move to Done</td><td>yes</td></tr><tr><td><a href="#NDC-3145">NDC-3145</a></td><td><span class="tag pass">Pass</span></td><td>PASS</td><td>Comment + move to Done</td><td>—</td></tr><tr><td><a href="#NDC-3146">NDC-3146</a></td><td><span class="tag pass">Pass</span></td><td>PASS</td><td>Comment + move to Done</td><td>yes</td></tr><tr><td><a href="#NDC-3147">NDC-3147</a></td><td><span class="tag pass">Pass</span></td><td>PASS</td><td>Comment + move to Done</td><td>yes</td></tr><tr><td><a href="#NDC-3148">NDC-3148</a></td><td><span class="tag pass">Pass</span></td><td>PASS</td><td>Comment + move to Done</td><td>yes</td></tr><tr><td><a href="#NDC-3149">NDC-3149</a></td><td><span class="tag fail">Fail</span></td><td>FAIL partly fixed</td><td>Comment + move to Bug</td><td>yes</td></tr><tr><td><a href="#NDC-3074">NDC-3074</a></td><td><span class="tag pass">Pass</span></td><td>Android PASS</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#NDC-3075">NDC-3075</a></td><td><span class="tag partial">Partly fixed</span></td><td>Android PARTIAL</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#NDC-3078">NDC-3078</a></td><td><span class="tag pass">Pass</span></td><td>Android PASS</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#NDC-3079">NDC-3079</a></td><td><span class="tag pass">Pass</span></td><td>Android PASS</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#NDC-3092">NDC-3092</a></td><td><span class="tag pass">Pass</span></td><td>Android PASS</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#NDC-3093">NDC-3093</a></td><td><span class="tag pass">Pass</span></td><td>Android PASS</td><td>Comment only (status unchanged)</td><td>—</td></tr><tr><td><a href="#NDC-3094">NDC-3094</a></td><td><span class="tag pass">Pass</span></td><td>Android PASS</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#NDC-3125">NDC-3125</a></td><td><span class="tag fail">Fail</span></td><td>Android FAIL, layout to confirm</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#NDC-3127">NDC-3127</a></td><td><span class="tag pass">Pass</span></td><td>Android PASS</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#NDC-3128">NDC-3128</a></td><td><span class="tag fail">Fail</span></td><td>Android FAIL</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#NDC-3377">NDC-3377</a></td><td><span class="tag pass">Pass</span></td><td>Android PASS</td><td>Comment only (status unchanged)</td><td>yes</td></tr><tr><td><a href="#new-bug">New bug</a></td><td><span class="tag new">New bug</span></td><td></td><td>Create new work item</td><td>yes</td></tr></tbody></table>
+<div class="note"><b>Open before posting.</b> NDC-3125: which layout the Android account uses (if not Standard, the result is expected). Status moves: Android tickets move to Done or Bug; iOS tickets get a comment only, since their status reflects iOS. Clean-up: 5 deleted test records still in the CRM recycle bin; test files still on the emulator.</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Draft comments</h2><article class="card pass" id="NDC-3139">
+ <header><h3>NDC-3139</h3><span class="tag pass">Pass</span><span class="act">Comment + move to Done</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Calls: created a call with Duration 05:00 and Subject &quot;QA Android call&quot;. The list card and the record header both show &quot;QA Android call&quot;, not the duration.
+Services: created &quot;QA Android Service&quot; with Type Visa. The list card and the record header both show &quot;QA Android Service&quot;; Type shows as a field on the card.
+Evidence: android-3139-titles.png</pre>
+ <figure><a href="evidence/android-3139-titles.png" target="_blank"><img src="evidence/android-3139-titles.png" alt="Evidence for NDC-3139" loading="lazy"></a><figcaption>Attachment: android-3139-titles.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3140">
+ <header><h3>NDC-3140</h3><span class="tag pass">Pass</span><span class="act">Comment + move to Done</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Log out: Settings › Log out now asks &quot;Log out? You will need to sign in again to use the app.&quot; with Cancel and Log out.
+After logout: 2 of 2 logouts showed a clean sign-in screen, no &quot;Your session was revoked&quot; message.
+Background: signed in, app in the background from 12:14 to 12:46 (32 min), then opened: still signed in on Modules, no &quot;revoked&quot; message.
+Not checked: the wording when a session really expires, because the session did not expire within 32 minutes.
+Evidence: android-3140-logout.png</pre>
+ <figure><a href="evidence/android-3140-logout.png" target="_blank"><img src="evidence/android-3140-logout.png" alt="Evidence for NDC-3140" loading="lazy"></a><figcaption>Attachment: android-3140-logout.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3141">
+ <header><h3>NDC-3141</h3><span class="tag pass">Pass</span><span class="act">Comment + move to Done</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PASS, with one small note.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Branch on Create Lead now has the * required marker.
+Branch: Save on an empty form shows &quot;This field is required&quot;; picking Mansoura removes it at once.
+Full Name: the required message goes away as soon as typing starts.
+Email: an invalid email + Save shows &quot;Enter a valid email address (e.g. name@example.com)&quot;; clearing the Email removes it at once.
+Note: the red banner at the top (&quot;Fix 1 invalid field(s) before saving.&quot;) stays after all fields are fixed, until Save is tapped again. Minor; can be a follow-up if wanted.
+Evidence: android-3141-validation.png</pre>
+ <figure><a href="evidence/android-3141-validation.png" target="_blank"><img src="evidence/android-3141-validation.png" alt="Evidence for NDC-3141" loading="lazy"></a><figcaption>Attachment: android-3141-validation.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3142">
+ <header><h3>NDC-3142</h3><span class="tag pass">Pass</span><span class="act">Comment + move to Done</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Create Lead open with Last Name &quot;CfgTest&quot;. Changed font size to 1.3x, then display size (440 to 520 dpi), then set both back.
+Each time the form stayed open with &quot;CfgTest&quot; kept; the app did not restart to Modules.
+Also: Cancel on a changed form now asks &quot;Discard changes?&quot;.
+Evidence: android-3142-font-display.png</pre>
+ <figure><a href="evidence/android-3142-font-display.png" target="_blank"><img src="evidence/android-3142-font-display.png" alt="Evidence for NDC-3142" loading="lazy"></a><figcaption>Attachment: android-3142-font-display.png · click to open full size</figcaption></figure>
+</article><article class="card partial" id="NDC-3143">
+ <header><h3>NDC-3143</h3><span class="tag partial">Partly fixed</span><span class="act">Comment + move to Bug</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PARTIAL, one case still fails.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026. Emulator network GSM speed + GPRS delay.
+Fixed: the full-screen &quot;You&#39;re offline&quot; page no longer replaces the Edit form, and the typed values are kept.
+Edit 1 (Company &quot;QA Co Web2&quot;): saved in 9 s, record shown. OK.
+Create (&quot;QA Slow Create&quot;): saved in 8 s, one record, no duplicate. OK.
+Edit 2 (Company &quot;QA Co Web3&quot;): after about 4 minutes the form showed &quot;The server is taking too long to answer. Your changes are kept — check your connection, then tap Save again.&quot; But the save had reached the server: the Leads list shows the lead with Company &quot;QA Co Web3&quot;. The user is still told a save that worked did not.
+Also: the Leads list opened right after the network came back showed &quot;You&#39;re offline&quot; until Retry was tapped.
+Expected: when the save reaches the server, the app shows the saved record; a &quot;try again&quot; message only when the save really failed.
+Evidence: android-3143-slow-network.png</pre>
+ <figure><a href="evidence/android-3143-slow-network.png" target="_blank"><img src="evidence/android-3143-slow-network.png" alt="Evidence for NDC-3143" loading="lazy"></a><figcaption>Attachment: android-3143-slow-network.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3144">
+ <header><h3>NDC-3144</h3><span class="tag pass">Pass</span><span class="act">Comment + move to Done</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Edit Task, Subject changed to &quot;QA Android task v2&quot;, airplane mode on, Save: at once &quot;No connection. Your changes are kept here — tap Save again when you&#39;re back online.&quot; (no 30-second timeout).
+Airplane mode off and stayed on the form for 2 minutes: the form and the change stayed; the &quot;You&#39;re offline&quot; page did not replace it.
+Save again: task saved as &quot;QA Android task v2&quot;.
+Evidence: android-3144-offline-edit.png</pre>
+ <figure><a href="evidence/android-3144-offline-edit.png" target="_blank"><img src="evidence/android-3144-offline-edit.png" alt="Evidence for NDC-3144" loading="lazy"></a><figcaption>Attachment: android-3144-offline-edit.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3145">
+ <header><h3>NDC-3145</h3><span class="tag pass">Pass</span><span class="act">Comment + move to Done</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Every form text field now has an accessible name that matches its label, which TalkBack reads, for example &quot;Subject&quot;, &quot;Call Duration, required&quot;, &quot;Account name&quot;, &quot;Other Country&quot;.
+Checked on Create Lead, Create Call and Create Customers: no text field without a name (Create Customers 5 of 5 on screen).</pre>
+ <p class="noimg">No image for this ticket.</p>
+</article><article class="card pass" id="NDC-3146">
+ <header><h3>NDC-3146</h3><span class="tag pass">Pass</span><span class="act">Comment + move to Done</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Edit Lead › Documents › File, 25 MB PDF: &quot;File is too large (max 16 MB).&quot; shows at once; no endless &quot;Uploading…&quot;.
+.exe file: &quot;This file type can&#39;t be uploaded (.exe).&quot; instead of the generic validation message.
+Evidence: android-3146-file-limits.png</pre>
+ <figure><a href="evidence/android-3146-file-limits.png" target="_blank"><img src="evidence/android-3146-file-limits.png" alt="Evidence for NDC-3146" loading="lazy"></a><figcaption>Attachment: android-3146-file-limits.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3147">
+ <header><h3>NDC-3147</h3><span class="tag pass">Pass</span><span class="act">Comment + move to Done</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+App language set to Arabic: the app&#39;s own text is translated (Modules title, search, tabs, Save/Cancel) and the whole layout is right to left, now including the top bar.
+Field and module names stay English because they come from the CRM setup.
+Evidence: android-3147-arabic.png</pre>
+ <figure><a href="evidence/android-3147-arabic.png" target="_blank"><img src="evidence/android-3147-arabic.png" alt="Evidence for NDC-3147" loading="lazy"></a><figcaption>Attachment: android-3147-arabic.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3148">
+ <header><h3>NDC-3148</h3><span class="tag pass">Pass</span><span class="act">Comment + move to Done</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Create Customer, Account name: the keyboard action key is Next and moves to Agency Name. Create Call, Call Duration: Next moves to Subject.
+Last field (Other Country): the key is Done.
+Evidence: android-3148-keyboard-next.png</pre>
+ <figure><a href="evidence/android-3148-keyboard-next.png" target="_blank"><img src="evidence/android-3148-keyboard-next.png" alt="Evidence for NDC-3148" loading="lazy"></a><figcaption>Attachment: android-3148-keyboard-next.png · click to open full size</figcaption></figure>
+</article><article class="card fail" id="NDC-3149">
+ <header><h3>NDC-3149</h3><span class="tag fail">Fail</span><span class="act">Comment + move to Bug</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Retest on Android: FAIL, partly fixed.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Still failing: with a customer record open, the Recent apps preview shows the record with its email and owner. The app window is not marked secure, so screenshots are also allowed.
+Still failing: the app still registers the development link scheme &quot;exp+zivo-crm-mobile&quot; next to &quot;zivocrm&quot;.
+Fixed: the debug screen (androidx.compose.ui.tooling.PreviewActivity) is gone; record audio and draw over other apps permissions are gone.
+Still listed: location permissions (fine and coarse). Please confirm the app uses them.
+Evidence: android-3149-recents.png</pre>
+ <figure><a href="evidence/android-3149-recents.png" target="_blank"><img src="evidence/android-3149-recents.png" alt="Evidence for NDC-3149" loading="lazy"></a><figcaption>Attachment: android-3149-recents.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3074">
+ <header><h3>NDC-3074</h3><span class="tag pass">Pass</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Modules › Leads opens with its records listed. The account used has one layout, so the app shows no layout picker.
+Evidence: android-3074-leads.png</pre>
+ <figure><a href="evidence/android-3074-leads.png" target="_blank"><img src="evidence/android-3074-leads.png" alt="Evidence for NDC-3074" loading="lazy"></a><figcaption>Attachment: android-3074-leads.png · click to open full size</figcaption></figure>
+</article><article class="card partial" id="NDC-3075">
+ <header><h3>NDC-3075</h3><span class="tag partial">Partly fixed</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: PARTIAL, same as iOS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Fixed: Edit Call › Related To (Lead) picker lists records by name; after saving, the call shows Related To &quot;QA Android Lead&quot;.
+Still failing: tapping the Related To value (&quot;QA Android Lead&quot;) does nothing; the lead does not open.
+Also seen: a task created with New task from the lead shows Related To &quot;3885a01f&quot; (an ID). Filed separately, see the new bug.
+Evidence: android-3075-related-to.png</pre>
+ <figure><a href="evidence/android-3075-related-to.png" target="_blank"><img src="evidence/android-3075-related-to.png" alt="Evidence for NDC-3075" loading="lazy"></a><figcaption>Attachment: android-3075-related-to.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3078">
+ <header><h3>NDC-3078</h3><span class="tag pass">Pass</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Attachments: an uploaded PDF shows with icon, name and size; tapping it opens the file in Chrome (correct 397 B file).
+File field: link with icon and size. Image field: thumbnail; tapping it opens a full-screen preview.
+Side note for the devs: Chrome marks the attachment link as &quot;Your connection to this site is not secure&quot;. Please check the link uses https.
+Evidence: android-3078-attachments.png</pre>
+ <figure><a href="evidence/android-3078-attachments.png" target="_blank"><img src="evidence/android-3078-attachments.png" alt="Evidence for NDC-3078" loading="lazy"></a><figcaption>Attachment: android-3078-attachments.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3079">
+ <header><h3>NDC-3079</h3><span class="tag pass">Pass</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+On the record header, Edit and ⋮ are two separate round buttons with a gap; no overlap on Android. (iOS overlap from 7 Dec still open.)
+Evidence: android-3079-buttons.png</pre>
+ <figure><a href="evidence/android-3079-buttons.png" target="_blank"><img src="evidence/android-3079-buttons.png" alt="Evidence for NDC-3079" loading="lazy"></a><figcaption>Attachment: android-3079-buttons.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3092">
+ <header><h3>NDC-3092</h3><span class="tag pass">Pass</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+The NDC lead layout on Android has no First Name field; the list card and header show the Full Name as entered (&quot;Ahmed Hegazy&quot;).
+Evidence: android-3092-name.png</pre>
+ <figure><a href="evidence/android-3092-name.png" target="_blank"><img src="evidence/android-3092-name.png" alt="Evidence for NDC-3092" loading="lazy"></a><figcaption>Attachment: android-3092-name.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3093">
+ <header><h3>NDC-3093</h3><span class="tag pass">Pass</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Create Lead and Edit Lead have no Visit Summary section.</pre>
+ <p class="noimg">No image for this ticket.</p>
+</article><article class="card pass" id="NDC-3094">
+ <header><h3>NDC-3094</h3><span class="tag pass">Pass</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Edit Lead › Lead Owner picker shows each user&#39;s name with the email under it (emails blurred in the image).
+Evidence: android-3094-owner-picker.png</pre>
+ <figure><a href="evidence/android-3094-owner-picker.png" target="_blank"><img src="evidence/android-3094-owner-picker.png" alt="Evidence for NDC-3094" loading="lazy"></a><figcaption>Attachment: android-3094-owner-picker.png · click to open full size</figcaption></figure>
+</article><article class="card fail" id="NDC-3125">
+ <header><h3>NDC-3125</h3><span class="tag fail">Fail</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: FAIL.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Create Lead, Branch = Bani Suef: no info message, no warning, Salutation stays empty, Mobile is not filled and not required.
+On iOS on 7 Dec the same steps (same field order) showed the message, set Salutation &quot;mr&quot; and filled Mobile.
+To confirm: the Android account has one layout and no layout picker, so it is not proven it uses Standard (the rule is set only on Standard). If its layout is not Standard, this result is expected.
+Evidence: android-3125-layout-rules.png (left iOS, right Android)</pre>
+ <figure><a href="evidence/android-3125-layout-rules.png" target="_blank"><img src="evidence/android-3125-layout-rules.png" alt="Evidence for NDC-3125" loading="lazy"></a><figcaption>Attachment: android-3125-layout-rules.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3127">
+ <header><h3>NDC-3127</h3><span class="tag pass">Pass</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Lead record has Notes (note added and listed with author and time), Activities with New task / New call / New meeting, and Attachments with Add file (PDF uploaded).
+A call linked to the lead shows under Activities (1).
+Related problem, filed separately: New task from the lead fills Related To with an ID and the task is not linked to the lead.
+Evidence: android-3127-record-sections.png</pre>
+ <figure><a href="evidence/android-3127-record-sections.png" target="_blank"><img src="evidence/android-3127-record-sections.png" alt="Evidence for NDC-3127" loading="lazy"></a><figcaption>Attachment: android-3127-record-sections.png · click to open full size</figcaption></figure>
+</article><article class="card fail" id="NDC-3128">
+ <header><h3>NDC-3128</h3><span class="tag fail">Fail</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: FAIL, no change.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+No notifications screen or bell; tabs are Home, Reminders and Settings. Reminders shows a badge and a list, but those are activity reminders, not notifications.
+Phone notifications: the app does not ask for the notification permission (POST_NOTIFICATIONS is not in the app), has no push messaging and no notification channels. An overdue call reminder gave no phone notification.
+Evidence: android-3128-notifications.png</pre>
+ <figure><a href="evidence/android-3128-notifications.png" target="_blank"><img src="evidence/android-3128-notifications.png" alt="Evidence for NDC-3128" loading="lazy"></a><figcaption>Attachment: android-3128-notifications.png · click to open full size</figcaption></figure>
+</article><article class="card pass" id="NDC-3377">
+ <header><h3>NDC-3377</h3><span class="tag pass">Pass</span><span class="act">Comment only (status unchanged)</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Android retest: PASS.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Task record: Notes section; a note was added and listed with author and time.
+Agency record: Notes section with Add note (no note added to real agency data).
+Evidence: android-3377-notes.png</pre>
+ <figure><a href="evidence/android-3377-notes.png" target="_blank"><img src="evidence/android-3377-notes.png" alt="Evidence for NDC-3377" loading="lazy"></a><figcaption>Attachment: android-3377-notes.png · click to open full size</figcaption></figure>
+</article><article class="card new" id="new-bug">
+ <header><h3>New bug (draft)</h3><span class="tag new">New bug</span><span class="act">Create new work item</span>
+ <button class="copy" type="button">Copy text</button></header>
+ <pre class="txt">Title: Records | Android app: New task from a record fills Related To with an ID and the task is not linked
+Module Mobile APP, priority Medium (suggested).
+Summary: Creating a task with New task from a lead&#39;s Activities fills Related To with a short ID (&quot;3885a01f&quot;) instead of the lead name. The saved task shows the same ID and is not listed under the lead&#39;s Activities. New call from the same lead works.
+Steps to reproduce: Open a lead (for example &quot;QA Android Lead&quot;). In Activities tap New task. Look at Related To. Fill Subject and the required fields and Save. Open the task, then open the lead again.
+Expected result: Related To shows the lead name, the task is linked to the lead and appears under the lead&#39;s Activities, like New call does.
+Actual result: Related To shows &quot;3885a01f&quot;. The saved task shows Related To &quot;3885a01f&quot; and tapping it does nothing. The lead still shows Activities (0). New call from the same lead pre-fills &quot;Lead / QA Android Lead&quot; and the call is listed under Activities.
+Environment: Tavi CRM Android 1.0.1 (build 9) installed from Google Play, Android 14 emulator, NDC (ndc-crm.anyware.software), 8 Dec 2026.
+Evidence: android-new-task-related-to-id.png</pre>
+ <figure><a href="evidence/android-new-task-related-to-id.png" target="_blank"><img src="evidence/android-new-task-related-to-id.png" alt="Evidence for NEW BUG (draft)" loading="lazy"></a><figcaption>Attachment: android-new-task-related-to-id.png · click to open full size</figcaption></figure>
+</article></div></section>
+<script>{document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=b.closest('.card').querySelector('.txt').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents(b.closest('.card').querySelector('.txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy text',2000)})}</script>
+</body></html>
