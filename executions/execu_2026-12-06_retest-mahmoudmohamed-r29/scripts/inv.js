@@ -1,0 +1,5 @@
+const fx=made.fx, dm=made.dmod;
+const ff=L((await api('crm','GET',`/modules/${fx}/fields`)).j?.data).map(f=>f.fieldName+':'+(f.label||f.displayLabel||'')); log('fx fields',ff.length, ff.filter(x=>/pk|status|gs/i.test(x)).join(' | '));
+const df=L((await api('desk','GET',`/modules/${dm}/fields`)).j?.data).map(f=>f.fieldName+':'+(f.label||'')); log('dmod fields',df.length, df.filter(x=>/^qa/i.test(x)).join(' | '));
+const mods=L((await api('crm','GET','/modules')).j?.data); for(const m of mods){const f=L((await api('crm','GET',`/modules/${m.id}/fields`)).j?.data).filter(f=>/QA (RT29|Pk|Status)/i.test(f.label||f.displayLabel||''));if(f.length)log('CRM',m.moduleKey||m.name,f.map(x=>x.fieldName+'='+(x.label||x.displayLabel)).join(', '));}
+const dmods=L((await api('desk','GET','/modules')).j?.data); for(const m of dmods){const f=L((await api('desk','GET',`/modules/${m.id}/fields`)).j?.data).filter(f=>/QA (RT29|Pk|Status)/i.test(f.label||f.displayLabel||''));if(f.length)log('DESK',m.moduleKey||m.name,f.map(x=>x.fieldName+'='+(x.label||x.displayLabel)).join(', '));}

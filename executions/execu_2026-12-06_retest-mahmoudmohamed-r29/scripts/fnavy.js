@@ -1,0 +1,1 @@
+const M = made.mod; const r = await api('POST', `/modules/${M}/fields`, { fields: [fdef('fx_navy', 'QA RT28 fx_navy', 'formula', { expression: 'qa_pick = "Navy"', return_kind: 'boolean' })] }); log('fx_navy', E(r).slice(0, 200));

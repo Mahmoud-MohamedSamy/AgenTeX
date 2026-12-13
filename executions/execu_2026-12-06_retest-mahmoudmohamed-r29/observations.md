@@ -1,0 +1,8 @@
+- NDC-3182: orphan items stay Active after their module is deleted, and the WF condition shows "name (unknown field)". The module cannot be changed from the item page (delete is the way out).
+- NDC-3202: SLA start can lag up to ~60 s after create (AO ticket none at 15 s, applied at 60 s); the first 3 tickets at 13:17 UTC got none until Reapply.
+- NDC-3486: the group member's report data query returned 503 REPORTING_DATA_SCOPE_UNAVAILABLE ("metadata-engine did not answer in time") twice in a row, then 200.
+- NDC-3487: typing over 120 characters is not stopped; the hint is shown, and the server refuses on save.
+- NDC-3227: the formula keeps "Blue" after the rename (warning only); the old record keeps a stale true; a rename made through the API alone returns no warning. Zoho behaves the same on the formula part.
+- NDC-3273: number + 1 with the number empty gives 1 (empty treated as 0).
+- NDC-3276: the wizard's default Match by "Automatic (record ID, email or display field)" does not match the Account Name.
+- Leftover found: an old session scratchpad from 30 Nov still holds prod-cred.json / prod-tok.json (C:\Users\Dell\AppData\Local\Temp\claude\f6c7cad13fb47571\406cfba7-...\scratchpad) — should be deleted.

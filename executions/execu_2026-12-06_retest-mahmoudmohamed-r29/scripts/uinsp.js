@@ -1,0 +1,4 @@
+await page.goto(H+`/modules/88e8ea44-1658-4df3-9930-d0902b91073d/records/new?layout=913b2c84-f235-404d-b563-c2cfa9566b6a`,{waitUntil:'domcontentloaded'});
+for(let i=0;i<30;i++){if(await page.getByPlaceholder(/subject/i).count())break;await sleep(2000);}await sleep(3000);
+const r=await page.evaluate(()=>[...document.querySelectorAll('*')].filter(e=>e.childElementCount===0&&/^(Status|Category|\*)$/.test((e.textContent||'').trim())).map(e=>e.tagName+'.'+String(e.className).slice(0,40)+' |'+e.textContent.trim()+'| parent:'+e.parentElement.tagName+' '+(e.parentElement.innerText||'').slice(0,30).replace(/\n/g,'/')+' for='+(e.closest('label')?.htmlFor||'')));
+log(r);const cb=await page.evaluate(()=>[...document.querySelectorAll('[role=combobox],button[aria-haspopup],select')].map(e=>(e.id||'')+' '+(e.getAttribute('aria-label')||'')+' '+(e.innerText||'').slice(0,20)).slice(0,30));log(cb);

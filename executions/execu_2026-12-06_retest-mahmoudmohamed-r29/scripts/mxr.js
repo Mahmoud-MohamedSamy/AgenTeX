@@ -1,0 +1,2 @@
+for (const [app, M, id] of [['crm', '29d53ef5-1212-4478-81c4-4acd0a2528ee', '6b74628b-6ec6-479a-8d5b-038de0b25c1a'], ['desk', '1c0925e7-709f-4277-ae69-b2153ab6aa00', '2aac40b9-edf1-4c33-8ad8-bbf5d89e00ec']]) { setApp(app);
+  const t0 = Date.now(); const p = await api('PATCH', `/modules/${M}/records/${id}`, { data: data({ in_url: 'http://a.b' }) }); const v = await getRec(M, id); log(app, E(p).slice(0, 150), 'in_url now', v.in_url, Math.round((Date.now() - t0) / 1000) + 's'); led(`${app} matrix edge record in_url restored to http://a.b (${p.s})`); }

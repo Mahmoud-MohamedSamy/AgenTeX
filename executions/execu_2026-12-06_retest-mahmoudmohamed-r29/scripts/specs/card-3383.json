@@ -1,0 +1,32 @@
+{
+ "out": "card-3383.png",
+ "title": "NDC-3383 · QA RT29 FX: lookups qa_lk1, qa_lk2 to Accounts; target field qa_fill_name",
+ "host": "staging-crm.taviportal.com",
+ "date": "6 Dec 2026",
+ "rows": [
+  [
+   "First lookup",
+   "POST qa_lk1 fill account_name → qa_fill_name",
+   "201",
+   "ok"
+  ],
+  [
+   "Second, same target",
+   "POST qa_lk2 fill account_name → qa_fill_name",
+   "422 LOOKUP_AUTO_FILL_TARGET_CONFLICT \"The field 'qa_fill_name' is already filled by the lookup 'qa_lk1'…\"",
+   "ok"
+  ],
+  [
+   "Edit to overlap",
+   "PUT qa_lk2 adding qa_fill_name",
+   "422 same",
+   "ok"
+  ],
+  [
+   "Old overlaps",
+   "scan all CRM + Desk modules",
+   "only QA LF Target (30 Nov test data): t_name, t_city ← lk_a, lk_b · Tasks Standard no longer overlaps",
+   "info"
+  ]
+ ]
+}

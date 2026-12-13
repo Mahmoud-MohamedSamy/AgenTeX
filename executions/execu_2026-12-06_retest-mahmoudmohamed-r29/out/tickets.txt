@@ -1,0 +1,418 @@
+
+===== NDC-3062 Layout Rules | A checkbox made mandatory by a layout rule can be saved unticked after it is ticked and unticked
+Summary
+When a layout rule makes a checkbox mandatory, the form first shows "This field is required". If the agent ticks the box and then unticks it, the message disappears and the ticket saves with the checkbox unticked. The server also accepts the unticked value, so the rule is never enforced.
+Steps to Reproduce
+- Desk → Settings → Modules and Fields → Tickets → Layout Rules. Open "Test Layout Rules" (layout "Test Layout Rules"). Condition 2 is Category is technical → Make fields mandatory: Checkbox Mandatory by Technical.
+- Create a ticket with layout Test Layout Rules. Enter a Subject, set Status Open and Category Technical.
+- See "This field is required" under Checkbox Mandatory by Technical.
+- Tick the checkbox, then untick it.
+- Click Save.
+Expected Result
+- With the box unticked, "This field is required" stays and Save is blocked.
+- The server refuses the save if the mandatory checkbox is not ticked.
+Actual Result
+- After tick → untick, the "This field is required" message disappears while the box is still unticked.
+- Save succeeds: ticket #4136 is created with "Checkbox Mandatory by Technical" = false.
+- The server accepts the unticked value (201).
+Note
+- Not checked: saving without ever touching the box, and whether the server checks layout-rule mandatory fields at all.
+- Zoho Desk not checked live.
+Environment
+staging-desk.taviportal.com (NDC-Staging), layout "Test Layout Rules", ticket #4136, Microsoft Edge 156, Windows 10, 15 Nov 2026.
+Attachments
+- Annotated evidence (layout-rule-mandatory-checkbox.png): the rule (0:14), the required message on the unticked box (0:37), the box still unticked with no message just before Save (0:39), and the saved ticket (0:49).
+- Jam recording: https://jam.dev/c/07c08a47-1e33-4a62-967d-81c5891cfeb3
+--- comments:
+  [2026-11-23T11:24] Retest PARTIAL — 23 Nov 2026 → moved to BugEnvironment: staging-desk.taviportal.com, NDC-Staging, Edge + API; account: ownerMethod: Manual browser + API. Layout "Test Layout Rules"; rule "Test Layout Rules" is active (Category = technical → show and require "Checkbox Mandatory by Technical")
+Passed:
+- Form: Category Technical, then tick and untick the checkbox → "This field is required" stays under the unticked box.
+- Form: Save does not create the ticket; the page stays on Create Ticket.
+Still failing (server):
+- Create with checkbox_mandatory_by_layout_rules = false (layout_id Test Layout Rules, category technical): expected the save to be refused, actual 201, ticket saved unticked.
+- Create with category technical and no checkbox value: expected refused, actual 201.
+- Edit an existing ticket from checkbox true to false: expected refused, actual 200, false saved.
+- Edit Category from general to technical without the checkbox: expected refused, actual 200.
+Same server result as the 19 Nov retest. Control: create with the checkbox true → 201.
+Evidence: NDC-3062-retest-PARTIAL.png
+  [2026-11-19T14:02] Retest PARTIAL — 19 Nov 2026 → moved to BugEnvironment: staging-desk.taviportal.com, tenant NDC-Staging, Edge + API; account: ndc-staging-owner (owner)Method: Edge (Create Ticket form) + Records API
+Checked:
+- Form: tick then untick, Save → Message stays under the unticked box; Save keeps the form open, no ticket created [PASS]
+Still failing:
+- Server refuses an unticked mandatory checkbox: expected 422; actual POST with checkbox false → 201; checkbox missing → 201 (layout_id Test Layout Rules, category technical)
+Evidence: NDC-3062-retest-PARTIAL.png (attached)
+
+===== NDC-3182 CRM Automation | Workflow rules, assignment rules, actions, approval and review processes show a module ID instead of the module name
+Summary
+On five Setup pages the Module column shows a long ID (a26a20be-8b90-49cc-9af4-99dde65a4a54) instead of a module name. All five items were created in August 2026. Their module no longer exists in the CRM: every current module was created on 29 Oct 2026, and opening this module ID returns "not found". The items still show as Active.
+#
+ | Page
+ | Item
+ | Where the ID shows
+ | Jam time
+ | 
+1
+ | Automation › Workflow Rules
+ | Send Email to Manager
+ | list Module column; rule page header and the "When" sentence
+ | 0:03
+ | 
+2
+ | Automation › Assignment Rules
+ | Assign New Lead
+ | list Module column; rule page header
+ | 0:15, 0:18
+ | 
+3
+ | Automation › Actions
+ | Send Mail
+ | list Module column; action page
+ | 0:24
+ | 
+4
+ | Process Management › Approval Processes
+ | Add New Company
+ | list Module column; process page header
+ | 0:55, 0:56
+ | 
+5
+ | Process Management › Review Processes
+ | Review Leads Info
+ | list Module column; process page header
+ | 1:04
+ | 
+Steps to reproduce
+- Sign in to TAVI CRM as the owner (org NDC-Staging).
+- Open Setup › Automation › Workflow Rules.
+- Look at the Module column for "Send Email to Manager".
+- Open the rule.
+- Repeat on Assignment Rules, Actions, Approval Processes and Review Processes.
+Expected result
+- Each item shows the name of a module that exists, as Zoho CRM does (Zoho's Workflow Rules list shows "Deals").
+- When an item's module was removed, the page says so clearly (for example "Deleted module"), and the item can be moved to another module or deleted.
+Actual result
+- The Module column and the item pages show the raw ID a26a20be-8b90-49cc-9af4-99dde65a4a54.
+- The workflow rule page reads "This rule will be executed when a record in a26a20be-8b90-49cc-9af4-99dde65a4a54 is created or edited."
+- The items still show as Active even though their module is gone.
+Notes
+- Opening the module (/api/v1/modules/a26a20be-…) returns 404. Its fields and layouts return an empty list, so the item pages open with empty field pickers.
+- The current modules' fields, layouts, views, layout rules, validation rules, blueprints and tags were checked; none of them points to a missing module.
+- Zoho behaviour when a module that rules depend on is deleted: not checked (read-only).
+Environment
+- TAVI CRM web, ndc-crm.anyware.software, org NDC-Staging, owner account
+- Edge 158 on Windows 10 (Jam); rechecked live on 22 Nov 2026
+Evidence
+- Jam: https://jam.dev/c/fb154ab6-264f-4e6f-bb56-09f7636a6d51
+- 1-workflow-rules-vs-zoho.png (attached)
+- 2-assignment-rules-vs-zoho.png (attached)
+- 3-actions-vs-zoho.png (attached)
+- 4-approval-processes-vs-zoho.png (attached)
+- 5-review-processes-vs-zoho.png (attached)
+--- comments:
+  [2026-11-30T12:28] Retest FAIL — 30 Nov 2026 → moved to BugEnvironment: ndc-crm.anyware.software (production), owner account, read-only (API GET only; browser with every write request blocked), Microsoft Edge (Chromium)Method: API (GET) + manual browser, read-only
+Checked:
+- Staging (staging-crm, NDC-Staging): no automation item points to a missing module; the five items exist only on production.
+- Production: module a26a20be-8b90-49cc-9af4-99dde65a4a54 → 404.
+Still failing:
+- All five items still point to a26a20be… and are still Active: workflow rule "Send Email to Manager", assignment rule "Assign New Lead", action "Send Mail", approval process "Add New Company", review process "Review Leads Info".
+- Expected a module name, or a clear "Deleted module" with the item not running; actual: all 5 list pages and all 5 item pages show the raw ID a26a20be-8b90-49cc-9af4-99dde65a4a54, and the workflow rule reads "This rule will be executed when a record in a26a20be-… is created or edited."
+- If the fix is not deployed to production yet, please say so in the ticket; nothing was changed on production.
+Evidence: NDC-3182-retest-FAIL.png (attached)
+
+===== NDC-3202 SLA | No SLA starts on new tickets: matching SLA policies are ignored when a ticket is created
+Summary
+No new ticket on NDC-Staging gets an SLA, whichever policy should apply. The ticket's SLA panel says "No SLA applies to this ticket", and GET /desk/tickets/{id}/sla returns state: none, policy: null, even when an active policy with trigger "Ticket Create" matches the ticket. "Reapply SLA" returns 200 but nothing changes. The same steps started an SLA on 19 Nov 2026.
+Steps to Reproduce
+- Desk › Setup › Automation › SLA & Escalation, Department = QA RT26 VO Dept. Check that policy QA RT26 SLA is Active. It runs on Ticket Create and Ticket Update. Target: Subject contains "QA RT26 sla", Response 1 hour, Resolution 4 hours, calendar hours.
+- Create a ticket in QA RT26 VO Dept with a subject that contains "QA RT26 sla" (e.g. "QA RT26 sla A"). Use the ticket form or POST /modules/{tickets}/records.
+- Open the ticket's SLA panel, or call GET /desk/tickets/{id}/sla, after 10 s, after 1 min and after 1 hour.
+- Optional: POST /desk/tickets/{id}/sla/reapply, then read the SLA again.
+Expected Result
+The matching policy applies when the ticket is created: the first-response and resolution targets start running.
+Actual Result
+SLA state stays none, policy null, no targets. This happened for every ticket and policy tried:
+- #7140, #7144, #7170 (API), QA RT26 VO Dept, policy QA RT26 SLA → none after 60 s and still none about 2 h later.
+- #7157 (ticket form, Standard layout), QA RT26 VO Dept → none; the panel shows "No SLA applies to this ticket".
+- #7225, and one more ticket with a contact set, QA RT26 VO Dept → none after 60 s. Having a contact makes no difference.
+- #7145 (API), QA AO Dept A, policy QA AO SL40d01ql (Description contains "SL40d01ql") → none.
+- #7146 (API), QA NDC Accounting, policy QA NDC Priority based SLAs (Priority = high) → none.
+- Reapply on #7140 → 200, state still none.
+- None of the 40 most recent tickets on the tenant has an SLA.
+Reference: on 19 Nov the same steps (records API, a QA SLA policy in Customer Support) started the SLA at once: first response 3,582 s and resolution 14,382 s, running.
+Environment
+staging-desk.taviportal.com, NDC-Staging, Edge + API, owner account (ndc-staging-owner), 23 Nov 2026 08:28–13:00 UTC.
+Note
+- Blocks the retest of NDC-3136 (see its comment of 23 Nov).
+- The test data is left in place for the developer: policy "QA RT26 SLA", department "QA RT26 VO Dept", tickets #7140–#7146, #7157, #7170, #7225–#7227. It will be deleted after the fix.
+Evidence
+BUG-sla-not-applied-on-create.png
+--- comments:
+
+
+===== NDC-3227 Formula field | Formulas break silently when a pick-list option is renamed; same-version layout saves are both accepted
+Summary
+Three smaller issues: renaming a pick-list option used in a formula leaves the old text in the formula, so the result silently turns false; two saves of the same layout version are both accepted (the last one wins); the Expression box error is not linked for screen readers.
+Steps to reproduce
+- Formula qa_pick = "Blue"; rename the option Blue to Navy; create a record with Navy.
+- Save the same layout twice from two tabs without reloading.
+- Inspect the Expression box while it shows an error.
+Expected result
+- Warning or the formula updated to "Navy"; the second save gets a conflict; aria-describedby points to the message.
+Actual result
+- Formula still "Blue", result false, no warning; both saves 200; no aria-describedby.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com) and TAVI Desk web (staging-desk.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX (CRM) and QA FX Desk (Desk); Edge (Chromium) on Windows 10; checked 23 Nov 2026
+Evidence
+- F12-minor-silent-FAIL.png (attached)
+- Test cases: K7, K11, M5 — docs/formula-fields (192 cases); run executions/execu_2026-11-23_formula-fields
+--- comments:
+  [2026-11-30T12:30] Retest PARTIAL — 30 Nov 2026 → moved to BugEnvironment: staging-crm.taviportal.com, tenant NDC-Staging, Microsoft Edge (Chromium) + API; account: ndc-staging-owner (owner)Method: API + manual browser (layout builder)Test modules: QA RT28 FX (CRM) and QA RT28 FX Desk (Desk), made for this retest.
+Checked:
+- Same-version layout saves: first save 200, second save with the old version → 409 LAYOUT_VERSION_CONFLICT ✓.
+- Expression box in error → aria-describedby="formula-expression-error" pointing to the message ✓.
+Still failing:
+- Pick-list rename (Layout builder › QA Pick › Edit Properties › Options, Navy → Teal, Save): expected a warning or the formula updated, actual the formula still reads qa_pick = "Navy", no warning; stored values were renamed to Teal, so the old record keeps a stale true and a new Teal record gives false.
+Evidence: NDC-3227-retest-PARTIAL.png (attached)
+  [2026-11-24T16:48] Zoho comparison — 24 Nov 2026
+Formula part behaves the same in Zoho: after renaming the pick-list option Red → Crimson, the record shows Crimson and If(Pick == 'Red', 'is red', 'other') gives "other". The "same-version layout saves" part of this ticket was not compared.
+Evidence: NDC-3227-same-as-zoho.png
+
+===== NDC-3273 Formula field | The + operator joins text instead of adding numbers (Date + 1 gives "2026-11-241")
+Summary
+When the field in a formula is not a number, the + operator glues text together and the formula shows it, even when the formula's return type is Number. Zoho refuses these formulas when they are saved.
+Steps to reproduce
+- Open Settings › Modules and Fields › a module › add a Formula field with return type Number and expression: in_pick_list + 1 (also try a Date, Auto Number, Single Line or Email field + 1).
+- Create a record with Pick List = Green, Date = 2026-11-24.
+- Open the record and look at the formula values.
+Expected result
+- The formula is refused when it is saved because the field is not a number (Zoho: "The datatype of param is invalid for one of the method"), or for a date the days are added.
+Actual result
+- Pick List + 1 → "Green1"; Date + 1 → "2026-11-241"; Date Time + 1 → "2026-11-24T21:30:00Z1"; Auto Number + 1 → "MX-0011"; Email + 1 → "Qa.Fx@Example.com1".
+- -, * and / on the same fields give a blank result, so only + behaves this way.
+Notes
+- Desk uses the same formula engine; checked on CRM.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX Matrix Ops (CRM); Edge (Chromium) on Windows 10; checked 24 Nov 2026
+- Zoho reference: Zoho CRM test org (Enterprise trial), same formulas built through Zoho's API, 24 Nov 2026
+Evidence
+- B1-plus-joins-text.png (attached)
+- Record "QA FX ops - all filled" in QA FX Matrix Ops; formulas fx_add_<type>
+- Run executions/execu_2026-11-24_formula-matrix (findings.html B1)
+--- comments:
+  [2026-11-30T12:30] Retest FAIL — 30 Nov 2026 → moved to BugEnvironment: staging-crm.taviportal.com and staging-desk.taviportal.com, tenant NDC-Staging, Microsoft Edge (Chromium) + API; account: ndc-staging-owner (owner)Method: APITest modules: QA RT28 FX (CRM) and QA RT28 FX Desk (Desk), made for this retest.
+Checked:
+- Formulas with return type Number: pick list + 1, date + 1, date-time + 1, auto number + 1, email + 1, text + 1.
+- Filled record → all now empty (text is no longer joined, e.g. no more "2026-11-241").
+- Control qa_num + 1 → 5.
+Still failing:
+- Step 1 (save): expected the formula to be refused because the field is not a number (as Zoho does), actual 201 — all six formulas are accepted.
+- Date + 1 with 2026-11-30: expected refused or 2026-12-01, actual empty.
+- On a record where those fields are empty the same formulas give 1.
+Evidence: NDC-3273-retest-FAIL.png (attached)
+
+===== NDC-3276 Import | A Lookup column cannot be matched by the record name
+Summary
+When importing into a module with a Lookup to Accounts, the row is refused although an account with exactly that name exists.
+Steps to reproduce
+- Use a module with a Lookup field to Accounts (In Lookup).
+- Import a CSV with columns Name and In Lookup, where In Lookup = "Anyware Software" (an existing account).
+- Map In Lookup to the lookup field and run the import.
+Expected result
+- The record is created and linked to the account with that name.
+Actual result
+- Status partially_completed, 0 created. Error: "No existing record matches 'Anyware Software'."
+- Same with the account "QA FX Matrix Acc", which also exists with that exact Account Name.
+Environment
+- TAVI CRM web (staging-crm.taviportal.com), org NDC-Staging, owner account
+- Test modules QA FX Matrix (CRM); Edge (Chromium) on Windows 10; checked 24 Nov 2026
+- Zoho reference: Zoho CRM test org (Enterprise trial), same formulas built through Zoho's API, 24 Nov 2026
+Evidence
+- B4-import-lookup-by-name.png (attached)
+- Import sessions of 24 Nov in QA FX Matrix
+- Run executions/execu_2026-11-24_formula-matrix (findings.html B4)
+--- comments:
+  [2026-11-30T12:30] Retest FAIL — 30 Nov 2026 → moved to BugEnvironment: staging-crm.taviportal.com, tenant NDC-Staging, Microsoft Edge (Chromium) + API; account: ndc-staging-owner (owner)Method: API + manual browser (import wizard)
+Checked:
+- Accounts "Anyware Software" and "QA RT28 Acc" both exist.
+Still failing:
+- API import into QA RT28 FX (Name, QA Account → lookup): 0 valid rows, created 0, "No existing record matches 'Anyware Software'." and "No existing record matches 'QA RT28 Acc'."
+- Import wizard into QA FX Matrix (Name, In Lookup → In Lookup): Review shows "In Lookup — No matching record — 2", "None of the rows can be imported", Submit disabled.
+Evidence: NDC-3276-retest-FAIL.png (attached)
+
+===== NDC-3383 Import | Two lookups that fill the same fields save a record with data from two different agencies
+Set up
+- Open Settings → Modules and Fields → Tasks → Standard layout.
+- The layout has two lookup fields to the Agency module: Related To and Agency.
+- On each one, open Edit Properties → Advanced → Fill fields from the chosen record. Both fill the same five Task fields:
+ | 
+ | 
+ | 
+Task field
+ | Related To fills it from
+ | Agency fills it from
+ | 
+ | 
+ | 
+ | 
+Agency Name
+ | Name
+ | Name
+ | 
+ | 
+ | 
+ | 
+Visit area
+ | City Agency
+ | City Agency
+ | 
+ | 
+ | 
+ | 
+Contact Person
+ | Company Owner
+ | Contact Person Name
+ | 
+ | 
+ | 
+ | 
+Phone
+ | Phone Number
+ | Phone Number
+ | 
+ | 
+ | 
+ | 
+Country
+ | Country
+ | Country
+ | 
+The editor saves this, and nothing warns that a field is already filled by the other lookup.
+Steps
+- Go to Tasks → Import Tasks and upload a file with the columns Subject, Related To and Agency.
+- In one row, set Related To to one agency and Agency to a different agency. In the Jam, row "Test 10" has Related To = 123456 (Mahmoud Mohamed, Cairo) and Agency = 1234560 (Ahmed Hegazy, Tanta).
+- Map the columns and click Submit.
+- Open the imported task.
+Actual
+The task mixes the two agencies:
+- Agency and Agency Code are 1234560, which is Ahmed Hegazy.
+- Agency Name is Mahmoud Mohamed and Visit area is Cairo, which belong to the other agency.
+The Related To fill overwrote the Agency fill for every shared field, and the import gave no warning.
+Expected
+The layout editor doesn't let a field be chosen as a fill target when another lookup in the same layout already fills it, and shows a clear message instead. Layouts that already have overlapping fill targets, like the Tasks Standard layout here, are flagged so they can be corrected.
+Evidence
+- Jam 0:06–0:20: both lookups' fill lists, then the layout is saved (PUT …/layouts/{standard} → 200).
+- Jam 1:57: the import is run (…/execute → 202).
+- Jam 2:49–3:05: task "Test 10" shows Agency 1234560 next to Agency Name Mahmoud Mohamed.
+- Staging, read on 30 Nov: task 51e09f57 has agency = Ahmed Hegazy (1234560) and related_to = Mahmoud Mohamed (123456). Its saved values are agency_name Mahmoud Mohamed, visit_area Cairo and agency_code 1234560.
+- No console errors.
+Images attached: Related To fill fields (Jam 0:09), Agency fill fields (Jam 0:18), Test 10 with the mixed agencies (Jam 2:55).
+Environment: NDC-Staging (staging-crm.taviportal.com), CRM, Tasks module, Edge 158 on Windows 10Jam: https://jam.dev/c/6ba9a457-4102-45c1-ae56-f68ea07001fcRelated: NDC-3234 (apply the lookup's "Fill fields from the chosen record" on import)
+--- comments:
+
+
+===== NDC-3385 Modules and Fields | A pick list that uses a global set has no option to set a default value
+Environment: NDC-Staging, both CRM (staging-crm.taviportal.com) and Desk (staging-desk.taviportal.com) Modules and Fields. Recorded in CRM, Leads module, Edge 158 on Windows 10.Jam: https://jam.dev/c/672fa12f-d9da-4bc6-b520-7d56d372a55bRelated: NDC-2806 (Global Sets spec), NDC-2870 (Global Sets gaps; this one is not listed there)
+Applies to both CRM and Desk: the same field-properties editor is used in Settings → Modules and Fields in both apps, and a pick list that uses a global set has no default option in either.
+Steps
+- Open Settings → Modules and Fields, open a module (in CRM, for example Leads; in Desk, for example Tickets), and open a layout.
+- Drag in a Pick List field and type its own values, for example 1, 2 and 3.
+- Open Edit Properties → Advanced. Each value has a ☆ for setting it as the default. Set 2 as the default.
+- Drag in another Pick List field.
+- Open Edit Properties → Advanced → Global Set and choose a global set, for example Colors.
+- Look at the options list. Try to set one value, for example purple, as the default.
+Actual
+The values from the global set are listed without the ☆, so no value can be set as the default. The field is saved with no default. On the Create form, the first pick list starts on "2" but the global-set field starts empty. This happens in both CRM and Desk.
+Expected
+In both CRM and Desk, a pick list that uses a global set shows the ☆ on its values too, so the admin can choose a default.
+The server already supports this. Creating the same field through the API with the Colors set and default value "purple" is saved (201), and new records start with "purple". So only the screen is missing the option.
+Evidence
+- Jam 0:36: Pick List 6 with its own values shows ☆ on each one.
+- Jam 0:52: Pick List 7 with the Industry set shows no ☆.
+- Jam 1:02: Pick List 7 with the Colors set shows no ☆.
+- Jam 1:09: the request that creates the fields (POST …/fields). pick_list_6 is saved with default_value "2"; pick_list_7, which uses the Colors set, is saved with no default_value.
+- Jam 1:31: the Create Lead form with Pick List 6 preselected on 2 and Pick List 7 empty.
+- Staging API check on 30 Nov in a CRM test module: a global-set pick list created with default_value "purple" returned 201, and a new record got "purple".
+Images attached: a pick list with its own values showing the ☆ (Jam 0:36), and a pick list using a global set with no ☆ (Jam 1:02).
+--- comments:
+
+
+===== NDC-3386 Modules and Fields | Pick list fields created by the system (with ready-made values) have no option to set a default value, in CRM and Desk
+Environment: NDC-Staging, both CRM and Desk, Settings → Modules and Fields. Recorded in CRM (Leads).Jam: https://jam.dev/c/672fa12f-d9da-4bc6-b520-7d56d372a55bRelated: NDC-3385 (pick lists that use a global set have no default option)
+Applies to: every pick list field that the system creates with its own ready-made values, in CRM and Desk. For example:
+- 
+- CRM: a Status field dragged in from New Fields, which comes with 16 values (No Answer, Busy, Switched Off, …).
+- 
+- Desk Tickets: the system pick lists Status, Priority, Channel, Classification, Language, Category and Sub Category.
+- 
+Steps
+- 
+- Open Settings → Modules and Fields and open a module and layout:
+- 
+- in CRM, for example Leads, then drag in a Status field
+- 
+- in Desk, for example Tickets, then open a system pick list such as Priority or Status
+- 
+- 
+- Open Edit Properties → Advanced.
+- 
+- Try to set one of its values as the default, for example Busy in CRM or Medium in Desk.
+- 
+Actual
+- 
+- The values are listed without the ☆ that a normal pick list has, so no value can be set as the default.
+- 
+- On the Create form the field starts empty.
+- 
+- The server also refuses it for the Status type. Creating a Status field through the API with a default value of "Busy" returns 400 DATATYPE_DEFAULT_VALUE_UNSUPPORTED: "A default value is supported on text, pick list and checkbox fields, not on 'status'."
+- 
+Expected
+In both CRM and Desk, pick list fields created by the system can have a default value, like a pick list the admin creates: through the ☆ on its values, and through the API.
+Evidence
+- 
+- Jam 0:18: CRM Status 7, with its 16 ready-made values and no ☆.
+- 
+- Jam 0:36: Pick List 6, the admin's own values, with the ☆ shown.
+- 
+- Jam 1:09: the field create request. status_7 is saved with no default_value.
+- 
+- Jam 1:31: on Create Lead, Status 7 is empty.
+- 
+- Staging API check on 30 Nov: a Status field created with a default was refused with the 400 above.
+- 
+Images attached: the CRM Status field with no ☆ (Jam 0:18), and an admin-made pick list with the ☆ shown (Jam 0:36).
+--- comments:
+
+
+===== NDC-3486 Reports | A report cannot be shared with a group
+Steps: 1) Open a report you own and open its sharing. 2) Choose a group (Setup › Security › Groups) and give it View access. 3) Save.
+Expected: the report is shared with every member of the group, as dashboards are (sharing a dashboard with the same group works). NDC-3382 item 12.
+Actual: the save is refused with "principal_type must be one of: user, role, team." The group member cannot open the report.
+Environment: staging-crm.taviportal.com, build 2026.12.02-027bb5ff, 2 Dec 2026, admin account.
+--- comments:
+
+
+===== NDC-3487 Sharing Rules | Rule name limit of 120 characters is not shown on the form
+Steps: 1) Open Setup, then Data Sharing Settings, then the Sharing Rules tab. 2) Click New Sharing Rule on any module. 3) Type a name longer than 120 characters, fill the rest and save.
+Expected: the Name field shows the limit before saving, as the New Group form does ("Up to 200 characters"), or it stops typing at 120.
+Actual: the Name field shows no limit. The save is refused with "The name can have at most 120 characters." Group names allow 200, so the two limits differ with no hint.
+Environment: staging-crm.taviportal.com, build 2026.12.02-027bb5ff, 2 Dec 2026, admin account.
+--- comments:
+
+
+===== NDC-3488 Sharing Rules | Turning off a rule that is already off reports success
+Steps: 1) Create a sharing rule and turn it off. 2) Send the turn-off request again for the same rule with its current version (PATCH /modules/{module}/sharing-rules/{rule}/active with is_active false).
+Expected: a clear answer that the rule is already off, as Zoho gives ("already deactivated").
+Actual: the request returns 200 success and nothing changes, so a calling app cannot tell nothing happened. Seen through the API; the screen's switch cannot send this.
+Environment: staging-crm.taviportal.com, build 2026.12.02-027bb5ff, API, 2 Dec 2026, admin account.
+--- comments:
+
+
+===== NDC-3489 Record Sharing | A record can be shared with its own owner
+Steps: 1) Set a module's default access to Private. 2) Share a record owned by user A with user A (PUT /modules/{module}/records/{record}/shares with A as the principal).
+Expected: the share is refused, or the owner is left out, because the owner already has full access.
+Actual: the share is saved (200). Manage Sharing then lists the owner as a share, which uses one of the 50 share places and gives nothing. Seen through the API.
+Environment: staging-crm.taviportal.com, build 2026.12.02-027bb5ff, API, 2 Dec 2026, admin account.
+--- comments:
+

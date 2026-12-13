@@ -1,0 +1,32 @@
+{
+ "out": "card-3273.png",
+ "title": "NDC-3273 · formulas in QA RT29 FX (return type Number unless noted)",
+ "host": "staging-crm.taviportal.com",
+ "date": "6 Dec 2026",
+ "rows": [
+  [
+   "pick / auto / email / text + 1",
+   "POST field qa_pick + 1, qa_auto + 1, qa_email + 1, qa_text + 1",
+   "400 DATATYPE_FORMULA_OPERAND_NOT_NUMERIC \"…is a pick_list field, not a number. Use number(qa_pick) or the return type 'string'.\" (each)",
+   "ok"
+  ],
+  [
+   "date / date-time + 1",
+   "POST field qa_date + 1, qa_dt + 1 (Number)",
+   "400 \"…needs the return type 'date'. With the return type 'number' use daysbetween()…\"",
+   "ok"
+  ],
+  [
+   "date + 1 (Date)",
+   "qa_date + 1 and qa_dt + 1 with return type Date; record 2026-12-06 / 2026-12-06T21:30Z",
+   "201 · 2026-12-07 · 2026-12-07T21:30:00Z",
+   "ok"
+  ],
+  [
+   "number + 1",
+   "qa_num + 1; qa_num 4",
+   "201 · 5 (empty qa_num → 1)",
+   "ok"
+  ]
+ ]
+}

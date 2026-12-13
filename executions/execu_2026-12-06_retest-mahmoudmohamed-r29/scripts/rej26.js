@@ -1,0 +1,4 @@
+const PS=['51fcaaf4-ca80-4592-aa9a-2965cfa096a2','c4051519-bef2-43d6-a305-89357f78fa24'];const seen=new Map();
+for(const p of ['/workflow/approvals/queue?limit=100','/workflow/approvals/me?limit=100',`/workflow/approvals?process_id=${PS[0]}&limit=100`,`/workflow/approvals?process_id=${PS[1]}&limit=100`,'/workflow/approvals?status=pending&limit=100']){const r=await api('crm','GET',p);const d=L(r.j?.data);log(p,r.s,d.length);for(const a of d){const s=JSON.stringify(a);if(PS.some(x=>s.includes(x)))seen.set(a.id,a);}}
+log('pending for LF processes',seen.size);
+for(const a of seen.values()){let r=await api('crm','POST',`/workflow/approvals/${a.id}/reject`,{comment:'QA cleanup 6 Dec (test data)'});let how='reject';if(r.s>=300){r=await api('crm','POST',`/workflow/approvals/${a.id}/cancel`,{comment:'QA cleanup 6 Dec'});how='cancel';}log(a.id,a.status||'',how,r.s,r.s>=300?E(r).slice(0,160):'');}

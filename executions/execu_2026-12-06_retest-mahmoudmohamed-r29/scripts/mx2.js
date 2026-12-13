@@ -1,0 +1,1 @@
+for (const [app, M] of [['crm', '29d53ef5-1212-4478-81c4-4acd0a2528ee'], ['desk', '1c0925e7-709f-4277-ae69-b2153ab6aa00']]) { setApp(app); const recs = L((await api('GET', `/modules/${M}/records?limit=100`)).j?.data).map(x => ({ id: x.id, ...flat(x.data) })); log(app, recs.map(r => r.id + ' ' + r.name + ' url=' + r.in_url).join(' | ')); }

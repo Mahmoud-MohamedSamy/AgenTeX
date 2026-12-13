@@ -1,0 +1,3 @@
+const VO='ff2611f5-4c5b-4cd2-8853-dd8767f401b6',LF='9f189148-feb5-4d70-b1e8-5bd8de533d04',P26='ff68b8b4-e45e-4693-aa74-cd215957db84';
+for(const app of ['crm','desk'])for(const p of ['/workflow/rules','/workflow/assignment-rules','/workflow/actions','/workflow/review-processes','/workflow/approval-processes','/workflow/blueprints','/desk/blueprints','/desk/assignment/rules','/desk/departments/'+VO+'/blueprints']){const r=await api(app,'GET',p+'?limit=500');const hits=L(r.j?.data).filter(x=>{const s=JSON.stringify(x);return s.includes(LF)||s.includes(VO)||s.includes(P26)||/QA (LF|RT26)/i.test(x.name||'');});if(hits.length||r.s!==200)log(app,p,r.s,hits.map(h=>h.id+' '+h.name).join(' | '));}
+log('done');

@@ -1,0 +1,38 @@
+{
+ "out": "card-3182.png",
+ "title": "NDC-3182 · orphan items made on staging: module QA RT29 Orphan + 5 items, then the module deleted",
+ "host": "staging-crm.taviportal.com",
+ "date": "6 Dec 2026",
+ "rows": [
+  [
+   "Setup",
+   "POST module QA RT29 Orphan; POST workflow rule, assignment rule, action, approval process, review process on it",
+   "201 × 6",
+   "info"
+  ],
+  [
+   "Delete module",
+   "DELETE /modules/{QA RT29 Orphan} (no cascade) → then ?cascade=true",
+   "409 MODULE_HAS_DESCENDANTS → 204; GET module → 404",
+   "info"
+  ],
+  [
+   "Items after",
+   "GET the 5 items",
+   "200 · moduleId = deleted module · isActive true (all 5)",
+   "info"
+  ],
+  [
+   "5 list pages",
+   "Workflow Rules, Assignment Rules, Actions, Approval Processes, Review Processes",
+   "Module column: \"Deleted module\" on all 5 · raw ID nowhere",
+   "ok"
+  ],
+  [
+   "5 item pages",
+   "open each item",
+   "Header \"Deleted module\" on all 5 · no raw ID · WF: \"…when a record in Deleted module is created.\"",
+   "ok"
+  ]
+ ]
+}

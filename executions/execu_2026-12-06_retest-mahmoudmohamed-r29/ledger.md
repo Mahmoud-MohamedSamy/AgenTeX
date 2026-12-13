@@ -1,0 +1,66 @@
+- 2026-12-06T13:10:19Z CRM module QA RT29 Orphan created 9f2f9c08-ea86-4c85-ba60-f259c5ca0669
+- 2026-12-06T13:10:32Z CRM wf QA RT29 Orphan WF e10fd005-bb9b-4a20-8fdf-8f0a9fe5f3d4
+- 2026-12-06T13:10:36Z CRM ar QA RT29 Orphan AR 450028f5-a983-4794-8625-79217d74a98e
+- 2026-12-06T13:10:37Z CRM act QA RT29 Orphan Action bb8a8219-9d1d-4db8-a456-50c4f1e6ab32
+- 2026-12-06T13:10:39Z CRM rp QA RT29 Orphan RP 7121871e-def5-4ee9-913e-e906c8e9531b
+- 2026-12-06T13:10:47Z CRM ap QA RT29 Orphan AP edc82354-18c4-4f82-a8d1-8342f4d06aac
+- 2026-12-06T13:11:13Z CRM module QA RT29 Orphan deleted (cascade) 204
+- 2026-12-06T13:19:29Z Desk ticket QA RT29 / QA RT26 sla A 59a0498c-14c0-4506-9de8-d8830e24b795
+- 2026-12-06T13:19:32Z Desk ticket QA RT29 SLA AO 692057f7-7ea9-44ea-899b-4c42ed17c694
+- 2026-12-06T13:19:36Z Desk ticket QA RT29 SLA prio high 4988f6e4-05a6-4f16-9d6c-cccbc24575ec
+- 2026-12-06T13:21:19Z Desk SLA policy QA RT29 SLA eb09b10a-d37f-4457-98ec-655fb1f54356
+- 2026-12-06T13:21:26Z Desk ticket QA RT29 SLA ctrl phone d7e5ed81-85f1-4512-94b4-f9d9b0b0f96d
+- 2026-12-06T13:21:32Z Desk ticket QA RT29 SLA ctrl web 860f1c87-366f-4eea-8c33-e3181eb01b34
+- 2026-12-06T13:23:34Z Desk SLA policy QA RT29 SLA contains 88bceb76-2321-4eb1-a407-fcc40dda7c74
+- 2026-12-06T13:23:41Z Desk ticket x QA RT29 sla cont x 6d3678f4-17f6-4899-8772-cb5816d4ac7f
+- 2026-12-06T13:23:51Z Desk ticket QA RT29 / QA RT26 sla B ca6cf5a2-4162-48f4-b708-718b518b701a
+- 2026-12-06T13:24:37Z Desk ticket QA RT29 SLA AO 2 5e76d57b-6725-47c9-9ea7-6d97d743ede9
+- 2026-12-06T13:24:43Z Desk ticket QA RT29 SLA prio high 2 3beb9a9c-d2d0-4744-9819-d672dc7d95d4
+- 2026-12-06T13:24:46Z Desk ticket QA RT29 / QA RT26 sla C 117d2a8c-af6d-4f74-a10b-fd6b30f24603
+- 2026-12-06T13:25:28Z Desk ticket QA RT29 / QA RT26 sla S1 b0a961e6-750f-4e8c-b900-c01ea157d1ab
+- 2026-12-06T13:25:34Z Desk ticket QA RT29 SLA ctrl S1 b3458959-14ea-4ff8-8a42-b9b342479747
+- 2026-12-06T13:25:42Z Desk ticket QA RT29 SLA AO S1 5c684687-1b52-4da5-b0f6-abad4a353d42
+- 2026-12-06T13:25:47Z Desk ticket QA RT29 / QA RT26 sla S2 c2029af5-e4ab-4d42-8f5e-4cf598800ee6
+- 2026-12-06T13:25:54Z Desk ticket QA RT29 SLA AO S2 fde21967-de52-4418-a1bd-ad79792cb18d
+- 2026-12-06T13:26:00Z Desk ticket QA RT29 / QA RT26 sla S3 1e9ad889-94e9-4ebe-8a80-7b5f5757ed14
+- 2026-12-06T13:26:05Z Desk ticket QA RT29 SLA ctrl S3 d0b5d925-5d5a-4e96-b266-30272e462282
+- 2026-12-06T13:26:12Z Desk ticket QA RT29 SLA AO S3 485249fb-6fe0-4c48-8bcb-59b2a1edf495
+- 2026-12-06T13:26:19Z Desk ticket QA RT29 / QA RT26 sla S4 2a4bca0d-8eaf-444d-aa57-7af7f689e715
+- 2026-12-06T13:26:43Z Desk ticket QA RT29 SLA ctrl S4 1d29a05c-54ea-40e5-8c84-dc4942da85de
+- 2026-12-06T13:26:51Z Desk ticket QA RT29 SLA AO S4 e180808f-6b97-43c1-a8a2-7dd169c5181f
+- 2026-12-06T13:26:54Z Desk ticket QA RT29 / QA RT26 sla S5 f20639b5-fdaf-4a76-bdb6-c719812c7fa8
+- 2026-12-06T13:27:02Z Desk ticket QA RT29 SLA ctrl S5 5bd8202f-8cc4-424f-a3be-a8fc713a7d0d
+- 2026-12-06T13:27:08Z Desk ticket QA RT29 SLA AO S5 eb9b9a30-cd35-4b37-ac21-ca78539ed56e
+- 2026-12-06T13:28:44Z CRM group QA RT29 Grp 0104fe4a-9894-43e1-bf2f-70b4afafa9cd
+- 2026-12-06T13:29:02Z report share group on 03d7cdc2-2dda-4d7e-aa38-a1b9fdd65211 share 152c3df0-9df1-43f8-a33a-37cc50284658
+- 2026-12-06T13:29:12Z CRM sharing rule QA RT29 (120 chars) 96d311be-d375-4939-8b62-6cf595c4b0fd
+- 2026-12-06T13:29:27Z CRM lead QA RT29 share Owner b90b27e5-0553-484b-81bb-0170e056d873
+- 2026-12-06T13:32:40Z report direct share M 9d659e9b-b4c6-4456-832c-4bd354dee287
+- 2026-12-06T13:32:46Z report direct share M removed 204
+- 2026-12-06T13:34:45Z CRM module QA RT29 FX c697fb5f-4c7b-4309-96c1-7c9be407c3e6
+- 2026-12-06T13:34:53Z CRM account QA RT29 Acc 1b293d05-a21f-485d-9676-311c213ad951
+- 2026-12-06T13:39:19Z CRM QA RT29 FX import session eda42899-4641-4a01-a92e-7b3498271f34
+- 2026-12-06T13:39:57Z CRM QA RT29 FX import session b71799b2-ce95-47f4-baff-05ed307613bf
+- 2026-12-06T13:56:38Z Desk Tickets Standard layout: before ☆ test priority default=none (restore after)
+- 2026-12-06T13:59:16Z Desk ticket QA RT29 priority default abba273a-57a4-4c7b-82f3-25c5206851fe
+- 2026-12-06T13:59:31Z Desk Tickets priority default removed 200 now=null
+- 2026-12-06T13:59:45Z Desk module QA RT29 Desk ccfd7cdc-2775-4ee4-a7b1-aadad2364c5c
+- 2026-12-06T14:02:17Z Desk ticket QA RT29 LR false 3fec26c2-b577-4bd2-ab65-8ca6be909ba7
+- 2026-12-06T14:02:20Z Desk ticket QA RT29 LR missing c465a332-68da-4bb4-b585-a6ccacbafa2e
+- 2026-12-06T14:02:23Z Desk ticket QA RT29 LR true a1e5d24a-8764-494e-b73d-5ef032d3f1f0
+- 2026-12-06T14:02:29Z Desk ticket QA RT29 LR general b839ad26-78dd-48ac-b90a-08e3f4181cf8
+- 2026-12-06T14:11:25Z Desk ticket QA RT29 / QA RT26 sla I e742fe0d-d19a-4c86-ab79-282fca968338
+- 2026-12-06T14:11:27Z Desk ticket QA RT29 SLA ctrl I e9bc5ec8-8845-449d-bb9f-c62ed266c0f5
+- 2026-12-06T14:11:30Z Desk ticket QA RT29 SLA AO I 842401fa-b091-484f-8006-65b334d80f3c
+- 2026-12-06T14:46:46Z cleanup pass 1: {"wf 204":1,"ar 204":1,"action 204":1,"rp 204":1,"ap 204":1,"report share 404":1,"sharing rule 204":1,"lead 204":1,"group 409":1,"fx module 409":1,"account 204":1,"ticket 204":32,"sla 204":1,"sla2 204":1,"desk module 204":1}
+- 2026-12-06T14:47:13Z cleanup pass 2: group 409, fx records 5, fx module 204
+- 2026-12-06T14:47:26Z cleanup pass 3: report share 204, group 204
+- 2026-12-06T14:48:10Z cleanup crm recycle bin purged 4/4
+- 2026-12-06T14:48:26Z cleanup desk recycle bin purged 32/32
+- 2026-12-06T14:49:29Z cleanup verify {"wf":"200:0","ar":"200:0","act":"200:0","rp":"200:0","ap":"200:0","groups":"200:0","crmMods":"200:0","leadRules":0,"repShares":0,"deskMods":0,"sla":0,"ticketsAlive":"0/32","bin_crm":0,"bin_desk":0,"deskPriorityDefault":null}
+- 2026-12-06T14:55:49Z 6 Dec cleanup QA RT26 + QA LF Target: {"wf":{"204":1},"ap":{"409 409 CONFLICT This process still has 5 record(s) awaiting approval. Resolve them (approve, reject, or an admin takeover) before deleting it — deactivate it inste":1,"409 409 CONFLICT This process still has 2 record(s) awaiting approval. Resolve them (approve, reject, or an admin takeover) before deleting it — deactivate it inste":1},"lfRecords":"0/1018","lfLeft":100,"ticket":{"204":14},"sla":{"204":1},"dept":{"422 422 UNPROCESSABLE This department still has 1 agent and 10 tickets. Choose an active department to transfer them to. [{\"field\":\"transfer_to_department_id\",\"issu":1}}
+- 2026-12-06T14:58:29Z 6 Dec cleanup: QA LF pending approvals {"reject 204":7}
+- 2026-12-06T15:01:49Z 6 Dec cleanup pass 2: {"ap 51fc":204,"ap c405":204,"lfRecs":1018,"lfLeft":0,"lfModule":204,"deskBin":"14/14","dept":"422 422 UNPROCESSABLE This department still has 1 agent. Choose an active department to transfer them to. [{\"field\":\"transfer_to_department_id\",\"issue\":\"required\"},{\"field\":\"agent_count\",\"issue\":\"1\"}]"}
+- 2026-12-06T15:02:59Z 6 Dec cleanup: QA RT26 VO Dept {"agents":[],"empty":200,"del":200,"after":404}
+- 2026-12-06T15:03:57Z 6 Dec cleanup verify RT26+LF {"crmErr":"404 404 RECYCLE_BIN_ITEM_NOT_FOUND These items are no longer in the Recycle Bin, or are outside your access. [{\"id\":\"3c5d2949-4cd3-45f4-9938-a373bea90025\"","crmBin":"152/952","deskBin":"1/1","lfModule":404,"dept":404,"sla":false,"wf":0,"ap":0,"ar":0,"queueLF":0}
+- 2026-12-06T15:04:44Z 6 Dec cleanup CRM bin LF {"before":0,"purged":0,"notFound":0,"other":0,"after":0}

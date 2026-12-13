@@ -1,0 +1,1 @@
+const TK='88e8ea44-1658-4df3-9930-d0902b91073d';const o=[];for(const id of made.tickets.slice(-4)){const r=(await api('desk','GET',`/modules/${TK}/records/${id}`)).j?.data;const f=flat(r?.data);o.push([r?.recordNumber,f.subject,'layout='+(r?.layoutId||r?.layout_id||f.layout_id),'cat='+f.category,'cb='+f.checkbox_mandatory_by_layout_rules].join(' | '));}return o;

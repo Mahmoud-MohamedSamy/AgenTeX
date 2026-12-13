@@ -1,0 +1,1 @@
+const TK='88e8ea44-1658-4df3-9930-d0902b91073d';const r=(await api('desk','GET',`/modules/${made.tickets.at(-4)}`.replace(made.tickets.at(-4),TK)+'/records/'+made.tickets.at(-4))).j?.data;return Object.keys(r||{}).concat(Object.entries(r||{}).filter(([k,v])=>/layout/i.test(k)).map(([k,v])=>k+'='+v));

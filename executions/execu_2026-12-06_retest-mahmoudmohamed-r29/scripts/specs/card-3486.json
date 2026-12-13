@@ -1,0 +1,32 @@
+{
+ "out": "card-3486.png",
+ "title": "NDC-3486 · report \"test\" (owner) shared with group QA RT29 Grp (member mahmoud.mahamed1515 = M)",
+ "host": "staging-crm.taviportal.com",
+ "date": "6 Dec 2026",
+ "rows": [
+  [
+   "Group",
+   "POST /iam/groups {QA RT29 Grp, members: [M]}",
+   "201",
+   "ok"
+  ],
+  [
+   "M before",
+   "M: GET /reporting/reports/{test}",
+   "403",
+   "info"
+  ],
+  [
+   "Share",
+   "POST /reporting/reports/{test}/shares {principal_type: user_group, permission: view}",
+   "200 · listed as user_group \"QA RT29 Grp\", view",
+   "ok"
+  ],
+  [
+   "M after",
+   "M: GET report · M: report list · M: POST …/query",
+   "200 · listed · query 200 (two earlier tries 503 REPORTING_DATA_SCOPE_UNAVAILABLE, metadata-engine timeout)",
+   "ok"
+  ]
+ ]
+}

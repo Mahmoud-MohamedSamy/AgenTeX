@@ -1,0 +1,1 @@
+const M='9f189148-feb5-4d70-b1e8-5bd8de533d04';const lays=L((await api('crm','GET',`/modules/${M}/layouts`)).j?.data);const fl=L((await api('crm','GET',`/modules/${M}/fields`)).j?.data).map(f=>f.fieldName+':'+f.labels?.en);return {lays:lays.map(l=>l.id+' '+l.name),fl};

@@ -1,0 +1,2 @@
+const TK='88e8ea44-1658-4df3-9930-d0902b91073d';const x=await api('desk','POST',`/modules/${TK}/records`,{data:data({subject:'QA RT29 priority default',description:'QA RT29 retest - delete',status:'Open',department:'7e1ac409-58b0-41ab-97e1-0e7d5c8c5158',channel:'phone'})});const id=x.j?.data?.id;if(id){made.tickets.push(id);keep();led('Desk ticket QA RT29 priority default '+id);}
+await sleep(2000);return {create:x.s,priority:flat((await api('desk','GET',`/modules/${TK}/records/${id}`)).j?.data?.data).priority};

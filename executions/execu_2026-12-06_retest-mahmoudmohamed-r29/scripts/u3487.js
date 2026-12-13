@@ -1,0 +1,12 @@
+const out={};
+await page.goto(H+'/settings/security/data-sharing?tab=sharing-rules&module=leads');await sleep(8000);
+const card=page.locator('div').filter({has:page.getByText('Leads',{exact:true})}).filter({has:page.getByRole('button',{name:/New Sharing Rule/})}).last();
+await card.getByRole('button',{name:/New Sharing Rule/}).first().evaluate(b=>b.click());await sleep(3000);
+const D=page.locator('[role=dialog]').first();const nm=D.locator('[data-testid=sharing-rule-name]');
+out.maxlength=await nm.getAttribute('maxlength');
+const long='QA RT29 '+'x'.repeat(112)+'yyyy';await nm.fill('');await nm.pressSequentially(long,{delay:2});await sleep(800);
+out.typedLen=(await nm.inputValue()).length;
+const box=await nm.evaluate(i=>{let p=i.parentElement;for(let k=0;k<3&&p;k++){if(/character/i.test(p.innerText))return p.innerText;p=p.parentElement;}return '';});out.hint=box.replace(/\n+/g,' | ').slice(0,300);
+await nm.scrollIntoViewIfNeeded();await shot('3487-name-limit');
+await D.getByRole('button',{name:/Cancel/}).first().click().catch(()=>{});
+return out;

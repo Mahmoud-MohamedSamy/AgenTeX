@@ -1,0 +1,12 @@
+const TK = '88e8ea44-1658-4df3-9930-d0902b91073d', CS = '7e1ac409-58b0-41ab-97e1-0e7d5c8c5158', OWNER = '97be04b6-0a08-4883-aa51-e1650b11cab7'; const res = {};
+const t = (made.tk ||= { fields: [], tickets: [], rules: [] });
+const fl = L((await api('GET', `/modules/${TK}/fields`)).j?.data); const have = new Set(fl.map(f => f.fieldName));
+res.dept = fl.find(f => f.fieldName === 'department')?.datatypeKey;
+for (const [n, e, k] of [['fx_rt28_hi', 'priority = "High"', 'boolean'], ['fx_rt28_dept', 'concat(department)', 'string']]) if (!have.has(n)) { const r = await api('POST', `/modules/${TK}/fields`, { fields: [fdef(n, 'QA RT28 ' + n, 'formula', { expression: e, return_kind: k })] }); res[n] = E(r).slice(0, 300); if (r.s === 201) { t.fields.push(n); keep(); led('Desk Tickets formula field ' + n); } }
+const crit = { conditions: [{ field_key: 'subject', operator: 'starts_with', value: 'QA RT28 I8' }, { field_key: 'fx_rt28_hi', operator: 'equals', value: true }], pattern: '1 and 2' };
+const body = { type: 'direct', name: 'QA RT28 formula criteria', description: 'QA RT28 retest - delete', is_active: true, execute_on: ['create'], targets: [{ criteria: crit, coming_to_department_id: CS, move_to_department_id: null, assign: { kind: 'agent', user_id: OWNER, team_id: null } }] };
+const r = await api('POST', '/desk/assignment-rules', body); res.rule = E(r).slice(0, 500); const rid = r.j?.data?.id || r.j?.data?.rule?.id; if (rid) { t.rules.push(rid); keep(); led('Desk assignment rule ' + rid); res.ruleBack = JSON.stringify((await api('GET', '/desk/assignment-rules/' + rid)).j?.data?.targets?.[0]?.criteria || '').slice(0, 400); }
+const out = {}; for (const [k, p] of [['a', 'High'], ['b', 'Low']]) { const x = await api('POST', `/modules/${TK}/records`, { data: data({ subject: 'QA RT28 I8 ' + k, description: 'QA RT28 retest - delete', status: 'Open', department: CS, priority: p, channel: 'web' }) }); if (!x.j?.data?.id) { out[k] = E(x).slice(0, 300); continue; } t.tickets.push(x.j.data.id); keep(); led('Desk ticket QA RT28 I8 ' + k + ' ' + x.j.data.id); }
+await sleep(10000);
+for (const [i, id] of t.tickets.entries()) { const v = await getRec(TK, id); out[id] = { subject: v.subject, priority: v.priority, fx_rt28_hi: v.fx_rt28_hi, fx_rt28_dept: v.fx_rt28_dept, owner: v.owner || v.ticket_owner || v.assignee, num: v.ticket_number }; }
+res.tickets = out; fs.writeFileSync(RUN + '/out/d1.json', JSON.stringify(res, null, 1)); log(JSON.stringify(res, null, 1));

@@ -1,0 +1,2 @@
+const TK='88e8ea44-1658-4df3-9930-d0902b91073d';const fl=L((await api('desk','GET',`/modules/${TK}/fields`)).j?.data);const o={};for(const n of ['priority','status','channel'])o[n]=JSON.stringify(fl.find(f=>f.fieldName===n)?.datatypeOptions?.default_value??null);
+const lay=(await api('desk','GET',`/modules/${TK}/layouts/1b55c25d-eb27-4046-afd1-b292398b435b`)).j?.data;o.layRv=lay?.rowVersion;o.layModified=lay?.lastModifiedAt;return o;
