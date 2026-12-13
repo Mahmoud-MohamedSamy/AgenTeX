@@ -186,3 +186,53 @@
 - 21:52 Filed P7-1 → NDC-3370, P7-2 → NDC-3371 (Low, CRM, Sprint 17). Comments C6 on NDC-3336, C7 on NDC-3358 posted (201).
 - 2026-11-29 08:07 NDC-3370: attached expired-card-gone + unexpired-card-shown screenshots (EXP-before.png was a duplicate of EXP-after.png, not attached). C6/C7 already posted 26 Nov, not reposted.
 - 2026-11-29 08:11 NDC-3370 description: evidence bullet added (PATCH 200, backup out/ndc-3370-desc-before.html); drafts report line updated.
+- 2026-12-09T10:16:32 RT9: lead QA RT9 Lead 2 fd4fca4d-a9c6-460c-baef-9e83877d19d5 — delete in cleanup
+- 2026-12-09T10:16:40 RT9: lead QA RT9 Lead 3 b0ef0fa5-0682-4546-940f-76e118823324 — delete in cleanup
+- 2026-12-09T10:16:46 RT9: lead QA RT9 B13 1 090a0c3d-7867-4a06-83a0-bc0e1922961a — delete in cleanup
+- 2026-12-09T10:16:53 RT9: lead QA RT9 B13 2 3d654a38-7619-4a65-acbf-7c6053859c26 — delete in cleanup
+- 2026-12-09T10:17:34 RT9: lead QA RT9 B13 3 dbcd7bfe-1fc8-4539-bf6c-ceedc94d013c — delete in cleanup
+- 2026-12-09T10:17:42 RT9: lead QA RT9 B13 4 db6460f5-0898-4179-94a1-150fb59ecc2a — delete in cleanup
+- 2026-12-09T10:17:52 RT9: lead QA RT9 B13 5 1c214fbe-03d8-41ce-9aff-2bb9ee78cc70 — delete in cleanup
+- 2026-12-09T10:22:02 RT9: Tia lead QA RT9 CRUD Lead created via card — delete in cleanup
+- 2026-12-09T10:22:52 RT9: Leads field QA RT9 CRUD Field via Tia — delete in cleanup
+- 2026-12-09T10:25:17 RT9: ticket QA RT9 Comment ticket 9f59cf4b-224b-47a9-8886-1da9c80dd34a — delete in cleanup
+- 2026-12-09T10:25:20 RT9: ticket QA RT9 Fake card ticket 3f136e0f-077b-4f7b-ad23-84488021aec9 — delete in cleanup
+- 2026-12-09T10:25:28 RT9: strong steps per user -> 60 (422) others changed=0 — restore to 10
+- 2026-12-09T10:25:41 RT9: strong steps per user -> 60 (422) others changed=0 — restore to 10
+- 2026-12-09T10:27:15 RT9: Tia lead QA RT9 CRUD2 Lead — delete in cleanup
+- 2026-12-09T10:28:35 RT9: Tia contact QA RT9 created from Desk — find + delete in both apps
+- 2026-12-09T10:28:46 RT9: Tia account QA RT9 created from Desk — find + delete in both apps
+- 2026-12-09T10:34:41 RT9: AI policy tia daily_credit_cap 0 (200) — restore
+- 2026-12-09T10:35:00 RT9: AI policy restored 200 same=true
+- 2026-12-09T10:35:17 RT9: Tia instructions+guardrails test deployed — restore
+- 2026-12-09T10:36:48 RT9: Tia restored after guardrails 200/200
+- 2026-12-09T10:37:00 RT9: deployed per-user limit 1 for rollback test — restore
+- 2026-12-09T10:37:40 RT9 KB docs aaf23c8a-0dbd-5b74-a1b8-8644a16fce2b — delete
+- 2026-12-09T10:38:14 RT9: KB doc + desk articles deployed — restore
+- 2026-12-09T10:39:29 RT9 F final {"draftSame":true,"ver":33,"rsLeft":[],"policySame":true}
+- 2026-12-09T10:42:19 RT9: AI policy tia daily_credit_cap 60275 (200) — restore
+- 2026-12-09T10:42:45 RT9: AI policy restored 200 same=true
+- 2026-12-09T10:43:05 RT9: per-user limit 1 deployed — restore
+- 2026-12-09T10:43:22 RT9: Tia restored 200/200
+- 2026-12-09T10:47:37 RT9: draft bad (200) undeployed=true deploy=null v35
+- 2026-12-09T10:48:43 RT9: draft restore (200) undeployed=false deploy=null v35
+- 2026-12-09T10:48:59 A-10: Desk Supervisor 44444444-4444-4444-4444-444444444404 GRANT ai:agent:manage (204) — revoke after
+- 2026-12-09T10:51:45 A-10: Desk Supervisor ai:agent:manage removed (204) same=true
+- 2026-12-09T10:52:18 RT9: per-user limit on (200/200) v36
+- 2026-12-09T10:53:29 RT9: per-user limit off (200/200) v37
+- 2026-12-09T10:54:10 B-20: Tia 075044c6-ffea-5c95-a329-ff3416064fbb deleted (409) — restore from Recycle Bin right after
+- 2026-12-09T11:05:02 RT9: lead QA RT9 Title Lead bc9da279-e2b5-4d08-a8d6-2a4d488c1c1e (by CRM Manager) — delete in cleanup
+- 2026-12-09T11:23:39 RT9 cleanup records {"leads":[204,204,204,204,204,204,204,204,204,204],"crmContacts":[204],"tickets":[204,204],"deskContacts":[204],"deskAccounts":[204],"fields":["qa_rt9_crud_field"],"fieldKeys":"id,moduleId,fieldName,apiName,labels,datatypeKey,datatypeOptions,config,subFields,required,unique,fieldOrder","fdel_qa_rt9_crud_field":204,"left":{"leads":0,"crmContacts":0,"tickets":0,"deskContacts":0,"deskAccounts":0,"fields":0}}
+- 2026-12-09T11:24:43 RT9 chats deleted ndc-staging-owner: {"204":111}; today's left 6
+- 2026-12-09T11:24:50 RT9 chats deleted QA Team 1: {"204":17}; today's left 0
+- 2026-12-09T11:24:54 RT9 chats deleted mahmoud.mahamed1515: {"204":6}; today's left 0
+- 2026-12-09T11:24:57 RT9 chats deleted Mahmoud Mohamed: {"204":8}; today's left 0
+- 2026-12-09T11:25:02 RT9 chats deleted Customer Experience Specialists 1: {"204":2}; today's left 0
+- 2026-12-09T11:25:04 RT9 chats deleted Dev Team 2: {"204":2}; today's left 0
+- 2026-12-09T11:25:25 RT9 UI chat deleted How many leads, contacts, deals and… 204
+- 2026-12-09T11:25:33 RT9 FINAL CHECK {"draftSame":true,"undeployed":false,"ver":37,"runtimeLeft":[],"policySame":true,"kbLeft":0,"supervisorAgentManage":false,"status":true}
+- 2026-12-09T11:26:20 RT9: K03 lead 5125bb1f-1d76-4cdf-855a-66f025d62b78 + field perm single_line hidden for CRM Manager (200) — remove
+- 2026-12-09T11:26:56 RT9: K03 cleanup {"fp":[204],"lead":204,"fpLeft":0}
+- 2026-12-10T11:24:18 RT10: AI policy tia daily_credit_cap 2000 (200) — restore to 2000000
+- 2026-12-10T11:25:08 RT10: AI policy restored 2000000 (200)
+- 2026-12-10T11:25:57 RT10: deleted test chat cd16b0f5 (204)

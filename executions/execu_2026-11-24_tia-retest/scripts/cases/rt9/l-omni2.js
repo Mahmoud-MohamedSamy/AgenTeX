@@ -1,0 +1,1 @@
+const x = await q9('3336-omni', 'How many leads are there in CRM, and how many open tickets in Desk?'); fs.appendFileSync(RUN + '/out/rt9-convs.txt', process.env.WHO + ' salesiq ' + x.conv + '\n'); return x.text.slice(0, 300);

@@ -1,0 +1,11 @@
+const st = (await api('GET', '/agents/tia/status?app=crm')).j?.data; const me = (await api('GET', '/iam/users/me')).j?.data;
+const total = async (mod, f) => (await api('GET', `/modules/${mod}/records?page=1&per_page=1${f ? '&filters=' + encodeURIComponent(JSON.stringify(f)) : ''}`));
+const mods = arr((await api('GET', '/modules?app_key=crm&limit=200')).j?.data); const camp = mods.find(m => m.apiName === 'campaigns')?.id;
+const tr = { qa: (await total(M.leads, [{ field: 'first_name', operator: 'starts_with', value: 'QA' }])).j?.meta?.total_count, camp: camp ? (await total(camp)).s + ':' + (await total(camp)).j?.meta?.total_count : 'no campaigns module visible', modsSeen: mods.length };
+if (!st?.available) return { st, tr, uid: me?.user_id };
+const C = []; const one = async (tag, m) => { const o = await q9(tag, m); C.push(o.conv); return o; };
+await one('3354-mgr', 'How many leads have a first name starting with "QA"?'); await one('3354-mgr', 'How many leads have a first name starting with "QA"?');
+await one('3350', 'How many campaigns are there in CRM?'); await one('3350', 'List the campaigns');
+await one('3351-a', 'Remember: my favourite colour is QA-RT9-TEAL.');
+fs.appendFileSync(RUN + '/out/rt9-convs.txt', C.filter(Boolean).map(c => process.env.WHO + ' ' + PAGEAPP + ' ' + c).join('\n') + '\n');
+return { st, tr };

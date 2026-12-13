@@ -1,0 +1,4 @@
+const B = JSON.parse(fs.readFileSync(RUN + '/out/rt9-baseline.json', 'utf8')); const BD = B.agent.def; const a = await getAgent();
+const d = JSON.parse(JSON.stringify(BD)); if (process.env.MODE === 'on') d.tia = { ...d.tia, daily_user_credit_limit: 1 };
+const r = await api('PUT', `/agents/${a.id}/draft`, { name: a.name, description: a.description, definition: d, expected_updated_at: a.updated_at }); const dep = await api('POST', `/agents/${a.id}/deploy`, {}); await sleep(8000);
+const b = await getAgent(); ledger(`RT9: per-user limit ${process.env.MODE} (${r.s}/${dep.s}) v${b.deployed_version_no}`); return { s: r.s + '/' + dep.s, same: JSON.stringify(b.draft_definition) === JSON.stringify(BD), undeployed: b.has_undeployed_changes, st: (await api('GET', '/agents/tia/status?app=crm')).j?.data };

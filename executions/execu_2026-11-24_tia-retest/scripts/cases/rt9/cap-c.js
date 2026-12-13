@@ -1,0 +1,4 @@
+const o = { polls: [] }; let p = (await api('GET', '/ai/policy')).j?.data; const d = JSON.parse(JSON.stringify(p.descriptor)); d.features.tia = { enabled: true, daily_credit_cap: 2000000, monthly_credit_cap: null };
+const r = await api('PUT', '/ai/policy', { expected_version: p.version, descriptor: d }); o.restore = r.s; ledger('RT10: AI policy restored 2000000 (' + r.s + ')');
+for (let i = 0; i < 20; i++) { await sleep(15000); const ss = (await api('GET', '/agents/runtime-settings/tia-strong-steps')).j?.data; o.polls.push(`${new Date().toISOString().slice(11, 19)} cap=${ss?.workspace_daily_credit_cap}`); if (ss?.workspace_daily_credit_cap === 2000000) break; }
+o.status = (await api('GET', '/agents/tia/status?app=crm')).j?.data; o.policy = (await api('GET', '/ai/policy')).j?.data?.descriptor?.features?.tia; console.log(JSON.stringify(o, null, 1));

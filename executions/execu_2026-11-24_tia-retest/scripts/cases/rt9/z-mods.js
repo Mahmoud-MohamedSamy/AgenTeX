@@ -1,0 +1,3 @@
+const L = arr((await api('GET', `/modules?limit=300`)).j?.data); const pick = L.filter(m => /^(contacts|accounts|tickets|leads)$/i.test(m.apiName) || /contact|account/i.test(m.apiName)).map(m => [m.apiName, m.appKey || m.app_key, m.id]);
+const o = { pick }; for (const [n, app, id] of pick) { for (const fld of ['last_name', 'name', 'account_name', 'subject']) { const r = await api('GET', `/modules/${id}/records?page=1&per_page=20&filters=${encodeURIComponent(JSON.stringify([{ field: fld, operator: 'contains', value: 'QA RT9' }]))}`); const R = arr(r.j?.data); if (R.length) o[n + '@' + app + ':' + fld] = R.map(x => x.id + ' ' + (x.created_at || x.createdAt || '').slice(11, 19)); } }
+return o;
