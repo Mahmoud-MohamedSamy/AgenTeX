@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};for(const n of [...OPN,'Mahmoud TAVI']){const u=await ADM('GET',`/iam/users/${IDS[n]}`,undefined,H);const s=JSON.stringify(u.j?.data||{});const m=s.match(/22222222-2222-2222-2222-2222222222\d\d[^}]{0,160}/g)||[];o['iam_'+n]=u.s+' '+JSON.stringify(m).slice(0,400);
+if(n!=='Mahmoud TAVI'){const p=await S(n)('GET','/salesiq/operators/me/profile',undefined,H);o['me_'+n]=p.s+' is_operator='+p.j?.data?.is_operator}}return o;

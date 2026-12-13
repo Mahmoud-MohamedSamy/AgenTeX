@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Widget assignment run report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a QA run report for the team: finding first, exact, no decoration.
+   IDEA: a dispatch board: every widget ticket or chat either reached an agent or did not.
+   PICTURE: one full-width stacked verdict bar with counts, then the answer in two columns (tickets / chats).
+   COLOUR and TYPE: black and white plus one mint field (same family as the plan page); red only for failures.
+   LAYOUT: title + mint summary band; answer; bugs; desk.taviportal.com; Zoho; all cases (filterable); setup and cleanup. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#111,#eee);--mut:light-dark(#555,#aaa);--line:light-dark(#ddd,#2a2a2a);--mint:light-dark(#b8f5d0,#123b25);--mintink:light-dark(#0d3b22,#b8f5d0);--soft:light-dark(#f4f4f4,#161616);--red:light-dark(#b42318,#ff8a7a);--amber:light-dark(#9a6700,#e3b341);--blue:light-dark(#555,#999)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:26px;margin-top:1.7em}h3{font-size:18px;margin-top:1.2em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:72ch;color:var(--mut);font-size:17px}
+.hero{background:var(--mint);color:var(--mintink)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat b{display:block;font:700 clamp(28px,4vw,44px)/1 "Space Grotesk",sans-serif}.stat span{font-size:14px}
+.vbar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid currentColor}
+.vbar span{display:block;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:14px}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.box h3{margin-top:0}
+.scroll{overflow-x:auto;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 4px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.s-Pass{background:var(--mint);color:var(--mintink);border-color:transparent}
+.s-Fail{border-color:var(--red);color:var(--red)}
+.s-Partial{border-color:var(--amber);color:var(--amber)}
+.s-Blocked,.s-Not\ run{border-style:dashed}
+.s-Running{border-color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.filters button{font:14px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+figure{margin:12px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.figs.f2{grid-template-columns:repeat(2,minmax(0,1fr))}.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.why{display:grid;gap:14px;margin:10px 0 8px}.wcard{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:14px 16px}.wcard.s-Fail{border-left-color:var(--red)}.wcard.s-Partial{border-left-color:var(--amber)}.wcard h4{margin:0 0 8px;font:600 16px/1.3 Inter,sans-serif}.wcard dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}.wcard dt{color:var(--mut)}.wcard dd{margin:0}.xp{display:grid;gap:4px}.xp b{font-weight:600}@media(max-width:600px){.wcard dl{grid-template-columns:minmax(0,1fr)}.wcard dd{margin-bottom:6px}}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px;margin:12px 0}
+ul li{margin:.3em 0}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:860px){.two,.figs,.figs.f2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+.draft{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}.draft h3{margin:0 0 8px;font:600 17px/1.35 Inter,sans-serif}.draft p{margin:6px 0}.draft.wd{opacity:.7}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="band"><div class="wrap">
+<h1>Desk assigns Help widget tickets correctly; Omnichannel routes chats, but three paths fail and no chat becomes a ticket</h1>
+<p class="lead">Run of 6–7 Dec 2026 on NDC-Staging (Wonder Travel's own Help widget), plus a check of the NDC-Staging app's in-app widget against desk.taviportal.com and a comparison with Zoho Desk. Every ticket and chat was sent through the widget's own API or screens, then checked on the ticket or chat: owner, History or audit line, and the agent's notification. Final results, /*STAMP*/.</p>
+</div></section>
+
+<section class="band hero"><div class="wrap two">
+<div><h3 style="margin-top:0">Desk — tickets from the widget</h3><div class="stats s3" id="stats-Desk"></div><div class="vbar" id="vbar-Desk" role="img"></div><div class="key" id="key-Desk"></div></div>
+<div><h3 style="margin-top:0">Omnichannel — chats from the widget</h3><div class="stats s3" id="stats-Omnichannel"></div><div class="vbar" id="vbar-Omnichannel" role="img"></div><div class="key" id="key-Omnichannel"></div></div>
+</div></section>
+
+<nav class="band" style="padding-block:0"><div class="wrap scroll">
+<a href="#desk">Desk</a><a href="#desk-bugs">Desk bugs</a><a href="#desk-why">Desk: why not passed</a><a href="#desk-cases">Desk cases</a><a href="#omni">Omnichannel</a><a href="#omni-bugs">Omnichannel bugs</a><a href="#omni-why">Omnichannel: why not passed</a><a href="#omni-cases">Omnichannel cases</a><a href="#drafts">All drafts</a><a href="#setup">Setup and cleanup</a>
+</div></nav>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<div class="filters" id="filters" aria-label="Filter cases by result"></div>
+
+<h2 id="desk" style="margin-top:.6em">Desk: do assignment rules assign Help widget tickets? Yes</h2>
+<ul>
+<li><b>Direct rules</b> assign widget tickets for guest and JWT-signed visitors, on email domain, channel = Web, classification, priority, team, move-and-assign, and on Update when a visitor's reply reopens a closed ticket. Offline agents still get direct assignments; rule order and inactive rules behave correctly.</li>
+<li><b>Round robin</b> works for widget tickets: sequential with 2 and 3 agents, load based, team pool, offline agents skipped (or included when allowed), department and agent thresholds, backlog, assign on closure. Widget, email and Desk tickets share one rotation; 9 tickets in 10 s split 3/3/3.</li>
+<li>Owners appear <b>5–30 seconds</b> after the visitor submits, not instantly. Agents get a bell notification and History names the rule.</li>
+<li><b>Before the run both assignment master switches were off on NDC-Staging</b>, so no rule ran at all. They were switched on for the run and back off afterwards. Check them before any manual test.</li>
+<li>Skill-based round robin leaves tickets <b>without a skill</b> unassigned. Zoho does the same, so not a bug; requirement RR-9 is out of date.</li>
+<li><b>desk.taviportal.com:</b> a ticket from the NDC-Staging app's in-app widget (#98) was created in Support on desk.taviportal.com, linked to the app user and the account "Wonder Travel (tavi-staging)"; nothing was created in NDC-Staging's own Desk; an agent reply showed in the visitor's My tickets. It stayed <b>unassigned</b>: Support there has no assignment rules and offline agents are not assigned.</li>
+<li><b>Zoho:</b> a direct rule assigns a web ticket at once; round robin types are the same three (Load Based, Sequential, Skill Based); tickets without a skill also stay unassigned. Round robin between 2 agents (Z-02, rerun 7 Dec on a new Zoho trial portal) also matches TAVI: Sequential alternates between the two agents, an offline agent is skipped, and Load Based gives new tickets to the agent with the fewest open tickets.</li>
+</ul>
+
+<h3 id="desk-bugs">Desk bug drafts (not filed)</h3>
+<table class="stack"><thead><tr><th>#</th><th>Priority</th><th>Title</th><th>Before filing</th></tr></thead><tbody>
+<tr><td>D1</td><td>High</td><td>Help Widget | Widget answers "This is not available right now" on the first request and works 20–25 seconds later</td><td>Capture the visitor's error screen</td></tr>
+<tr><td>D11</td><td>High</td><td>Assignment Rules | A matching direct rule is sometimes not applied: the new ticket is created unassigned (7 of 51 tickets, 7–8 Dec; guest, API and signed-in; Category/Priority ruled out 8 Dec)</td><td>Ready</td></tr>
+<tr><td>D4</td><td>Medium</td><td>Desk Search | Global search shows "Something went wrong while searching" on desk.taviportal.com</td><td>Not reproduced 8 Dec (4 searches fine): withdraw</td></tr>
+<tr><td>D12</td><td>Medium</td><td>AI Settings | Saving the company AI policy answers "AI policy store temporarily unavailable" (503), but the change is saved (side finding from T-16)</td><td>Ready: reproduced 8 Dec (2 of 2)</td></tr>
+<tr><td>D6</td><td>Low</td><td>Departments | A department's ticket count does not go down when its tickets are deleted, so it cannot be deleted without a transfer</td><td>Ready: reproduced 8 Dec with a Desk-screen ticket</td></tr>
+<tr><td>D13</td><td>Low</td><td>Departments | Updating a department without "display in Help Center" makes it private, even though visibility "public" is sent (side finding from T-16)</td><td>Ready: reproduced 8 Dec on a QA department</td></tr>
+<tr><td>D14</td><td>Low</td><td>Departments | Tickets created through the API are not counted for the department, so a department that still has them is deleted without a transfer (new, 8 Dec)</td><td>Ready: API tickets only; Desk-screen tickets are counted</td></tr>
+<tr><td>D2</td><td>—</td><td>Skill-based round robin leaves tickets without a skill unassigned</td><td>Withdrawn: same in Zoho</td></tr>
+<tr><td>HW-F1</td><td>—</td><td>Department "Round robin" with no rule assigns nothing (2 Dec)</td><td>Withdrawn: the department form now says rules decide routing</td></tr>
+</tbody></table>
+<div class="figs f2">
+<figure><img src="dept-routing.png" alt="Department form: Ticket routing is decided by assignment rules"><figcaption>Department form: "Who gets this department's tickets is decided by its assignment rules" (why HW-F1 is withdrawn).</figcaption></figure>
+<figure><img src="search.png" alt="Global search error on desk.taviportal.com"><figcaption>Global search on desk.taviportal.com: "Something went wrong while searching." (D4).</figcaption></figure>
+</div>
+<h3 id="desk-why">Why these Desk cases did not pass</h3>
+<div id="why-Desk" class="why"></div>
+<h3 id="desk-cases">Desk cases</h3>
+<div id="list-Desk"></div>
+
+<h2 id="omni">Omnichannel: are Help widget chats routed to operators? Mostly</h2>
+<ul>
+<li><b>Works:</b> department round robin and least busy; a routing rule to specific operators; all at once (offered to every operator, first to pick owns it); operators with the console closed are skipped; concurrent chat limit (chat waits, then goes to the first operator who frees up); nobody available (visitor told, chat missed); rule on/off and rule order; routing follows the chat channel's department; transfer; guests are asked to sign in before chatting; the visitor sees the operator's name.</li>
+<li><b>Fails:</b> the "Last attendee" rule falls back to the department instead of the operator who served the visitor last (C-05); an unanswered offer is not passed to the next operator, the chat is simply missed (C-09); a visitor signed in by the website (JWT) reaches the chat without their email, so the operator sees no contact (C-14); chats never become Desk tickets, neither missed (C-17) nor answered (C-18), so Desk assignment rules never get a chat ticket to assign (E2E-3).</li>
+<li><b>Partial:</b> contact-owner routing (C-06) cannot be exercised because the visitor has no email; best skill match (C-07) works as a setting but no operator skills were set up.</li>
+<li><b>desk.taviportal.com:</b> a chat from the NDC-Staging app's in-app widget (C-141) was created in desk.taviportal.com Omnichannel (brand Tavi support, workspace Wonder Travel). No operator was online, so it was missed and the visitor saw "Sorry — nobody from our team is available right now". There are no chat routing rules on Support there.</li>
+<li><b>Zoho chat routing:</b> Route to All available, Specific operators, Last chat attendee, Do not route; types First available, Least loaded, One by one, Simultaneous. TAVI has these plus contact owner and best skill match; Last attendee and the one-by-one hand-off fail (D7, D8).</li>
+<li><b>Setup note:</b> giving users the Omnichannel operator profile in user management did not make them operators (D3); they had to be added from Omnichannel → Operators.</li>
+</ul>
+
+<h3 id="omni-bugs">Omnichannel bug drafts (not filed)</h3>
+<table class="stack"><thead><tr><th>#</th><th>Priority</th><th>Title</th><th>Before filing</th></tr></thead><tbody>
+<tr><td>D9</td><td>High</td><td>Omnichannel | Help widget chats do not become Desk tickets although automatic tickets is on (missed and answered chats)</td><td>Ready</td></tr>
+<tr><td>D10</td><td>Medium</td><td>Omnichannel | A signed-in Help widget visitor reaches the chat without their email, so the operator sees no contact</td><td>Ready</td></tr>
+<tr><td>D3</td><td>Medium</td><td>Omnichannel | A user given the operator profile in user management does not become a chat operator, and Omnichannel will not add them</td><td>Ready</td></tr>
+<tr><td>D7</td><td>Medium</td><td>Omnichannel | Chat routing rule "Last attendee" does not send a returning visitor to the operator who served them last</td><td>Add a screenshot of the routing line</td></tr>
+<tr><td>D8</td><td>Medium</td><td>Omnichannel | An unanswered chat offer is not passed to the next operator; the chat is missed</td><td>Re-run with a "Route one by one" rule</td></tr>
+<tr><td>D5</td><td>Low</td><td>Omnichannel | A missed chat is logged as "Resolved by an operator reply" after the AI bot's message</td><td>Ready</td></tr>
+</tbody></table>
+<div class="figs f2">
+<figure><img src="omni-chat.png" alt="Omnichannel chat C-141: missed, then an AI message, status Open"><figcaption>C-141 on desk.taviportal.com: missed, then the AI bot message, and the chat is back to Open (D5). The visitor panel shows no email (D10).</figcaption></figure>
+</div>
+<h3 id="omni-why">Why these Omnichannel cases did not pass</h3>
+<div id="why-Omnichannel" class="why"></div>
+<h3 id="omni-cases">Omnichannel cases</h3>
+<div id="list-Omnichannel"></div>
+
+<h2 id="drafts">All bug drafts in full (not filed)</h2>
+<p>Proposed for all: Bug · Desk module · Sprint 19 · MahmoudMohamed, Hegazy, mfathy. Nothing is filed in Plane yet. Source: <code>bug-drafts.md</code> in the run folder.</p>
+<div id="drafts-list">/*DRAFTS*/</div>
+
+<h2 id="setup">Setup, changes and cleanup</h2>
+<ul>
+<li><b>Accounts:</b> tickets lane ndc-staging-owner with agents Test User 1, Mahmoud Samy, Customer Experience Specialists 2; chat lane Mahmoud TAVI with operators QA Team 1, Mahmoud Mohamed, Dev Team 2 (Omnichannel access granted for the run with your approval, removed at cleanup); desk.taviportal.com test-owner; NDC-Staging app user mahmoud.mahamed1515.</li>
+<li><b>Tickets lane cleanup:</b> 98 tickets, 3 contacts, 1 Help Center account, 28 rules, skill, team, JWT widget and both QA departments deleted and purged; widget department, Help Center sign-in settings and master switches restored. Side effect: "QA AS6 Dept B" ticket count now reads 68 (see D6).</li>
+<li><b>desk.taviportal.com:</b> no configuration changed; ticket #98, chat C-141 and the contact deleted and purged.</li>
+<li><b>Zoho:</b> all QA rules, skill, 14 tickets, contact and agent removed and purged. Cannot be undone: a SalesIQ portal created when chat was turned on, and an invite email sent to test user 1.</li>
+<li><b>Zoho new trial (Z-02 rerun):</b> Desk portal qaanywarehwa created on the new trial (kept for later checks), test users 1 and 2 added as agents (kept). Both round robin rules, 16 tickets and the contact removed and purged; only Zoho's own sample ticket #100 remains.</li>
+<li><b>Chat lane cleanup:</b> 29 chats, 5 routing rules, web channel, QA widget, Desk rule and department deleted; automatic tickets back to none; the 3 operators removed and Mahmoud TAVI's temporary Admin access removed. Left over: the QA HWA brand and chat department stay in the Recycle Bin (purge refused, "still referenced") and about 26 "QA HWA Visitor" records (Omnichannel cannot delete visitors).</li>
+<li>Not run by design: X-03 and X-04 (need live changes on desk.taviportal.com). Blocked: T-01 (Help Center sign-up needs an emailed link). T-15 and T-16 were run later in the widget screen (7 Dec); everything set up for T-16 (AI policy, agent, bot, article sync, chat channel) was removed and checked against the saved settings.</li>
+</ul>
+<footer><p>Manual checklist for the same cases: claude.ai/artifact/XZrsx8UcsLVUQ6Uv7JFsgt. Plan: claude.ai/artifact/7uLz4FZLf9BDLYfhoG7Yeq. Raw results: out/results-A.jsonl (tickets), results-B.jsonl (chats), results-C.jsonl (desk.taviportal.com, Zoho).</p></footer>
+</div></section>
+
+<script>{
+const CASES=/*CASES*/[];const COUNTS=/*COUNTS*/{};
+const ORDER=[['Pass','var(--mint)'],['Fail','var(--red)'],['Partial','var(--amber)'],['Running','var(--ink)'],['Blocked','var(--mut)'],['Not run','var(--line)']];
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const APPS=['Desk','Omnichannel'];
+const cnt=app=>{const c={};CASES.filter(x=>x.a===app).forEach(x=>c[x.s]=(c[x.s]||0)+1);return c};
+for(const app of APPS){const C=cnt(app),n=CASES.filter(x=>x.a===app).length;
+ document.getElementById('stats-'+app).innerHTML=[[n,'cases'],[C.Pass||0,'pass'],[(C.Fail||0)+(C.Partial||0),'fail or partial']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ const vb=document.getElementById('vbar-'+app);vb.setAttribute('aria-label',app+': '+ORDER.filter(o=>C[o[0]]).map(o=>o[0]+' '+C[o[0]]).join(', '));
+ vb.innerHTML=ORDER.filter(o=>C[o[0]]).map(o=>`<span style="width:${C[o[0]]/n*100}%;background:${o[1]}" title="${o[0]} ${C[o[0]]}"></span>`).join('');
+ document.getElementById('key-'+app).innerHTML=ORDER.filter(o=>C[o[0]]).map(o=>`<span><i style="background:${o[1]};border:1px solid currentColor"></i>${o[0]} ${C[o[0]]}</span>`).join('');}
+const LBL=["Setup","What happened","Why","Next"];const ORD={Fail:0,Partial:1,Blocked:2,"Not run":3};
+for(const app of APPS){const w=CASES.filter(c=>c.a===app&&c.x).sort((a,b)=>ORD[a.s]-ORD[b.s]);document.getElementById("why-"+app).innerHTML=w.map(c=>`<article class="wcard s-${esc(c.s)}" id="why-${esc(c.id)}"><h4>${esc(c.id)} · ${esc(c.t)} <span class="tag s-${esc(c.s)}">${esc(c.s)}</span></h4><dl>${c.x.map((t,i)=>`<dt>${LBL[i]}</dt><dd>${esc(t)}</dd>`).join("")}</dl></article>`).join("")||"<p>All cases passed.</p>"}
+const F=[['all','All'],['Fail','Fail'],['Partial','Partial'],['Blocked','Blocked'],['Not run','Not run'],['Pass','Pass']];let f='all';
+function render(){
+ document.getElementById('filters').innerHTML='<span style="align-self:center;font-size:14px;color:var(--mut)">Show cases:</span>'+F.map(x=>`<button data-f="${x[0]}" aria-pressed="${f===x[0]}">${x[1]}${x[0]==='all'?'':' ('+(COUNTS[x[0]]||0)+')'}</button>`).join('');
+ for(const app of APPS){const rows0=CASES.filter(c=>c.a===app);const groups=[...new Set(rows0.map(c=>c.g))];
+  document.getElementById('list-'+app).innerHTML=groups.map(g=>{const rows=rows0.filter(c=>c.g===g&&(f==='all'||c.s===f));if(!rows.length)return'';
+   return `<h3 style="font-size:16px">${esc(g)}</h3><table class="stack"><thead><tr><th>ID</th><th>Case</th><th>Result</th><th>What happened</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(c.t)}</td><td><span class="tag s-${esc(c.s)}">${esc(c.s)}</span></td><td>${c.x?`<div class="xp"><span><b>What happened:</b> ${esc(c.x[1])}</span><span><b>Why:</b> ${esc(c.x[2])}</span><span><b>Next:</b> ${esc(c.x[3])}</span></div>`:esc(c.n)}</td></tr>`).join('')}</tbody></table>`}).join('')||'<p>No case matches this filter.</p>';}
+}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;render()});
+render();
+}</script>
+</body></html>

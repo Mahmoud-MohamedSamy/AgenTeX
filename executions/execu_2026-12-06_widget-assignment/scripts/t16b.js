@@ -1,0 +1,8 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const o={};
+for(const q of ['QA HWA SK','QA HWA BURST']){const L=arr((await O('GET',`/modules/${TM}/records?limit=40&q=${encodeURIComponent(q)}`)).j?.data).map(fl).sort((a,b)=>String(a.created_time).localeCompare(String(b.created_time)));o[q]=L.map(x=>`#${x.ticket_number} ${x.subject.slice(-10)}→${NM(x.owner)}${x.skills?.length?'[sk]':''}`)}
+const L=arr((await O('GET',`/modules/${TM}/records?limit=40&q=${encodeURIComponent('QA HWA BURST')}`)).j?.data).map(fl);for(const x of L)if(!IDS.tickets.includes(String(x.ticket_number))){IDS.tickets.push(String(x.ticket_number));LA(`ticket #${x.ticket_number} "${x.subject}" — DELETE`)}saveIds();
+const un=L.filter(x=>!x.owner);for(const x of un.slice(0,2)){o['h'+x.ticket_number]=(await hist(x.id)).map(s=>s.slice(0,220));o['bl'+x.ticket_number]=(await O('GET','/desk/tickets/'+x.id)).j?.data?.in_backlog}
+const p=L.find(x=>/SK plain/.test(x.subject));
+const sk=arr((await O('GET',`/modules/${TM}/records?limit=40&q=${encodeURIComponent('QA HWA SK plain')}`)).j?.data).map(fl);for(const x of sk.slice(0,1)){o['skh'+x.ticket_number]=(await hist(x.id)).map(s=>s.slice(0,300));o['skbl']=(await O('GET','/desk/tickets/'+x.id)).j?.data?.in_backlog}
+const tm=(await O('GET',`/desk/teams/${IDS.TEAM}`)).j.data.team;for(const b of [{members:[U.A1,U.A3]},{member_ids:[U.A1,U.A3]},{agent_user_ids:[U.A1,U.A3]}]){const r=await O('PUT',`/desk/teams/${IDS.TEAM}`,{name:tm.name,description:tm.description,...b});const m=(await O('GET',`/desk/teams/${IDS.TEAM}`)).j.data.member_user_ids;o['team_'+Object.keys(b)[0]]=r.s+' '+JSON.stringify(m?.map(NM));if(m?.length)break}
+return o;

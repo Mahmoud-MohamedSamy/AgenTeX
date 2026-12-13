@@ -1,0 +1,4 @@
+const A=S('Mahmoud TAVI');const H={'x-app-key':'salesiq'};const ids=Object.values(JSON.parse(fs.readFileSync(RUN+'/out/laneB-ids.json','utf8')));const all=[];
+for(let p=1;p<5;p++){const l=arr((await A('GET',`/salesiq/operators?page=${p}&page_size=100`,undefined,H)).j?.data);all.push(...l);if(l.length<100)break}
+const mine=all.filter(x=>ids.includes(x.user_id));const names=await A('GET','/salesiq/operators/names',undefined,H);
+return {found:mine.map(x=>JSON.stringify((({user_id,display_name,grants,department_ids,current_status,can_take_chats,effective_concurrent_chat_limit,invitation_status})=>({user_id,display_name,grants,department_ids,current_status,can_take_chats,effective_concurrent_chat_limit,invitation_status}))(x))),names:names.s+' '+(names.t.match(/Mahmoud TAVI|QA Team 1|Dev Team 2|Mahmoud Mohamed/g)||[]).join(',')};

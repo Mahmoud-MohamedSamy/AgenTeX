@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};const g=await ADM('GET',`/salesiq/brands/${ST.brand}/chat-settings`,undefined,H);o.get=g.s+' '+JSON.stringify(g.j?.data).slice(0,600);
+if(process.env.SET){const b={...(g.j?.data||{}),...JSON.parse(process.env.SET)};const p=await ADM('PUT',`/salesiq/brands/${ST.brand}/chat-settings`,b,H);o.put=p.s+' '+(p.s>=300?p.t.slice(0,300):JSON.stringify((({assignment_mode,wait_seconds,queue_enabled})=>({assignment_mode,wait_seconds,queue_enabled}))(p.j?.data||{})))}return o;

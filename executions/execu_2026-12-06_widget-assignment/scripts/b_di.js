@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};const g=await ADM('GET','/salesiq/desk-integration',undefined,H);o.get=JSON.stringify(g.j?.data).slice(0,900);const d=await ADM('GET','/salesiq/desk-integration/departments',undefined,H);o.ds=d.s;o.deps=JSON.stringify(d.j?.data).slice(0,1500);return o;

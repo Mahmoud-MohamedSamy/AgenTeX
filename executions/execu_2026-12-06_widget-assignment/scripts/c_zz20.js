@@ -1,0 +1,5 @@
+await page.goto('https://desk.zoho.com/agent/qaanywarehwa/anyware-qa/tickets/list/all-cases',{waitUntil:'domcontentloaded',timeout:90000}).catch(()=>{});for(let k=0;k<25;k++){await sleep(3000);if(await page.evaluate(()=>/crmcsr=/.test(document.cookie)).catch(()=>false))break}await sleep(3000);
+const G=p=>page.evaluate(async p=>{const c=(document.cookie.match(/crmcsr=([^;]+)/)||[])[1];const r=await fetch('/supportapi/zd/qaanywarehwa/api/v1/'+p+(p.includes('?')?'&':'?')+'orgId=950271080',{headers:{'X-ZCSRF-TOKEN':'crmcsrfparam='+c,orgId:'950271080'}});const t=await r.text();try{return JSON.parse(t)}catch(e){return {raw:r.status}}},p);
+const t=await G('tickets?limit=100');const c=await G('contacts?limit=100');const r=await G('roundRobinRules?departmentId=1489732000000006907');const b=await G('recycleBin?limit=100');
+const o={tickets:(t.data||[]).map(x=>'#'+x.ticketNumber+' '+x.subject),qaContacts:(c.data||[]).filter(x=>/QA HWA/.test(x.lastName||'')).length,rules:(r.data||[]).length,binQA:(b.data||[]).filter(x=>/QA HWA/.test(JSON.stringify(x))).length};
+ledger('Z-02 cleanup verified: '+JSON.stringify(o));return o;

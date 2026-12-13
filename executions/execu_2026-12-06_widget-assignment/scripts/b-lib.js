@@ -1,0 +1,8 @@
+var H={'x-app-key':'salesiq'};var ST=JSON.parse(fs.readFileSync(RUN+'/out/laneB-state.json','utf8'));var IDS=JSON.parse(fs.readFileSync(RUN+'/out/laneB-ids.json','utf8'));var ADM=S('Mahmoud TAVI');
+var OPN=['QA Team 1','Mahmoud Mohamed','Dev Team 2'];var NAME=id=>Object.keys(IDS).find(k=>IDS[k]===id)||(id?id.slice(0,8):'none');
+var setAvail=async(n,status)=>{const a=(await S(n)('PUT','/salesiq/operators/me/status',{status},H));return a.s+(a.s>=300?' '+a.t.slice(0,150):'')};
+var opState=async()=>{const o={};for(const n of OPN){const r=(await ADM('GET',`/salesiq/operators/${IDS[n]}`,undefined,H)).j?.data||{};o[n]=`${r.current_status}/${r.is_connected?'conn':'disc'}/active=${r.active_chat_count}/lim=${r.effective_concurrent_chat_limit}`}return o};
+var ctl=obj=>{let c={};try{c=JSON.parse(fs.readFileSync(RUN+'/out/b-ctl.json','utf8'))}catch{}for(const [k,v] of Object.entries(obj))c[k]={...(c[k]||{}),...v};fs.writeFileSync(RUN+'/out/b-ctl.json',JSON.stringify(c))};
+var convs=async(since)=>{const l=arr((await ADM('GET','/salesiq/conversations?page=1&page_size=50',undefined,H)).j?.data);return l.filter(c=>(c.department_id===ST.dept||c.brand_id===ST.brand)&&(!since||c.created_at>=since))};
+var audit=async id=>arr((await ADM('GET',`/salesiq/conversations/${id}/audit`,undefined,H)).j?.data).map(a=>(a.event_type||a.type||a.action)+':'+(a.reason||a.detail||a.details?.reason||a.actor_id||'')).slice(0,12);
+var bres=(id,verdict,note,chats)=>{fs.appendFileSync(RUN+'/out/results-B.jsonl',JSON.stringify({id,verdict,note,chats:chats||[],at:new Date().toISOString().slice(0,19),round:'run'})+'\n')};

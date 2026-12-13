@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const l=await convs('2026-12-07T08:1');const o={};for(const c of l.filter(x=>/Visitor 15/.test(x.visitor_display_name))){o[(c.conversation_id).slice(0,8)]={visitor_id:c.visitor_id,contact:c.contact_id||c.person_id||c.crm_contact_id,email:c.visitor_email,at:c.created_at.slice(11,19),op:NAME(c.assigned_operator_id)}}
+o.keys=Object.keys(l[0]||{}).join(',');return o;

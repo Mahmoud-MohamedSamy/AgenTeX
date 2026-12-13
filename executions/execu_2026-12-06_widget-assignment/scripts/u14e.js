@@ -1,0 +1,2 @@
+await go('/modules/88e8ea44-1658-4df3-9930-d0902b91073d/records/new');for(let i=0;i<15;i++){await sleep(2000);if(!/Loading layouts/.test(await text()))break}await sleep(3000);
+return await page.evaluate(()=>{const l=[...document.querySelectorAll('label')].find(x=>x.innerText.trim()==='Department');if(!l)return 'no label';let p=l;const out=[];for(let i=0;i<4;i++){p=p.parentElement;out.push(p.outerHTML.slice(0,900))}return out});

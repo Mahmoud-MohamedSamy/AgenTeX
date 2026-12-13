@@ -1,0 +1,10 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};const HCW='e74f2abb-e28d-400e-908c-f2c54862e389';
+o.rules=arr((await ADM('GET','/salesiq/settings/chat-routing',undefined,H)).j?.data).map(r=>r.title+' | '+r.brand_name+' | '+r.is_active);
+const di=(await ADM('GET','/salesiq/desk-integration',undefined,H)).j?.data;o.di=di.auto_convert+'/'+di.trigger+'/'+di.is_enabled;
+o.brands=arr((await ADM('GET','/salesiq/brands',undefined,H)).j?.data).filter(b=>/QA HWA/.test(b.name)).length;o.depts=arr((await ADM('GET','/salesiq/departments',undefined,H)).j?.data).filter(b=>/QA HWA/.test(b.name)).length;
+o.channels=arr((await ADM('GET','/salesiq/channels',undefined,H)).j?.data).filter(c=>c.brand_id===ST.brand||/QA HWA/.test(c.name||'')).length;
+o.widget=(await ADM('GET',`/help-centers/${HCW}/widgets/${ST.widget}`)).s;o.wtWidget=(await ADM('GET',`/help-centers/${HCW}/widgets/8235ca39`)).s;
+o.deskDept=(await ADM('GET',`/desk/departments/${ST.deskDept}`)).s;const r=await ADM('GET','/desk/assignment-rules?type=direct&limit=200');o.deskRules=arr(r.j?.data?.rules).filter(x=>/QA HWA/.test(x.name)).length;
+const ga=(await ADM('GET','/salesiq/settings/global/operator-availability',undefined,H)).j?.data;o.global=JSON.stringify(ga).slice(0,200);
+const b=JSON.parse(fs.readFileSync(RUN+'/out/laneB-baseline2.json','utf8'));o.baseGlobal=JSON.stringify(b.global||b.availability||b.operatorAvailability||'').slice(0,200);o.baseKeys=Object.keys(b).join(',');
+const c=await ADM('GET','/salesiq/conversations?page_size=50',undefined,H);o.chats=arr(c.j?.data).filter(x=>/QA HWA/.test(x.visitor_display_name)).length;return o;

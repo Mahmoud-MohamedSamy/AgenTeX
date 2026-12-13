@@ -1,0 +1,3 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};const id='c5533039-8b18-40fe-b3ce-a934c6867522';const to=IDS['Dev Team 2'];
+for(const b of [{operator_id:to,note:'QA HWA C15 transfer'},{target_operator_id:to,note:'QA HWA C15 transfer'},{to_operator_id:to,note:'QA HWA C15 transfer'}]){const r=await S('QA Team 1')('POST',`/salesiq/conversations/${id}/transfer/operator`,b,H);o[Object.keys(b)[0]]=r.s+' '+r.t.slice(0,250);if(r.s<300)break}
+await sleep(10000);const d=(await ADM('GET',`/salesiq/conversations/${id}`,undefined,H)).j?.data||{};o.after={op:NAME(d.assigned_operator_id),pending_to:NAME(d.pending_transfer_to_operator_id),st:d.status};o.audit=await audit(id);return o;

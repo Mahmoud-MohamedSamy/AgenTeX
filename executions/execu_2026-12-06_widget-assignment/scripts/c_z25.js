@@ -1,0 +1,17 @@
+const RNAME='QA HWA RR seq';
+const hideModal=async()=>page.evaluate(()=>{let n=0;for(const e of document.querySelectorAll('body *')){const s=getComputedStyle(e);const r=e.getBoundingClientRect();if(s.position==='fixed'||s.position==='absolute'){if(/decade of customer happiness|NEW RELEASE/i.test(e.innerText||'')&&r.width<1420&&r.width>300){e.style.display='none';n++}else if(s.position==='fixed'&&r.width>=1400&&r.height>=850&&!(e.innerText||'').trim()&&parseFloat(s.opacity||1)>0&&s.backgroundColor!=='rgba(0, 0, 0, 0)'){e.style.display='none';n++}}}for(const f of document.querySelectorAll("iframe")){if(/tipengine/.test(f.src)){let p=f;for(let k=0;k<4&&p&&p!==document.body;k++){const s=getComputedStyle(p);if(s.position==="fixed"||s.position==="absolute"){p.style.display="none";n++;break}p=p.parentElement}f.style.display="none"}}for(const w of document.querySelectorAll("[class*=tipsonboardingcontainer-wrapper]")){let p=w;const wt=(w.innerText||"").trim();while(p.parentElement&&p.parentElement!==document.body&&(p.parentElement.innerText||"").trim()===wt)p=p.parentElement;p.style.display="none";n++}return n});
+const settle=async(ms)=>{for(let i=0;i<Math.ceil(ms/2000);i++){await sleep(2000);await hideModal()}};
+await page.goto('https://desk.zoho.com/agent/qaanywarehw/qa-anyware-hw/setup',{waitUntil:'domcontentloaded'}).catch(()=>{});await settle(16000);
+await page.getByText('Assignment Rules',{exact:true}).first().click({timeout:15000});await settle(10000);
+await page.getByText('Round Robin',{exact:true}).first().click({timeout:15000}).catch(()=>{});await settle(8000);
+const cx=page.locator('[aria-label*=close i],[data-id*=close i]');for(let i=0;i<await cx.count();i++){const b=await cx.nth(i).boundingBox();if(b&&b.x>1300&&b.y>350&&b.y<420)await cx.nth(i).click().catch(()=>{})}
+const ub=await page.evaluate(()=>{const e=document.elementFromPoint(1243,73);return e.tagName+'.'+String(e.className).slice(0,50)+' '+(e.innerText||'').slice(0,30)});console.log('under button:',ub);const OF=page.frameLocator('iframe.zd_v2-olddeskiframe-deskIframe');await OF.getByText('New Round Robin Assignment').first().click({timeout:20000});await settle(10000);
+const fr=page.frames().find(f=>/ShowHomePage/.test(f.url()));const o={};
+await fr.locator('#ruleName').fill(RNAME);await sleep(800);await fr.locator('input[type=button][value="Add target"]').click({timeout:15000});await sleep(7000);
+const reqs=[];page.on('request',r=>{if(r.method()!=='GET'&&/zoho\.com/.test(r.url())&&!/wms|pubsub|tipengine|stats|log/i.test(r.url()))reqs.push(r.method()+' '+r.url().replace(/^https:\/\/[^/]+/,'').slice(0,140)+' '+(r.postData()||'').slice(0,400))});
+await page.mouse.click(850,323);await sleep(1500);await page.mouse.click(700,518);await sleep(3000);await page.mouse.click(666,570);await sleep(2000);await shot('z25-agent-picked');
+await page.mouse.click(570,845);await sleep(6000);await shot('z25-target-saved');
+o.t1=(await fr.evaluate(()=>document.body.innerText)).replace(/^[\s\S]*?Sign Out/,'').slice(0,700);
+const sv=await fr.evaluate(()=>[...document.querySelectorAll('input[type=button],button')].filter(e=>e.offsetParent).map(e=>(e.value||e.innerText).trim()+'@'+Math.round(e.getBoundingClientRect().x)+','+Math.round(e.getBoundingClientRect().y)));o.btns=sv;
+const s=fr.locator('input[type=button][value=Save]');if(await s.count()){await s.first().click();await sleep(8000);ledger('RR rule "QA HWA RR seq" (Sequential, Mahmoud Mohamed, no criteria, on create) saved via UI — DELETE')}
+await shot('z25-rule-saved');o.reqs=reqs.slice(0,10);return o;

@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};const a=await ADM('GET','/desk/tickets?limit=3');o.list=a.s+' '+JSON.stringify(arr(a.j?.data?.items||a.j?.data).map(t=>[t.subject,t.department_id&&t.department_id.slice(0,8),(t.created_at||'').slice(0,19)]));
+const x=await ADM('GET','/salesiq/conversations/8cea2a75-c1ee-4105-acd7-59f9978365ad/desk-context',undefined,H);o.ctx=x.t.slice(0,400);return o;

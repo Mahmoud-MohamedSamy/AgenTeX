@@ -1,0 +1,16 @@
+const APPS=['Desk','Omnichannel'];
+const cnt=app=>{const c={};CASES.filter(x=>x.a===app).forEach(x=>c[x.s]=(c[x.s]||0)+1);return c};
+for(const app of APPS){const C=cnt(app),n=CASES.filter(x=>x.a===app).length;
+ document.getElementById('stats-'+app).innerHTML=[[n,'cases'],[C.Pass||0,'pass'],[(C.Fail||0)+(C.Partial||0),'fail or partial']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ const vb=document.getElementById('vbar-'+app);vb.setAttribute('aria-label',app+': '+ORDER.filter(o=>C[o[0]]).map(o=>o[0]+' '+C[o[0]]).join(', '));
+ vb.innerHTML=ORDER.filter(o=>C[o[0]]).map(o=>`<span style="width:${C[o[0]]/n*100}%;background:${o[1]}" title="${o[0]} ${C[o[0]]}"></span>`).join('');
+ document.getElementById('key-'+app).innerHTML=ORDER.filter(o=>C[o[0]]).map(o=>`<span><i style="background:${o[1]};border:1px solid currentColor"></i>${o[0]} ${C[o[0]]}</span>`).join('');}
+const F=[['all','All'],['Fail','Fail'],['Partial','Partial'],['Blocked','Blocked'],['Not run','Not run'],['Pass','Pass']];let f='all';
+function render(){
+ document.getElementById('filters').innerHTML='<span style="align-self:center;font-size:14px;color:var(--mut)">Show cases:</span>'+F.map(x=>`<button data-f="${x[0]}" aria-pressed="${f===x[0]}">${x[1]}${x[0]==='all'?'':' ('+(COUNTS[x[0]]||0)+')'}</button>`).join('');
+ for(const app of APPS){const rows0=CASES.filter(c=>c.a===app);const groups=[...new Set(rows0.map(c=>c.g))];
+  document.getElementById('list-'+app).innerHTML=groups.map(g=>{const rows=rows0.filter(c=>c.g===g&&(f==='all'||c.s===f));if(!rows.length)return'';
+   return `<h3 style="font-size:16px">${esc(g)}</h3><table class="stack"><thead><tr><th>ID</th><th>Case</th><th>Result</th><th>What happened</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(c.t)}</td><td><span class="tag s-${esc(c.s)}">${esc(c.s)}</span></td><td>${esc(c.n)}</td></tr>`).join('')}</tbody></table>`}).join('')||'<p>No case matches this filter.</p>';}
+}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;render()});
+render();

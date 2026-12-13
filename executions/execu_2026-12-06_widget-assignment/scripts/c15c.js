@@ -1,0 +1,7 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));
+const l=arr((await O('GET',`/modules/${TM}/records?limit=20&q=${encodeURIComponent('QA HWA GT')}`)).j?.data).map(fl);
+const ui=l.find(x=>x.ticket_number==='7954'),api=l.find(x=>x.ticket_number==='7957'),ui2=l.filter(x=>!/API|control/.test(x.subject)&&x.ticket_number!=='7954')[0];
+const d={};for(const k of new Set([...Object.keys(ui),...Object.keys(api)])){if(['id','ticket_number','subject','created_time','modified_time','updated_time','description'].includes(k))continue;const a=JSON.stringify(ui[k]),b=JSON.stringify(api[k]);if(a!==b)d[k]={ui:a&&a.slice(0,150),api:b&&b.slice(0,150)}}
+const t1=(await O('GET','/desk/tickets/'+ui.id)).j?.data,t2=(await O('GET','/desk/tickets/'+api.id)).j?.data;const d2={};for(const k of new Set([...Object.keys(t1||{}),...Object.keys(t2||{})])){const a=JSON.stringify(t1?.[k]),b=JSON.stringify(t2?.[k]);if(a!==b&&!/id$|time|_at$|number|subject|description/.test(k))d2[k]={ui:a&&a.slice(0,200),api:b&&b.slice(0,200)}}
+const act=async id=>{const r=await O('GET','/desk/tickets/'+id+'/activity');const a=arr(r.j?.data).length?arr(r.j.data):(r.j?.data?.items||[]);return a.map(x=>(x.action||'')+' '+JSON.stringify(x.summary||x.details||'').slice(0,120)).reverse()};
+return {ui2:ui2&&('#'+ui2.ticket_number+' '+NM(ui2.owner)),recordDiff:d,deskDiff:d2,actUI:await act(ui.id),actAPI:await act(api.id)};

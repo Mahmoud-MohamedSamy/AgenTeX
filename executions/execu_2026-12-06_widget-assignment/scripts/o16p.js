@@ -1,0 +1,2 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const o={};const r=await O('GET','/agents');o.s=r.s;const d=r.j?.data;const L=Array.isArray(d)?d:(d?.items||d?.agents||[]);o.list=L.map(a=>({id:a.id,name:a.name,kind:a.kind||a.type,status:a.status||a.deployment_status,ch:a.channels||a.surfaces,keys:Object.keys(a).join(',')}));if(!L.length)o.raw=r.t.slice(0,600);
+const rs=await O('GET','/agents/runtime-status');o.runtime=rs.s+' '+rs.t.slice(0,400);return o;

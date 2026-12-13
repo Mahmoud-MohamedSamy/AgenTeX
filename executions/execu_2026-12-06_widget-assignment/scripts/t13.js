@@ -1,0 +1,10 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const o={};
+const K=IDS.JW;const SEC=JSON.parse(fs.readFileSync(FR+'/hwa-jwt-secret.json','utf8')).cur;const jo='http://localhost:8789';const js=await sfetch('POST',`/widgets/${encodeURIComponent(K.key)}/session`,{origin:jo});const jg={ws:js.j?.data?.session,hk:js.j?.data?.help_center_key,origin:jo};
+const jl=await sfetch('POST',`/widgets/${encodeURIComponent(K.key)}/sessions/jwt`,{origin:jo,ws:jg.ws,body:{token:sign(claims({sub:'qa-hwa-jwt-1',email:'qa.hwa.jwt1@example.com',name:'QA HWA JWT 1',org:{id:'11111111-2222-4333-8444-5555555512a1',name:'QA HWA Org'}}),SEC)}});jg.hc=jl.hc;o.jwt=jl.s;
+o.ruleOff=await setActive(IDS.R_UPD,false);
+const t=await file(jg,'QA HWA UPD T-13 reopen');await sleep(5000);o.created='#'+t.num+' owner='+(await ownOf(t.tid));
+const cl=await O('PATCH','/modules/'+TM+'/records/'+t.tid,{data:[{field:'status',value:enc('Closed')}]});o.closed=cl.s+' '+(E(cl)||'');await sleep(3000);
+o.ruleOn=await setActive(IDS.R_UPD,true);
+const mine=await V(jg,'GET','tickets?tab=mine&status=all');const pt=(mine.j?.data?.tickets||[]).find(x=>x.number==t.num);
+const codes=[];for(let i=0;i<4;i++){const rp=await V(jg,'POST',`tickets/${pt.id}/replies`,{client_reply_id:crypto.randomUUID(),body_text:'QA HWA visitor reply to closed ticket (T-13)',upload_ids:[]});codes.push(rp.s+(rp.s>=300?':'+(rp.j?.error?.code||''):'')+'@'+new Date().toISOString().slice(11,19));if(rp.s<300)break;await sleep(15000)}o.reply=codes;
+const w=await waitOwner(t.tid,40);const x=await getT(t.tid);o.after={owner:w.owner,status:x.status};o.hist=(await hist(t.tid));save('laneA-t13.json',o);return o;

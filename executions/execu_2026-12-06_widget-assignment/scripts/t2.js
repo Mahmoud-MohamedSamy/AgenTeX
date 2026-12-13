@@ -1,0 +1,5 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const o={};
+const ns=(await O('GET','/desk/assignment/notification-settings')).j.data;const B=JSON.parse(fs.readFileSync(RUN+'/out/laneA-baseline.json','utf8'));if(!B.master){B.master=ns;fs.writeFileSync(RUN+'/out/laneA-baseline.json',JSON.stringify(B,null,1))}
+const p=await O('PUT','/desk/assignment/notification-settings',{...ns,direct_rules_enabled:true,round_robin_rules_enabled:true});o.put=p.s+' '+(E(p)||JSON.stringify(p.j?.data));if(p.s<300)LA('assignment master switches direct+round robin false → true (tenant-wide) — REVERT');
+const t=(await allRules('direct')).find(r=>r.name==='test');o.testRule=JSON.stringify(t?.targets?.map(x=>({c:x.criteria,in:x.coming_to_department_id})));
+const g=await guest();const r=await file(g,'QA HWA DIR T-02 guest b',{email:'qa.hwa.guest@example.com','contact.last_name':'QA HWA Guest'});o.f=r.s+' #'+r.num;await sleep(6000);const x=await getT(r.tid);o.owner=NM(x.owner);o.hist=await hist(r.tid);return o;

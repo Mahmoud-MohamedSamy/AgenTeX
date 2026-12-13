@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));await sleep(5000);const id='c5533039-8b18-40fe-b3ce-a934c6867522';const d=(await ADM('GET',`/salesiq/conversations/${id}`,undefined,H)).j?.data||{};return {op:NAME(d.assigned_operator_id),pending_to:NAME(d.pending_transfer_to_operator_id),st:d.status,audit:await audit(id),ops:await opState()};

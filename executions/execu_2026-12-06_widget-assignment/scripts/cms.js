@@ -1,0 +1,1 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const d=(await O('GET','/desk/assignment/notification-settings')).j?.data;return {direct:d?.direct_rules_enabled,rr:d?.round_robin_rules_enabled};

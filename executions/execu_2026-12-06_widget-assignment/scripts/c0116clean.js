@@ -1,0 +1,10 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const o={};const X=JSON.parse(fs.readFileSync(RUN+'/out/t0116-ids.json','utf8'));const B=JSON.parse(fs.readFileSync(RUN+'/out/t0116-baseline.json','utf8'));
+const l=arr((await O('GET',`/modules/${TM}/records?limit=30&q=${encodeURIComponent('QA HWA DIR T01')}`)).j?.data).map(fl).filter(x=>/^QA HWA DIR T01/.test(x.subject||''));o.found=l.map(x=>'#'+x.ticket_number);o.tdel=[];for(const x of l)o.tdel.push((await O('DELETE','/modules/'+TM+'/records/'+x.id)).s);
+o.rules=[];for(const k of ['rDIR','rAI'])if(X[k])o.rules.push(k+':'+await delRule(X[k]));
+const ns=(await O('GET','/desk/assignment/notification-settings')).j.data;o.master=(await O('PUT','/desk/assignment/notification-settings',{...ns,...B.master})).s;
+await sleep(5000);const bin=arr((await O('GET','/audit/recycle-bin/items?limit=200')).j?.data);const mine=bin.filter(x=>/QA HWA DIR T01|QA HWA (DIR T01|AI) to owner/i.test(JSON.stringify(x)));o.bin=mine.length;o.purge=mine.length?(await O('POST','/audit/recycle-bin/delete',{ids:mine.map(x=>x.id)})).s:'none';
+const ns2=(await O('GET','/desk/assignment/notification-settings')).j.data;o.masterNow={d:ns2.direct_rules_enabled,rr:ns2.round_robin_rules_enabled};
+const h=(await O('GET',`/help-centers/${HCW}`)).j.data.access;o.hcDiff=Object.keys(B.hcAccess).filter(k=>JSON.stringify(B.hcAccess[k])!==JSON.stringify(h[k]));
+const w=(await O('GET',`/help-centers/${HCW}/widgets/${WID}`)).j.data;o.widgetSame=JSON.stringify(w.config)===JSON.stringify(B.widgetConfig);
+o.rulesLeft=(await allRules('direct')).filter(x=>/QA HWA/.test(x.name)).length;
+ledger('CLEANUP T01/T16: '+JSON.stringify(o)+' — HC account of test user 1 (76786a8c) KEPT for T-16/D11 retest');return o;

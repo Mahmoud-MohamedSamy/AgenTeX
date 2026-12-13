@@ -1,0 +1,4 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const me=IDS['Mahmoud TAVI'];const mine=[];let cur=null,pages=0;
+do{const r=await ADM('GET','/audit/recycle-bin/items?limit=100'+(cur?'&cursor='+encodeURIComponent(cur):''));const l=arr(r.j?.data?.items||r.j?.data);mine.push(...l.filter(x=>(x.deleted_by_user_id||x.deleted_by)===me&&(x.deleted_at||'')>='2026-12-06T15:00'));cur=r.j?.data?.next_cursor||r.j?.meta?.next_cursor||null;pages++}while(cur&&pages<20);
+const o={pages,count:mine.length,types:mine.reduce((a,x)=>{const k=x.app_key+':'+x.module_key;a[k]=(a[k]||0)+1;return a},{}),labels:[...new Set(mine.map(x=>x.record_label))].join(' | ').slice(0,600)};
+if(process.env.PURGE==='1'&&mine.length){const ids=mine.map(x=>x.id);save('laneB-bin-purged.json',ids);for(let i=0;i<ids.length;i+=50){const d=await ADM('POST','/audit/recycle-bin/delete',{ids:ids.slice(i,i+50)});o['purge_'+i]=d.s+' '+d.t.slice(0,900)}}return o;

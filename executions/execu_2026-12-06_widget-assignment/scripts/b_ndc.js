@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));return arr((await ADM('GET','/salesiq/settings/chat-routing',undefined,H)).j?.data).map(r=>r.title+' | '+r.brand_name+' | order '+r.order+' | active '+r.is_active);

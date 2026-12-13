@@ -1,0 +1,16 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));
+return [RA('R-05','Pass','RR over team pool (team QA HWA Team = A1, A3 via sources kind agent): A3, A1, A3, A1 (alphabetical). Note: team created with member_user_ids gets NO members (API ignores it; sources is the field) — #7894–#7897 stayed unassigned while the team was empty',['7925','7926','7927','7928']),
+RA('R-06','Pass','A2 verified offline → sequential A1+A2 gives A1, A1, A1',['7929','7930','7931']),
+RA('R-07','Pass','"Assign tickets to offline agents" on, A2 offline → A1, A2, A1',['7932','7933','7934']),
+RA('R-08','Pass','all agents offline → widget ticket Unassigned with in_backlog=true; A2 comes online with Assign backlogs on → assigned to A2 within the presence wait (<60 s)',['7941']),
+RA('R-09','Pass','department threshold 22 with A1 31 / A2 22 open → widget ticket to backlog; threshold off → backlog assigned to A1 after 43 s',['7942']),
+RA('R-10','Pass','agent threshold A1 = 1, A2 = 200 → A2, A2, A2 (#7948–#7950). Note: thresholds count open tickets in THIS department only (A1 load 32 total = 31 in dept → A1 still got #7943 with threshold 32), memory I-12 (all departments) is outdated',['7948','7949','7950','7943']),
+RA('R-11','Pass','assign on closure: pool A1, department threshold = A1 open (32) → #7951 backlog; A1 closes #7892 → #7951 assigned to A1 after 11 s',['7951']),
+RA('R-12','Pass','RR master switch off → widget ticket Unassigned (not backlog); switch back on → ticket not picked up later (not in backlog) — same as other channels',['7940']),
+RA('R-13','Pass','RR rule inactive → Unassigned; active again → next ticket A1',['7938','7939']),
+RA('R-18','Pass','A2 online but Email channel availability off → A1, A1, A1 (NDC-2811 behaviour holds for widget tickets)',['7935','7936','7937']),
+RA('E2E-1','Pass','JWT visitor → widget ticket → direct rule → A2 → A2 replies → visitor sees reply in widget ticket view (reply_count 1, assignee Mahmoud Samy). KB search "password" returned no article on WT HC (article step not shown)',['7952']),
+RA('E2E-2','Pass','composed from same-session runs: burst 9 → 3/3/3 (R-17), threshold → backlog → assigned when freed (R-09), agent closes → backlog to that agent (R-11)',['7916','7942','7951']),
+RA('T-01','Blocked','Help Center account sign-up needs the Turnstile security check and an emailed set-password link (example.com inbox); API sign-up refused (HELP_CENTER_CAPTCHA_FAILED even with guest captcha off). Signed-in widget session covered by the JWT visitor (T-03, same Help Center account session)',[]),
+RA('T-15','Not run','guided-help dead-end ticket needs the guided tree + UI (guided_help off on WT HC). The widget submits it through the same forms/{id}/submissions call with a prefilled subject (bundle), so rule matching is the same as T-02',[]),
+RA('T-16','Not run','AI assistant step needs a signed-in UI session (guest_ai off); ticket after AI uses the same form submission (bundle)',[])];

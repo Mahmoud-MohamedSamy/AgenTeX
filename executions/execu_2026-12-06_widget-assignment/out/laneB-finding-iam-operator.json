@@ -1,0 +1,16 @@
+{
+ "finding": "Omnichannel Associate profile granted in IAM (POST /iam/users/{id}/profiles) does not make the user an Omnichannel operator, and Omnichannel Operators → Add then refuses the user (409 already_active_in_app).",
+ "when": "2026-12-06 ~15:27–15:50 UTC, NDC-Staging tenant …0004",
+ "accounts": ["QA Team 1 e82f62cb-9904-42c7-a13c-77a7449820b9", "Mahmoud Mohamed 7e5e7c27-46e4-4bf6-b021-7bd219d34472", "Dev Team 2 5491656d-4d92-4ba2-bd2b-6ee98ba1e2b4"],
+ "steps_and_responses": [
+  {"step": "IAM grant Associate 22222222-2222-2222-2222-222222222203 (coordinator, b_grant.js)", "result": "2xx, ledgered 15:26:49–15:26:50"},
+  {"step": "each user: GET /salesiq/operators/me/profile (x-app-key salesiq)", "result": "200 {user_id:…, is_operator:false, concurrent_chat_limit:null, …}"},
+  {"step": "admin: GET /salesiq/operators/{id}", "result": "404 Not Found (all 3)"},
+  {"step": "admin: GET /salesiq/operators?page=1..2&page_size=100 (also refresh=true)", "result": "182 operators, none of the 3"},
+  {"step": "admin: PATCH /salesiq/departments/{QA HWA Chat Dept} operator_ids=[3 users]", "result": "200 operator_ids [] (silently dropped)"},
+  {"step": "admin: POST /salesiq/operators {email, grants:[], department_ids:[dept]}", "result": "409 IAM_CLIENT_ERROR: IAM ensure-and-assign returned 409: {code:CONFLICT, message:iam.invite.already_active_in_app}"},
+  {"step": "coordinator removed the 3 IAM Associate grants (204), then admin POST /salesiq/operators again", "result": "201 for all 3, grants [{profile_id …203, scope_kind dept, scope_id QA HWA Chat Dept, state active}] (out/laneB-provision.json)"}
+ ],
+ "impact": "A user given the Omnichannel operator profile from IAM / Users screen is stuck: not an operator, and cannot be added from Omnichannel until the IAM profile is removed.",
+ "source": "Lane B console outputs of b_s2.js, b_s3.js, b_s4.js, b_s5.js, b_s6.js (6 Dec)"
+}

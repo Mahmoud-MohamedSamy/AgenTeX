@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};for(const n of OPN){const p=await S(n)('GET','/iam/me/permissions?app_key=salesiq');o[n]=p.s+' '+JSON.stringify(p.j?.data).slice(0,160)}const a=await ADM('GET','/iam/me/permissions?app_key=salesiq');o.TAVI=a.s+' '+JSON.stringify(a.j?.data).slice(0,160);return o;

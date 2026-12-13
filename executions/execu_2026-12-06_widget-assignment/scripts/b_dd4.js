@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const l=arr((await ADM('GET','/desk/departments?limit=200')).j?.data);return l.filter(d=>/qa|test/i.test(d.name)).map(d=>d.id.slice(0,8)+' '+d.name+' active='+d.is_active+' agents='+(d.agent_user_ids||[]).length);

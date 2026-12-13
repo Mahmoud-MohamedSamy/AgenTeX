@@ -1,0 +1,5 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const TECH='19510fdc-91f3-4a7a-8888-153f1318b765';const IF=RUN+'/out/t16o-ids.json';const X=JSON.parse(fs.readFileSync(IF,'utf8'));const o={};
+o.switch=(await O('GET','/desk/assignment/notification-settings')).j.data.direct_rules_enabled;
+const ru=(await allRules()).find(r=>r.id===X.rAI);o.found=!!ru;o.rule={active:ru?.is_active,exec:ru?.execute_on,crit:String(JSON.stringify(ru?.targets?.[0]?.criteria||ru?.criteria)).slice(0,200),dept:ru?.targets?.[0]?.coming_to_department_id===TECH};
+o.ctl=[];for(const s of ['QA HWA AI Booking › QA HWA AI Something else (control 1)','QA HWA AI control 2']){const g=await guest();await submit(g,(await formFor(g,TECH)).fid,s,{email:'qa.hwa.guest@example.com','contact.last_name':'QA HWA Guest'});await sleep(6000);const t=await bySubj(s);if(t){X.tickets.push(t.id);o.ctl.push('#'+t.ticket_number+' → '+NM(t.owner))}else o.ctl.push(s+': not found')}
+fs.writeFileSync(IF,JSON.stringify(X,null,1));ledger('T16 AI: 2 control guest tickets "QA HWA AI ... control" — DELETE');return o;

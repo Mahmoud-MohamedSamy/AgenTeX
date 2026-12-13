@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};for(const id of (process.env.IDS||'').split(',')){const a=arr((await ADM('GET',`/salesiq/conversations/${id}/audit`,undefined,H)).j?.data);o[id.slice(0,8)]=a.map(x=>JSON.stringify(x).slice(0,500))}return o;

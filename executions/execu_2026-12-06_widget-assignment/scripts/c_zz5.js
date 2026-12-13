@@ -1,0 +1,12 @@
+const RNAME='QA HWA RR seq';
+const hideModal=async()=>page.evaluate(()=>{let n=0;for(const e of document.querySelectorAll('body *')){const s=getComputedStyle(e);const r=e.getBoundingClientRect();if(s.position==='fixed'||s.position==='absolute'){if(/decade of customer happiness|NEW RELEASE/i.test(e.innerText||'')&&r.width<1420&&r.width>300){e.style.display='none';n++}else if(s.position==='fixed'&&r.width>=1400&&r.height>=850&&!(e.innerText||'').trim()&&parseFloat(s.opacity||1)>0&&s.backgroundColor!=='rgba(0, 0, 0, 0)'){e.style.display='none';n++}}}for(const f of document.querySelectorAll("iframe")){if(/tipengine/.test(f.src)){let p=f;for(let k=0;k<4&&p&&p!==document.body;k++){const s=getComputedStyle(p);if(s.position==="fixed"||s.position==="absolute"){p.style.display="none";n++;break}p=p.parentElement}f.style.display="none"}}for(const w of document.querySelectorAll("[class*=tipsonboardingcontainer-wrapper]")){let p=w;const wt=(w.innerText||"").trim();while(p.parentElement&&p.parentElement!==document.body&&(p.parentElement.innerText||"").trim()===wt)p=p.parentElement;p.style.display="none";n++}return n});
+await page.goto('https://desk.zoho.com/agent/qaanywarehwa/anyware-qa/setup',{waitUntil:'domcontentloaded'}).catch(()=>{});await settle(18000);
+await page.getByText('Assignment Rules',{exact:true}).first().click({timeout:20000});await settle(10000);
+await page.getByText('Round Robin',{exact:true}).first().click({timeout:15000}).catch(()=>{});await settle(8000);
+await shot('zz5-rr-list');
+const OF=page.frameLocator('iframe.zd_v2-olddeskiframe-deskIframe');await OF.getByText('New Round Robin Assignment').first().click({timeout:20000});await settle(10000);
+const fr=page.frames().find(f=>/ShowHomePage/.test(f.url()));await fr.locator('#ruleName').fill('QA HWA seq');await sleep(800);
+await shot('zz5-form');
+await fr.locator('input[type=button][value="Add target"]').click({timeout:15000});await sleep(7000);await shot('zz5-target');
+const vis=await fr.evaluate(()=>[...document.querySelectorAll('input,select,button,[role=button],label,span')].filter(e=>e.offsetParent&&(e.innerText||e.value||'').trim()&&e.getBoundingClientRect().top>200).map(e=>{const r=e.getBoundingClientRect();return e.tagName+' '+((e.value||e.innerText||'').trim().slice(0,40))+' @'+Math.round(r.x)+','+Math.round(r.y)}).slice(0,60));
+return vis;

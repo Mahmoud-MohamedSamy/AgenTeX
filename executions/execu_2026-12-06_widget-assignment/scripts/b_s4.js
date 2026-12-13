@@ -1,0 +1,3 @@
+const H={'x-app-key':'salesiq'};const o={};const ids=JSON.parse(fs.readFileSync(RUN+'/out/laneB-ids.json','utf8'));
+for(const n of ['QA Team 1','Mahmoud Mohamed','Dev Team 2']){const X=S(n);const r1=await X('GET','/salesiq/me/profile',undefined,H);const r2=await X('GET','/salesiq/operators/me/profile',undefined,H);const r3=await X('GET','/salesiq/me/access-scope',undefined,H);o[n]={me:r1.s+' '+r1.t.slice(0,160),op:r2.s+' '+r2.t.slice(0,200),scope:r3.t.slice(0,250)}}
+const A=S('Mahmoud TAVI');for(const [n,id] of Object.entries(ids)){const g=await A('GET',`/salesiq/operators/${id}`,undefined,H);o['get_'+n]=g.s}return o;

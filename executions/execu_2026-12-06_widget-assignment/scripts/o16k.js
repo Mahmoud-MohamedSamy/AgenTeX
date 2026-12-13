@@ -1,0 +1,11 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const X=JSON.parse(fs.readFileSync(RUN+'/out/t16o-ids.json','utf8'));const TECH='19510fdc-91f3-4a7a-8888-153f1318b765';const o={};
+const d=(await O('GET','/desk/departments/'+TECH)).j.data;const BF=RUN+'/out/t16-tech-channels-baseline.json';
+if(!fs.existsSync(BF))fs.writeFileSync(BF,JSON.stringify(d.channels,null,1));
+o.before=d.channels.map(c=>c.channel_type+':'+c.is_enabled+':'+JSON.stringify(c.configuration||{}).slice(0,80));
+const ch=d.channels.map(c=>({channel_type:c.channel_type,is_enabled:c.channel_type==='chat'?true:c.is_enabled,configuration:c.channel_type==='chat'?{salesiq_channel_id:X.chan}:c.configuration}));
+const r=await O('PUT',`/desk/departments/${TECH}/channels`,{channels:ch});o.put=r.s+' '+(r.s>=300?r.t.slice(0,300):'');
+if(r.s<300)ledger('T16 OMNI: Desk Tech chat channel → QA HWA T16 Chat '+X.chan+' (enforce) — REVERT to out/t16-tech-channels-baseline.json');
+await sleep(3000);
+const d2=(await O('GET','/desk/departments/'+TECH)).j.data;o.after=d2.channels.map(c=>c.channel_type+':'+c.is_enabled+':'+JSON.stringify(c.configuration||{}).slice(0,80));
+const w=(await O('GET',`/help-centers/${HCW}/widgets/${WID}`)).j.data;o.chatDepts=w.chat_departments;
+return o;

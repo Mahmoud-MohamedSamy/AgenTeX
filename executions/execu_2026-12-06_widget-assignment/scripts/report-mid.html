@@ -1,0 +1,65 @@
+<section class="band hero"><div class="wrap two">
+<div><h3 style="margin-top:0">Desk — tickets from the widget</h3><div class="stats s3" id="stats-Desk"></div><div class="vbar" id="vbar-Desk" role="img"></div><div class="key" id="key-Desk"></div></div>
+<div><h3 style="margin-top:0">Omnichannel — chats from the widget</h3><div class="stats s3" id="stats-Omnichannel"></div><div class="vbar" id="vbar-Omnichannel" role="img"></div><div class="key" id="key-Omnichannel"></div></div>
+</div></section>
+
+<nav class="band" style="padding-block:0"><div class="wrap scroll">
+<a href="#desk">Desk</a><a href="#desk-bugs">Desk bugs</a><a href="#desk-cases">Desk cases</a><a href="#omni">Omnichannel</a><a href="#omni-bugs">Omnichannel bugs</a><a href="#omni-cases">Omnichannel cases</a><a href="#setup">Setup and cleanup</a>
+</div></nav>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<div class="filters" id="filters" aria-label="Filter cases by result"></div>
+
+<h2 id="desk" style="margin-top:.6em">Desk: do assignment rules assign Help widget tickets? Yes</h2>
+<ul>
+<li><b>Direct rules</b> assign widget tickets for guest and JWT-signed visitors, on email domain, channel = Web, classification, priority, team, move-and-assign, and on Update when a visitor's reply reopens a closed ticket. Offline agents still get direct assignments; rule order and inactive rules behave correctly.</li>
+<li><b>Round robin</b> works for widget tickets: sequential with 2 and 3 agents, load based, team pool, offline agents skipped (or included when allowed), department and agent thresholds, backlog, assign on closure. Widget, email and Desk tickets share one rotation; 9 tickets in 10 s split 3/3/3.</li>
+<li>Owners appear <b>5–30 seconds</b> after the visitor submits, not instantly. Agents get a bell notification and History names the rule.</li>
+<li><b>Before the run both assignment master switches were off on NDC-Staging</b>, so no rule ran at all. They were switched on for the run and back off afterwards. Check them before any manual test.</li>
+<li>Skill-based round robin leaves tickets <b>without a skill</b> unassigned. Zoho does the same, so not a bug; requirement RR-9 is out of date.</li>
+<li><b>desk.taviportal.com:</b> a ticket from the NDC-Staging app's in-app widget (#98) was created in Support on desk.taviportal.com, linked to the app user and the account "Wonder Travel (tavi-staging)"; nothing was created in NDC-Staging's own Desk; an agent reply showed in the visitor's My tickets. It stayed <b>unassigned</b>: Support there has no assignment rules and offline agents are not assigned.</li>
+<li><b>Zoho:</b> a direct rule assigns a web ticket at once; round robin types are the same three (Load Based, Sequential, Skill Based); tickets without a skill also stay unassigned. Zoho round robin between 2 agents and the offline case could not be checked (one confirmed agent).</li>
+</ul>
+
+<h3 id="desk-bugs">Desk bug drafts (not filed)</h3>
+<table class="stack"><thead><tr><th>#</th><th>Priority</th><th>Title</th><th>Before filing</th></tr></thead><tbody>
+<tr><td>D1</td><td>High</td><td>Help Widget | Widget answers "This is not available right now" on the first request and works 20–25 seconds later</td><td>Capture the visitor's error screen</td></tr>
+<tr><td>D4</td><td>Medium</td><td>Desk Search | Global search shows "Something went wrong while searching" on desk.taviportal.com</td><td>Retest once (seen once)</td></tr>
+<tr><td>D6</td><td>Low</td><td>Departments | A department's ticket count does not go down when its tickets are deleted, so it cannot be deleted without a transfer</td><td>Ready</td></tr>
+<tr><td>D2</td><td>—</td><td>Skill-based round robin leaves tickets without a skill unassigned</td><td>Withdrawn: same in Zoho</td></tr>
+<tr><td>HW-F1</td><td>—</td><td>Department "Round robin" with no rule assigns nothing (2 Dec)</td><td>Withdrawn: the department form now says rules decide routing</td></tr>
+</tbody></table>
+<div class="figs f2">
+<figure><img src="dept-routing.png" alt="Department form: Ticket routing is decided by assignment rules"><figcaption>Department form: "Who gets this department's tickets is decided by its assignment rules" (why HW-F1 is withdrawn).</figcaption></figure>
+<figure><img src="search.png" alt="Global search error on desk.taviportal.com"><figcaption>Global search on desk.taviportal.com: "Something went wrong while searching." (D4).</figcaption></figure>
+</div>
+<h3 id="desk-cases">Desk cases</h3>
+<div id="list-Desk"></div>
+
+<h2 id="omni">Omnichannel: are Help widget chats routed to operators? Mostly</h2>
+<ul>
+<li><b>Works:</b> department round robin and least busy; a routing rule to specific operators; all at once (offered to every operator, first to pick owns it); operators with the console closed are skipped; concurrent chat limit (chat waits, then goes to the first operator who frees up); nobody available (visitor told, chat missed); rule on/off and rule order; routing follows the chat channel's department; transfer; guests are asked to sign in before chatting; the visitor sees the operator's name.</li>
+<li><b>Fails:</b> the "Last attendee" rule falls back to the department instead of the operator who served the visitor last (C-05); an unanswered offer is not passed to the next operator, the chat is simply missed (C-09); a visitor signed in by the website (JWT) reaches the chat without their email, so the operator sees no contact (C-14); chats never become Desk tickets, neither missed (C-17) nor answered (C-18), so Desk assignment rules never get a chat ticket to assign (E2E-3).</li>
+<li><b>Partial:</b> contact-owner routing (C-06) cannot be exercised because the visitor has no email; best skill match (C-07) works as a setting but no operator skills were set up.</li>
+<li><b>desk.taviportal.com:</b> a chat from the NDC-Staging app's in-app widget (C-141) was created in desk.taviportal.com Omnichannel (brand Tavi support, workspace Wonder Travel). No operator was online, so it was missed and the visitor saw "Sorry — nobody from our team is available right now". There are no chat routing rules on Support there.</li>
+<li><b>Zoho chat routing:</b> Route to All available, Specific operators, Last chat attendee, Do not route; types First available, Least loaded, One by one, Simultaneous. TAVI has these plus contact owner and best skill match; Last attendee and the one-by-one hand-off fail (D7, D8).</li>
+<li><b>Setup note:</b> giving users the Omnichannel operator profile in user management did not make them operators (D3); they had to be added from Omnichannel → Operators.</li>
+</ul>
+
+<h3 id="omni-bugs">Omnichannel bug drafts (not filed)</h3>
+<table class="stack"><thead><tr><th>#</th><th>Priority</th><th>Title</th><th>Before filing</th></tr></thead><tbody>
+<tr><td>D9</td><td>High</td><td>Omnichannel | Help widget chats do not become Desk tickets although automatic tickets is on (missed and answered chats)</td><td>Ready</td></tr>
+<tr><td>D10</td><td>Medium</td><td>Omnichannel | A signed-in Help widget visitor reaches the chat without their email, so the operator sees no contact</td><td>Ready</td></tr>
+<tr><td>D3</td><td>Medium</td><td>Omnichannel | A user given the operator profile in user management does not become a chat operator, and Omnichannel will not add them</td><td>Ready</td></tr>
+<tr><td>D7</td><td>Medium</td><td>Omnichannel | Chat routing rule "Last attendee" does not send a returning visitor to the operator who served them last</td><td>Add a screenshot of the routing line</td></tr>
+<tr><td>D8</td><td>Medium</td><td>Omnichannel | An unanswered chat offer is not passed to the next operator; the chat is missed</td><td>Re-run with a "Route one by one" rule</td></tr>
+<tr><td>D5</td><td>Low</td><td>Omnichannel | A missed chat is logged as "Resolved by an operator reply" after the AI bot's message</td><td>Ready</td></tr>
+</tbody></table>
+<div class="figs f2">
+<figure><img src="omni-chat.png" alt="Omnichannel chat C-141: missed, then an AI message, status Open"><figcaption>C-141 on desk.taviportal.com: missed, then the AI bot message, and the chat is back to Open (D5). The visitor panel shows no email (D10).</figcaption></figure>
+</div>
+<h3 id="omni-cases">Omnichannel cases</h3>
+<div id="list-Omnichannel"></div>
+
+<p>Full text of every draft, with steps, expected and actual results: <code>executions/execu_2026-12-06_widget-assignment/bug-drafts.md</code>. Proposed for all: Bug · Desk module · Sprint 19 · MahmoudMohamed, Hegazy, mfathy.</p>
+

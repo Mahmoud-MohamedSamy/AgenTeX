@@ -1,0 +1,21 @@
+const RNAME='QA HWA RR seq';
+const hideModal=async()=>page.evaluate(()=>{let n=0;for(const e of document.querySelectorAll('body *')){const s=getComputedStyle(e);const r=e.getBoundingClientRect();if(s.position==='fixed'||s.position==='absolute'){if(/decade of customer happiness|NEW RELEASE/i.test(e.innerText||'')&&r.width<1420&&r.width>300){e.style.display='none';n++}else if(s.position==='fixed'&&r.width>=1400&&r.height>=850&&!(e.innerText||'').trim()&&parseFloat(s.opacity||1)>0&&s.backgroundColor!=='rgba(0, 0, 0, 0)'){e.style.display='none';n++}}}for(const f of document.querySelectorAll("iframe")){if(/tipengine/.test(f.src)){let p=f;for(let k=0;k<4&&p&&p!==document.body;k++){const s=getComputedStyle(p);if(s.position==="fixed"||s.position==="absolute"){p.style.display="none";n++;break}p=p.parentElement}f.style.display="none"}}for(const w of document.querySelectorAll("[class*=tipsonboardingcontainer-wrapper]")){let p=w;const wt=(w.innerText||"").trim();while(p.parentElement&&p.parentElement!==document.body&&(p.parentElement.innerText||"").trim()===wt)p=p.parentElement;p.style.display="none";n++}return n});
+const settle=async(ms)=>{for(let i=0;i<Math.ceil(ms/2000);i++){await sleep(2000);await hideModal()}};
+await page.goto('https://desk.zoho.com/agent/qaanywarehwa/anyware-qa/setup',{waitUntil:'domcontentloaded'}).catch(()=>{});
+for(let i=0;i<30;i++){await settle(2000);const b=await page.getByText('Assignment Rules',{exact:true}).first().boundingBox().catch(()=>null);if(b&&b.width)break}
+for(let k=0;k<3;k++){if(await page.getByText('A decade of',{exact:false}).first().isVisible().catch(()=>false)){await page.mouse.click(1272,142);await sleep(2000)}}await page.getByText('Assignment Rules',{exact:true}).first().click({timeout:15000});await settle(12000);await shot('zz10-ar');
+await page.getByText('Round Robin',{exact:true}).first().click({timeout:15000}).catch(()=>console.log('no RR tab'));await settle(10000);await shot('zz10-rr');
+const OF=page.frameLocator('iframe.zd_v2-olddeskiframe-deskIframe');await OF.getByText('New Round Robin Assignment').first().click({timeout:20000});await settle(10000);
+await page.mouse.click(1368,393).catch(()=>{});await sleep(1500);const rep=[];let F=null;for(const f of page.frames()){const n=await f.locator('input').evaluateAll(es=>es.filter(e=>e.offsetParent&&e.type!=='hidden').map(e=>(e.id||e.name||e.type)+'@'+Math.round(e.getBoundingClientRect().x)+','+Math.round(e.getBoundingClientRect().y)).slice(0,12)).catch(()=>[]);if(n.length)rep.push(f.url().split('?')[0].slice(-50)+' :: '+n.join(' '));if(!F&&await f.locator('#ruleName').isVisible().catch(()=>false))F=f}
+if(F){await F.locator('#ruleName').click();await F.locator('#ruleName').pressSequentially('QA HWA seq',{delay:50});await sleep(800);await shot('zz12-form');await F.locator('input[type=button][value="Add target"]').click({timeout:10000});await sleep(9000);await shot('zz12-target')}
+
+const RRTYPE=process.env.RRTYPE||'Sequential Assignment';
+const ct=async(t,ex=true)=>{for(const f of page.frames()){const l=f.getByText(t,{exact:ex});const n=await l.count().catch(()=>0);for(let k=0;k<n;k++){if(await l.nth(k).isVisible().catch(()=>false)){await l.nth(k).click({timeout:8000});return true}}}return false};
+const out={};await sleep(4000);out.type=await ct(RRTYPE);await sleep(1500);
+out.choose=await ct('Choose Agents');await sleep(3000);await shot('zz13-dd');
+out.a1=await ct('QA HWA Agent1');await sleep(1500);if(!(await ct('QA HWA Agent2'))){await ct('Choose Agents');await sleep(2000);out.a2=await ct('QA HWA Agent2')}else out.a2=true;await sleep(1500);
+await page.keyboard.press('Escape').catch(()=>{});await sleep(1000);await shot('zz13-picked');
+out.saveTarget=await page.mouse.click(570,845).then(()=>true);await sleep(7000);await shot('zz13-target-saved');
+let sv=false;for(const f of page.frames()){const b=f.locator('input[type=button][value=Save],button:has-text("Save")');for(let k=0;k<await b.count().catch(()=>0);k++){if(await b.nth(k).isVisible().catch(()=>false)){await b.nth(k).click();sv=true;break}}if(sv)break}
+out.saveRule=sv;await sleep(8000);await shot('zz13-rule-saved');if(sv)ledger('new trial: RR rule QA HWA seq ('+RRTYPE+', QA HWA Agent1+Agent2, on create, no criteria) saved via UI — DELETE');
+return out;

@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};const id='c5533039-8b18-40fe-b3ce-a934c6867522';const to=IDS['Dev Team 2'];
+for(const b of [{target_operator_id:to},{to_operator_id:to}]){const r=await S('QA Team 1')('POST',`/salesiq/conversations/${id}/transfer/operator`,b,H);o[Object.keys(b).join('+')]=r.s+' '+JSON.stringify(r.j?.error?.details||r.t.slice(0,200));if(r.s<300)break}return o;

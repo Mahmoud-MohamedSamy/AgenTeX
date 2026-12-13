@@ -1,0 +1,3 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};const v=await ADM('GET','/salesiq/visitors/20c89e95-65bd-4c81-b23d-1afd9f7e94eb',undefined,H);o.visitor=v.s+' '+redact(JSON.stringify(v.j?.data)).slice(0,900);
+const c=await ADM('GET','/salesiq/conversations/84fbe668-f677-406f-8812-7bb91918aca1',undefined,H);const d=c.j?.data||{};o.convKeys=Object.keys(d).join(',');o.conv=JSON.stringify((({visitor_display_name,visitor_email,visitor,contact,crm,lead_owner_operator_id,identity})=>({visitor_display_name,visitor_email,visitor,contact,crm,lead_owner_operator_id,identity}))(d)).slice(0,700);
+const ctx=await ADM('GET','/salesiq/conversations/84fbe668-f677-406f-8812-7bb91918aca1/desk-context',undefined,H);o.deskCtx=ctx.s+' '+ctx.t.slice(0,300);return o;

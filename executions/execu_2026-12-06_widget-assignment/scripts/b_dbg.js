@@ -1,0 +1,2 @@
+const r={};page.on('console',m=>{if(/error|warn/i.test(m.type()))(r.cons=r.cons||[]).push(m.text().slice(0,200))});page.on('response',x=>{if(/sessions\/jwt|session|token/.test(x.url()))(r.net=r.net||[]).push(x.status()+' '+x.url().replace(/hw1\.[\w.-]+/,'hw1.<k>').slice(0,120))});
+await go('http://localhost:8790/qa-host-hwa.html?sub=qa-hwa-v1&email=qa.hwa.v1%40example.com&name=QA');await sleep(15000);r.st=await page.locator('#st').innerText();return r;

@@ -1,0 +1,11 @@
+// prelude: open portal, define Z(method, path, body) for internal API
+await page.goto('https://desk.zoho.com/agent/qaanywarehw/qa-anyware-hw/tickets',{waitUntil:'domcontentloaded',timeout:90000}).catch(()=>{});await sleep(14000);
+const Z=(m,p,b)=>page.evaluate(async([m,p,b])=>{const c=(document.cookie.match(/crmcsr=([^;]+)/)||[])[1];const r=await fetch('/supportapi/zd/qaanywarehw/api/v1/'+p+(p.includes('?')?'&':'?')+'orgId=949796069',{method:m,headers:{'X-ZCSRF-TOKEN':'crmcsrfparam='+c,'orgId':'949796069','Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}return{s:r.status,j,t:t.slice(0,1500)}},[m,p,b]);
+const o={};const D='1467971000000006907',MM='1467971000000139001',A1='1467971000000471001';const ids=JSON.parse(fs.readFileSync(RUN+'/out/z-ids.json','utf8'));
+const crit=p=>({fieldConditions:[{fieldModule:'tickets',fieldName:'Subject',condition:'starts with',value:[p]}],pattern:'1'});
+let r=await Z('POST','roundRobinRules',{name:'QA HWA RR seq',departmentId:D,executeOn:['CREATE'],status:'ACTIVE',targets:[{criteria:crit('QA HWA RR'),agentIds:[MM,A1],assignmentType:'SequentialAssignment'}]});o.rrBoth=r.s+' '+r.t.slice(0,250);
+if(r.s>=300){r=await Z('POST','roundRobinRules',{name:'QA HWA RR seq',departmentId:D,executeOn:['CREATE'],status:'ACTIVE',targets:[{criteria:crit('QA HWA RR'),agentIds:[MM],assignmentType:'SequentialAssignment'}]});o.rrMM=r.s+' '+r.t.slice(0,250)}
+const rl=await Z('GET','roundRobinRules?departmentId='+D);const rule=(rl.j?.data||[]).find(x=>x.name==='QA HWA RR seq');o.rule=rule&&JSON.stringify(rule).slice(0,500);if(rule){ids.rr=rule.ruleId||rule.id;ledger('RR rule "QA HWA RR seq" '+ids.rr+' — DELETE')}
+const tk=[];for(const s of ['QA HWA RR seq web 1','QA HWA RR seq web 2','QA HWA RR seq web 3','QA HWA RR seq web 4']){const t=await Z('POST','tickets',{subject:s,departmentId:D,contactId:ids.CID,status:'Open',channel:'Web'});if(t.j?.id){tk.push({id:t.j.id,n:t.j.ticketNumber,s});ledger(`ticket #${t.j.ticketNumber} "${s}" ${t.j.id} — TRASH+PURGE`)}await sleep(4000)}
+await sleep(25000);for(const t of tk){const g=await Z('GET','tickets/'+t.id);o['#'+t.n]=(g.j?.assigneeId===MM?'MM':g.j?.assigneeId===A1?'Agent1':g.j?.assigneeId||'unassigned')}
+ids.tk.push(...tk);fs.writeFileSync(RUN+'/out/z-ids.json',JSON.stringify(ids));return o;

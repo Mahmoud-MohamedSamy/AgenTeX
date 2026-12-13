@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));await sleep(8000);ctl({'Mahmoud Mohamed':{mode:'on'}});await sleep(15000);await setAvail('Mahmoud Mohamed','online');await sleep(10000);return await opState();

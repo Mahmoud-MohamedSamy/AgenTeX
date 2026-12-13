@@ -1,0 +1,14 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const H={'x-app-key':'salesiq'};const TECH='19510fdc-91f3-4a7a-8888-153f1318b765';const rd=f=>JSON.parse(fs.readFileSync(RUN+'/out/'+f,'utf8'));const o={};
+const w=(await O('GET',`/help-centers/${HCW}/widgets/${WID}`)).j.data;o.widgetSame=JSON.stringify(w.config)===JSON.stringify(rd('t16-widget-config-baseline.json'));o.caps=Object.entries(w.widget_capabilities).filter(([k,v])=>v).map(([k])=>k).join(',');
+const h=(await O('GET',`/help-centers/${HCW}`)).j.data.access;const B=rd('t16-hc-access-baseline.json');o.hcDiff=Object.keys(B).filter(k=>JSON.stringify(B[k])!==JSON.stringify(h[k]));
+const t=(await O('GET','/desk/departments/'+TECH)).j.data;const TB=rd('t16-tech-before.json');o.techDiff=Object.keys(TB).filter(k=>!/updated_at/.test(k)&&JSON.stringify(TB[k])!==JSON.stringify(t[k]));o.techChat=JSON.stringify(t.channels.find(c=>c.channel_type==='chat'));
+const p=(await O('GET','/ai/policy')).j.data;const PB=rd('t16-ai-policy-baseline.json');o.policySame=JSON.stringify(p.descriptor)===JSON.stringify(PB.descriptor);
+const ns=(await O('GET','/desk/assignment/notification-settings')).j.data;o.master={d:ns.direct_rules_enabled,rr:ns.round_robin_rules_enabled};
+o.rulesQA=(await allRules('direct',TECH)).filter(x=>/QA HWA/.test(x.name)).length;
+o.agentsQA=arr((await O('GET','/agents')).j?.data).filter(a=>/QA HWA/.test(a.name)).length;
+o.botsQA=arr((await O('GET','/salesiq/zobots',undefined,H)).j?.data).filter(b=>/QA HWA/.test(b.name)).length;
+const k=(await O('GET','/salesiq/desk-integration/kb-sync',undefined,H)).j.data;o.kbsync={enabled:k.enabled,mappings:k.mappings.length};
+o.trees=arr((await O('GET',`/desk/help-center/guided/trees?help_center_id=${HCW}`)).j?.data).map(x=>x.id.slice(0,8));
+o.tickets=arr((await O('GET',`/modules/${TM}/records?limit=30&q=${encodeURIComponent('QA HWA AI')}`)).j?.data).length;
+const g=await guest();o.assistant=(await V(g,'GET','guided/assistant?fresh=1')).j?.data;
+return o;

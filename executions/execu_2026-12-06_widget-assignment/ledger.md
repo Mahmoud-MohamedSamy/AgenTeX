@@ -1,0 +1,370 @@
+# Ledger — Help widget assignment run (6 Dec 2026)
+Every object created on NDC-Staging, desk.taviportal.com and Zoho. Prefix "QA HWA". Delete + purge at cleanup.
+
+- 2026-12-06T15:16:55 LANE A: department "QA HWA Dept T" 8d610071-6145-488b-8235-ebed9a834068 — DELETE
+- 2026-12-06T15:16:56 LANE A: WT HC access.mode sign_in_to_submit → open, guest_captcha true → false — REVERT from laneA-baseline.json
+- 2026-12-06T15:19:38 LANE A: WT widget 8235ca39 department Tech → QA HWA Dept T — REVERT
+- 2026-12-06T15:20:19 LANE B: nothing created. Read-only baseline out/laneB-baseline.json. Blocked: no Omnichannel access (see out/laneB-needs.txt). Public guest session opened on WT widget (no data).
+- 2026-12-06T15:20:19 CLEANUP LANE B: nothing to clean (zero objects created, no settings changed)
+- 2026-12-06T15:20:44 LANE A: rule direct "QA HWA DIR to A2" 8ffdf424-812b-41a8-b76e-1f8537f25b3f — DELETE
+- 2026-12-06T15:20:52 LANE A: widget "QA HWA JWT widget" c8df4ae9-2389-4b43-81da-9709cca9904e — DELETE
+- 2026-12-06T15:21:13 LANE C TP: ticket via NDC-Staging app widget (mahmoud.mahamed1515) "QA HWA X-01 ticket from NDC-Staging app" — DELETE+PURGE on desk.taviportal.com. resp null
+- 2026-12-06T15:21:51 LANE A: ticket #7855 "QA HWA NOMATCH T-17 guest" via WT widget — DELETE
+- 2026-12-06T15:22:37 LANE A: ticket #7856 "QA HWA probe" via WT widget — DELETE
+- 2026-12-06T15:22:56 LANE A: assignment master switches direct+round robin false → true (tenant-wide) — REVERT
+- 2026-12-06T15:23:04 LANE A: ticket #7857 "QA HWA DIR T-02 guest b" via WT widget — DELETE
+- 2026-12-06T15:23:48 LANE C TP: chat via NDC-Staging app widget "QA HWA X-01 chat" — close+DELETE+PURGE on desk.taviportal.com Omnichannel
+- 2026-12-06T15:24:35 LANE C TP: agent reply on #98 (deleted with the ticket)
+- 2026-12-06T15:26:47 LANE B: Omnichannel Admin profile → Mahmoud TAVI (18ba78c4-20c2-49e3-b159-55e1af2043ae, scope d46e0424-fd6f-914e-b4cf-f1597f7cbdcd) — REMOVE at cleanup (DELETE /iam/users/18ba78c4-20c2-49e3-b159-55e1af2043ae/profiles/22222222-2222-2222-2222-222222222201?scopeId=d46e0424-fd6f-914e-b4cf-f1597f7cbdcd, x-app-key salesiq)
+- 2026-12-06T15:26:49 LANE B: Omnichannel Associate profile → QA Team 1 (e82f62cb-9904-42c7-a13c-77a7449820b9, scope d46e0424-fd6f-914e-b4cf-f1597f7cbdcd) — REMOVE at cleanup (DELETE /iam/users/e82f62cb-9904-42c7-a13c-77a7449820b9/profiles/22222222-2222-2222-2222-222222222203?scopeId=d46e0424-fd6f-914e-b4cf-f1597f7cbdcd, x-app-key salesiq)
+- 2026-12-06T15:26:49 LANE B: Omnichannel Associate profile → Mahmoud Mohamed (7e5e7c27-46e4-4bf6-b021-7bd219d34472, scope 7972984b-b5cc-034a-bd96-6de61e3937d0) — REMOVE at cleanup (DELETE /iam/users/7e5e7c27-46e4-4bf6-b021-7bd219d34472/profiles/22222222-2222-2222-2222-222222222203?scopeId=7972984b-b5cc-034a-bd96-6de61e3937d0, x-app-key salesiq)
+- 2026-12-06T15:26:50 LANE B: Omnichannel Associate profile → Dev Team 2 (5491656d-4d92-4ba2-bd2b-6ee98ba1e2b4, scope d46e0424-fd6f-914e-b4cf-f1597f7cbdcd) — REMOVE at cleanup (DELETE /iam/users/5491656d-4d92-4ba2-bd2b-6ee98ba1e2b4/profiles/22222222-2222-2222-2222-222222222203?scopeId=d46e0424-fd6f-914e-b4cf-f1597f7cbdcd, x-app-key salesiq)
+- 2026-12-06T15:26:51 LANE A: rule direct "QA HWA DOM to A3" 73ae4677-f179-4ea8-9413-db78602ba550 — DELETE
+- 2026-12-06T15:26:52 LANE A: rule direct "QA HWA CH web to A1" 8583841d-3240-44cb-b7c3-b493a1460fe1 — DELETE
+- 2026-12-06T15:26:54 LANE A: rule direct "QA HWA CLS problem to A3" 2cd3a2f8-1143-4a04-8c3d-1ef9aa41edb4 — DELETE
+- 2026-12-06T15:26:55 LANE A: rule direct "QA HWA PRI high to A1" 9d1c9f06-2649-47c2-890b-41fc4d2c0357 — DELETE
+- 2026-12-06T15:27:53 LANE A: ticket #7859 "QA HWA DOM T-04 match" via WT widget — DELETE
+- 2026-12-06T15:28:05 LANE A: ticket #7860 "QA HWA DOM T-04 other domain" via WT widget — DELETE
+- 2026-12-06T15:28:17 LANE A: ticket #7861 "QA HWA CH T-05 widget" via WT widget — DELETE
+- 2026-12-06T15:28:28 LANE B: blocked again — scoped Admin grant sees no brands (brand_out_of_scope); nothing created
+- 2026-12-06T15:28:31 LANE A: ticket #7862 "QA HWA CLS T-06 problem" via WT widget — DELETE
+- 2026-12-06T15:28:44 LANE A: ticket #7863 "QA HWA CLS T-06 question" via WT widget — DELETE
+- 2026-12-06T15:28:50 LANE B: Omnichannel Admin → Mahmoud TAVI tenant-wide (no scope) — REMOVE at cleanup (DELETE /iam/users/18ba78c4-20c2-49e3-b159-55e1af2043ae/profiles/22222222-2222-2222-2222-222222222201, x-app-key salesiq)
+- 2026-12-06T15:28:51 LANE B: scoped Admin grant on Mahmoud TAVI removed (replaced by tenant-wide)
+- 2026-12-06T15:29:03 LANE A: ticket #7864 "QA HWA PRI T-07 high" via WT widget — DELETE
+- 2026-12-06T15:29:16 LANE A: ticket #7865 "QA HWA PRI T-07 low" via WT widget — DELETE
+- 2026-12-06T15:29:32 LANE A: ticket "QA HWA CH T-05 desk control" e62a49f6-6165-44dd-8f2a-1929459b9410 (Desk API) — DELETE
+- 2026-12-06T15:29:33 CLEANUP LANE C TP: {"close":200,"convDel":200,"ticket":204,"otherTicketsForContact":0,"contact":204,"binFound":["desk_contacts:mahmoud.mahamed1515","desk_tickets:#98 QA HWA X-01 ticket from NDC-Staging app"],"binAllLabels":["desk_contacts:mahmoud.mahamed1515:15:29","desk_tickets:#98 QA HWA X-01 ticket from ND:15:29","conversation:C-141:15:29","prt_partner_leads:BPS Solutions:14:46","prt_partner_leads:Global Business Solutions GBS:14:46","prt_partner_activity:Platinum Org — Lead created → :14:46"],"purge":200}
+- 2026-12-06T15:29:45 CLEANUP LANE C TP: conversation C-141 purged 200
+- 2026-12-06T15:30:14 LANE A: ticket #7858 "QA HWA DIR T-03 jwt" — DELETE
+- 2026-12-06T15:31:01 LANE B: Omnichannel department "QA HWA Chat Dept" 89a7d07a-382e-4f62-847f-00aa62150da2 — DELETE at cleanup
+- 2026-12-06T15:31:11 LANE B: Omnichannel brand "QA HWA Brand" 846ccfcd-332b-4d1a-aa28-fbfd470f5111 — DELETE at cleanup
+- 2026-12-06T15:31:23 LANE A: ticket #7867 "QA HWA DIR T-14 attachment" — DELETE
+- 2026-12-06T15:32:08 LANE A: team "QA HWA Team" 19f8a2e7-4f17-4e24-ad91-97e0543e5dcc — DELETE
+- 2026-12-06T15:32:09 LANE A: rule direct "QA HWA TEAM to team" 249382fe-5f70-4470-9eff-0950a4f6124a — DELETE
+- 2026-12-06T15:32:12 LANE B: QA HWA Chat Dept operator_ids = QA Team 1, Mahmoud Mohamed, Dev Team 2
+- 2026-12-06T15:32:18 LANE C ZOHO: signed in (admin line 1, test user 1 line 2) on the new trial — read only; no Desk portal exists; portal creation refused by permission classifier; nothing created on Zoho (cleanup zero)
+- 2026-12-06T15:32:25 LANE B: paused — IAM-granted Associates are not Omnichannel operators; Omnichannel add → 409 already_active_in_app (see out/laneB-needs.txt)
+- 2026-12-06T15:32:26 LANE A: ticket #undefined "QA HWA TEAM T-08" via WT widget (no number in response) — DELETE
+- 2026-12-06T15:32:54 LANE A: ticket #7869 "QA HWA DIR T-09 A2 offline" via WT widget — DELETE
+- 2026-12-06T15:33:27 LANE A: rule direct "QA HWA DIR2 to A1" 41109794-969f-47a7-9bfe-c04460b6611e — DELETE
+- 2026-12-06T15:33:37 LANE A: ticket #7870 "QA HWA DIR T-10 order a" via WT widget — DELETE
+- 2026-12-06T15:33:58 LANE A: direct rule order changed (DIR2 above DIR) — restore baseline order
+- 2026-12-06T15:34:11 LANE A: ticket #7871 "QA HWA DIR T-10 order b" via WT widget — DELETE
+- 2026-12-06T15:34:32 LANE A: rule QA HWA DIR2 deleted 204
+- 2026-12-06T15:34:44 LANE A: ticket #7872 "QA HWA DIR T-11 rule inactive" via WT widget — DELETE
+- 2026-12-06T15:35:07 LANE A: department "QA HWA Dept T2" 91c18878-8245-4609-8f37-1e1a35a68fea — DELETE
+- 2026-12-06T15:35:07 LANE A: rule direct "QA HWA MOVE to T2 + A1" 06c2bafc-da6e-4d5f-ab36-0d984156c912 — DELETE
+- 2026-12-06T15:35:30 LANE A: ticket #7873 "QA HWA MOVE T-12 jwt" via WT widget (no number in response) — DELETE
+- 2026-12-06T15:37:38 LANE A: ticket #7874 "QA HWA DIR T-09 A2 offline b" via WT widget — DELETE
+- 2026-12-06T15:39:01 LANE A: ticket #7875 "QA HWA UPD T-13 jwt" via WT widget — DELETE
+- 2026-12-06T15:39:21 LANE A: rule direct "QA HWA UPD on update to A3" d9e8bdd7-7afb-43af-92cc-4b2af2995fd9 — DELETE
+- 2026-12-06T15:42:28 LANE A: ticket #7876 "QA HWA UPD T-13 reopen" via WT widget — DELETE
+- 2026-12-06T15:44:19 LANE A: ticket #7877 "QA HWA DIR N-04 reassign" via WT widget — DELETE
+- 2026-12-06T15:44:39 LANE A: rule direct "QA HWA N04 on update to A1" 944406b1-ba71-4444-ba34-a7ce4715283d — DELETE
+- 2026-12-06T15:45:39 LANE A: rule round_robin "QA HWA RR01 seq A1 A2" 676cb784-d769-445b-8406-204a41a35b53 — DELETE
+- 2026-12-06T15:45:57 LANE A: ticket #7878 "QA HWA RR01 1" via WT widget — DELETE
+- 2026-12-06T15:46:28 LANE A: ticket #undefined "QA HWA RR01 2" via WT widget (no number in response) — DELETE
+- 2026-12-06T15:46:47 LANE A: ticket #7880 "QA HWA RR01 3" via WT widget — DELETE
+- 2026-12-06T15:47:29 LANE A: ticket #7881 "QA HWA RR01 4" via WT widget — DELETE
+- 2026-12-06T15:47:46 LANE A: rule round_robin "QA HWA RR02 seq A1 A2 A3" c8f546a7-4655-4e72-9fae-e33dffe760db — DELETE
+- 2026-12-06T15:47:55 LANE A: ticket #7882 "QA HWA RR02 1" via WT widget — DELETE
+- 2026-12-06T15:48:20 LANE A: ticket #7883 "QA HWA RR02 2" via WT widget — DELETE
+- 2026-12-06T15:50:34 LANE A: ticket #7884 "QA HWA RR01 1" via WT widget (no number in response) — DELETE
+- 2026-12-06T15:51:00 LANE A: ticket #7885 "QA HWA RR01 2" via WT widget — DELETE
+- 2026-12-06T15:51:26 LANE A: ticket #7886 "QA HWA RR01 3" via WT widget (no number in response) — DELETE
+- 2026-12-06T15:51:39 LANE A: ticket #7887 "QA HWA RR01 4" via WT widget — DELETE
+- 2026-12-06T15:52:08 LANE A: ticket #undefined "QA HWA RR02 1" via WT widget (no number in response) — DELETE
+- 2026-12-06T15:52:21 LANE A: ticket #7889 "QA HWA RR02 2" via WT widget — DELETE
+- 2026-12-06T15:52:50 LANE A: ticket #undefined "QA HWA RR02 3" via WT widget (no number in response) — DELETE
+- 2026-12-06T15:53:04 LANE A: ticket #7891 "QA HWA RR02 4" via WT widget — DELETE
+- 2026-12-06T15:53:17 LANE A: ticket #7892 "QA HWA RR02 5" via WT widget — DELETE
+- 2026-12-06T15:53:34 LANE A: ticket #7893 "QA HWA RR02 6" via WT widget — DELETE
+- 2026-12-06T15:53:53 LANE A: rule round_robin "QA HWA RR05 team pool" 39860c18-2df1-4f8d-8679-cdfc7108f9a5 — DELETE
+- 2026-12-06T15:54:06 LANE A: ticket #7894 "QA HWA RR05 1" via WT widget — DELETE
+- 2026-12-06T15:54:36 LANE A: ticket #7895 "QA HWA RR05 2" via WT widget — DELETE
+- 2026-12-06T15:54:58 LANE A: ticket #7896 "QA HWA RR05 3" via WT widget — DELETE
+- 2026-12-06T15:55:17 LANE A: ticket #7897 "QA HWA RR05 4" via WT widget — DELETE
+- 2026-12-06T15:55:35 LANE A: rule round_robin "QA HWA RR15 mixed" 534a0bba-fcd3-4a62-abf7-533735e7e6ad — DELETE
+- 2026-12-06T15:55:45 LANE A: ticket #7898 "QA HWA RR15 1" via WT widget — DELETE
+- 2026-12-06T15:56:12 LANE A: ticket "QA HWA RR15 2" ad47eae3-1d74-4ec4-9e6a-68eb4423fbf9 (Desk API) — DELETE
+- 2026-12-06T15:56:27 LANE A: ticket #7900 "QA HWA RR15 3" via WT widget — DELETE
+- 2026-12-06T15:56:46 LANE A: ticket "QA HWA RR15 4" 0b989981-484d-41dc-9e0c-6cf30e8f7d5f (Desk API) — DELETE
+- 2026-12-06T15:58:10 LANE A: rule round_robin "QA HWA RR03 load" 81630d20-790c-4de7-be0a-fc651830ca86 — DELETE
+- 2026-12-06T15:58:23 LANE A: ticket #7902 "QA HWA RR03 1" via WT widget — DELETE
+- 2026-12-06T15:59:09 LANE A: ticket #7903 "QA HWA RR03 2" via WT widget — DELETE
+- 2026-12-06T15:59:47 LANE A: ticket #7904 "QA HWA RR03 3" via WT widget — DELETE
+- 2026-12-06T16:00:13 LANE A: ticket #7905 "QA HWA RR03 4" via WT widget — DELETE
+- 2026-12-06T16:00:28 LANE A: rule round_robin "QA HWA RR16 seq A1 A2" 5e117a73-b10d-4951-bae6-08e7ee78637d — DELETE
+- 2026-12-06T16:00:29 LANE A: rule direct "QA HWA RRX D direct to A3" eda4bc0f-7661-4a6f-a2c1-1fd1415ac15d — DELETE
+- 2026-12-06T16:00:35 LANE A: ticket #7906 "QA HWA RRX 1" via WT widget — DELETE
+- 2026-12-06T16:01:03 LANE A: ticket #7907 "QA HWA RRX D1" via WT widget — DELETE
+- 2026-12-06T16:01:44 LANE A: ticket #7908 "QA HWA RRX 2" via WT widget — DELETE
+- 2026-12-06T16:02:12 LANE A: ticket #undefined "QA HWA RRX D2" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:02:37 LANE A: ticket #7910 "QA HWA RRX 3" via WT widget — DELETE
+- 2026-12-06T16:03:00 LANE A: skill type "QA HWA Type" 922aaf40-4dae-4bf3-8d8c-00285ec4417d — DELETE
+- 2026-12-06T16:03:04 LANE A: skill "QA HWA Skill" f3b0f7a0-956b-4795-b71d-9b00d4ab6f8e — DELETE
+- 2026-12-06T16:03:07 LANE A: rule round_robin "QA HWA RR04 skill" 2bf1facc-4fb2-4fa7-bbf0-06473bb198c8 — DELETE
+- 2026-12-06T16:03:18 LANE A: ticket #7911 "QA HWA SK SKILLED 1" via WT widget — DELETE
+- 2026-12-06T16:04:06 LANE A: ticket #undefined "QA HWA SK plain 1" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:04:26 LANE A: ticket #7913 "QA HWA SK SKILLED 2" via WT widget — DELETE
+- 2026-12-06T16:04:47 LANE A: ticket #7914 "QA HWA SK plain 2" via WT widget — DELETE
+- 2026-12-06T16:05:18 LANE A: ticket #7915 "QA HWA SK plain 3" via WT widget — DELETE
+- 2026-12-06T16:05:45 LANE A: rule round_robin "QA HWA RR17 burst" b65c6c73-8611-4ca3-8465-3bcb028b892f — DELETE
+- 2026-12-06T16:06:13 LANE A: ticket #7924 "QA HWA BURST 2" — DELETE
+- 2026-12-06T16:06:13 LANE A: ticket #7922 "QA HWA BURST 5" — DELETE
+- 2026-12-06T16:06:13 LANE A: ticket #7921 "QA HWA BURST 7" — DELETE
+- 2026-12-06T16:06:13 LANE A: ticket #7919 "QA HWA BURST 9" — DELETE
+- 2026-12-06T16:06:13 LANE A: ticket #7920 "QA HWA BURST 1" — DELETE
+- 2026-12-06T16:06:13 LANE A: ticket #7918 "QA HWA BURST 4" — DELETE
+- 2026-12-06T16:06:13 LANE A: ticket #7917 "QA HWA BURST 3" — DELETE
+- 2026-12-06T16:06:13 LANE A: ticket #7916 "QA HWA BURST 8" — DELETE
+- 2026-12-06T16:07:14 LANE A: ticket #7923 "QA HWA BURST 6" — DELETE
+- 2026-12-06T16:09:02 LANE A: ticket #7925 "QA HWA RR05 11" via WT widget — DELETE
+- 2026-12-06T16:09:23 LANE A: ticket #7926 "QA HWA RR05 12" via WT widget — DELETE
+- 2026-12-06T16:09:55 LANE A: ticket #7927 "QA HWA RR05 13" via WT widget — DELETE
+- 2026-12-06T16:10:17 LANE A: ticket #7928 "QA HWA RR05 14" via WT widget — DELETE
+- 2026-12-06T16:10:36 LANE A: rule round_robin "QA HWA RR06" 502c52f4-4d89-4d6c-bd03-4157941c5fe7 — DELETE
+- 2026-12-06T16:10:57 LANE A: ticket #7929 "QA HWA RR06 1" via WT widget — DELETE
+- 2026-12-06T16:11:23 LANE A: ticket #7930 "QA HWA RR06 2" via WT widget — DELETE
+- 2026-12-06T16:11:48 LANE A: ticket #7931 "QA HWA RR06 3" via WT widget — DELETE
+- 2026-12-06T16:12:09 LANE A: rule round_robin "QA HWA RR07" 326e19f0-deb8-4103-a536-5df26caba8e7 — DELETE
+- 2026-12-06T16:12:17 LANE A: ticket #7932 "QA HWA RR07 1" via WT widget — DELETE
+- 2026-12-06T16:12:42 LANE A: ticket #7933 "QA HWA RR07 2" via WT widget — DELETE
+- 2026-12-06T16:13:25 LANE A: ticket #7934 "QA HWA RR07 3" via WT widget — DELETE
+- 2026-12-06T16:14:06 LANE A: rule round_robin "QA HWA RR18" 3e1670d5-36be-4ea9-bb67-668a02a20ea4 — DELETE
+- 2026-12-06T16:14:22 LANE A: ticket #7935 "QA HWA RR18 1" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:14:56 LANE A: ticket #undefined "QA HWA RR18 2" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:16:10 LANE A: ticket #7937 "QA HWA RR18 3" via WT widget — DELETE
+- 2026-12-06T16:16:43 LANE A: rule round_robin "QA HWA RR13" 30b42d05-79ea-492b-9164-fa850b8452ab — DELETE
+- 2026-12-06T16:16:54 LANE A: ticket #7938 "QA HWA RR13 1" via WT widget — DELETE
+- 2026-12-06T16:17:17 LANE A: ticket #7939 "QA HWA RR13 2" via WT widget — DELETE
+- 2026-12-06T16:17:37 LANE A: rule round_robin "QA HWA RR12" de25b481-e412-4cc0-9692-20489daef17b — DELETE
+- 2026-12-06T16:17:53 LANE A: ticket #undefined "QA HWA RR12 1" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:20:35 LANE A: rule round_robin "QA HWA RR08" c61d9773-471f-40c3-bbc0-928b2788c2a8 — DELETE
+- 2026-12-06T16:20:42 LANE A: ticket #7941 "QA HWA RR08 1" via WT widget — DELETE
+- 2026-12-06T16:21:48 LANE A: rule round_robin "QA HWA RR09" 1490f124-da2a-4ed7-a79a-5a95181f2788 — DELETE
+- 2026-12-06T16:21:54 LANE A: ticket #7942 "QA HWA RR09 1" via WT widget — DELETE
+- 2026-12-06T16:23:06 LANE A: rule round_robin "QA HWA RR10" 74405962-1a40-48ff-91cc-1f74d1192f21 — DELETE
+- 2026-12-06T16:23:14 LANE A: ticket #7943 "QA HWA RR10 1" via WT widget — DELETE
+- 2026-12-06T16:23:44 LANE A: ticket #7944 "QA HWA RR10 2" via WT widget — DELETE
+- 2026-12-06T16:24:09 LANE A: ticket #7945 "QA HWA RR10 3" via WT widget — DELETE
+- 2026-12-06T16:24:33 LANE A: rule round_robin "QA HWA RR11" 8ab938cf-aec2-43bb-98a5-1e66f5ab1ee3 — DELETE
+- 2026-12-06T16:24:45 LANE A: ticket #undefined "QA HWA RR11 1" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:27:45 LANE A: ticket #undefined "QA HWA RR10 4" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:28:18 LANE A: ticket #7949 "QA HWA RR10 5" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:28:50 LANE A: ticket #undefined "QA HWA RR10 6" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:29:26 LANE A: ticket #7951 "QA HWA RR11 2" via WT widget — DELETE
+- 2026-12-06T16:32:37 LANE A: ticket #7952 "QA HWA DIR E2E-1 after article" via WT widget (no number in response) — DELETE
+- 2026-12-06T16:37:25 CLEANUP LANE A step 1: {"ticketsFound":98,"tdel":{"204":98},"accounts":["qa.hwa.jwt1:204"],"contacts":["473f0c40:204","04d9fbab:204","d91f7733:204"],"rules":["QA HWA DIR to A2:204","QA HWA DOM to A3:204","QA HWA CH web to A1:204","QA HWA CLS problem to A3:204","QA HWA PRI high to A1:204","QA HWA TEAM to team:204","QA HWA DIR2 to A1:nf","QA HWA MOVE to T2 + A1:204","QA HWA UPD on update to A3:204","QA HWA N04 on update to A1:204","QA HWA RR01 seq A1 A2:204","QA HWA RR02 seq A1 A2 A3:204","QA HWA RR05 team pool:204","QA HWA RR15 mixed:204","QA HWA RR03 load:204","QA HWA RR16 seq A1 A2:204","QA HWA RRX D direct to A3:204","QA HWA RR04 skill:204","QA HWA RR17 burst:204","QA HWA RR06:204","QA HWA RR07:204","QA HWA RR18:204","QA HWA RR13:204","QA HWA RR12:204","QA HWA RR08:204","QA HWA RR09:204","QA HWA RR10:204","QA HWA RR11:204"],"skill":204,"skType":204,"team":204,"jwtWidget":204,"widget":200,"hc":200,"master":200,"DT_disable":422,"DT":"422 UNPROCESSABLE: This department still has 4 agents and 97 tickets. Choose an active department to transfer them to. [{\"field\":\"transfer_to_department_id\",\"issue\":\"required\"},{\"field\":\"agent_count\",\"issue\":\"4\"},{\"field\":\"ticket_count\",\"issue\":\"97\"}]","DT2_disable":422,"DT2":"422 UNPROCESSABLE: This department still has 2 agents and 1 ticket. Choose an active department to transfer them to. [{\"field\":\"transfer_to_department_id\",\"issue\":\"required\"},{\"field\":\"agent_count\",\"issue\":\"2\"},{\"field\":\"ticket_count\",\"issue\":\"1\"}]"
+- 2026-12-06T16:39:57 CLEANUP LANE A step 2 (bin purge + departments): {"binTotal":1500,"sample":["{\"m\":\"team\",\"l\":\"QA HWA Team\",\"d\":\"2026-12-06T16:37:08.098669+00:00\",\"by\":\"97be04b6-0a08-4883-aa51-e1650b11cab7\"}","{\"m\":\"desk_contacts\",\"l\":\"QA HWA Dom\",\"d\":\"2026-12-06T16:36:37.852398+00:00\",\"by\":\"97be04b6-0a08-4883-aa51-e1650b11cab7\"}"],"mine":102,"kinds":["team","desk_contacts","desk_tickets"],"notMatchedQA":[],"purge0":"200 ","purge100":"200 ","DT":"200/422 UNPROCESSABLE: This department still has 67 tickets. Choose an active department to transfer them to. [{\"field\":\"transfer_to_department_id\",\"issue\":\"required\"},{\"field\":\"ticket_count\",\"issue\":\"67\"}]","DT2":"200/422 UNPROCESSABLE: This department still has 1 ticket. Choose an active department to transfer them to. [{\"field\":\"transfer_to_department_id\",\"issue\":\"required\"},{\"field\":\"ticket_count\",\"issue\":\"1\"}]"}
+- 2026-12-06T16:41:30 CLEANUP LANE A step 3: {"as6bBefore":0,"del":"200 ","as6bAfter":68,"dt2":404,"dt":404,"ticketsLeft":0,"rulesLeft":0,"teams":0,"binQA":["department:QA HWA Dept T2","department:QA HWA Dept T","team:QA HWA Team","desk_contacts:QA HWA Dom","desk_contacts:QA HWA Guest","desk_contacts:QA HWA JWT 1","desk_tickets:#7854 QA HWA DIR T-02 guest","desk_tickets:#7855 QA HWA NOMATCH T-17 guest","desk_tickets:#7856 QA HWA probe","desk_tickets:#7857 QA HWA DIR T-02 guest b","desk_tickets:#7858 QA HWA DIR T-03 jwt","desk_tickets:#7859 QA HWA DOM T-04 match","desk_tickets:#7860 QA HWA DOM T-04 other domain","desk_tickets:#7861 QA HWA CH T-05 widget","desk_tickets:#7862 QA HWA CLS T-06 problem","desk_tickets:#7863 QA HWA CLS T-06 question","desk_tickets:#7864 QA HWA PRI T-07 high","desk_tickets:#7865 QA HWA PRI T-07 low","desk_tickets:#7866 QA HWA CH T-05 desk control","desk_tickets:#7867 QA HWA DIR T-14 attachment","desk_ticket
+- 2026-12-06T16:43:08 CLEANUP LANE A step 4 (bin purge retry): {"rounds":["74 → 200:{\"succeeded\":[\"9dc2a5a5-353e-4435-9f1c-d1f1e23ec851\",\"748d2927-8892-4fac-ba8e-89112eb0736d\",\"5a15c5bc-b583-4aa8-b35f-ec1 | 200:{\"succeeded\":[\"06593d86-e97a-4279-894c-6b3702e8f0ec\",\"fe5557aa-5a27-4283-a431-2e33db1d400a\",\"fa508aad-2cf0-409a-bf34-dcd","25 → 200:{\"succeeded\":[\"e4458bc7-edff-4301-9463-d76a6bd2bcb4\",\"d949e45d-b746-4504-8bd1-6555e5353883\",\"9d3c09f0-ddc1-469e-9337-7eb","zero"],"left":[]}
+- 2026-12-06T16:43:17 CLEANUP LANE A: DONE — 98 tickets + 3 contacts + 1 HC account (qa.hwa.jwt1) + 28 rules + skill/type/team + JWT widget deleted; QA HWA Dept T/T2 deleted (T→T2→QA AS6 Dept B transfer of a stale ticket_count, 0 live tickets); own bin items purged (verified zero); WT widget dept back to Tech, WT HC access sign_in_to_submit + guest captcha on, assignment master switches back to false/false, direct rule order = baseline; presence keeper stopped (agents signed out).
+- 2026-12-07T07:33:40 LANE B: IAM Associate grant removed from QA Team 1 (did not make them operators)
+- 2026-12-07T07:33:40 LANE B: IAM Associate grant removed from Mahmoud Mohamed (did not make them operators)
+- 2026-12-07T07:33:41 LANE B: IAM Associate grant removed from Dev Team 2 (did not make them operators)
+- 2026-12-07T07:34:44 LANE B: QA Team 1 added as Omnichannel operator (Operators → Add) in QA HWA Chat Dept — REMOVE operator at cleanup + verify IAM salesiq profile gone
+- 2026-12-07T07:34:50 LANE B: Mahmoud Mohamed added as Omnichannel operator (Operators → Add) in QA HWA Chat Dept — REMOVE operator at cleanup + verify IAM salesiq profile gone
+- 2026-12-07T07:34:54 LANE B: Dev Team 2 added as Omnichannel operator (Operators → Add) in QA HWA Chat Dept — REMOVE operator at cleanup + verify IAM salesiq profile gone
+- 2026-12-07T07:35:43 LANE B: Omnichannel web channel "QA HWA Chat" undefined (QA HWA Brand) — DELETE at cleanup
+- 2026-12-07T07:35:56 LANE B: Omnichannel web channel "QA HWA Chat" b8e54bef-e7e5-4121-8abc-495833111fae (QA HWA Brand, QA HWA Chat Dept) — DELETE at cleanup
+- 2026-12-07T07:35:59 LANE B: Desk department "QA HWA Dept C" 74a35cea-fd35-48f1-a656-a5f4764b7b89 — DELETE at cleanup
+- 2026-12-07T07:36:11 LANE B: help widget "QA HWA Chat widget" 778cb083-6e8f-4023-861a-a6fd02f8ca72 on WT HC — DELETE at cleanup
+- 2026-12-07T07:38:45 LANE B: QA HWA Dept C shown in Help Center (public), chat channel → b8e54bef; QA HWA Chat channel identify_verification=enforce; QA HWA Chat widget 778cb083 JWT ns qa-hwa-1206, origin localhost:8790, chat on, JWT secret in scratchpad — all DELETE at cleanup
+- 2026-12-07T07:42:51 LANE C ZOHO: agent "QA HWA Agent1" (test user 1 from 12-6 file) added to portal qaanywarehw, id 1467971000000471001 — DELETE/deactivate at cleanup
+- 2026-12-07T07:44:16 LANE C ZOHO: contact "QA HWA Visitor" 1467971000000471032 — DELETE+PURGE
+- 2026-12-07T07:44:18 LANE C ZOHO: ticket #102 "QA HWA DA MM web 1" 1467971000000471075 — TRASH+PURGE
+- 2026-12-07T07:44:20 LANE C ZOHO: ticket #103 "QA HWA DA A1 web 1" 1467971000000471119 — TRASH+PURGE
+- 2026-12-07T07:45:08 LANE C ZOHO: direct rule "QA HWA DA to MM" undefined — DELETE
+- 2026-12-07T07:45:47 LANE C ZOHO: ticket #104 "QA HWA RR web 1" 1467971000000471160 — TRASH+PURGE
+- 2026-12-07T07:45:51 LANE C ZOHO: ticket #105 "QA HWA RR web 2" 1467971000000471195 — TRASH+PURGE
+- 2026-12-07T07:45:54 LANE C ZOHO: ticket #106 "QA HWA RR web 3" 1467971000000471230 — TRASH+PURGE
+- 2026-12-07T08:03:39 LANE B: chat routing rule "QA HWA ROUTE to DT2" 051fe43c-97c3-4100-8d71-27341fc7ce6f (QA HWA Brand) — DELETE at cleanup
+- 2026-12-07T08:09:44 LANE B: chat routing rule "QA HWA ROUTE to QT1" 8e62568c-2488-4b02-a6c8-523c45ec57b3 (QA HWA Brand) — DELETE at cleanup
+- 2026-12-07T08:09:55 LANE C ZOHO: ticket #107 "QA HWA RR seq web 1" 1467971000000471265 — TRASH+PURGE
+- 2026-12-07T08:10:00 LANE C ZOHO: ticket #108 "QA HWA RR seq web 2" 1467971000000471300 — TRASH+PURGE
+- 2026-12-07T08:10:05 LANE C ZOHO: ticket #109 "QA HWA RR seq web 3" 1467971000000471335 — TRASH+PURGE
+- 2026-12-07T08:10:10 LANE C ZOHO: ticket #110 "QA HWA RR seq web 4" 1467971000000471370 — TRASH+PURGE
+- 2026-12-07T08:11:29 LANE B: QA HWA Brand rule order changed (QT1 rule first) — rules deleted at cleanup
+- 2026-12-07T08:13:11 LANE B: chat routing rule 051fe43c-97c3-4100-8d71-27341fc7ce6f deleted
+- 2026-12-07T08:13:11 LANE B: chat routing rule 8e62568c-2488-4b02-a6c8-523c45ec57b3 deleted
+- 2026-12-07T08:13:13 LANE B: chat routing rule "QA HWA LAST attendee" e0b3d218-c8e8-4ffe-9342-c1f908678d7f (QA HWA Brand) — DELETE at cleanup
+- 2026-12-07T08:16:11 LANE C ZOHO: RR rule "QA HWA RR seq" 1467971000000471406 (created via UI; Sequential; Mahmoud Mohamed only — QA HWA Agent1 not offered, unconfirmed) — DELETE
+- 2026-12-07T08:16:13 LANE C ZOHO: ticket #111 "QA HWA RR on 1" 1467971000000471444 — TRASH+PURGE
+- 2026-12-07T08:16:19 LANE C ZOHO: ticket #112 "QA HWA RR on 2" 1467971000000471482 — TRASH+PURGE
+- 2026-12-07T08:18:36 LANE B: chat routing rule e0b3d218-c8e8-4ffe-9342-c1f908678d7f deleted
+- 2026-12-07T08:18:36 LANE B: chat routing rule "QA HWA CRM owner" 0d99b578-ef04-42d5-aaa8-e0eda29683db (QA HWA Brand) — DELETE at cleanup
+- 2026-12-07T08:19:14 LANE C ZOHO: skill type "QA HWA Type" 1467971000000471520 — DELETE
+- 2026-12-07T08:19:14 LANE C ZOHO: skill "QA HWA SkillX" 1467971000000471523 (criteria subject contains SKILLX, agent MM) — DELETE
+- 2026-12-07T08:19:47 LANE C ZOHO: RR rule QA HWA RR seq 1467971000000471406 deleted 204
+- 2026-12-07T08:20:28 LANE B: chat routing rule 0d99b578-ef04-42d5-aaa8-e0eda29683db deleted
+- 2026-12-07T08:20:31 LANE B: chat routing rule "QA HWA SIM all" 2f4dff76-0d04-4a9c-a745-5f749f0c2577 (QA HWA Brand) — DELETE at cleanup
+- 2026-12-07T08:21:41 LANE C ZOHO: RR rule "QA HWA RR skill" (Skill Based, Mahmoud Mohamed, on create) saved via UI — DELETE
+- 2026-12-07T08:22:15 LANE C ZOHO: RR rule "QA HWA RR skill" id 1467971000000471540 — DELETE
+- 2026-12-07T08:22:17 LANE C ZOHO: ticket #113 "QA HWA SK with SKILLX 1" 1467971000000471564 — TRASH+PURGE
+- 2026-12-07T08:22:21 LANE C ZOHO: ticket #114 "QA HWA SK no skill 1" 1467971000000471611 — TRASH+PURGE
+- 2026-12-07T08:22:26 LANE C ZOHO: ticket #115 "QA HWA SK no skill 2" 1467971000000471646 — TRASH+PURGE
+- 2026-12-07T08:26:25 LANE C ZOHO: Desk Setup > Chat: Enable Chat clicked — DISABLE at cleanup
+- 2026-12-07T08:26:57 LANE B: chat routing rule 2f4dff76-0d04-4a9c-a745-5f749f0c2577 deleted
+- 2026-12-07T08:27:14 LANE B: QA HWA Brand chat-settings changed (offer mode, queue on, wait 30 s) — brand deleted at cleanup
+- 2026-12-07T08:38:32 LANE B: QA HWA Chat Dept Desk mapping → mapped QA HWA Dept C (dept deleted at cleanup)
+- 2026-12-07T08:38:36 LANE B: Desk direct rule "QA HWA C17 missed chat ticket to Mahmoud TAVI" 123d453a-cbcb-4b6f-991f-b1785437b6b7 in QA HWA Dept C — DELETE at cleanup
+- 2026-12-07T08:38:47 LANE B: Desk integration auto_convert none → missed (only mapped depts convert) — restore none at cleanup
+- 2026-12-07T08:39:21 LANE C ZOHO: CLEANUP: {"rr":["QA HWA RR skill:204"],"da":["QA HWA DA to MM:204"],"sk":["QA HWA SkillX:204"],"st":["QA HWA Type:204"],"tickets":["#115","#114","#113","#112","#111","#110","#109","#108","#107","#106","#105","#104","#103","#102"],"trash":204,"contact":204,"agentDel":405,"agentDel2":"204 ","binFound":15,"binKinds":["Contacts","Tickets"],"purge":200,"binLeft":0,"agentsNow":["Mahmoud Mohamed"]}
+- 2026-12-07T08:41:16 LANE C ZOHO: Desk Setup > Chat disabled: Disable
+- 2026-12-07T08:41:31 LANE C ZOHO: cleanup verified — rules 0, skills 0, skill types 0, QA tickets 14 trashed+purged, contact purged, unconfirmed agent deleted (agents now: Mahmoud Mohamed), bin QA HWA left 0, Chat disabled. Left behind (cannot remove): SalesIQ portal 'qaanywarehw' created by enabling chat; invite email sent to test user 1's mailbox.
+- 2026-12-07T08:45:18 LANE B: Desk integration auto_convert missed → attended (only mapped depts convert) — restore none at cleanup
+- 2026-12-07T08:51:25 LANE B: Desk integration auto_convert attended → none (restored)
+- 2026-12-07T09:00:35 LANE B: Desk dept QA HWA Dept C 74a35cea deleted (0 agents; leftover disabled channel row transferred to Customer Support as in earlier runs); Desk direct rule 123d453a deleted; help widget 778cb083 deleted; web channel b8e54bef deleted permanently
+- 2026-12-07T09:04:05 LANE B: Omnichannel Admin grant removed from Mahmoud TAVI (204)
+- 2026-12-07T09:04:11 CLEANUP LANE B: 29 QA chats closed+deleted+purged (0 left); 5 chat routing rules deleted; web channel b8e54bef deleted permanently; help widget 778cb083 deleted; Desk direct rule 123d453a deleted; Desk dept 74a35cea deleted+purged (Customer Support unchanged); 3 operators removed (no salesiq permissions left); Omnichannel dept 89a7d07a + brand 846ccfcd deleted — still in Recycle Bin (purge refused: still_referenced); Desk integration auto_convert none (baseline); global availability untouched; NDC Round Robin untouched; Mahmoud TAVI Admin grant removed (204, salesiq 403 now); keepers quit, serve.js stopped. Left: ~26 QA HWA Visitor records (no delete API), brand+dept bin items
+- 2026-12-07T09:54:28 LANE C ZOHO NEW TRIAL: Desk portal "qaanywarehwa" created (company "Anyware QA", user approved 7 Dec, phone given by user, not stored) — trial portal, keep
+- 2026-12-07T09:55:20 LANE C ZOHO NEW TRIAL: agent "QA HWA Agent1" (test user 1) added to portal qaanywarehwa, id 1489732000000437004
+- 2026-12-07T09:55:20 LANE C ZOHO NEW TRIAL: agent "QA HWA Agent2" (test user 2) added to portal qaanywarehwa, id 1489732000000437035
+- 2026-12-07T10:33:34 LANE C ZOHO: new trial portal qaanywarehwa: re-sent invites to QA HWA Agent1/Agent2 (204)
+- 2026-12-07T10:50:16 LANE C ZOHO: new trial: deleted unconfirmed agents QA HWA Agent1, QA HWA Agent2 (204)
+- 2026-12-07T10:50:26 LANE C ZOHO: new trial: agent "QA HWA Agent1" re-added (fresh invite), id 1489732000000437078
+- 2026-12-07T10:50:27 LANE C ZOHO: new trial: agent "QA HWA Agent2" re-added (fresh invite), id 1489732000000437109
+- 2026-12-07T11:20:52 LANE C ZOHO NEW TRIAL Z-02: contact QA HWA Z02 Contact 1489732000000437140
+- 2026-12-07T11:50:03 LANE C ZOHO: new trial: RR rule QA HWA seq 1489732000000437178 saved via UI (Sequential Assignment, Agent1+Agent2, on create, no criteria) — DELETE
+- 2026-12-07T11:50:52 LANE C ZOHO: new trial: RR rule QA HWA seq 1489732000000437178 targets patched (422)
+- 2026-12-07T11:51:18 LANE C ZOHO: new trial: RR rule QA HWA seq 1489732000000437178 targets patched (200)
+- 2026-12-07T11:51:48 LANE C ZOHO: new trial: RR rule QA HWA seq 1489732000000437178 targets patched (200)
+- 2026-12-07T11:53:01 LANE C ZOHO: new trial: RR rule QA HWA seq 1489732000000437178 (All Agents) deleted 204
+- 2026-12-07T11:56:29 LANE C ZOHO NEW TRIAL Z-02: ticket #101 "QA HWA RRS 1" 1489732000000437258
+- 2026-12-07T11:56:43 LANE C ZOHO NEW TRIAL Z-02: ticket #102 "QA HWA RRS 2" 1489732000000437296
+- 2026-12-07T11:57:07 LANE C ZOHO NEW TRIAL Z-02: ticket #103 "QA HWA RRS 3" 1489732000000437334
+- 2026-12-07T11:57:21 LANE C ZOHO NEW TRIAL Z-02: ticket #104 "QA HWA RRS 4" 1489732000000437372
+- 2026-12-07T11:59:08 LANE C ZOHO NEW TRIAL Z-02: ticket #105 "QA HWA RRS 1" 1489732000000437410
+- 2026-12-07T11:59:21 LANE C ZOHO NEW TRIAL Z-02: ticket #106 "QA HWA RRS 2" 1489732000000437448
+- 2026-12-07T11:59:34 LANE C ZOHO NEW TRIAL Z-02: ticket #107 "QA HWA RRS 3" 1489732000000437486
+- 2026-12-07T11:59:48 LANE C ZOHO NEW TRIAL Z-02: ticket #108 "QA HWA RRS 4" 1489732000000437524
+- 2026-12-07T12:02:28 LANE C ZOHO: new trial: RR rule QA HWA load 1489732000000437563 saved via UI (Load Based Assignment, Agent1+Agent2, on create, no criteria) — DELETE
+- 2026-12-07T12:04:53 LANE C ZOHO NEW TRIAL Z-02: ticket #109 "QA HWA RRL 1" 1489732000000437569
+- 2026-12-07T12:05:10 LANE C ZOHO NEW TRIAL Z-02: ticket #110 "QA HWA RRL 2" 1489732000000437607
+- 2026-12-07T12:05:26 LANE C ZOHO NEW TRIAL Z-02: ticket #111 "QA HWA RRL 3" 1489732000000437645
+- 2026-12-07T12:05:42 LANE C ZOHO NEW TRIAL Z-02: ticket #112 "QA HWA RRL 4" 1489732000000437683
+- 2026-12-07T12:08:21 LANE C ZOHO NEW TRIAL Z-02: ticket #113 "QA HWA RRS off 1" 1489732000000437725
+- 2026-12-07T12:08:37 LANE C ZOHO NEW TRIAL Z-02: ticket #114 "QA HWA RRS off 2" 1489732000000437763
+- 2026-12-07T12:08:52 LANE C ZOHO NEW TRIAL Z-02: ticket #115 "QA HWA RRS off 3" 1489732000000437801
+- 2026-12-07T12:09:07 LANE C ZOHO NEW TRIAL Z-02: ticket #116 "QA HWA RRS off 4" 1489732000000437839
+- 2026-12-07T12:10:15 LANE C ZOHO NEW TRIAL Z-02: CLEANUP Z-02: {"phase":"clean","agents":["Admin confirmed=true","QA HWA Agent1 confirmed=true","QA HWA Agent2 confirmed=true"],"trash":204,"rule_1489732000000437229":204,"rule_1489732000000437563":204,"contact":204,"purge":"200 (17)"}
+- 2026-12-07T12:10:47 LANE C ZOHO: Z-02 cleanup verified: {"tickets":["#100 Here's your first ticket."],"qaContacts":0,"rules":0,"binQA":0}
+- 2026-12-07T12:45:59 T15/T16: baseline saved out/t1516-baseline.json
+- 2026-12-07T12:45:59 T15/T16: assignment master switch direct false → true — REVERT
+- 2026-12-07T12:46:05 T15/T16: guided tree 3403d542-773d-434c-b13f-eb414838a6d5 for WT widget 8235ca39 (own tree; default tree untouched) — DELETE
+- 2026-12-07T12:46:12 T15/T16: direct rule "QA HWA GT to owner" c6c6cb27-de6f-4c9a-a320-3d67a6e7640d (Tech, subject contains "QA HWA GT" → owner) — DELETE
+- 2026-12-07T12:46:14 T15/T16: direct rule "QA HWA AI to owner" e9f909f7-2784-4608-a8fe-520965070cbc (Tech, subject contains "QA HWA AI" → owner) — DELETE
+- 2026-12-07T12:48:11 T15/T16: WT HC access.mode sign_in_to_submit → open, guest_captcha true → false — REVERT from t1516-baseline.json
+- 2026-12-07T12:49:21 T15/T16: ticket "QA HWA GT Booking › QA HWA GT Something else" via WT widget UI (guest qa.hwa.guest@example.com) — DELETE
+- 2026-12-07T12:50:51 LANE A: ticket #7955 "QA HWA GT control via API" via WT widget — DELETE
+- 2026-12-07T12:52:13 T15/T16: ticket #7955 "QA HWA GT control via API" — DELETE
+- 2026-12-07T12:52:57 LANE A: ticket #7956 "QA HWA GT control via API" via WT widget — DELETE
+- 2026-12-07T12:53:27 T15/T16: ticket #7956 "QA HWA GT control via API" — DELETE
+- 2026-12-07T12:53:40 LANE A: ticket #7957 "QA HWA GT Booking › QA HWA GT Something else (API)" via WT widget — DELETE
+- 2026-12-07T12:54:02 T15/T16: ticket #7957 arrow subject via API — DELETE
+- 2026-12-07T12:55:22 T15/T16: ticket "QA HWA GT Booking › QA HWA GT Something else" via WT widget UI (guest, 2nd try) — DELETE
+- 2026-12-07T12:56:54 T15/T16: ticket "QA HWA GT Booking › QA HWA GT Something else" via WT widget UI (guest, 3rd try, request captured) — DELETE
+- 2026-12-07T12:57:16 T15/T16: ticket #7960 "QA HWA GT iso A empty" via API — DELETE
+- 2026-12-07T12:57:33 T15/T16: ticket #7961 "QA HWA GT iso B guided captured" via API — DELETE
+- 2026-12-07T12:57:56 T15/T16: ticket #7962 "QA HWA GT iso C guided new" via API — DELETE
+- 2026-12-07T12:58:17 T15/T16: ticket #7963 "QA HWA GT iso D plain" via API — DELETE
+- 2026-12-07T12:59:15 T15/T16: ticket "QA HWA GT Booking › QA HWA GT Something else" via WT widget UI (guest, 4th try, headers captured) — DELETE
+- 2026-12-07T13:00:54 T15/T16: ticket #7965 "QA HWA GT replay same session" — DELETE
+- 2026-12-07T13:01:05 T15/T16: ticket #7966 "QA HWA GT replay same session origin" — DELETE
+- 2026-12-07T13:01:57 T15/T16: ticket #7968 replay E exact subject (exact UI subject) — DELETE
+- 2026-12-07T13:02:24 T15/T16: ticket #7969 replay F exact + UA (exact UI subject) — DELETE
+- 2026-12-07T13:04:56 T15/T16: direct rule "QA HWA LAG to owner" 4df3d6c5-b696-4e57-b92e-520806b96b60 — DELETE
+- 2026-12-07T13:05:04 LANE A: ticket #7970 "QA HWA LAG 1" via WT widget — DELETE
+- 2026-12-07T13:06:08 LANE A: ticket #7971 "QA HWA LAG 2" via WT widget — DELETE
+- 2026-12-07T13:06:37 LANE A: ticket #7972 "QA HWA LAG 3" via WT widget — DELETE
+- 2026-12-07T13:07:11 LANE A: ticket #7973 "QA HWA LAG 4" via WT widget — DELETE
+- 2026-12-07T13:07:44 LANE A: ticket #7974 "QA HWA LAG 5" via WT widget — DELETE
+- 2026-12-07T13:08:17 LANE A: ticket #7975 "QA HWA LAG 6" via WT widget — DELETE
+- 2026-12-07T13:11:17 LANE A: ticket #7976 "QA HWA LAG 7" via WT widget — DELETE
+- 2026-12-07T13:12:42 LANE A: ticket #7977 "QA HWA LAG 8" via WT widget — DELETE
+- 2026-12-07T13:16:05 CLEANUP T15/T16: {"ticketsFound":0,"tdel":{},"rules":["rGT:nf","rAI:nf","rLAG:nf"],"tree":404,"hc":200,"master":200,"contacts":[204],"bin":25,"purge":200,"diffHC":[],"masterNow":{"d":false,"rr":false},"trees":["706460cb w=null"],"left":0,"rulesLeft":0}
+- 2026-12-07T13:25:20 T-01: WT Help Center invitation sent to test user 1 (QA HWA Test User 1) — DELETE account at cleanup
+- 2026-12-07T13:35:44 T01/T16: baseline out/t0116-baseline.json
+- 2026-12-07T13:35:45 T01/T16: master switch direct false → true — REVERT
+- 2026-12-07T13:35:47 T01/T16: direct rule "QA HWA DIR T01 to owner" e9c842ed-566c-46b0-b4a1-d2638bc23b58 — DELETE
+- 2026-12-07T13:35:50 T01/T16: direct rule "QA HWA AI to owner" 0ef3b3fe-9322-4106-bc4a-0fe502bc4d68 — DELETE
+- 2026-12-07T13:41:58 T01/T16: ticket "QA HWA DIR T01 signed-in visitor" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-07T13:44:10 T01/T16: ticket "'+(process.env.SUBJ||'')+'" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-07T13:48:00 T01/T16: ticket "'+(process.env.SUBJ||'')+'" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-07T13:57:26 CLEANUP T01/T16: {"found":["#7980","#7979","#7978"],"tdel":[204,204,204],"rules":["rDIR:204","rAI:204"],"master":200,"bin":3,"purge":200,"masterNow":{"d":false,"rr":false},"hcDiff":[],"widgetSame":true,"rulesLeft":0} — HC account of test user 1 (76786a8c) KEPT for T-16/D11 retest
+- 2026-12-07T14:04:33 T16 OMNI: department "QA HWA T16 Chat Dept" 12ab5359-a3b2-4d92-bcf7-795408257f61 — DELETE
+- 2026-12-07T14:04:43 T16 OMNI: brand "QA HWA T16 Brand" aeab243a-c8d5-4723-add3-41ecc201952b — DELETE
+- 2026-12-07T14:05:03 T16 OMNI: web channel "QA HWA T16 Chat" 3220e120-0daf-4145-8eb2-8dee93a43890 (enforce, signed-in only) — DELETE
+- 2026-12-07T14:09:50 T16 OMNI: desk mapping QA HWA T16 Chat Dept → Desk Tech (PUT) — REVERT to choose_on_demand
+- 2026-12-07T14:10:51 T16 OMNI: Desk Tech live_chat_widget_id null → QA channel 3220e120-0daf-4145-8eb2-8dee93a43890 (PATCH) — REVERT to null
+- 2026-12-07T14:11:15 T16 OMNI: Desk Tech PATCH changed visibility "public" → "private" unexpectedly; restored (200), diff vs before: ["visibility"]
+- 2026-12-07T14:15:43 T16 OMNI: Desk Tech visibility restored via display_in_help_center (200), now public, diff vs before: []
+- 2026-12-07T14:20:22 T16 OMNI: Desk Tech chat channel → QA HWA T16 Chat 3220e120-0daf-4145-8eb2-8dee93a43890 (enforce) — REVERT to out/t16-tech-channels-baseline.json
+- 2026-12-07T14:23:12 T16: master switch direct false → true — REVERT
+- 2026-12-07T14:23:13 T16: direct rule "QA HWA AI to owner" 06b743bd-50e0-4aaf-8fb9-92e461d7b14f — DELETE
+- 2026-12-07T14:23:16 T16: WT widget chat module off → on — REVERT from out/t16-widget-config-baseline.json
+- 2026-12-07T14:28:08 T16: Omnichannel chat from test user 1 via WT Help widget "QA HWA AI test" — CLOSE+DELETE
+- 2026-12-07T14:29:38 T16: WT HC access.ai_department_id null → Tech — REVERT
+- 2026-12-07T14:29:39 T16: guided tree fc32ba11-165e-4106-94e5-77709c14cef7 for WT widget — DELETE
+- 2026-12-07T14:36:58 T16: guided tree fc32ba11-165e-4106-94e5-77709c14cef7 DELETED (AI ai_inactive, tree not needed now)
+- 2026-12-07T15:08:21 T16 AI: agent "QA HWA T16 Agent" 8346968c-f912-5daa-b674-3c7e6e1746af — DELETE
+- 2026-12-07T15:10:21 T16 AI: WT /ai/policy features.agents false → true (v46 → v47; PUT answered 503 AI_POLICY_STORE_UNAVAILABLE but saved) — REVERT from out/t16-ai-policy-baseline.json
+- 2026-12-07T15:10:44 T16 AI: HC "Set up for me" for Tech with agent 8346968c-f912-5daa-b674-3c7e6e1746af (creates web bot + syncs Desk articles) — DELETE bot + unsync
+- 2026-12-07T15:12:26 T16 AI: KB sync made 5 Omni articles (QA chat dept) a9f2c60d,d83f0891,d4d26df5,a0b8e4e6,1608d8bb; published — DELETE with kb-sync off
+- 2026-12-07T15:12:42 T16 AI: KB sync made 5 Omni articles (QA chat dept) a9f2c60d,d83f0891,d4d26df5,a0b8e4e6,1608d8bb; published — DELETE with kb-sync off
+- 2026-12-07T15:13:10 T16: guided tree e9c3a1da-0217-41a3-aa00-a8708b7e4bf1 for WT widget — DELETE
+- 2026-12-07T15:17:11 T16 AI: new Omnichannel chat (AI assistant) from test user 1 "QA HWA AI question" — CLOSE+DELETE
+- 2026-12-07T15:20:19 T16 AI: Omnichannel chat (AI assistant) from test user 1 "QA HWA AI question" — CLOSE+DELETE
+- 2026-12-07T15:21:39 T16 AI: ticket via WT widget after AI assistant (test user 1) — DELETE
+- 2026-12-07T15:25:26 T16 AI: 2 control guest tickets "QA HWA AI ... control" — DELETE
+- 2026-12-07T15:32:38 T16 AI: Omnichannel chat (AI assistant) from test user 1 "QA HWA AI question" — CLOSE+DELETE
+- 2026-12-07T15:33:55 T16 AI: ticket via WT widget after AI assistant (test user 1) — DELETE
+- 2026-12-07T15:35:24 T16/ctl-T16: ticket "'+(process.env.SUBJ||'')+'" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-07T15:38:05 CLEANUP T16 OMNI/AI: {"tickets":[204,204,204],"rule":204,"master":200,"tree":204,"widget":200,"hcAccess":"200","bot":"unpub 204 del 204","kbsync":"200","articles":[405,405,405,405,405],"agent":"204","policy":"off v48","techChannels":"200","convs":"ERR Cannot read properties of undefined (reading 'slice')","channel":"410 {\"success\":false,\"data\":null,\"error\":{\"code\":\"CHANNEL_LEGACY_DISABLE_GONE\",\"message\":\"DELETE /channels/{id} was the reversible pause, not a delete. Use POST /channels/accounts/{id}/disable to pause, o","brand":"204","dept":"422 {\"success\":false,\"data\":null,\"error\":{\"code\":\"DEPARTMENT_USED_BY_CHANNEL\",\"message\":\"A channel still sends chats to this department. Change the channel's departments first.\",\"details\":{\"department_ids","bin":"6 → 200"}
+- 2026-12-07T15:38:48 CLEANUP T16 OMNI part 2: {"convs":["2c90d2f0:204","2e8ab5fa:204","3691cd03:204","aa4b816d:204"],"channel":"204","dept":"204","chLeft":false,"brLeft":false,"dpLeft":false,"convLeft":0}
+- 2026-12-07T15:39:20 CLEANUP T16: HC access.ai_department_id cleared (200), diff vs baseline []
+- 2026-12-08T09:35:02 8 Dec D11 category test: ticket "QA HWA CAT 1 with" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:35:31 8 Dec D11 category test: ticket "QA HWA CAT 2 without" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:35:59 8 Dec D11 category test: ticket "QA HWA CAT 3 with" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:36:28 8 Dec D11 category test: ticket "QA HWA CAT 4 without" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:36:59 8 Dec D11 category test: ticket "QA HWA CAT 5 with" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:37:30 8 Dec D11 category test: ticket "QA HWA CAT 6 without" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:38:04 8 Dec D11 category test: ticket "QA HWA CAT 7 with" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:40:53 8 Dec D11 category test: ticket "QA HWA CAT 8 without" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:41:33 8 Dec D11 category test: ticket "QA HWA CAT 9 with" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:42:01 8 Dec D11 category test: ticket "QA HWA CAT 10 without" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:42:27 8 Dec D11 category test: ticket "QA HWA CAT 11 with" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:42:54 8 Dec D11 category test: ticket "QA HWA CAT 12 without" via WT widget UI (test user 1 signed in) — DELETE
+- 2026-12-08T09:55:24 8 Dec D12 retest: WT /ai/policy agents false → true (v48→v49) — REVERT from out/r8-ai-policy-baseline.json
+- 2026-12-08T09:55:27 8 Dec D12 retest: AI policy back to baseline (v50)
+- 2026-12-08T09:55:29 8 Dec D6/D13 retest: department "QA HWA RT8 Dept" c2f51118-bf2e-4f23-b612-f15252ace33f — DELETE
+- 2026-12-08T09:55:39 8 Dec D6 retest: ticket "QA HWA RT8 D6 ticket 1" d395e62e-29e3-466d-9cc7-01586d1c9fe2 — DELETE
+- 2026-12-08T09:55:43 8 Dec D6 retest: ticket "QA HWA RT8 D6 ticket 2" bedc0f08-9c07-4bdf-b0bd-79b17c9f14bf — DELETE
+- 2026-12-08T09:55:46 8 Dec D6 retest: ticket "QA HWA RT8 D6 ticket 3" 84f89df0-f964-4fd1-96c9-158a0a5b0702 — DELETE
+- 2026-12-08T09:56:08 CLEANUP 8 Dec D6/D13 retest: {"gone":404,"del":"422 {\"success\":false,\"data\":null,\"error\":{\"code\":\"UNPROCESSA","purgeT":200,"purgeDept":200}
+- 2026-12-08T09:56:41 8 Dec D6/D13 retest b: department "QA HWA RT8b Dept" 4d3fc26d-2605-4c58-80c6-9a9033b979cb — DELETE
+- 2026-12-08T09:56:53 8 Dec D6 retest b: ticket "QA HWA RT8b D6 ticket 1" e6b912b1-12d2-419f-83cb-e8b862efdaaf — DELETE
+- 2026-12-08T09:56:56 8 Dec D6 retest b: ticket "QA HWA RT8b D6 ticket 2" 12332b13-9805-406b-94f2-752efd19a0b0 — DELETE
+- 2026-12-08T09:56:57 8 Dec D6 retest b: ticket "QA HWA RT8b D6 ticket 3" 9e536a29-7820-4406-a3b4-60d0b04b2f0e — DELETE
+- 2026-12-08T09:57:18 CLEANUP 8 Dec D6/D13 retest b: {"gone":404,"ticketsLeft":3,"purge2":200}
+- 2026-12-08T09:57:48 8 Dec D6 retest c: department "QA HWA RT8c Dept" 3a913f5b-5b5d-4c63-a73b-00bf1c74a0d5 — DELETE
+- 2026-12-08T09:57:52 8 Dec D6 retest c: ticket "QA HWA RT8c D6 ticket" c0c0d17f-28d0-46e2-a18c-b16187f7f0d7 — DELETE
+- 2026-12-08T09:58:58 CLEANUP 8 Dec D6 retest c: {"ticketDept":true,"count_5":0,"count_15":0,"count_30":0,"deleteDept":"200 ","ticketAfter":{"st":200,"dept":"deleted dept id"},"deskTicket":"200 {\"dep\":\"7e1ac409-58b0-41ab-97e1-0e7d5c8c5158\"}","cleanT":204,"purge":"2:200","gone":404}
+- 2026-12-08T10:02:27 VERIFY 8 Dec retest D4/D6/D12/D13: {"dep7e":"Customer Support","binRT8":["department:QA HWA RT8 Dept"],"purge":200,"deptsLeft":0,"ticketsLeft":0,"policySame":true,"policyV":50,"techVis":"public"}
+- 2026-12-08T10:07:36 8 Dec D14 retest: department "QA HWA RT8d Dept" 0f55cac2-ae89-4b2f-a086-f9f53e662efc (owner as agent) — DELETE
+- 2026-12-08T10:10:50 8 Dec D14 retest: ticket "QA HWA RT8d D14 desk-screen ticket" 051eeafe-a9a3-476b-a321-05578c5677ec via Desk screen (landed in Sales, dept pick failed) — DELETE
+- 2026-12-08T10:13:19 8 Dec D14 retest: ticket "QA HWA RT8d D14 desk-screen ticket" edf5403c-3ae6-4acd-81dc-50781d79343e via Desk screen in QA HWA RT8d Dept — DELETE
+- 2026-12-08T10:14:40 CLEANUP 8 Dec D14 retest (Desk screen): {"delT":[204,204],"deleteAfterTicketDeleted":"422 {\"success\":false,\"data\":null,\"error\":{\"code\":\"UNPROCESSABLE\",\"message\":\"This department still has 1 ticket. Choose an active department to transfer them to.\",\"details\":[{\"field\":\"transfer_to_departmen","purgeT":"2:200","deleteAfterPurge":"422 {\"success\":false,\"data\":null,\"error\":{\"code\":\"UNPROCESSABLE\",\"message\":\"This department still has 1 ticket. Choose an active department to transfer them to.\",\"details\":[{\"field\":\"transfer_to_departmen","gone":200,"purgeAll":" -","ticketsLeft":0}
+- 2026-12-08T10:15:07 CLEANUP 8 Dec D14 retest dept: {"as6b0":0,"del":"200 ","gone":404,"as6b1":1,"purge":"department 200"}
+- 2026-12-08T10:29:50 8 Dec: deleted 26 leftover "QA HWA Visitor" Desk contacts (qa.hwa.vNN@example.com) from 7 Dec chat lane: {"204":26}
+- 2026-12-08T10:30:07 8 Dec: purged 26 QA HWA Visitor contact bin items (200)
+- 2026-12-08T10:32:20 8 Dec CLEANUP (user asked): QA LAG rule 0676677e-3284-4d54-93f5-a4f4993d0c2a 204; tickets 7984,7985,7986,7987,7988,7989,7990,7991,7992,7993,7994,7995,7996,7997,7998,7999,8000,8001,8002,8003 {"204":20}
+- 2026-12-08T10:32:34 8 Dec CLEANUP verify: {"bin":20,"purge":200,"ticketsLeft":0,"ruleLeft":0,"master":{}}
+- 2026-12-08T12:13:42 8 Dec Jam repro (user approved, live Tavi support widget via staging-desk Get help as ndc-staging-owner): 6 file uploads (qa-hwa-up1..6.txt, form 974e6155, not submitted) + chat-identity call (Chat tab opened, frame blocked, no conversation). No delete API for unsubmitted uploads.
+- 2026-12-08T12:18:14 8 Dec Jam 9e370df9 repro: ticket "QA HWA SUB attachment test" with 1 attachment via WT widget (test user 1) — DELETE
+- 2026-12-08T12:19:50 8 Dec Jam 9e370df9 repro: ticket "QA HWA SUB attachment test fast" with 1 attachment via WT widget (test user 1) — DELETE
+- 2026-12-08T12:20:17 CLEANUP 8 Dec Jam 9e370df9 repro tickets: {"found":[null,"8011"],"del":[204,204],"purge":"0:-","left":0}
+- 2026-12-08T12:20:40 CLEANUP 8 Dec Jam 9e370df9 bin: {"n":500,"m":["desk_tickets:#8011 QA HWA SUB attachment test","desk_tickets:QA HWA SUB attachment test fast"],"purge":200}
+- 2026-12-08T12:59:58 CLEANUP 8 Dec screenshot test: {"found":[],"del":[]}

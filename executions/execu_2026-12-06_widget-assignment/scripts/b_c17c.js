@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};const id='8cea2a75-c1ee-4105-acd7-59f9978365ad';const g=await ADM('GET','/salesiq/desk-integration',undefined,H);o.trigger=g.j.data.trigger+'/'+g.j.data.auto_convert;
+const c=await ADM('POST',`/salesiq/conversations/${id}/close`,{},H);o.close=c.s+' '+c.t.slice(0,200);await sleep(30000);const d=(await ADM('GET',`/salesiq/conversations/${id}`,undefined,H)).j?.data||{};o.after={st:d.status,desk:d.desk_ticket,tickets:d.desk_tickets};o.audit=await audit(id);return o;

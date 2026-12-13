@@ -1,0 +1,3 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const TECH='19510fdc-91f3-4a7a-8888-153f1318b765';const SJ=process.env.SUBJ;
+const g=await guest();const s=await submit(g,(await formFor(g,TECH)).fid,SJ+' API control',{email:'qa.hwa.guest@example.com','contact.last_name':'QA HWA Guest'});await sleep(5000);
+const out=[];for(const q of [SJ,SJ+' API control']){const t=await bySubj(q);if(!t){out.push(q+': not found');continue}const a=await O('GET','/desk/tickets/'+t.id+'/activity');const cr=(arr(a.j?.data).length?arr(a.j.data):(a.j?.data?.items||[])).find(e=>e.action==='ticket.created');out.push('#'+t.ticket_number+' '+q+' → '+NM(t.owner)+' (at create: '+NM(cr?.summary?.initial?.owner_id)+')')}return out;

@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));for(const id of ['04ccf99b-e778-4351-ab5b-5859acc71dcf','b5b94382-73af-47f0-9c5b-7bfefae70d2c'])await ADM('POST',`/salesiq/conversations/${id}/close`,{},H);await sleep(5000);return await opState();

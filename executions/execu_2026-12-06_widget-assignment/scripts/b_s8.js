@@ -1,0 +1,5 @@
+const A=S('Mahmoud TAVI');const st=JSON.parse(fs.readFileSync(RUN+'/out/laneB-state.json','utf8'));const HCW='e74f2abb-e28d-400e-908c-f2c54862e389';const base=`/help-centers/${HCW}/widgets`;
+const w=(await A('GET',`${base}/${st.widget}`)).j.data;const mods=[{kind:'kb',enabled:true},{kind:'tickets',enabled:true},{kind:'chat',enabled:true},{kind:'community',enabled:false}];
+const p=await A('PUT',`${base}/${st.widget}`,{name:w.name,department_id:st.deskDept,auth_mode:'jwt',show_in_help_center:false,allowed_origins:['http://localhost:8790'],identity_namespace:'qa-hwa-1206',config:{...w.config,modules:mods,access:{policy:'open',default_capabilities:w.config.access.default_capabilities}},row_version:w.row_version});
+const d=(await A('GET',`/desk/departments/${st.deskDept}`)).j.data;
+return {err:JSON.stringify(p.j?.error?.details),dept:JSON.stringify((({is_public,is_active,visibility,help_center_visible,show_in_help_center,channels})=>({is_public,is_active,visibility,help_center_visible,show_in_help_center,channels}))(d)),deptKeys:Object.keys(d).join(',')};

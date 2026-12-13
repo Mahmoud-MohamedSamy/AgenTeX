@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));await sleep(+(process.env.W||0));const since=process.env.SINCE||'';const l=await convs(since);const out=[];
+for(const c of l){out.push({id:c.conversation_id||c.id,v:c.visitor_display_name,st:c.status,op:NAME(c.assigned_operator_id),dept:c.department_name,at:(c.created_at||'').slice(11,19),audit:await audit(c.conversation_id||c.id)})}return {ops:await opState(),chats:out};

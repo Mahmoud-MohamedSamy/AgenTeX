@@ -1,0 +1,3 @@
+const A=S('Mahmoud TAVI');const st=JSON.parse(fs.readFileSync(RUN+'/out/laneB-state.json','utf8'));const w=(await A('GET',`/help-centers/e74f2abb-e28d-400e-908c-f2c54862e389/widgets/${st.widget}`)).j.data;
+const FR='C:/Users/Dell/AppData/Local/Temp/claude/f6c7cad13fb47571/b3516140-4abf-42a7-894a-b4372328826f/scratchpad/frame';fs.writeFileSync(FR+'/qahwa-keys.json',JSON.stringify({id:st.widget,key:w.key,snippet:w.snippet}));
+return {auth:w.auth_mode,ns:w.identity_namespace,origins:w.allowed_origins,caps:w.widget_capabilities,chatDepts:w.chat_departments,secret:w.jwt_secret_state,dept:w.department?.name,snippet:(w.snippet||'').replace(/hw1\.[\w.-]+/,'hw1.<key>').slice(0,300)};

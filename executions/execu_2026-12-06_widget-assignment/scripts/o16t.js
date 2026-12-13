@@ -1,0 +1,4 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const H={'x-app-key':'salesiq'};const X=JSON.parse(fs.readFileSync(RUN+'/out/t16o-ids.json','utf8'));const o={};
+const z=await O('GET','/salesiq/zobots',undefined,H);const zl=arr(z.j?.data).length?arr(z.j.data):(z.j?.data?.items||[]);o.zraw=zl.length?'':z.s+' '+z.t.slice(0,300);o.bots=zl.map(b=>({id:b.id||b.bot_id,n:b.name,st:b.status,dep:JSON.stringify(b.department_ids||b.department_id||'').slice(0,60),c:b.created_at}));
+const c=await O('GET','/salesiq/conversations?department_id='+X.dept+'&page_size=50',undefined,H);const cl=arr(c.j?.data).length?arr(c.j.data):(c.j?.data?.items||[]);o.convs=c.s+' '+(cl.length?'':c.t.slice(0,300))+cl.map(x=>String(x.id||x.conversation_id).slice(0,8)+' '+x.status+' '+(x.department_id||'').slice(0,8)).join(' | ');
+return o;

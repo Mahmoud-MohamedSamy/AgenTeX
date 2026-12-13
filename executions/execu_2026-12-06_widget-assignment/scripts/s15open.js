@@ -1,0 +1,2 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const h=(await O('GET',`/help-centers/${HCW}`)).j.data;
+const r=await O('PUT',`/help-centers/${HCW}`,{...h,access:{...h.access,mode:'open',guest_captcha:false}});if(r.s<300)ledger('T15/T16: WT HC access.mode sign_in_to_submit → open, guest_captcha true → false — REVERT from t1516-baseline.json');return r.s+' '+(r.s>=300?r.t.slice(0,200):'');

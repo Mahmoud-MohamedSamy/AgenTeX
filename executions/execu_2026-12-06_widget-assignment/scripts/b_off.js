@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const st=process.env.ST2||'offline';const o={};for(const n of OPN)o[n]=await setAvail(n,st);ctl({'QA Team 1':{mode:st==='offline'?'off':'on'},'Dev Team 2':{mode:st==='offline'?'off':'on'}});await sleep(20000);o.ops=await opState();return o;

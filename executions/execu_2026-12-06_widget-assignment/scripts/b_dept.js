@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const E=process.env;const b={name:'QA HWA Chat Dept',is_public:true,is_enabled:true};if(E.STRAT)b.default_routing_strategy=E.STRAT;if(E.LIMIT)Object.assign(b,E.LIMIT==='global'?{concurrent_chat_limit:null}:{concurrent_chat_limit:+E.LIMIT});
+const r=await ADM('PATCH',`/salesiq/departments/${ST.dept}`,b,H);return r.s+' '+(r.s<300?JSON.stringify((({default_routing_strategy,concurrent_chat_limit,operator_ids})=>({default_routing_strategy,concurrent_chat_limit,ops:operator_ids.length}))(r.j.data)):r.t.slice(0,300));

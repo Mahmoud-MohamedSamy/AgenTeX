@@ -1,0 +1,4 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const four=['18ba78c4-20c2-49e3-b159-55e1af2043ae','5491656d-4d92-4ba2-bd2b-6ee98ba1e2b4','7e5e7c27-46e4-4bf6-b021-7bd219d34472','e82f62cb-9904-42c7-a13c-77a7449820b9'];
+const l=arr((await ADM('GET','/desk/departments?limit=200')).j?.data);const o={n:l.length};o.all4=l.filter(d=>d.id!==ST.deskDept&&four.every(u=>(d.agent_user_ids||[]).includes(u))).map(d=>d.id.slice(0,8)+' '+d.name+' active='+d.is_active);
+const d=(await ADM('GET',`/desk/departments/${ST.deskDept}`)).j.data;o.channels=JSON.stringify(d.channels).slice(0,400);
+const r=await ADM('GET','/desk/assignment-rules?type=direct&limit=200');o.rs=r.s;o.qa=arr(r.j?.data?.items||r.j?.data?.rules||r.j?.data).filter(x=>/QA HWA C17/.test(x.name)).map(x=>x.id+' v'+x.version);o.rkeys=Object.keys(r.j?.data||{}).join(',');return o;

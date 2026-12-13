@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const o={};const r=await ADM('DELETE',`/iam/users/${IDS['Mahmoud TAVI']}/profiles/22222222-2222-2222-2222-222222222201`,undefined,H);o.del=r.s+' '+r.t.slice(0,250);
+if(r.s<300){await sleep(3000);const p=await ADM('GET','/iam/me/permissions?app_key=salesiq');o.after=p.s+' salesiq perms='+arr(p.j?.data).filter(x=>/^salesiq|omni/i.test(x)).length;const b=await ADM('GET','/salesiq/brands',undefined,H);o.brands=b.s;ledger('LANE B: Omnichannel Admin grant removed from Mahmoud TAVI ('+r.s+')')}return o;

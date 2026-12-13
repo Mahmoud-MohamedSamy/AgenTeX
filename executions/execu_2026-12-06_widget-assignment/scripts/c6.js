@@ -1,0 +1,5 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const o={rounds:[]};
+const RX=/^(QA HWA Dept T2?|QA HWA Team|QA HWA Skill|QA HWA Type|QA HWA JWT widget|QA HWA Dom|QA HWA Guest|QA HWA JWT 1)$|^#\d+ QA HWA (DIR|DOM|CH|CLS|PRI|TEAM|MOVE|UPD|RR\d\d|RRX|SK|BURST|NOMATCH|probe)/;
+const list=async()=>{const items=[];let cur=null;for(let i=0;i<20;i++){const x=await O('GET','/audit/recycle-bin/items?limit=100'+(cur?'&cursor='+encodeURIComponent(cur):''));items.push(...arr(x.j?.data));cur=x.j?.meta?.next_cursor;if(!cur)break}return items.filter(x=>(x.deleted_at||'')>='2026-12-06T15:00'&&RX.test(x.record_label||''))};
+for(let k=0;k<4;k++){const m=await list();if(!m.length){o.rounds.push('zero');break}const ids=m.map(x=>x.id);let st=[];for(let i=0;i<ids.length;i+=50){const r=await O('POST','/audit/recycle-bin/delete',{ids:ids.slice(i,i+50)});st.push(r.s+(r.s>=300?':'+r.t.slice(0,150):':'+JSON.stringify(r.j?.data).slice(0,120)))}o.rounds.push(m.length+' → '+st.join(' | '));await sleep(15000)}
+o.left=(await list()).map(x=>x.record_label).slice(0,10);ledger('CLEANUP LANE A step 4 (bin purge retry): '+JSON.stringify(o).slice(0,900));return o;

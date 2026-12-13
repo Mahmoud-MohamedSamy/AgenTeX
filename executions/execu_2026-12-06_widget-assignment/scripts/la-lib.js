@@ -1,0 +1,42 @@
+// Lane A helpers (eval'd at top of each lane-A script run through hw.js). Prints no secrets.
+eval(fs.readFileSync(path.join(RUN,'scripts/pub.js'),'utf8').replace(/^const /gm,'var ').replace(/^(async )?function (\w+)/gm,(m,a,n)=>'var '+n+'='+(a||'')+'function '));
+var O=S('ndc-staging-owner');
+var HCW='e74f2abb-e28d-400e-908c-f2c54862e389',WID='8235ca39-3348-4039-9190-134f6f76a0a0',TM='88e8ea44-1658-4df3-9930-d0902b91073d',CM='43004ce2-577f-4eda-b00a-0750fe40c3d4';
+var U={A1:'876ce871-2b02-4854-89a7-68050391c62b',A2:'d23fb4e0-248d-41f6-af60-d28885a7007e',A3:'9d182dfa-05f3-4af7-9685-8615a2fbe537',OWN:'97be04b6-0a08-4883-aa51-e1650b11cab7'};
+var NM=u=>u?(Object.keys(U).find(k=>U[k]===u)||String(u).slice(0,8)):'unassigned';
+var WKEY=JSON.parse(fs.readFileSync(FR+'/wt-keys.json','utf8')).key;var ORG='https://staging-desk.taviportal.com';
+var IDF=RUN+'/out/laneA-ids.json';var IDS=fs.existsSync(IDF)?JSON.parse(fs.readFileSync(IDF,'utf8')):{};var saveIds=()=>fs.writeFileSync(IDF,JSON.stringify(IDS,null,1));
+var LA=m=>ledger('LANE A: '+m);
+var RA=(id,verdict,note,tickets)=>{fs.appendFileSync(RUN+'/out/results-A.jsonl',JSON.stringify({id,verdict,note,tickets:tickets||[],at:new Date().toISOString().slice(0,19)})+'\n');return id+' '+verdict+' — '+note};
+var E=r=>r.j&&r.j.error?(r.j.error.code+': '+r.j.error.message+' '+JSON.stringify(r.j.error.details||'')).slice(0,300):(r.s>=300?r.t.slice(0,300):undefined);
+var enc=v=>v===null?{kind:'null'}:typeof v==='number'?{kind:'number',value:v}:typeof v==='boolean'?{kind:'boolean',value:v}:Array.isArray(v)?{kind:'array',items:v.map(enc)}:{kind:'string',value:String(v)};
+var fl=r=>{const o={id:r.id,source:r.source};for(const x of (r.data||[])){const v=x.value||{};o[x.field]=v.kind==='array'?(v.items||[]).map(i=>i.value):v.value!==undefined?v.value:null}return o};
+var getT=async id=>{const r=await O('GET','/modules/'+TM+'/records/'+id);return r.j&&r.j.data?fl(r.j.data):{err:r.s}};
+var byNum=async num=>{for(let i=0;i<8;i++){const r=await O('GET',`/modules/${TM}/records?limit=10&q=${encodeURIComponent('QA HWA')}`);const l=arr(r.j?.data).map(fl);const f=l.find(x=>String(x.ticket_number)===String(num));if(f)return f;const r2=await O('GET',`/modules/${TM}/records?page_size=50&page=1`);const f2=arr(r2.j?.data).map(fl).find(x=>String(x.ticket_number)===String(num));if(f2)return f2;await sleep(3000)}return null};
+var ownOf=async id=>NM((await getT(id)).owner);
+var waitOwner=async(id,sec=40)=>{const t0=Date.now();for(;;){const t=await getT(id);if(t.owner||Date.now()-t0>sec*1000)return{owner:NM(t.owner),s:Math.round((Date.now()-t0)/1000),dept:t.department};await sleep(4000)}};
+var hist=async id=>{const r=await O('GET','/desk/tickets/'+id+'/activity');const a=arr(r.j?.data).length?arr(r.j.data):(r.j?.data?.items||r.j?.data?.events||[]);return a.filter(x=>/assign|owner|team|department|skill/i.test(x.action||'')).map(x=>(x.action||'')+' '+JSON.stringify(x.summary||x.details||'').slice(0,220)).reverse()};
+var mkRule=async b=>{const r=await O('POST','/desk/assignment-rules',b);const id=r.j?.data?.id||r.j?.data?.rule?.id;if(id){LA(`rule ${b.type} "${b.name}" ${id} — DELETE`);(IDS.rules=IDS.rules||[]).push({id,type:b.type,dept:b.department_id||null,name:b.name});saveIds()}return{s:r.s,id,e:E(r)}};
+var allRules=async(type,dept)=>(await O('GET','/desk/assignment-rules?type='+type+(dept?'&department_id='+dept:''))).j?.data?.rules||[];
+var findRule=async id=>{for(const q of [['direct'],['round_robin',IDS.DT],['round_robin',IDS.DT2]]){if(q[0]==='round_robin'&&!q[1])continue;const x=(await allRules(q[0],q[1])).find(r=>r.id===id);if(x)return x}return null};
+var setActive=async(id,on)=>{const g=await findRule(id);const r=await O('PUT','/desk/assignment-rules/'+id+'/active',{is_active:on,version:g.version});return r.s+(E(r)?' '+E(r):'')};
+var delRule=async id=>{const g=await findRule(id);if(!g)return'nf';return (await O('DELETE',`/desk/assignment-rules/${id}?version=${g.version}`)).s};
+var SW=v=>({conditions:[{field_key:'subject',operator:'starts_with',value:v}],pattern:'1'});
+var AG=u=>({kind:'agent',user_id:u,team_id:null});
+var mkDirect=(name,crit,assign,extra)=>mkRule({type:'direct',name,description:'QA HWA lane A',is_active:true,execute_on:['create'],targets:[{criteria:crit,coming_to_department_id:IDS.DT,move_to_department_id:null,assign}],...(extra||{})});
+var mkRR=(name,crit,method,pool,extra,dept)=>mkRule({type:'round_robin',department_id:dept||IDS.DT,name,description:'QA HWA lane A',is_active:true,execute_on:['create'],targets:[{criteria:crit,method,pool:Array.isArray(pool)?{kind:'agents',user_ids:pool,team_id:null,excluded_user_ids:[]}:pool}],...(extra||{})});
+var prefsG=async d=>(await O('GET','/desk/departments/'+d+'/round-robin-preferences')).j.data;
+var prefsS=async(d,p)=>{const c=await prefsG(d);const r=await O('PUT','/desk/departments/'+d+'/round-robin-preferences',{...c,...p});return r.s<300?r.s:r.s+' '+E(r)};
+// presence keeper control (keepalive.js holds A1..A3 sessions)
+var CTL=RUN+'/out/laneA-presence.json';
+var setP=async o=>{const c=fs.existsSync(CTL)?JSON.parse(fs.readFileSync(CTL,'utf8')):{};fs.writeFileSync(CTL,JSON.stringify({...c,...o}));let p;for(let i=0;i<20;i++){await sleep(5000);p=await pres();const ok=['A1','A2','A3'].every(k=>{const want=({...c,...o})[k]||'off';const mail=({...c,...o})[k+'_mail'];return want==='off'?/^off/.test(p[k]||'off'):(mail===false?p[k]==='on':p[k]==='on+mail')});if(ok)return p}return {...p,timeout:true}};
+var pres=async()=>{const r=await O('POST','/desk/agents/presence/query',{user_ids:[U.A1,U.A2,U.A3]});return Object.fromEntries((r.j?.data?.agents||[]).map(a=>[NM(a.user_id),(a.presence?.online?'on':'off')+(a.presence?.channels?.email?'+mail':'')]))};
+var agentDo=async(who,m,p,b)=>{const id='x'+Date.now()+who;const f=RUN+'/out/laneA-do.json';const L=fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):[];L.push({id,who,m,p,body:b});fs.writeFileSync(f,JSON.stringify(L));for(let i=0;i<40;i++){await sleep(1000);const g=RUN+'/out/laneA-done-'+id+'.json';if(fs.existsSync(g)){const t=JSON.parse(fs.readFileSync(g,'utf8'));fs.unlinkSync(g);return t}}return{s:'timeout'}};
+// widget visitor sessions (Wonder Travel own widget, public API on staging-crm)
+var guest=async()=>{const s=await sfetch('POST',`/widgets/${encodeURIComponent(WKEY)}/session`,{origin:ORG});return{ws:s.j?.data?.session,hk:s.j?.data?.help_center_key,origin:ORG}};
+var V=(g,m,p,b)=>sfetch(m,`/${encodeURIComponent(g.hk)}/${p}`,{origin:g.origin||ORG,ws:g.ws,hc:g.hc,body:b});
+var formFor=async(g,deptId)=>{const f=await V(g,'GET','forms');const d=(f.j?.data?.departments||[]).find(x=>x.id===deptId||x.department_id===deptId||x.name===deptId);return{fid:d?.forms?.[0]?.id,all:(f.j?.data?.departments||[]).map(x=>x.name),err:f.s>=300?f.t.slice(0,200):null}};
+var submit=async(g,fid,subject,values={},extra={})=>{const fm=await V(g,'GET','forms/'+fid);const vals={subject,description:'QA HWA lane A widget assignment run, will be deleted.',...values};for(const x of fm.j?.data?.fields||[]){if(x.required&&!(x.key in vals))vals[x.key]=x.options?.[0]?.value??x.options?.[0]??'QA'}
+ const r=await V(g,'POST',`forms/${fid}/submissions`,{submission_id:crypto.randomUUID(),values:vals,file_ids:extra.file_ids||[],captcha_token:null,consent:false,honeypot:'',elapsed_ms:5000,language:'en'});const num=r.j?.data?.ticket_number;if(num){LA(`ticket #${num} "${subject}" via WT widget — DELETE`);(IDS.tickets=IDS.tickets||[]).push(String(num));saveIds()}return{s:r.s,num,id:r.j?.data?.ticket_id||r.j?.data?.id,e:r.s>=300?r.t.slice(0,300):null,fields:(fm.j?.data?.fields||[]).map(x=>x.key+(x.required?'*':''))}};
+var bySubj=async subj=>{for(let i=0;i<6;i++){const l=arr((await O('GET',`/modules/${TM}/records?limit=20&q=${encodeURIComponent(subj)}`)).j?.data).map(fl);const f=l.find(x=>x.subject===subj);if(f)return f;await sleep(3000)}return null};
+var file=async(g,subject,values,extra,dept)=>{const {fid,err}=await formFor(g,dept||IDS.DT);if(!fid)return{s:'noform',e:err};const r=await submit(g,fid,subject,values,extra);if(r.s>=300)return r;await sleep(2500);if(!r.num){const f=await bySubj(subject);if(f){r.num=String(f.ticket_number);LA('ticket #'+r.num+' "'+subject+'" via WT widget (no number in response) — DELETE');IDS.tickets.push(r.num);saveIds();r.noNum=true}else return r}const t=await byNum(r.num);r.tid=t?.id;if(t?.id){(IDS.tids=IDS.tids||{})[r.num]=t.id;saveIds()}return r};

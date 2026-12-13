@@ -1,0 +1,2 @@
+eval(fs.readFileSync(path.join(RUN,'scripts/la-lib.js'),'utf8'));const A='075044c6-ffea-5c95-a329-ff3416064fbb';const d=(await O('GET','/agents/'+A)).j.data;const df={...d.draft_definition};delete df.tool_keys;delete df.instructions;
+const t=(await O('GET','/agents/tools')).j.data;return {topKeys:Object.keys(d),def:df,kbTools:t.filter(x=>/kb|article|desk/i.test(x.tool_key)).map(x=>x.tool_key+(x.write?' (w)':''))};

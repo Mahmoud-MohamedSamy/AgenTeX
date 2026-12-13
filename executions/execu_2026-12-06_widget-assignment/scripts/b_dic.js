@@ -1,0 +1,2 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const g=(await ADM('GET','/salesiq/desk-integration',undefined,H)).j.data;const b={...g,auto_convert:process.env.AC};delete b.desk;delete b.enabled_at;
+const p=await ADM('PUT','/salesiq/desk-integration',b,H);const r=p.s+' '+(p.s>=300?p.t.slice(0,300):p.j.data.auto_convert);if(p.s<300)ledger('LANE B: Desk integration auto_convert '+g.auto_convert+' → '+process.env.AC+(process.env.AC==='none'?' (restored)':' (only mapped depts convert) — restore none at cleanup'));return r;

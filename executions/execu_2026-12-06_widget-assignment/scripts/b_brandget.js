@@ -1,0 +1,1 @@
+eval(fs.readFileSync(RUN+'/scripts/b-lib.js','utf8'));const b=(await ADM('GET',`/salesiq/brands/${ST.brand}`,undefined,H)).j?.data;return Object.fromEntries(Object.entries(b||{}).filter(([k])=>/chat|assign|wait|offer|routing/i.test(k)));
