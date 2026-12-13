@@ -1,0 +1,29 @@
+G6 pattern (1 and 2) or 3 | Pass | 201  stored=(1 and 2) or 3
+H11c switch on beyond 25 refused | Pass | 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+E4 Public Read Only | Pass | 200  M on S rec {"get":200,"edit":403} summary=public_read_only rules_apply=true
+E5 Public Read/Write | Pass | 200  {"get":200,"edit":200} M delete 403 rules_apply=false
+E6 Public R/W/D | Pass | 200  M delete 204 
+I14 share under Public RWD refused | Pass | 409 RECORD_SHARE_NOT_SUPPORTED: Records of this module can be shared only while its access level is Private or Public Read Only. {"reason":"module_level"}
+E12 bad level | info | 400 INVALID_RECORD_VISIBILITY: Unknown record visibility mode 'nonsense' for app 'crm'. Expected one of 'public', 'public_read_only', 'public_read_write', 'public_read_write_delete', 'hierarchy'. []
+E2 back to Private | info | 200 
+I0 S access | info | {"success":true,"data":{"can_edit":true,"can_delete":true,"can_change_owner":true,"can_share":false,"share_supported":true,"shared_access":null},"error":null,"meta":null}
+I1 S shares with M read | Fail | 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record. {"success":false,"data":null,"error":{"code":"RECORD_SHARE_FORBIDDEN","message":"Only the record's owner, or someone who sees every record, with the Share permission can share this record."},"meta":nu
+I1 M read only | Fail | {"get":403,"edit":"-"}
+I1 M access shared_access | info | {"success":false,"data":null,"error":{"code":"PERMISSION_DENIED","message":"Permission denied."},"meta":null}
+I10 Shared to Me (M) | Fail | count=1 has RS=false has RM=true
+I10 Shared by Me (S) | Pass | count=6
+I6 non-owner re-share refused | Pass | 403 PERMISSION_DENIED: Permission denied.
+I5 change to read_write | Fail | 403 {"get":403,"edit":"-"}
+I3 full access flags | Fail | {"success":false,"data":null,"error":{"code":"PERMISSION_DENIED","message":"Permission denied."},"meta":null}
+I1b share with group | Fail | 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record. {"get":403,"edit":"-"}
+D4 usages record share | info | {"success":true,"data":{"in_use":false,"usages":[],"truncated":false,"unavailable":["workflow"]},"error":null,"meta":null}
+D5b delete group used only by record share | info | delete 204  M after {"get":403,"edit":"-"} shares={"success":false,"data":null,"error":{"code":"RECORD_SHARE_FORBIDDEN","message":"Only the record's owner, or someone who sees every record, with the Share permission can share this record."},"meta":null}
+I2 share with all users | Fail | 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record. {"get":403,"edit":"-"}
+I8 bad access | Pass | 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I8 unknown user | Pass | 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I8 duplicate | Pass | 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I8 share with self | Pass | 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I5 remove all | Fail | 403 {"get":403,"edit":"-"}
+ERR TypeError: Cannot read properties of null (reading 'shares')
+    at D:\Software Testing\Automation\Agentex Installation\Agentex Installation\executions\execu_2026-12-02_crm-groups-sharing\out\ph4.js:61:199
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

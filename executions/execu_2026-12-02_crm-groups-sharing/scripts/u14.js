@@ -1,0 +1,7 @@
+await require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/executions/execu_2026-12-02_crm-groups-sharing/scripts/route.js')(ctx,log);const out={};const clk=async l=>l.first().evaluate(b=>b.click());
+await page.setViewportSize({width:390,height:844});const ST=JSON.parse(require('fs').readFileSync('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/executions/execu_2026-12-02_crm-groups-sharing/out/state2.json'));const L='841043e1-c078-41f9-8d6e-dfd61bee45c3';
+const ov=async()=>page.evaluate(()=>{const d=document.documentElement;const wide=[...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+2&&getComputedStyle(e).position!=='fixed').length;return {scrollW:d.scrollWidth,viewW:window.innerWidth,wideEls:wide};});
+for(const [k,p] of [['groups','/settings/security/groups'],['newGroup','/settings/security/groups/new'],['dsDefault','/settings/security/data-sharing'],['dsRules','/settings/security/data-sharing?tab=sharing-rules&module=leads']]){await go(p);await sleep(8000);out[k]=await ov();await shot('u14-'+k,{fullPage:false});}
+await clk(page.getByRole('button',{name:/New Sharing Rule/}));await sleep(3000);out.ruleForm=await ov();await shot('u14-ruleForm');
+await go('/modules/'+L+'/records/'+ST.leads['QA SR UI Share']);await sleep(9000);const sb=page.getByRole('button',{name:/^Share$/});out.shareBtn=await sb.count();if(out.shareBtn){await clk(sb);await sleep(3000);out.share=await ov();await shot('u14-share');}
+return out;

@@ -1,0 +1,33 @@
+I7 S without Share permission | Pass | S can_share=false; PUT shares → 403 RECORD_SHARE_FORBIDDEN (User profile has no Share permission)
+I10a view=shared_with_me param | info | legacy ?view= is ignored (M got own record); UI uses view_id=system:shared_to_me
+I0 ADM access RA | info | {"success":true,"data":{"can_edit":true,"can_delete":true,"can_change_owner":true,"can_share":true,"share_supported":true,"shared_access":null},"error":null,"meta":null}
+I1 ADM shares RA with M read | Pass | 200  {"success":true,"data":{"supported":true,"unsupported_reason":null,"can_share":true,"max_shares":50,"shares":[{"id":"<id>","principal":{"kind":"user","id":"<id>","name":"mahmoud.mahamed1515","status":"active"},"access":"read","shared_by
+I1 M read only on RA | Pass | {"get":200,"edit":403}
+I1 M access shared_access | Pass | {"success":true,"data":{"can_edit":false,"can_delete":false,"can_change_owner":false,"can_share":false,"share_supported":true,"shared_access":"read"},"error":null,"meta":null}
+I10 Shared to Me (M) | Fail | status 400 count=null hasRA=false hasRM(own)=false VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":"view_id","type":"INVALID","message":"The value 'system:shared_to_me' is not valid."}]
+I10 Shared by Me (ADM) | Fail | status 400 count=null hasRA=false VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":"view_id","type":"INVALID","message":"The value 'system:shared_by_me' is not valid."}]
+I10 Shared to Me (S, nothing shared) | Pass | count=null
+I6 shared user re-shares | Pass | 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I5 change to read_write | Pass | 200 {"get":200,"edit":200}
+I3 full access: delete + owner, no share | Pass | {"success":true,"data":{"can_edit":true,"can_delete":true,"can_change_owner":true,"can_share":false,"share_supported":true,"shared_access":"full_access"},"error":null,"meta":null}
+I3b full-access user cannot re-share | Pass | 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I1b share with group | Pass | 200  {"get":200,"edit":403}
+I1c share with org unit | Pass | 200 S {"get":200,"edit":403} M {"get":403,"edit":"-"}
+D4 usages lists record share | Pass | {"success":true,"data":{"in_use":false,"usages":[{"service":"metadata-engine","type":"record_share","id":"<id>","name":"QA REG Custom","app_key":"crm","module_api_name":"qa_reg_custom","route":"/modules/<id>","blocking":false,"count":1}
+D5b delete group used by record share | Pass | before 200 delete 204  after 403 shares={"success":true,"data":{"supported":true,"unsupported_reason":null,"can_share":true,"max_shares":50,"shares":[{"id":"<id>","principal":{"kind":"user_group","id":"<id>","name":"QA SR G Tmp","status":"deleted"},"access":"read","shared_by"
+I2 share with all users | Pass | 200  {"get":200,"edit":403}
+I8 bad access | Pass | 400 RECORD_SHARE_ACCESS_INVALID: access must be read, read_write or full_access. {"index":1,"reason":"unknown_access","access":"admin"}
+I8 unknown user | Pass | 400 RECORD_SHARE_PRINCIPAL_INVALID: A share names a user, org unit or group that is not valid. {"index":1,"reason":"not_found","kind":"user","id":"<id>"}
+I8 duplicate | Pass | 400 RECORD_SHARE_PRINCIPAL_INVALID: A share names a user, org unit or group that is not valid. {"index":2,"reason":"duplicate","kind":"user","id":"<id>"}
+I8 share with owner self | Info | 200 
+I8 user without CRM / unknown kind | Pass | 400 RECORD_SHARE_PRINCIPAL_INVALID: A share names a user, org unit or group that is not valid. {"index":1,"reason":"unknown_kind","kind":"team","id":"<id>"}
+I5 remove all | Pass | 200 {"get":403,"edit":"-"}
+I5 remove one | Pass | 200 M {"get":403,"edit":"-"} S {"get":200,"edit":403} keys=id,principal,access,shared_by,shared_at,last_modified_at,no_effect_reason
+I9 share limit | info | max_shares=50
+I12 notification to M | info | 200 []
+I11 timeline share events | info | 404 []
+A4 M admin APIs | Fail | POST group 403, GET groups 200, PUT vis 200, POST rule 201, GET rules 200, GET data-sharing 200
+A4 S admin APIs | Pass | POST group 403, GET groups 403, PUT vis 403, POST rule 403, GET rules 403, GET data-sharing 403
+ERR TypeError: Cannot read properties of undefined (reading 'recordVisibility')
+    at D:\Software Testing\Automation\Agentex Installation\Agentex Installation\executions\execu_2026-12-02_crm-groups-sharing\out\ph5.js:50:69
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

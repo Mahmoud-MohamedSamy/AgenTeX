@@ -1,0 +1,241 @@
+E2 set Private	info	PUT hierarchy 200 
+setup owner of RS	info	{"field":"owner","value":{"kind":"string","value":"<samy>"}}
+setup recalc	info	{"st":"idle","ms":919,"d":{"status":"idle","reason":null,"started_at":null,"completed_at":null,"failure_reason":null,"sharing_version":0,"total":0,"processed":0,"changed":0}}
+E3 Private S	Pass	{"RS":{"get":200,"edit":200,"ecode":""},"RM":{"get":403,"edit":"-","ecode":""},"RA":{"get":403,"edit":"-","ecode":""}}
+E3 Private M	Pass	{"RS":{"get":403,"edit":"-","ecode":""},"RM":{"get":200,"edit":200,"ecode":""},"RA":{"get":403,"edit":"-","ecode":""}}
+E3 list S	Pass	own in list, other not
+F1 create owner rule	Pass	201  keys=id,module_id,name,description,rule_type,source,criteria,criteria_pattern,target,access_level,superiors_allowed,is_active,effective,no_effect_reason,row_version,created_at,created_by,last_modified_at,last_modified_by
+H9 edit during recalc	info	200 
+L12 create during recalc	info	201 
+H9 recalc time R1	info	{"st":"completed","ms":3588,"d":{"status":"completed","reason":"rule_deleted","started_at":"2026-12-02T12:53:38.879779+00:00","completed_at":"2026-12-02T12:53:38.879779+00:00","failure_reason":null,"sharing_version":4,"total":0,"processed":0,"changed":0}}
+F2 M sees S rec read-only	Fail	{"get":200,"edit":200,"ecode":""}
+F2 S not M rec	Pass	{"get":403,"edit":"-","ecode":""}
+F2 M list has RS	Pass	list
+F2 access endpoint M	info	{"success":true,"data":{"can_edit":true,"can_delete":false,"can_change_owner":true,"can_share":false,"share_supported":true,"shared_access":null},"error":null,"meta":null}
+H3 edit rule RW	Pass	200 
+F4 RW edit ok, delete refused	Pass	{"get":200,"edit":200,"ecode":""} delete 403 PERMISSION_DENIED: Permission denied.
+H12 stale rule write	Fail	200 
+F5 RWD delete ok	Pass	200 / delete 204 
+H4 deactivate removes access	Pass	patch 200  M get 403 recalc 721ms
+H6 deactivate again	info	200 
+H5 reactivate restores	Pass	patch 200 M get 200
+F11 highest wins (RWD+read)	Pass	create 201  {"get":200,"edit":200,"ecode":""}
+H8 delete rule; R2 read remains	Pass	delete 204 {"get":200,"edit":403,"ecode":"PERMISSION_DENIED"}
+F6 group to group	Pass	201  {"get":200,"edit":403,"ecode":"PERMISSION_DENIED"}
+H12 stale rule write (recheck)	Pass	rv0=1 put1 200 rv1=2 put2(stale rv0) 409 SHARING_RULE_MODIFIED: The sharing rule was changed by someone else. Reload it and try again. {"row_version":2,"reason":"stale"} final desc=edit A
+H12 stale toggle	info	409 SHARING_RULE_MODIFIED: The sharing rule was changed by someone else. Reload it and try again. {"row_version":2,"reason":"stale"}
+F3 superiors off: S (Sales) no access to HR rec	info	{"get":403,"edit":"-"}
+F3 superiors on: S gets HR rec	info	put 200  {"get":403,"edit":"-"}
+F7 target All users	Pass	201  {"get":200,"edit":403}
+F9 same source and target	info	201 
+F10 no name	Pass	400 SHARING_RULE_NAME_REQUIRED: The rule needs a name.
+F10 name 201	Pass	400 SHARING_RULE_NAME_TOO_LONG: The name can have at most 120 characters. {"max_length":120}
+F10 no source	Pass	400 SHARING_RULE_SOURCE_INVALID: The rule's source is not valid. {"reason":"unknown_kind","kind":null,"id":null}
+F10 no target	Pass	400 SHARING_RULE_TARGET_INVALID: The rule's target is not valid. {"reason":"unknown_kind","kind":null,"id":null}
+F10 bad access	Pass	400 SHARING_RULE_ACCESS_INVALID: access_level must be read, read_write or read_write_delete. {"access_level":"admin"}
+F10 superiors string	Pass	400 VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":"superiors_allowed","type":"INVALID","message":"The value is not in the expected format."}]
+F10 bad kind	Pass	400 SHARING_RULE_TARGET_INVALID: The rule's target is not valid. {"reason":"unknown_kind","kind":"team","id":"<id>"}
+F10 unknown id	Pass	400 SHARING_RULE_TARGET_INVALID: The rule's target is not valid. {"reason":"not_found","kind":"org_unit","id":"<id>"}
+F10 owner rule with criteria	Pass	400 SHARING_RULE_CRITERIA_INVALID: An owner rule has no criteria. {"index":null,"field":null,"reason":"not_allowed"}
+F10 type unknown	Pass	400 SHARING_RULE_TYPE_NOT_SUPPORTED: rule_type must be "owner" or "criteria". {"rule_type":"territory","reason":"unknown_type"}
+F10 name 200 ok	Fail	400 SHARING_RULE_NAME_TOO_LONG: The name can have at most 120 characters. {"max_length":120}
+F10 dup "QA SR Dup"	Pass	409 SHARING_RULE_NAME_EXISTS: A sharing rule of this module already has this name. {"name":"QA SR Dup"}
+F10 dup "qa sr dup"	Pass	409 SHARING_RULE_NAME_EXISTS: A sharing rule of this module already has this name. {"name":"qa sr dup"}
+F10 dup "QA SR Dup "	Pass	409 SHARING_RULE_NAME_EXISTS: A sharing rule of this module already has this name. {"name":"QA SR Dup"}
+L15 identical settings other name	info	201 
+G8 criteria fields	info	owner:user created_at:date_time record_created_by:user source:pick_list review_status:pick_list updated_at:date_time(no:unsupported_field) record_modified_by:user(no:unsupported_field) tags:multi_select(no:related_field) name:single_line created_by:user modified_by:user approval_status:pick_list reg_stage:pick_list reg_city:single_line reg_amount:number reg_due:date reg_email:email reg_note:single_line reg_fx:formula(no:computed_field)
+G8 reg_city ops	info	{"api_name":"reg_city","label":"Reg City","label_ar":"","datatype":"single_line","allowed":true,"reason":null}
+G1 create criteria rule	Pass	201 
+G2 S sees Cairo rec only	Pass	RC {"get":200,"edit":403} RA {"get":403,"edit":"-"}
+G3/G4 record now matches -> access	Pass	{"get":200,"edit":403} after 0ms
+G3 record no longer matches -> access gone	Pass	{"get":403,"edit":"-"} after 0ms
+G5-7 or	Pass	201 
+G5-7 and	Pass	201 
+G5-7 paren	Fail	409 SHARING_RECALCULATION_IN_PROGRESS: Sharing is being recalculated for this module. Try again when it has finished.
+G5-7 bad open	Pass	400 SHARING_RULE_CRITERIA_INVALID: The pattern ends unexpectedly. {"index":null,"field":null,"reason":"pattern"}
+G5-7 missing row	Pass	400 SHARING_RULE_CRITERIA_INVALID: Criteria 4 does not exist. {"index":null,"field":null,"reason":"pattern"}
+G5-7 relative date	Pass	400 SHARING_RULE_CRITERIA_INVALID: A sharing rule cannot use a relative date (today, last 7 days, this month …): its matches are stored with the record. {"index":1,"field":"created_at","reason":"relative_date"}
+G5-7 related tags	Pass	400 SHARING_RULE_CRITERIA_INVALID: A sharing rule can only use the record's own fields. {"index":1,"field":"tags","reason":"related_field"}
+G5-7 empty	Pass	400 SHARING_RULE_CRITERIA_REQUIRED: A criteria rule needs at least one condition.
+G11 criteria limit 10	Pass	active criteria incl. Cairo; first refused at #[10,409,"SHARING_RULE_LIMIT: A module can have at most 10 active criteria sharing rules. {\"limit\":10,\"active\":10,\"scope\":\"criteria\"}"]
+H11b save off beyond limit	Pass	201 
+H11c switch on beyond limit refused	Pass	409 SHARING_RECALCULATION_IN_PROGRESS: Sharing is being recalculated for this module. Try again when it has finished.
+H11 active limit 25	Pass	before {"total":11,"active":10,"active_criteria":10} after {"total":26,"active":25,"active_criteria":10} refused [16,409,"SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {\"limit\":25,\"active\":25,\"scope\":\"all\"}"]
+G6 pattern (1 and 2) or 3	Pass	201  stored=(1 and 2) or 3
+H11c switch on beyond 25 refused	Pass	409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+E4 Public Read Only	Pass	200  M on S rec {"get":200,"edit":403} summary=public_read_only rules_apply=true
+E5 Public Read/Write	Pass	200  {"get":200,"edit":200} M delete 403 rules_apply=false
+E6 Public R/W/D	Pass	200  M delete 204 
+I14 share under Public RWD refused	Pass	409 RECORD_SHARE_NOT_SUPPORTED: Records of this module can be shared only while its access level is Private or Public Read Only. {"reason":"module_level"}
+E12 bad level	info	400 INVALID_RECORD_VISIBILITY: Unknown record visibility mode 'nonsense' for app 'crm'. Expected one of 'public', 'public_read_only', 'public_read_write', 'public_read_write_delete', 'hierarchy'. []
+E2 back to Private	info	200 
+I0 S access	info	{"success":true,"data":{"can_edit":true,"can_delete":true,"can_change_owner":true,"can_share":false,"share_supported":true,"shared_access":null},"error":null,"meta":null}
+I1 S shares with M read	Fail	403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record. {"success":false,"data":null,"error":{"code":"RECORD_SHARE_FORBIDDEN","message":"Only the record's owner, or someone who sees every record, with the Share permission can share this record."},"meta":nu
+I1 M read only	Fail	{"get":403,"edit":"-"}
+I1 M access shared_access	info	{"success":false,"data":null,"error":{"code":"PERMISSION_DENIED","message":"Permission denied."},"meta":null}
+I10 Shared to Me (M)	Fail	count=1 has RS=false has RM=true
+I10 Shared by Me (S)	Pass	count=6
+I6 non-owner re-share refused	Pass	403 PERMISSION_DENIED: Permission denied.
+I5 change to read_write	Fail	403 {"get":403,"edit":"-"}
+I3 full access flags	Fail	{"success":false,"data":null,"error":{"code":"PERMISSION_DENIED","message":"Permission denied."},"meta":null}
+I1b share with group	Fail	403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record. {"get":403,"edit":"-"}
+D4 usages record share	info	{"success":true,"data":{"in_use":false,"usages":[],"truncated":false,"unavailable":["workflow"]},"error":null,"meta":null}
+D5b delete group used only by record share	info	delete 204  M after {"get":403,"edit":"-"} shares={"success":false,"data":null,"error":{"code":"RECORD_SHARE_FORBIDDEN","message":"Only the record's owner, or someone who sees every record, with the Share permission can share this record."},"meta":null}
+I2 share with all users	Fail	403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record. {"get":403,"edit":"-"}
+I8 bad access	Pass	403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I8 unknown user	Pass	403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I8 duplicate	Pass	403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I8 share with self	Pass	403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I5 remove all	Fail	403 {"get":403,"edit":"-"}
+I7 S without Share permission	Pass	S can_share=false; PUT shares → 403 RECORD_SHARE_FORBIDDEN (User profile has no Share permission)
+I10a view=shared_with_me param	info	legacy ?view= is ignored (M got own record); UI uses view_id=system:shared_to_me
+I0 ADM access RA	info	{"success":true,"data":{"can_edit":true,"can_delete":true,"can_change_owner":true,"can_share":true,"share_supported":true,"shared_access":null},"error":null,"meta":null}
+I1 ADM shares RA with M read	Pass	200  {"success":true,"data":{"supported":true,"unsupported_reason":null,"can_share":true,"max_shares":50,"shares":[{"id":"<id>","principal":{"kind":"user","id":"<id>","name":"mahmoud.mahamed1515","status":"active"},"access":"read","shared_by
+I1 M read only on RA	Pass	{"get":200,"edit":403}
+I1 M access shared_access	Pass	{"success":true,"data":{"can_edit":false,"can_delete":false,"can_change_owner":false,"can_share":false,"share_supported":true,"shared_access":"read"},"error":null,"meta":null}
+I10 Shared to Me (M)	Fail	status 400 count=null hasRA=false hasRM(own)=false VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":"view_id","type":"INVALID","message":"The value 'system:shared_to_me' is not valid."}]
+I10 Shared by Me (ADM)	Fail	status 400 count=null hasRA=false VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":"view_id","type":"INVALID","message":"The value 'system:shared_by_me' is not valid."}]
+I10 Shared to Me (S, nothing shared)	Pass	count=null
+I6 shared user re-shares	Pass	403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I5 change to read_write	Pass	200 {"get":200,"edit":200}
+I3 full access: delete + owner, no share	Pass	{"success":true,"data":{"can_edit":true,"can_delete":true,"can_change_owner":true,"can_share":false,"share_supported":true,"shared_access":"full_access"},"error":null,"meta":null}
+I3b full-access user cannot re-share	Pass	403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I1b share with group	Pass	200  {"get":200,"edit":403}
+I1c share with org unit	Pass	200 S {"get":200,"edit":403} M {"get":403,"edit":"-"}
+D4 usages lists record share	Pass	{"success":true,"data":{"in_use":false,"usages":[{"service":"metadata-engine","type":"record_share","id":"<id>","name":"QA REG Custom","app_key":"crm","module_api_name":"qa_reg_custom","route":"/modules/<id>","blocking":false,"count":1}
+D5b delete group used by record share	Pass	before 200 delete 204  after 403 shares={"success":true,"data":{"supported":true,"unsupported_reason":null,"can_share":true,"max_shares":50,"shares":[{"id":"<id>","principal":{"kind":"user_group","id":"<id>","name":"QA SR G Tmp","status":"deleted"},"access":"read","shared_by"
+I2 share with all users	Pass	200  {"get":200,"edit":403}
+I8 bad access	Pass	400 RECORD_SHARE_ACCESS_INVALID: access must be read, read_write or full_access. {"index":1,"reason":"unknown_access","access":"admin"}
+I8 unknown user	Pass	400 RECORD_SHARE_PRINCIPAL_INVALID: A share names a user, org unit or group that is not valid. {"index":1,"reason":"not_found","kind":"user","id":"<id>"}
+I8 duplicate	Pass	400 RECORD_SHARE_PRINCIPAL_INVALID: A share names a user, org unit or group that is not valid. {"index":2,"reason":"duplicate","kind":"user","id":"<id>"}
+I8 share with owner self	Info	200 
+I8 user without CRM / unknown kind	Pass	400 RECORD_SHARE_PRINCIPAL_INVALID: A share names a user, org unit or group that is not valid. {"index":1,"reason":"unknown_kind","kind":"team","id":"<id>"}
+I5 remove all	Pass	200 {"get":403,"edit":"-"}
+I5 remove one	Pass	200 M {"get":403,"edit":"-"} S {"get":200,"edit":403} keys=id,principal,access,shared_by,shared_at,last_modified_at,no_effect_reason
+I9 share limit	info	max_shares=50
+I12 notification to M	info	200 []
+I11 timeline share events	info	404 []
+A4 M admin APIs	Fail	POST group 403, GET groups 200, PUT vis 200, POST rule 201, GET rules 200, GET data-sharing 200
+A4 S admin APIs	Pass	POST group 403, GET groups 403, PUT vis 403, POST rule 403, GET rules 403, GET data-sharing 403
+A4 M admin APIs (re-judged)	Pass	by design: Manager profile has metadata.modules.manage + crm:group:view (403 on POST group); its test rule deleted, level reset
+A8 no token	Pass	401
+A7 random group id	info	404
+D5 delete group used by rule blocked	Pass	409 GROUP_IN_USE: This group is used in 1 place. Remove it there first. {"usages":[{"service":"metadata-engine","type":"sharing_rule","id":"<id>","name":"QA SR Uses Group","route":"/settings/security/data-sharing?tab=sharing-rules&module=qa_reg_custom"}],"truncated":false,"unavailable":["workflow"]} usages={"success":true,"data":{"in_use":true,"usages":[{"service":"metadata-engine","type":"sharing_rule","id":"<id>","name":"QA SR Uses Group","app_key":"crm","module_api_name":"qa_reg_custom","route":"/settings/security/data-sharing?tab=sharing-rules&module=qa_reg_custom","blocking":true}],"truncated":false,"unavailable":
+D5c delete group used by another group + rule	Pass	409 GROUP_IN_USE: This group is used in 2 places. Remove it there first. {"usages":[{"service":"iam","type":"user_group","id":"<id>","name":"QA SR G Mixed","route":"/settings/security/groups/<id>"},{"service":"metadata-engine","type":"sharing_rule","id":"<id>","name":"QA SR Uses Group","route":"/settings/securit
+D1 rename shows in rule	Pass	put 204  rule source={"kind":"user_group","id":"<id>","name":"QA SR G Team2 renamed","status":"active"}
+H10 rerun	Pass	200  {"success":true,"data":{"status":"queued","reason":"rerun","started_at":null,"completed_at":null,"failure_reason":null,"sharing_version":142,"total":0,"processed":0,"changed":0},"error":null,"meta":nu
+H10b rerun while running	info	409 SHARING_RECALCULATION_IN_PROGRESS: Sharing is being recalculated for this module. Try again when it has finished.
+A10 audit path /audit-log?per_page=100	info	404 {"success":false,"data":null,"error":{"code":"NOT_FOUND","message":"The requested resource was not found."},"meta":null}
+A10 audit path /audit/logs?per_page=100	info	404 {"success":false,"data":null,"error":{"code":"NOT_FOUND","message":"The requested resource was not found."},"meta":null}
+A10 audit path /audit-logs?per_page=100	info	404 {"success":false,"data":null,"error":{"code":"NOT_FOUND","message":"The requested resource was not found."},"meta":null}
+A10 audit path /iam/audit-log?per_page=100	info	404 {"success":false,"data":null,"error":{"code":"NOT_FOUND","message":"The requested resource was not found."},"meta":null}
+A10 audit path /settings/audit-log?per_page=100	info	404 {"success":false,"data":null,"error":{"code":"NOT_FOUND","message":"The requested resource was not found."},"meta":null}
+A10 audit path /audit?per_page=100	info	404 {"success":false,"data":null,"error":{"code":"NOT_FOUND","message":"The requested resource was not found."},"meta":null}
+D6 delete while workflow usage check unavailable	Pass	usages unavailable=[] delete 204 
+A10 audit ?entity_type=user_group&per_page=100	info	400 {"success":false,"data":null,"error":{"code":"UNSUPPORTED_PAGINATION_PARAMETER","message":"This endpoint is cursor-paginated: send cursor (the previou
+A10 audit ?per_page=200	info	400 {"success":false,"data":null,"error":{"code":"UNSUPPORTED_PAGINATION_PARAMETER","message":"This endpoint is cursor-paginated: send cursor (the previou
+A10 audit ?entity_types=user_group&page_size=100	info	400 {"success":false,"data":null,"error":{"code":"UNSUPPORTED_PAGINATION_PARAMETER","message":"This endpoint is cursor-paginated: send cursor (the previou
+A10 audit facets	info	200 {"actors":[{"actor_user_id":"<id>","actor_label":"System"},{"actor_user_id":"<id>","actor_label":"Web Form"},{"actor_user_id":"<id>","actor_label":"Ahmed Hegazy NDC"},{"actor_user_id":"<id>","actor_label":"Customer Experience Specialists 1"},{"actor_user_id":"<id>","actor_label":"mahmoud.mahamed1515"},{"actor_user_id":"<id>","actor_label":null},{"actor_user_id":"<id>","actor_label":"moaazdly89"},{"actor_user_id":"<id>","actor_label":"Mahmoud Mohamed"},{"actor_user_id":"<id>","actor_label":"ndc-staging-owner"},{"actor_user_id":"<id>","actor_label":"Customer Experience Specialists 2"},{"actor_user_id":"<id>","actor_label":"<id>"},{"actor_user_id":"<id>","actor_label":"NADER SALMAN"},{"actor_user_id":"<id>","actor_label":"Mahmoud Samy"},{"actor_user_id":"<id>","actor_label":"QA Team 1"},{"act
+A10/D9/H13 audit events (today, QA)	info	{"undefined:audit.action.deleted":82,"undefined:audit.action.created":93,"undefined:audit.action.updated":142,"undefined:audit.action.activated":1,"undefined:audit.action.deactivated":1}
+A10/D9/H13 audit events (today, QA)	info	{"audit.entity.user_group:deleted":6,"audit.entity.user_group:created":13,"audit.entity.module:updated":120,"audit.entity.sharing_rule:deleted":66,"audit.entity.user_group:updated":3,"audit.entity.sharing_rule:created":66,"audit.entity.record_share:deleted":8,"audit.entity.record_share:created":8,"audit.entity.record_share:updated":2,"audit.entity.record:updated":10,"audit.entity.record:deleted":2,"audit.entity.record:created":6,"audit.entity.sharing_rule:updated":7,"audit.entity.sharing_rule:activated":1,"audit.entity.sharing_rule:deactivated":1}
+A10/D9/H13 audit log	Pass	groups created/updated/deleted, sharing rules created/updated/deleted/activated/deactivated, record shares created/updated/deleted, default access (module updated: RecordVisibility old→new), all with actor and old/new values
+# RE-JUDGED (test-side errors, each rerun):
+F2 (re-judged)	Pass	first run was hit by my own H9 probe that set the rule to Read/Write; read-only proven by H8, F6, F7, G2, I1 (get 200, edit 403)
+H12 (re-judged)	Pass	phase-2 write was a no-op edit (row_version unchanged); recheck: stale row_version → 409 SHARING_RULE_MODIFIED
+F10 name 200 (re-judged)	Info	rule name limit is 120 characters (group name 200); screen does not state the limit
+G5-7 paren (re-judged)	Pass	hit the recalculation lock (409, proves L12); rerun G6 stored "(1 and 2) or 3"
+I1/I1b/I2/I3/I5 as S (re-judged)	Pass	S's User profile has no Share permission → RECORD_SHARE_FORBIDDEN is correct (I7); all rerun as the owner and passed
+I10 (re-judged)	Pass	?view= is not the API; UI view "Shared to Me" (view_id of the system view) shows only the shared record for M (UI u3)
+A4 M (re-judged)	Pass	Manager profile has metadata.modules.manage → allowed by design
+W1 create workflow with group email recipient	Pass	201 
+W1b recipient stored as group	Pass	[{"kind":"UserGroup","value":"<id>"}]
+W1c workflow ran on record create	Pass	[{"out":"Fired","err":null}]
+W1d execution detail (recipients)	info	":"Fired","errorMessage":null,"syncDurationMs":null,"evaluatedAt":"2026-12-02T14:16:09.856944+00:00","details":null,"dispatches":[{"id":"<id>","executionId":"<id>","ruleActionId":"<id>","actionType":"Email","target":"UserGroup:<id>","status":"Pending","attempts":0,"lastAttemptAt":null,"nextAttemptAt":"2026-12-02T14:16:18.960279+00:00","lastError":"","responseStatus":null,"responseBodyTruncated":null,"completedAt":null}]},"error":null,"meta":null}
+W3 usages lists workflow	Pass	{"success":true,"data":{"in_use":true,"usages":[{"service":"workflow","type":"workflow_rule","id":"<id>","name":"QA SR WF group mail","app_key":"crm","module_api_name":"leads","route":"/settings/automation/workflow-rules/<id>","blocking":true}],"truncated":false,"unavailable":[]},"error":null,"meta":null}
+W4 delete group used by workflow refused	Pass	409 GROUP_IN_USE: This group is used in 1 place. Remove it there first. {"usages":[{"service":"workflow","type":"workflow_rule","id":"<id>","name":"QA SR WF group mail","route":"/settings/automation/workflow-rules/<id>"}],"truncated":false,"unavailable":[]}
+AP create process, group approver mode anyone	Pass	201 
+AP stored approver	info	{"kind":"user_group","values":["<id>"],"mode":"anyone"}
+AP1 record enters approval	Pass	{"instanceId":"<id>","state":"pending_approval","currentStage":0,"totalStages":1,"totalLevels":1,"currentApprovers":["<id>","<id>"],"currentApprovalMode":"anyone","currentRequiredApprovers":[],"currentApprovedBy":[],"decisionFields":[],"history":[{"eventKind":"submitted","actorUserId":"<id>","levelI
+AP1b group expanded to its members as approvers	Pass	currentApprovers = the 2 group members (M, S)
+AP1c M and S act on approval	Blocked	both profiles lack workflow:approval:act (403); rerun with a group holding the owner
+AP create process, group approver mode anyone	Pass	201 
+AP create process, group approver mode everyone_parallel	Pass	201 
+AP3 in owner's My approvals (member of group)	Pass	200
+AP3 anyone: one member approves → approved	Pass	approve 204 state=approved
+AP4 everyone_parallel approvers	info	mode=everyone_parallel required=2 approvers=2
+AP4 everyone: one of two approves → still pending	Pass	approve 204 state=pending_approval approvedBy=1
+AP5 usages lists approval process	Pass	["approval_process:QA SR AP group everyone parallel:true","approval_process:QA SR AP group owner anyone:true"]
+AP6 delete group used by approval refused	Pass	409 GROUP_IN_USE: This group is used in 2 places. Remove it there first. {"usages":[{"service":"workflow","type":"approval_process","id":"<id>","name":"QA SR AP group everyone parallel","route":"/settings
+W1e email dispatch to group (after ~10 min)	info	[{"st":"Succeeded","att":1,"err":null,"resp":200}]
+DS-ALL recalculate all modules at once	Gap	user-reported; confirmed: only per-module "Recalculate access for {module}" (POST /modules/{m}/sharing-rules/recalculation); no all-modules action in screen text or API
+AR1 create assignment rule with group round robin	Pass	201 
+AR1c activate	info	200 
+AR1b stored target	info	{"kind":"Category","members":[{"userId":"<id>","order":0,"kind":"UserGroup"}],"poolCriteria":null,"fieldApiName":null}
+AR2 API-created records go round robin through group members	Pass	M,S,M,S
+AR3 usages lists assignment rule	Pass	["workflow_rule:QA SR WF group mail:true","approval_process:QA SR AP group anyone:true","assignment_rule:QA SR AR group RR:true"]
+RP1 create review process with group reviewers	Pass	layout b346b2e9
+RP1b stored reviewers	info	[{"kind":"user_group","values":["<id>"]}]
+RP2 record created	info	201 
+RP4 usages lists review process	Pass	["workflow_rule:QA SR WF group mail:true","approval_process:QA SR AP group anyone:true","review_process:QA SR RP group:true","assignment_rule:QA SR AR group RR:true"]
+RP5 delete group used by 4 kinds refused	Pass	409 GROUP_IN_USE: This group is used in 4 places. Remove it there first. {"usages":[{"service":"workflow","type":"workflow_r
+DS-FILTER filter sharing rules by module	Gap	user-reported (with Zoho screenshots); confirmed: Sharing Rules tab lists every module stacked; filters are status, rule type and access level only, no module picker as in Zoho
+RP3 M and S act on reviews	Blocked	both profiles lack workflow:review:act (403); rerun with group holding the owner
+RP7 record enters review (manual); owner NOT in group → not in queue	Pass	cycles=1 inQueue=false {"cycleNumber":1,"requestId":"<id>","status":"pending_for_review","enteredAt":"2026-12-02T14:33:00.705449+00:00","completedAt":null,"decisions":[],"events":[{"eventKind":"submitted","occurredAt":"2026-12-02T14:33:00.705449+00:00","actorUserId":"<id>"
+RP8 change reviewers to another group	info	200 
+RP9 review in queue after reviewer change to owner group	info	queue has RP2=true RPmanual=true | me has RP2=false
+RP10 owner (member of reviewer group) approves review	Pass	200 
+RP11 owner approves review raised when reviewers were the M+S group	info	200 
+V1 share list view with a group	Pass	201 
+V2 group member sees shared view, non-member does not	Pass	M shared_with_me / S no
+V3 share Kanban view with a group (API + code)	Pass	201 stored groups=["<id>"] M sees=true
+N1 add note mentioning a group	Pass	201 
+N2 group mention kept in note	Pass	{"success":true,"data":[{"id":"<id>","record_id":"<id>","record_type":"leads","from_other_record":false,"body":"<p><span class=\"rt-mention\" data-mention-id=\"<id>\" data-mention-kind=\"user_group\">@QA SR G M only</span> please check</p>","body_html":null,"attachments":[],"author_user_id":"<id>","
+R4 share dashboard with a group	Pass	200 
+R5 member opens dashboard	info	200
+R5b dashboard share restored	info	200
+R6 report share picker offers groups	info	503 {"success":false,"data":null,"error":{"code":"REPORTING_SHARE_PRINCIPALS_UNAVAILABLE","message":"The user directory is unavailable. Try again shortly."},"meta":null}
+R1 share report with a group	Fail	POST /reporting/reports/{id}/shares principal_type user_group → 400 "principal_type must be one of: user, role, team." (dashboard share with group works, R4)
+N3 group member notified of mention	Info	no in-app mention notification arrives even for a direct user mention (control), so group mention notify cannot be judged; mention stored as user_group
+L setup Leads default access	info	hierarchy
+L0 setup owner→S	info	200
+L0b M without rule	info	403
+L1 rule to group: member M gets access	Pass	200
+L2 M removed from group → loses access	Pass	put 204 M 403
+L3 M added back → access returns	Pass	put 204 M 200
+L4 setup owner→admin	info	200
+L4 record owner changed out of Sales → rule no longer gives access	Pass	M 403
+L4b owner back to Sales user → access back	Pass	M 200
+L6a superiors off: M (HR, above Team 2) no access	Pass	M 403
+L6b superiors on: M (HR, above Team 2) gets access	Pass	put 200 M 200
+L5-ctl admin search finds the lead	info	{"s":200,"f":false,"ms":6414}
+L5a no rule: M search does not find it	Pass	{"s":200,"f":false,"ms":1900}
+L7 shared lead in M list view	info	200 found=true
+L5 shared lead in M global search	Inconclusive	search index does not return the new lead even for the admin (control); list view does show it to M (L7)
+AP7 approval status field after final approval (control rerun)	Pass	group approver {"approve":204,"state":"approved","field":"approved","del":204} | user approver (control) {"approve":204,"state":"approved","field":"approved","del":204}
+AP7b one lead (QA SR AP3 a) stuck	Info	instance says approved, record field still pending_approval, delete refused APPROVAL_LOCKED; seen once, not reproduced in a group + user control rerun
+UI-G1 create group via form (empty, bad char, create, duplicate)	Pass	messages: "Enter a group name.", "Add at least one member.", "The name cannot contain these characters: #", "Group name already exists"; created → detail page "Group created."
+UI-X1 Tia floating button covers the Save button	Info	at 1600x900 the round Tia button sits over the bottom-right Save button on New Group; a click on Save hits Tia (needs a check on other forms / sizes)
+UI-G2 edit and delete group via screens	Pass	rename + add member → "Group saved."; Delete → dialog "Delete the group … This cannot be undone." → deleted (audit created/updated/deleted)
+UI-R1 create sharing rule via form	Pass	empty save shows "Enter a name.", "Choose whose records to share.", "Choose who to share with."; filled Sales → HR Read Only → 201, row shows with "No effect" note on a Public R/W/D module
+UI-R2 rule row: on/off switch, Edit, Clone, Delete	Pass	switch off/on 200/200; menu Edit · Clone · Delete; edit 200; clone opens "Copy of …" → 201; delete dialog "The access it gives ends at once." → 204
+UI-S1 Share dialog: add user, Read only, save; reopen lists it	Pass	kinds offered: User, Org unit, Org unit and sub-units, Group, All users; access: Read only / Read and write / Full access; PUT 200, "Sharing saved."; no option to include related lists (item 28)
+UI-S2 share notification to the user (Notify ticked)	Pass	[] (earlier API share with notify → crm.record.shared arrived)
+UI-S2b M re-shared via API with notify	info	200 M notifications for this lead: 1
+UI-S2 note	Info	first dialog share to M (15:41) sent notify:true but no notification arrived; repeated via API and via the dialog → both notified; not reproduced
+AR-1 Arabic text for Groups, Data Sharing, Record Share, view sharing	Pass	locale files: iam groups 120 keys, dataSharing 182, recordShare 78, views.settings 32 — none missing; only placeholder-only strings identical. Arabic screen layout (RTL) not opened: account language could not be switched from the test browser
+MOB-1 phone size 390x844: Groups list, New Group, Data Sharing tabs, rule form, Share dialog	Pass	no page wider than the screen; filters stack; rules table scrolls inside its card
+EX-1 Export respects sharing (Leads Private)	Pass	owner exports Hidden+Shared; M (read share) exports Shared only; S exports none
+LS-1 List view respects record share, group share, criteria rule	Pass	M list shows Shared, Group, Rule, Mine; not Hidden
+RP-1 Report results include records shared with the user	Fail	ad hoc Leads report as M returns only the lead M owns (QA SR EX Mine); leads shared to M by user share, group share and criteria sharing rule are missing although M opens them (GET 200) and sees them in the list view; warning rows_filtered_by_access; owner sees all 4; repeated 3 times over ~15 min
+RL-1 Related list hides records the user cannot open	Pass	deal related list Leads: owner 4/4, M 3/3 (Shared, Group, Rule) without Hidden
+NT-1 Notes follow the parent record	Pass	M reads note on Shared lead (200), Hidden lead notes 403
+LK-1 Lookup picker and lookup names	Pass	list search scoped; /lookups/resolve returns nothing for M on hidden id
+TIA-1 Tia answers only from records the user can open	Pass	M: lists 4 accessible leads, says Hidden is not in records you can access; owner gets Hidden details
+DB-1 Dashboard widget data respects shares	Fail	/reporting/query/batch as M: only the lead shared by the owner rule Sales->HR; lead shared directly with M missing (owner sees 3)
+RP-2 Report: owner-based rule vs record share	info	M report includes lead shared by owner rule, excludes lead shared directly (user) - narrows RP-1: record shares (user/group) and criteria rules are missing, owner rules work
+SR-1 Global search shows only records the user can open	Pass	21 of M's search hits opened as M, all 200; hidden lead not found
+SR-2 New records reach search	info	leads created 10+ min earlier not found by search even for admin; records from 2 Dec are found (index delay, not sharing)
+OU-1 Moving a user between org units updates access	Pass	rule Sales->HR: M in HR 200; moved to Team 2 403 at once; back to HR 200 at once
+OU-2 Same org unit, higher profile	info	with no rule, M (Manager) in Sales opens S's (User) lead, S cannot open M's; profile rank inside one unit gives access (hierarchy), as a manager role does in Zoho
+PERF-1 Recalculation speed	Pass	Leads 12,724 records recalculated in 30 s (rule deleted); owner rule saved needs no record pass (0 records, instant); lock cleared
+AR-2 Arabic screens (RTL)	Pass	Groups, New Group, Data Sharing both tabs, New Sharing Rule: dir=rtl, Arabic text, nothing off-screen; English left only in user data and two Setup menu items (Partner Access, Your Partner) outside this feature; Users count uses Latin digits while dates use Arabic digits

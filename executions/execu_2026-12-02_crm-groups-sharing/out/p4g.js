@@ -1,0 +1,7 @@
+(async()=>{const {A,M,ST,save,LEADS,err,led,vals}=require('./lib2.js');const C='f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430';const x2=ST.leads['QA SR EX Hidden'];
+const mi=await A('GET','/modules/'+C);console.log('module',mi.s,JSON.stringify(mi.j&&mi.j.data&&{k:mi.j.data.module_key||mi.j.data.key,api:mi.j.data.api_name}).slice(0,120));
+let cid=ST.exContact;if(!cid){const c=await A('POST','/modules/'+C+'/records',{data:vals({first_name:'QA SR EX',last_name:'Contact'})});cid=c.j&&c.j.data&&c.j.data.id;console.log('contact',c.s,err(c).slice(0,200));if(cid){ST.exContact=cid;save();led('- contact QA SR EX Contact '+cid);}}
+const p=await A('PATCH','/modules/'+LEADS+'/records/'+x2,{data:[{field:'connected_to',value:{kind:'string',value:cid}}]});console.log('link hidden lead',p.s,err(p).slice(0,150));
+const nm=s=>[...new Set((s||'').match(/QA SR EX [A-Za-z]+/g)||[])].join(', ');
+for(const [n,c] of [['owner',A],['M',M]]){const g=await c('GET','/modules/'+C+'/records/'+cid);const rl=await c('GET','/modules/'+C+'/records/'+cid+'/related-lists');const rl2=await c('GET','/modules/'+C+'/records/'+cid+'/related-lists?source_module_id='+LEADS+'&field_name=connected_to');console.log(n,'contact',g.s,'| rel',rl.s,(rl.j.data&&rl.j.data.lists||[]).map(l=>(l.module_key||l.label||'?')+':'+(l.records||[]).length+'/'+(l.total)).join(' '),nm(JSON.stringify(rl.j)),'| rel lead',rl2.s,nm(JSON.stringify(rl2.j)),JSON.stringify(rl2.j).slice(0,200));}
+})();

@@ -1,0 +1,25 @@
+E2 set Private | info | PUT hierarchy 200 
+setup owner of RS | info | {"field":"owner","value":{"kind":"string","value":"<samy>"}}
+setup recalc | info | {"st":"idle","ms":919,"d":{"status":"idle","reason":null,"started_at":null,"completed_at":null,"failure_reason":null,"sharing_version":0,"total":0,"processed":0,"changed":0}}
+E3 Private S | Pass | {"RS":{"get":200,"edit":200,"ecode":""},"RM":{"get":403,"edit":"-","ecode":""},"RA":{"get":403,"edit":"-","ecode":""}}
+E3 Private M | Pass | {"RS":{"get":403,"edit":"-","ecode":""},"RM":{"get":200,"edit":200,"ecode":""},"RA":{"get":403,"edit":"-","ecode":""}}
+E3 list S | Pass | own in list, other not
+F1 create owner rule | Pass | 201  keys=id,module_id,name,description,rule_type,source,criteria,criteria_pattern,target,access_level,superiors_allowed,is_active,effective,no_effect_reason,row_version,created_at,created_by,last_modified_at,last_modified_by
+H9 edit during recalc | info | 200 
+L12 create during recalc | info | 201 
+H9 recalc time R1 | info | {"st":"completed","ms":3588,"d":{"status":"completed","reason":"rule_deleted","started_at":"2026-12-02T12:53:38.879779+00:00","completed_at":"2026-12-02T12:53:38.879779+00:00","failure_reason":null,"sharing_version":4,"total":0,"processed":0,"changed":0}}
+F2 M sees S rec read-only | Fail | {"get":200,"edit":200,"ecode":""}
+F2 S not M rec | Pass | {"get":403,"edit":"-","ecode":""}
+F2 M list has RS | Pass | list
+F2 access endpoint M | info | {"success":true,"data":{"can_edit":true,"can_delete":false,"can_change_owner":true,"can_share":false,"share_supported":true,"shared_access":null},"error":null,"meta":null}
+H3 edit rule RW | Pass | 200 
+F4 RW edit ok, delete refused | Pass | {"get":200,"edit":200,"ecode":""} delete 403 PERMISSION_DENIED: Permission denied.
+H12 stale rule write | Fail | 200 
+F5 RWD delete ok | Pass | 200 / delete 204 
+H4 deactivate removes access | Pass | patch 200  M get 403 recalc 721ms
+H6 deactivate again | info | 200 
+H5 reactivate restores | Pass | patch 200 M get 200
+F11 highest wins (RWD+read) | Pass | create 201  {"get":200,"edit":200,"ecode":""}
+H8 delete rule; R2 read remains | Pass | delete 204 {"get":200,"edit":403,"ecode":"PERMISSION_DENIED"}
+F6 group to group | Pass | 201  {"get":200,"edit":403,"ecode":"PERMISSION_DENIED"}
+DONE

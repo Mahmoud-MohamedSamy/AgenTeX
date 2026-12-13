@@ -1,0 +1,11 @@
+await require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/executions/execu_2026-12-02_crm-groups-sharing/scripts/route.js')(ctx,log);const out={req:[],cons:[],err:[]};let mark=false;
+page.on('request',r=>{if(mark)out.req.push(r.method()+' '+r.url().replace('https://staging-crm.taviportal.com',''));});
+page.on('requestfailed',r=>{if(mark)out.req.push('FAILED '+r.url());});
+page.on('console',m=>{if(mark&&(m.type()==='error'||m.type()==='warning'))out.cons.push(m.type()+': '+m.text().slice(0,300));});
+page.on('pageerror',e=>out.err.push(String(e).slice(0,400)));
+const st=()=>page.evaluate(()=>{const m=document.querySelector('main');const hid=[...document.querySelectorAll('body *')].filter(e=>e.style&&e.style.display==='none'&&e.getAttribute('style')&&/display: none !important/.test(e.getAttribute('style'))).map(e=>e.tagName+'.'+(e.className||'').toString().slice(0,60));const r=[...document.querySelectorAll('input.rg-input')].map(i=>i.value+':'+i.checked);return {mainVisible:!!(m&&m.offsetParent),mainText:(m&&m.innerText||'').length,suspenseHidden:hid.slice(0,5),radios:r,dialog:document.querySelectorAll('[role=dialog]').length};});
+await go('/settings/security/data-sharing?tab=sharing-rules&module=leads');await sleep(8000);
+await page.getByRole('button',{name:/New Sharing Rule/}).first().evaluate(b=>b.click());await sleep(3000);out.before=await st();
+mark=true;await page.locator('input.rg-input[value=criteria]').first().evaluate(i=>i.click());await sleep(4000);out.after4s=await st();await shot('u16-after-criteria');
+await sleep(15000);out.after19s=await st();mark=false;
+return out;

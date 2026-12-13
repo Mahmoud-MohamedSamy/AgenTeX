@@ -1,0 +1,13 @@
+await require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/executions/execu_2026-12-02_crm-groups-sharing/scripts/route.js')(ctx,log);const out={};const mod='Calls';
+await go('/settings/modules-and-fields');await sleep(8000);
+const row=page.locator('tr, [role=row]').filter({has:page.getByText(mod,{exact:true})}).first();out.row=await row.count();
+await row.getByRole('button').last().evaluate(b=>b.click());await sleep(1500);
+await page.getByText('Access Control',{exact:true}).first().evaluate(b=>b.click());await sleep(3500);
+out.sel=await page.evaluate(()=>{const s=document.querySelector('#acl-record-visibility');if(!s)return null;s.size=s.options.length;s.style.height='auto';
+[...s.options].forEach(o=>{if(/older setting|^Public Read\/Write\/Delete$/.test(o.textContent.trim())){o.style.background='#fde2e2';o.style.color='#b00020';o.style.fontWeight='600';}});
+s.style.outline='3px solid #e00';s.style.outlineOffset='3px';
+const n=document.createElement('div');n.textContent='Legacy value still set on Calls (and 17 other modules). Two options named "Public Read/Write/Delete" - the older one is not the same level and has no migration.';
+n.style.cssText='margin-top:10px;padding:8px 10px;border:2px solid #e00;border-radius:6px;background:#fff4f4;color:#b00020;font:600 13px sans-serif';s.parentElement.appendChild(n);
+return {value:s.value,options:[...s.options].map(o=>o.textContent)};});
+await sleep(800);await page.locator('[role=dialog]').first().screenshot({path:'D:/Software Testing/Automation/Agentex Installation/Agentex Installation/executions/execu_2026-12-02_crm-groups-sharing/evidence/annotated/older-setting-calls.png'}).catch(e=>out.err=String(e).slice(0,150));
+await shot('u20-calls');return out;

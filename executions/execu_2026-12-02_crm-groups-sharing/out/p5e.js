@@ -1,0 +1,11 @@
+(async()=>{const {A,M,S,ids,ST,save,LEADS,getLead,mkLead,arr,err,sleep}=require('./lib2.js');const g3=ST.leads['QA SR GS Sales'];
+const d=await A('DELETE','/modules/'+LEADS+'/sharing-rules/'+ST.gsRule);console.log('rule deleted',d.s);if(d.s<300){delete ST.gsRule;save();}await sleep(8000);
+console.log('M (HR) sees S lead, no rule',(await getLead(M,g3))._s);
+const mv=await A('PATCH','/iam/users/'+ids.m1515,{org_unit_id:ids.sales});console.log('move M to Sales',mv.s);await sleep(5000);
+console.log('M (Sales) sees S lead, no rule',(await getLead(M,g3))._s);
+const ml=await mkLead(M,'QA SR GS ByM');console.log('M creates lead in Sales',ml.s);await sleep(3000);
+console.log('S (Sales) sees M lead',(await getLead(S,ml.id))._s);
+const back=await A('PATCH','/iam/users/'+ids.m1515,{org_unit_id:ids.hr});console.log('move M back to HR',back.s);await sleep(5000);
+console.log('M (HR) sees S lead, no rule',(await getLead(M,g3))._s);
+const u=await A('GET','/iam/users?per_page=100');const l=arr(u.j.data&&(u.j.data.items||u.j.data.users)||u.j.data);const mm=l.find(x=>(x.user_id||x.id)===ids.m1515);console.log('M org unit check',JSON.stringify(mm&&(mm.org_unit||mm.org_unit_id||mm.orgUnit)).replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g,x=>x===ids.hr?'<HR>':'<other>').slice(0,150));
+})();

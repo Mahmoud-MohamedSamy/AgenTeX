@@ -1,0 +1,11 @@
+(async()=>{const {A,M,ids,ST,rec,led,X,LEADS,arr,err,sleep}=require('./lib2.js');const base='/modules/'+LEADS;const rid=ST.leads['QA SR LV S-owned'];
+const wait=async()=>{for(let i=0;i<90;i++){const r=await A('GET',base+'/sharing-rules/recalculation');const s=r.j&&r.j.data&&r.j.data.status;if(s&&s!=='queued'&&s!=='processing')return s;await sleep(2000);}};
+const q='/search?q='+encodeURIComponent('QA SR LV S-owned')+'&limit=20';
+const srch=async c=>{for(let i=0;i<3;i++){const t0=Date.now();const r=await c('GET',q);if(r.s===200)return {s:r.s,f:r.t.includes(rid),ms:Date.now()-t0};await sleep(3000);if(i==2)return {s:r.s,f:false,ms:Date.now()-t0};}};
+const a0=await srch(A);rec('L5-ctl admin search finds the lead','info',JSON.stringify(a0));
+const m0=await srch(M);rec('L5a no rule: M search does not find it',m0.s===200&&!m0.f?'Pass':(m0.s!==200?'Blocked':'Fail'),JSON.stringify(m0));
+const r=await A('POST',base+'/sharing-rules',{name:'QA SR LV search',rule_type:'owner',source:{kind:'org_unit',id:ids.sales},target:{kind:'user_group',id:ST.gMo},access_level:'read',superiors_allowed:false,is_active:true});const id=r.j.data.id;led('- rule LV search '+id);await wait();await sleep(5000);
+const m1=await srch(M);rec('L5 with rule: M search finds shared lead',m1.s===200&&m1.f?'Pass':(m1.s!==200?'Blocked':'Fail'),JSON.stringify(m1));
+const lst=await M('GET',base+'/records?per_page=100&search='+encodeURIComponent('QA SR LV'));rec('L7 shared lead in M list view','info',lst.s+' found='+lst.t.includes(rid));
+await wait();const d=await A('DELETE',base+'/sharing-rules/'+id);led('  rule LV search deleted '+d.s);
+})().catch(e=>console.error('ERR',e.stack));

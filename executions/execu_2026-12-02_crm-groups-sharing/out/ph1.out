@@ -1,0 +1,177 @@
+[
+ [
+  "B2",
+  "info",
+  "create ok shape={\"kind\":\"user\",\"id\":\"<id>\"} keys=group_id"
+ ],
+ [
+  "B3",
+  "Pass",
+  "400 GROUP_NAME_REQUIRED: Group name is required."
+ ],
+ [
+  "B4",
+  "Pass",
+  "400 GROUP_MEMBERS_REQUIRED: Add at least one member to the group."
+ ],
+ [
+  "B5 \"QA SR G Sales\"",
+  "Pass",
+  "409 GROUP_NAME_EXISTS: Group name already exists"
+ ],
+ [
+  "B5 \"qa sr g sales\"",
+  "Pass",
+  "409 GROUP_NAME_EXISTS: Group name already exists"
+ ],
+ [
+  "B5 \"QA SR G Sales \"",
+  "Pass",
+  "409 GROUP_NAME_EXISTS: Group name already exists"
+ ],
+ [
+  "B5 \" QA SR G Sales\"",
+  "Pass",
+  "409 GROUP_NAME_EXISTS: Group name already exists"
+ ],
+ [
+  "B6 name 200",
+  "Pass",
+  "201 "
+ ],
+ [
+  "B6 name 201",
+  "Pass",
+  "400 GROUP_NAME_TOO_LONG: Group name cannot be longer than 200 characters."
+ ],
+ [
+  "B6 desc 250",
+  "Pass",
+  "201 "
+ ],
+ [
+  "B6 desc 251",
+  "Pass",
+  "400 GROUP_DESCRIPTION_TOO_LONG: Description cannot be longer than 250 characters."
+ ],
+ [
+  "B6 char ^",
+  "Pass",
+  "400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {\"characters\":[\"^\"]}"
+ ],
+ [
+  "B6 char #",
+  "Pass",
+  "400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {\"characters\":[\"#\"]}"
+ ],
+ [
+  "B6 char &",
+  "Pass",
+  "400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {\"characters\":[\"&\"]}"
+ ],
+ [
+  "B6 char <",
+  "Pass",
+  "400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {\"characters\":[\"<\"]}"
+ ],
+ [
+  "B6 char |",
+  "Pass",
+  "400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {\"characters\":[\"|\"]}"
+ ],
+ [
+  "B6 char ;",
+  "Pass",
+  "400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {\"characters\":[\";\"]}"
+ ],
+ [
+  "B6 char ,",
+  "Pass",
+  "400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {\"characters\":[\",\"]}"
+ ],
+ [
+  "B7 arabic+emoji",
+  "Pass",
+  "201  name=undefined"
+ ],
+ [
+  "B7 xss desc",
+  "Info",
+  "400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {\"characters\":[\"=\",\"(\",\")\"]}"
+ ],
+ [
+  "B11 unknown user",
+  "Pass",
+  "400 GROUP_MEMBER_INVALID: Some members cannot be added to this group. {\"invalid\":[{\"kind\":\"user\",\"id\":\"00000000-0000-0000-0000-000000000001\",\"reason\":\"unknown\"}]}"
+ ],
+ [
+  "B11 bad kind",
+  "Pass",
+  "400 GROUP_MEMBER_INVALID: Some members cannot be added to this group. {\"invalid\":[{\"kind\":\"team\",\"id\":\"60aeb9ce-e602-4e95-aaef-de3ceba25a3e\",\"reason\":\"unknown_kind\"}]}"
+ ],
+ [
+  "B11 user id as org unit",
+  "Pass",
+  "400 GROUP_MEMBER_INVALID: Some members cannot be added to this group. {\"invalid\":[{\"kind\":\"org_unit\",\"id\":\"d23fb4e0-248d-41f6-af60-d28885a7007e\",\"reason\":\"unknown\"}]}"
+ ],
+ [
+  "B9 mixed kinds",
+  "Pass",
+  "group with group + user"
+ ],
+ [
+  "C1/C5 users HR Tree",
+  "info",
+  "200 mahmoud.mahamed1515 via [{\"kind\":\"org_unit_tree\",\"id\":\"5533f730-cd59-4432-970b-86090192787d\",\"name\":\"HR\"}]; test user 1 via [{\"kind\":\"org_unit_tree\",\"id\":\"5533f730-cd59-4432-970b-86090192787d\",\"name\":\"HR\"}]; test user 2 via [{\"kind\":\"org_unit_tree\",\"id\":\"5533f730-cd59-4432-970b-86090192787d\",\"name\":\"HR\"}]"
+ ],
+ [
+  "C1/C5 users Mixed",
+  "info",
+  "200 mahmoud.mahamed1515 via [{\"kind\":\"user_group\",\"id\":\"69f32076-f899-48e7-9887-e4726046eba1\",\"name\":\"QA SR G HR Tree\"}]; Mahmoud Samy via [{\"kind\":\"user\",\"id\":null,\"name\":null}]; test user 1 via [{\"kind\":\"user_group\",\"id\":\"69f32076-f899-48e7-9887-e4726046eba1\",\"name\":\"QA SR G HR Tree\"}]; test user 2 via [{\"kind\":\"user_group\",\"id\":\"69f32076-f899-48e7-9887-e4726046eba1\",\"name\":\"QA SR G HR Tree\"}]"
+ ],
+ [
+  "C1/C5 users Sales",
+  "info",
+  "200 Mahmoud Samy via [{\"kind\":\"user\",\"id\":null,\"name\":null}]"
+ ],
+ [
+  "detail keys",
+  "info",
+  "group_id,app_key,name,description,version,created_at,created_by,updated_at,updated_by,member_counts,members"
+ ],
+ [
+  "C6 loop",
+  "Pass",
+  "400 GROUP_CYCLE: A group cannot contain itself, directly or through other groups: QA SR G HR Tree → QA SR G Mixed → QA SR G HR Tree. {\"path\":[\"QA SR G HR Tree\",\"QA SR G Mixed\",\"QA SR G HR Tree\"],\"group_ids\":[\"69f32076-f899-48e7-9887-e4726046eba1\",\"20d589de-f72e-4bfe-8063-7f65dc97c8ce\",\"69f32076-f899-48e7-9887-e4726046eba1\"]}"
+ ],
+ [
+  "C7 self",
+  "Pass",
+  "400 GROUP_CYCLE: A group cannot contain itself, directly or through other groups: QA SR G HR Tree → QA SR G HR Tree. {\"path\":[\"QA SR G HR Tree\",\"QA SR G HR Tree\"],\"group_ids\":[\"69f32076-f899-48e7-9887-e4726046eba1\",\"69f32076-f899-48e7-9887-e4726046eba1\"]}"
+ ],
+ [
+  "C12 samy groups",
+  "info",
+  "200 {\"direct\":[{\"group_id\":\"<id>\",\"name\":\"QA SR G Mixed\"},{\"group_id\":\"<id>\",\"name\":\"QA SR G Sales\"},{\"group_id\":\"<id>\",\"name\":\"QA SR Lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}],\"inherited\":[]}"
+ ],
+ [
+  "C12 1515 groups",
+  "info",
+  "200 {\"direct\":[],\"inherited\":[{\"group_id\":\"<id>\",\"name\":\"QA SR G HR Tree\",\"via\":[{\"kind\":\"org_unit_tree\",\"id\":\"<id>\",\"name\":\"HR\"}]},{\"group_id\":\"<id>\",\"name\":\"QA SR G Mixed\",\"via\":[{\"kind\":\"user_group\",\"id\":\"<id>\",\"name\":\"QA SR G HR Tree\"}]}]}"
+ ],
+ [
+  "D3 stale write",
+  "Pass",
+  "first 204 second 409 GROUP_MODIFIED: Someone else changed this group. Reload it and try again."
+ ],
+ [
+  "B13 search",
+  "info",
+  "200 count=5 keys=group_id,name,description,member_counts,user_count,updated_at,updated_by"
+ ],
+ [
+  "D4 usages unused",
+  "info",
+  "200 {\"in_use\":true,\"usages\":[{\"service\":\"iam\",\"type\":\"user_group\",\"id\":\"20d589de-f72e-4bfe-8063-7f65dc97c8ce\",\"name\":\"QA SR G Mixed\",\"app_key\":\"crm\",\"module_api_name\":null,\"route\":\"/settings/security/groups/20d589de-f72e-4bfe-8063-7f65dc97c8ce\",\"blocking\":true}],\"truncated\":false,\"unavailable\":[]}"
+ ]
+]

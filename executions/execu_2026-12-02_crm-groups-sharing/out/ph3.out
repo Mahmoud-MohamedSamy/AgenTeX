@@ -1,0 +1,40 @@
+H12 stale rule write (recheck) | Pass | rv0=1 put1 200 rv1=2 put2(stale rv0) 409 SHARING_RULE_MODIFIED: The sharing rule was changed by someone else. Reload it and try again. {"row_version":2,"reason":"stale"} final desc=edit A
+H12 stale toggle | info | 409 SHARING_RULE_MODIFIED: The sharing rule was changed by someone else. Reload it and try again. {"row_version":2,"reason":"stale"}
+F3 superiors off: S (Sales) no access to HR rec | info | {"get":403,"edit":"-"}
+F3 superiors on: S gets HR rec | info | put 200  {"get":403,"edit":"-"}
+F7 target All users | Pass | 201  {"get":200,"edit":403}
+F9 same source and target | info | 201 
+F10 no name | Pass | 400 SHARING_RULE_NAME_REQUIRED: The rule needs a name.
+F10 name 201 | Pass | 400 SHARING_RULE_NAME_TOO_LONG: The name can have at most 120 characters. {"max_length":120}
+F10 no source | Pass | 400 SHARING_RULE_SOURCE_INVALID: The rule's source is not valid. {"reason":"unknown_kind","kind":null,"id":null}
+F10 no target | Pass | 400 SHARING_RULE_TARGET_INVALID: The rule's target is not valid. {"reason":"unknown_kind","kind":null,"id":null}
+F10 bad access | Pass | 400 SHARING_RULE_ACCESS_INVALID: access_level must be read, read_write or read_write_delete. {"access_level":"admin"}
+F10 superiors string | Pass | 400 VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":"superiors_allowed","type":"INVALID","message":"The value is not in the expected format."}]
+F10 bad kind | Pass | 400 SHARING_RULE_TARGET_INVALID: The rule's target is not valid. {"reason":"unknown_kind","kind":"team","id":"<id>"}
+F10 unknown id | Pass | 400 SHARING_RULE_TARGET_INVALID: The rule's target is not valid. {"reason":"not_found","kind":"org_unit","id":"<id>"}
+F10 owner rule with criteria | Pass | 400 SHARING_RULE_CRITERIA_INVALID: An owner rule has no criteria. {"index":null,"field":null,"reason":"not_allowed"}
+F10 type unknown | Pass | 400 SHARING_RULE_TYPE_NOT_SUPPORTED: rule_type must be "owner" or "criteria". {"rule_type":"territory","reason":"unknown_type"}
+F10 name 200 ok | Fail | 400 SHARING_RULE_NAME_TOO_LONG: The name can have at most 120 characters. {"max_length":120}
+F10 dup "QA SR Dup" | Pass | 409 SHARING_RULE_NAME_EXISTS: A sharing rule of this module already has this name. {"name":"QA SR Dup"}
+F10 dup "qa sr dup" | Pass | 409 SHARING_RULE_NAME_EXISTS: A sharing rule of this module already has this name. {"name":"qa sr dup"}
+F10 dup "QA SR Dup " | Pass | 409 SHARING_RULE_NAME_EXISTS: A sharing rule of this module already has this name. {"name":"QA SR Dup"}
+L15 identical settings other name | info | 201 
+G8 criteria fields | info | owner:user created_at:date_time record_created_by:user source:pick_list review_status:pick_list updated_at:date_time(no:unsupported_field) record_modified_by:user(no:unsupported_field) tags:multi_select(no:related_field) name:single_line created_by:user modified_by:user approval_status:pick_list reg_stage:pick_list reg_city:single_line reg_amount:number reg_due:date reg_email:email reg_note:single_line reg_fx:formula(no:computed_field)
+G8 reg_city ops | info | {"api_name":"reg_city","label":"Reg City","label_ar":"","datatype":"single_line","allowed":true,"reason":null}
+G1 create criteria rule | Pass | 201 
+G2 S sees Cairo rec only | Pass | RC {"get":200,"edit":403} RA {"get":403,"edit":"-"}
+G3/G4 record now matches -> access | Pass | {"get":200,"edit":403} after 0ms
+G3 record no longer matches -> access gone | Pass | {"get":403,"edit":"-"} after 0ms
+G5-7 or | Pass | 201 
+G5-7 and | Pass | 201 
+G5-7 paren | Fail | 409 SHARING_RECALCULATION_IN_PROGRESS: Sharing is being recalculated for this module. Try again when it has finished.
+G5-7 bad open | Pass | 400 SHARING_RULE_CRITERIA_INVALID: The pattern ends unexpectedly. {"index":null,"field":null,"reason":"pattern"}
+G5-7 missing row | Pass | 400 SHARING_RULE_CRITERIA_INVALID: Criteria 4 does not exist. {"index":null,"field":null,"reason":"pattern"}
+G5-7 relative date | Pass | 400 SHARING_RULE_CRITERIA_INVALID: A sharing rule cannot use a relative date (today, last 7 days, this month …): its matches are stored with the record. {"index":1,"field":"created_at","reason":"relative_date"}
+G5-7 related tags | Pass | 400 SHARING_RULE_CRITERIA_INVALID: A sharing rule can only use the record's own fields. {"index":1,"field":"tags","reason":"related_field"}
+G5-7 empty | Pass | 400 SHARING_RULE_CRITERIA_REQUIRED: A criteria rule needs at least one condition.
+G11 criteria limit 10 | Pass | active criteria incl. Cairo; first refused at #[10,409,"SHARING_RULE_LIMIT: A module can have at most 10 active criteria sharing rules. {\"limit\":10,\"active\":10,\"scope\":\"criteria\"}"]
+H11b save off beyond limit | Pass | 201 
+H11c switch on beyond limit refused | Pass | 409 SHARING_RECALCULATION_IN_PROGRESS: Sharing is being recalculated for this module. Try again when it has finished.
+H11 active limit 25 | Pass | before {"total":11,"active":10,"active_criteria":10} after {"total":26,"active":25,"active_criteria":10} refused [16,409,"SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {\"limit\":25,\"active\":25,\"scope\":\"all\"}"]
+DONE
