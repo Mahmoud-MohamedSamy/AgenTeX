@@ -1,0 +1,13 @@
+eval(fs.readFileSync(path.join(RUN,"scripts/lib3194.js"),"utf8").replace(/\bconst /g,"var ").replace(/^(async )?function (\w+)/gm,(m,a,n)=>"var "+n+"="+(a||"")+"function "));
+const o={};const mods=arr((await WT('GET','/modules?app_key=desk')).j?.data);const M=k=>mods.find(m=>m.moduleKey===k).id;const CON=M('desk_contacts');
+const flat=c=>Object.fromEntries(c.data.map(x=>[x.field,(x.value&&typeof x.value==='object'&&'value' in x.value)?x.value.value:x.value]));
+const all=arr((await WT('GET',`/modules/${CON}/records?limit=20&q=${encodeURIComponent('qa.rt.3194@')}`)).j?.data).map(c=>({id:c.id,...flat(c)}));
+const plain=all.find(c=>!c.external_key),m1=all.find(c=>c.external_key==='qa-rt-3194:'+T1+':qa-rt-same'),m2=all.find(c=>c.external_key==='qa-rt-3194:'+T2+':qa-rt-same');
+const e=r=>r.s+' '+(r.j?.error?.code||'')+' '+JSON.stringify(r.j?.error?.details||r.j?.error?.message||'').slice(0,220);
+o.preview_marked_target=e(await WT('POST',`/modules/${CON}/records/${m1.id}/merge/preview`,{duplicate_ids:[plain.id]}));
+o.preview_marked_source=e(await WT('POST',`/modules/${CON}/records/${plain.id}/merge/preview`,{duplicate_ids:[m2.id]}));
+o.merge_marked_target=e(await WT('POST',`/modules/${CON}/records/${m1.id}/merge`,{duplicate_ids:[plain.id]}));
+o.merge_marked_source=e(await WT('POST',`/modules/${CON}/records/${plain.id}/merge`,{duplicate_ids:[m2.id]}));
+o.merge_two_marked=e(await WT('POST',`/modules/${CON}/records/${m1.id}/merge`,{duplicate_ids:[m2.id]}));
+o.stillThere=arr((await WT('GET',`/modules/${CON}/records?limit=20&q=${encodeURIComponent('qa.rt.3194@')}`)).j?.data).length;
+return o;

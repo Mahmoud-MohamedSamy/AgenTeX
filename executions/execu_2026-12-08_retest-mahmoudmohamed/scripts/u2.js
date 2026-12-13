@@ -1,0 +1,10 @@
+const {open,SS}=require('./uihelp');
+(async()=>{const {b,p,net,errs}=await open('ndc-staging-owner');const o={};
+await p.goto('https://staging-desk.taviportal.com/hq',{waitUntil:'networkidle',timeout:90000});await p.waitForTimeout(1500);
+const h=p.getByRole('button',{name:'Get help'});o.aria=await h.first().evaluate(e=>({exp:e.getAttribute('aria-expanded'),hp:e.getAttribute('aria-haspopup')}));
+await h.first().click();await p.waitForTimeout(700);o.popover=(await p.locator('[role=dialog],[role=menu],[data-radix-popper-content-wrapper]').allInnerTexts()).map(t=>t.replace(/\s+/g,' ').slice(0,200));
+await p.screenshot({path:SS+'3195-stg-desk-click1.png'});await p.waitForTimeout(8000);
+o.frames=p.frames().map(f=>f.url().replace(/[?#].*/,'').slice(0,120));
+o.iframes=await p.$$eval('iframe',e=>e.map(x=>({src:x.src.replace(/[?#].*/,'').slice(0,100),title:x.title,vis:x.offsetParent!==null,w:x.clientWidth,h:x.clientHeight})));
+await p.screenshot({path:SS+'3195-stg-desk-after.png'});
+o.net=net.map(n=>n.m+' '+(n.s||'')+' '+n.u.slice(0,110));o.errs=errs;console.log(JSON.stringify(o,null,1));await b.close()})().catch(e=>{console.error('ERR',e.message);process.exit(1)});

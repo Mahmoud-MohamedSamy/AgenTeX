@@ -1,0 +1,9 @@
+eval(fs.readFileSync(path.join(RUN,"scripts/lib3194.js"),"utf8").replace(/\bconst /g,"var ").replace(/^(async )?function (\w+)/gm,(m,a,n)=>"var "+n+"="+(a||"")+"function "));
+const o={};const S0=st();{const se0=await login(S0.key,{sub:'qa-rt-u1'});S0.fid=(await hcApi(se0,'GET','forms')).j.data.departments[0].forms[0].id;}const s=S('ndc-staging-owner');const CONV='4926b00f-1e67-45f6-bdd9-7595caeef90b';// conversation of visitor qa-rt-u1, from an earlier visit
+const file=async(sub,c,subject)=>{const se=await login(S0.key,{sub:c,given_name:'QA RT',family_name:'Visitor'+c.slice(-1)});const body={submission_id:crypto.randomUUID(),values:{subject,description:'QA RT 3192-07 test ticket, will be deleted.',priority:null,classification:null},file_ids:[],captcha_token:null,consent:false,honeypot:'',elapsed_ms:4200,language:'en',conversation_id:CONV};
+ const r=await hcApi(se,'POST',`forms/${S0.fid}/submissions`,body);return{s:r.s,num:r.j?.data?.ticket_number,err:r.s>=300?r.t.slice(0,200):null}};
+o.otherVisitor=await file('u2','qa-rt-u2','QA RT 3192-07 other visitor chat');o.ownOtherVisit=await file('u1','qa-rt-u1','QA RT 3192-07 own chat other visit');
+for(const k of ['otherVisitor','ownOtherVisit']){const n=o[k].num;if(!n)continue;ledger(`STG: ticket #${n} (3192-07 ${k}) — DELETE`);const l=await s('GET','/desk/tickets?search='+n+'&limit=5');const t=arr(l.j?.data?.tickets||l.j?.data).find(x=>String(x.ticket_number)===String(n));if(!t)continue;o[k].id=t.id;
+ const cm=await s('GET',`/desk/tickets/${t.id}/comments?limit=50`);o[k].comments=arr(cm.j?.data?.comments||cm.j?.data).map(c=>(c.is_private?'private ':'')+String(c.body_text||c.body_html||c.content||'').replace(/<[^>]+>/g,' ').slice(0,120));
+ const tt=(await s('GET',`/desk/tickets/${t.id}`)).j?.data;o[k].chatLinks=JSON.stringify({conv:tt?.chat_conversation_id??tt?.salesiq_conversation_id??tt?.conversation_id,src:tt?.channel||tt?.source}).slice(0,200)}
+return o;

@@ -1,0 +1,10 @@
+{"out":"3195-api.png","title":"NDC-3195 · Help token, secret and rotation checks · 8–9 Dec 2026","host":"staging apps + live QA widget","who":"ndc-staging-owner / live owner","date":"9 Dec 2026",
+"rows":[
+["02 lifetime","POST /iam/support/widget-token  (staging CRM)","200 token: exp − iat = 300 s, jti present","ok"],
+["02 reuse","Same token used a second time","401 HELP_WIDGET_SIGN_IN_REFUSED replayed","ok"],
+["02 expiry","Unused token tried after 11 min","401 HELP_WIDGET_SIGN_IN_REFUSED expired","ok"],
+["03 no secret","Token, support config, widget session, loader JS (22 KB)","No signing secret anywhere","ok"],
+["06 burst","40 token requests in a row","28 × 200, then 429 Retry-After 60; app keeps working","ok"],
+["08 rotate 31 d","POST …/widgets/{QA RT 3194}/jwt-secret keep_previous_until +31 d","refused: \"The widget is not valid.\" (vague message)","info"],
+["08 rotate 1 d","Same, +1 day; sign in with old and new secret; DELETE …/jwt-secret/previous","both accepted; after retire old → bad_signature (staging + live)","ok"],
+["04 live","desk.anyware.software (not on the widget's origin list)","Help button not shown, no token request (spec: greyed \"Get help\" + note)","info"]]}

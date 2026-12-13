@@ -1,0 +1,5 @@
+const s=S('ndc-staging-owner');const mods=arr((await s('GET','/modules?app_key=desk')).j?.data);const T=mods.find(m=>m.moduleKey==='desk_tickets').id;
+const flat=c=>Object.fromEntries(c.data.map(x=>[x.field,(x.value&&typeof x.value==='object'&&'value' in x.value)?x.value.value:x.value]));const t=arr((await s('GET',`/modules/${T}/records?limit=5&q=${encodeURIComponent('QA RT after chat')}`)).j?.data).map(c=>({id:c.id,...flat(c)}))[0];
+const d=(await s('GET',`/desk/tickets/${t.id}`)).j?.data||{};const o={desc:String(d.description||d.description_html||'').replace(/<[^>]+>/g,' ').slice(0,200),keys:Object.keys(d).join(',').slice(0,600)};
+for(const p of ['help-journey','journey','guided-visit','activities?limit=20','timeline?limit=20']){const r=await s('GET',`/desk/tickets/${t.id}/${p}`);if(r.s===200)o[p]=JSON.stringify(r.j?.data).slice(0,600);else o[p]=r.s}
+const hv=await s('GET',`/help-centers/agent-context?ticket_ids=${t.id}`);o.agentctx=hv.s+' '+JSON.stringify(hv.j?.data).slice(0,600);return o;

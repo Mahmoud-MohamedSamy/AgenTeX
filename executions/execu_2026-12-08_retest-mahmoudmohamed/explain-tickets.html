@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready For Test explained</title>
+<meta name="claude:search" content="A pre-retest briefing on eight Desk tickets waiting in Ready For Test: guided help and in-app support build phases. Each ticket gets a plain explanation, what the developer says was checked and not checked, the retest checks planned, the data each check writes, and related open bugs. Laid out like a timetable with a dependency strip and a plan table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear briefing memo for a QA lead before a retest round; plain, exact.
+   IDEA: a railway timetable: each ticket is a stop on two lines (Guided help, In-app support).
+   PICTURE: the two lines drawn as stations with ticket numbers, dependencies as the track.
+   COLOUR and TYPE: white, black, signal red for "not checked by dev / blocked", one grey; Archivo wide for numbers.
+   LAYOUT: strict left edge, big ticket numbers hanging left, thick top rules per section. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f4f4f4,#181818);--red:light-dark(#d1001f,#ff4d5e);--ok:light-dark(#0b7a3b,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-stretch:112%;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:26px;line-height:1.1;font-stretch:112%;font-weight:800;margin:0 0 14px;padding-top:14px;border-top:6px solid var(--ink)}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{max-width:72ch;margin:0 0 12px}
+.lede{font-size:18px;max-width:70ch}
+.sub{color:var(--grey);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--ink);margin:22px 0 0}
+.kpi{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-size:clamp(30px,4vw,44px);font-stretch:125%;font-weight:800;line-height:1}
+.kpi span{font-size:14px;color:var(--grey)}
+.kpi.r b{color:var(--red)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;font-size:14px}
+.nav a{color:var(--ink);text-underline-offset:3px}
+@media(min-width:900px){.navwrap{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}}
+.navwrap .band{padding-block:10px}
+/* track */
+.track{margin:22px 0 6px}
+.lineName{font-weight:800;font-stretch:112%;font-size:15px;margin:16px 0 8px}
+.stops{display:flex;flex-wrap:wrap;gap:0;align-items:stretch}
+.stop{flex:1 1 170px;position:relative;padding:14px 14px 12px;border-top:6px solid var(--ink);margin-right:10px;margin-bottom:10px;background:var(--soft)}
+.stop .n{font-stretch:125%;font-weight:800;font-size:22px;line-height:1}
+.stop .t{font-size:14px;margin-top:6px;line-height:1.3}
+.stop .d{font-size:12.5px;color:var(--grey);margin-top:6px}
+.stop.warn{border-top-color:var(--red)}
+.stop::after{content:"";position:absolute;top:-6px;right:-10px;width:10px;height:6px;background:var(--ink)}
+.stop:last-child::after{display:none}
+.legend{font-size:13px;color:var(--grey);margin-top:4px}
+.legend i{display:inline-block;width:18px;height:5px;background:var(--red);vertical-align:middle;margin-right:6px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 18px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+td.num{white-space:nowrap;font-weight:800;font-stretch:112%}
+.tag{display:inline-block;font-size:12.5px;padding:1px 7px;border:1px solid var(--line);border-radius:3px;margin:0 4px 4px 0;white-space:nowrap}
+.tag.w{border-color:var(--red);color:var(--red)}
+/* ticket cards */
+.tk{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 28px;padding:22px 0;border-top:2px solid var(--ink)}
+.tk .no{font-stretch:125%;font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1}
+.tk .no small{display:block;font-size:13px;font-weight:500;font-stretch:100%;color:var(--grey);margin-top:8px;line-height:1.35}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;margin-top:10px}
+.cols h4{font-size:13px;margin:10px 0 4px;color:var(--grey);font-weight:700}
+.cols h4.r{color:var(--red)}
+ul{margin:0 0 8px;padding-left:18px}li{margin:2px 0}
+.box{background:var(--soft);padding:12px 14px;margin:12px 0 0;font-size:14.5px}
+.box b{font-weight:700}
+.q{counter-reset:q;list-style:none;padding:0}
+.q li{counter-increment:q;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);position:relative}
+.q li::before{content:counter(q);position:absolute;left:0;top:6px;font-size:26px;font-weight:800;font-stretch:125%;color:var(--red)}
+code{font-size:13.5px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.tk{grid-template-columns:minmax(0,1fr)}.tk .no{margin-bottom:8px}.stop{margin-right:0}.stop::after{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--grey)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="band">
+  <p class="sub">Retest round · NDC · assignee MahmoudMohamed · read 8 Dec 2026 · nothing retested yet</p>
+  <h1>The 8 Ready For Test tickets are feature phases, not bug fixes. Each needs a full feature retest on tavi.</h1>
+  <p class="lede">All eight are Desk build phases from two parent plans: <b>Guided help</b> (NDC-3187) and <b>Tavi in-app support</b> (NDC-3188). They have no Steps / Expected / Actual. The pass bar is each ticket's “Done when” line plus its test list. Where the developer added a “Spec pass” comment, that comment replaces the description. The developer tested all of them on <b>tavi, tenant anywarestg</b> on 26–28 Nov. On five tickets they name parts they could <b>not</b> check.</p>
+  <div class="kpis">
+    <div class="kpi"><b>8</b><span>tickets, all Desk, no priority set</span></div>
+    <div class="kpi"><b>2</b><span>parent plans (NDC-3187, NDC-3188)</span></div>
+    <div class="kpi r"><b>6</b><span>parts the developer says they did not check live</span></div>
+    <div class="kpi"><b>0</b><span>tickets with automation; all by browser and API</span></div>
+    <div class="kpi r"><b>26</b><span>open bugs from our 1–6 Dec Help Widget runs in the same area</span></div>
+  </div>
+</div>
+
+<div class="navwrap"><div class="band"><nav class="nav scroll">
+  <a href="#map">Map</a><a href="#bar">Pass bar</a><a href="#env">Environment</a><a href="#t3189">3189</a><a href="#t3191">3191</a><a href="#t3192">3192</a><a href="#t3193">3193</a><a href="#t3194">3194</a><a href="#t3195">3195</a><a href="#t3197">3197</a><a href="#t3199">3199</a><a href="#plan">Plan</a><a href="#bugs">Open bugs</a><a href="#ask">Decisions</a>
+</nav></div></div>
+
+<div class="band" id="map">
+  <h2>How the eight fit together</h2>
+  <p>Two lines. Each stop needs the one before it. A red top edge means the developer says part of it was not checked live, or part is not deployed.</p>
+  <div class="track">
+    <div class="lineName">Guided help — for every tenant's help widget and Help Center (parent NDC-3187)</div>
+    <div class="stops">
+      <div class="stop"><div class="n">3189</div><div class="t">Article suggestions under the ticket form subject</div><div class="d">GH1 · ships alone</div></div>
+      <div class="stop"><div class="n">3191</div><div class="t">“Ask our assistant”: AI answers for signed-in customers</div><div class="d">GH3 · needs GH2 (not in list)</div></div>
+      <div class="stop"><div class="n">3192</div><div class="t">Hand-off to a person, and ticket carries the chat</div><div class="d">GH4 · deployed with GH3</div></div>
+      <div class="stop warn"><div class="n">3193</div><div class="t">AI for guests behind captcha and limits</div><div class="d">GH5 · captcha + guest ticket not checked</div></div>
+    </div>
+    <div class="lineName">In-app support — a Help menu in Tavi apps that files into Anyware's support desk (parent NDC-3188)</div>
+    <div class="stops">
+      <div class="stop"><div class="n">3194</div><div class="t">Accounts keyed by deployment + tenant + user, never email</div><div class="d">IS6 · deployed with GH5</div></div>
+      <div class="stop warn"><div class="n">3195</div><div class="t">Help menu in CRM, Desk, salesIQ, Analytics, Archive, Social</div><div class="d">IS7 · unlisted origin only simulated</div></div>
+      <div class="stop warn"><div class="n">3197</div><div class="t">Ticket carries app context; opt-in screenshot and page errors</div><div class="d">IS8 · screenshot not checked</div></div>
+      <div class="stop warn"><div class="n">3199</div><div class="t">Known issues shown before people file</div><div class="d">IS10 · console screen not deployed</div></div>
+    </div>
+    <p class="legend"><i></i>developer names an unchecked or undeployed part</p>
+  </div>
+</div>
+
+<div class="band" id="bar">
+  <h2>What counts as a pass</h2>
+  <p>These tickets describe new behaviour, so there is no “old broken behaviour” to look for. For each ticket I will test the <b>Done when</b> sentence, every <b>Tests</b> bullet, the screen states the ticket lists (normal, empty, loading, error), and the developer's own claims in the comments. I will use each function and check the result, not only see that a button exists. Where the developer says something was not checked, that becomes a must-check.</p>
+  <p>Every ticket also promises the same look rules: English and Arabic (right to left), light and dark, and a 360 px phone with no sideways scrolling. I will sample those on the main screens of each ticket, not on every state.</p>
+  <div class="box"><b>Verdicts I will use:</b> PASS · FAIL · PARTIAL (some parts work) · BLOCKED (cannot test, e.g. part not deployed) · DECISION (works as built but differs from the ticket). An open bug from our earlier runs that still reproduces inside a ticket's scope makes that ticket PARTIAL. I will name the bug and not file a duplicate.</div>
+</div>
+
+<div class="band" id="env">
+  <h2>Where the developer tested, and what we need</h2>
+  <table class="stack">
+    <thead><tr><th>Item</th><th>What the tickets say</th><th>What I need from you</th></tr></thead>
+    <tbody>
+      <tr><td>Environment</td><td>tavi (staging), tenant <code>anywarestg</code>, Help Center “Anyware” (Ministry design, no dark theme). Our 1–6 Dec run used desk.anyware.software, tenant “Test”, widgets “Tavi support” (namespace tavi). That is probably the same support desk.</td><td>Confirm the URL and tenant. We have “Anyware-Staging” credential sheets; I won't open them until you say which account to use.</td></tr>
+      <tr><td>Customer accounts</td><td>Developer's Help Center test account <code>ndc3189-probe@example.com</code>. GH6 test accounts and marked contacts were kept for QA.</td><td>A Help Center customer account of ours, or OK to create one (QA RT prefix).</td></tr>
+      <tr><td>Operator</td><td>GH4 needs an operator signed in to salesIQ in “P3 Help Chat” (developer used <code>ndc1844.nodesk@example.com</code>).</td><td>Which agent account is the operator. Logins are one session at a time, so customer and operator run in two browser profiles.</td></tr>
+      <tr><td>Real browser</td><td>Turnstile captcha (GH5) and screen capture (IS8) failed in automated Chromium.</td><td>You solve the captcha and approve the screen-share prompt once each, in a headed Edge window I open.</td></tr>
+      <tr><td>Two tenants</td><td>IS6/IS7 “Done when” needs two tenants whose users share an email.</td><td>Two tavi tenants with app users (e.g. anywarestg + one more), or OK to mint test tokens on a QA JWT widget instead.</td></tr>
+      <tr><td>Control plane</td><td>Known-issues console screen (controlPlane #79) is <b>not deployed</b>; it waits for a separate go.</td><td>Nothing: that part is BLOCKED. I test notices through Desk and the integration route.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="band" id="tickets">
+  <h2>Each ticket, in plain words</h2>
+
+  <article class="tk" id="t3189">
+    <div class="no">NDC-3189<small>Guided help 1<br>Help Center · Knowledge Base<br>Size M</small></div>
+    <div>
+      <h3>Article suggestions on ticket forms</h3>
+      <p>While a customer types the subject (and description) of a ticket, up to five matching articles appear under the subject, in both the Help Center “New ticket” page and the widget's ticket form. Clicking one opens it beside the form (Help Center), as an overlay (widget), or as a sheet (phone), and what they typed stays. A new Help Center setting, “Suggest articles on the ticket form”, turns it on; existing Help Centers start with it off. Suggestions never show an article the reader cannot open, and typing never fills the “top searches” report.</p>
+      <div class="cols">
+        <div><h4>Developer says done (23 Nov, 28 Nov)</h4><ul><li>Guest and signed-in, both forms, EN/AR, 1280 and 360 px</li><li>Route answers 404 while switch is off; rate limit refuses a burst</li><li>28 Nov: long question with no exact match now matches any of its words (desk #298)</li><li>Test articles “NDC-3189 Reset your password”, “NDC-3189 تغيير رقم الجوال…”, members-only billing guide</li></ul>
+          <h4 class="r">Known limits the developer lists</h4><ul><li>Ministry design has no dark theme (test dark on the widget)</li><li>Arabic-only article shows language “en”</li><li>Dialect question “استرجاع فلوسي” finds nothing</li></ul></div>
+        <div><h4>What I will check</h4><ul><li>Switch off → no list; on → at most 5 rows, title + one-line summary</li><li>Ranking follows subject and description; EN, AR and Arabic spelling variants (alef, taa marbuta)</li><li>Registered-only article: hidden from guest, shown to signed-in; other department's article hidden</li><li>Widget with no knowledge base shows nothing; empty result draws nothing (no heading)</li><li>Open an article and come back: typed values stay, in all three hosts</li><li>Rate-limit burst: form still works, search still works</li><li>Top searches report unchanged after typing</li></ul></div>
+      </div>
+      <p><span class="tag">Browser + API</span><span class="tag">reads only, unless I file one test ticket</span><span class="tag">no related open bug</span></p>
+    </div>
+  </article>
+
+  <article class="tk" id="t3191">
+    <div class="no">NDC-3191<small>Guided help 3<br>Web Widget · AI Agent<br>Size L</small></div>
+    <div>
+      <h3>AI answers for signed-in customers</h3>
+      <p>When the guided questions reach “We have no ready answer”, the first button is “Ask our assistant”. It opens salesIQ's chat inside the widget in AI mode. The AI quietly receives the path the customer chose and the articles they opened (shown as a “From your help visit” note), answers from Desk articles and links them. After the first answer: “Did this answer your question?” — “Yes, thanks” counts as solved by AI, “No” offers a person or a ticket. The button shows only while seven setup facts hold (AI feature, credits, web bot, agent, agent reads Desk, categories mapped, chat widget on); an admin checklist shows them and “Set up for me” creates the bot and mapping.</p>
+      <div class="cols">
+        <div><h4>Developer says done (26–28 Nov)</h4><ul><li>Answer with citation that opens the article; “Yes, thanks” counts on “Solved by the AI”</li><li>AI answers with nobody online; credits at zero hide the button</li><li>Help Center “Get help” handed to widget stays one visit</li><li>Assistant no longer sends people to email/phone; message box 44 px and grows</li></ul>
+          <h4 class="r">Developer says still open</h4><ul><li>The assistant found no article for the spam-folder question although one exists (they call it tenant setup, not code)</li></ul></div>
+        <div><h4>What I will check</h4><ul><li>Button on the panel and link under the first question; hidden when one fact fails</li><li>Note shows path + “Read:” titles; fixed greeting; no answer until the customer types</li><li>AI does not repeat an article already read; citation opens the Help Center article with Back</li><li>Yes/No strip; tile count on the Knowledge Base dashboard; Help journey card “Asked the assistant · n answers”</li><li>Older chat open → “Continue” / “Start new”; context goes only into the new one</li><li>Typing label = Help Center name; no “Connect with operator”, no emoji button</li><li>Guest press → sign-in; chat load failure → message + Try again</li><li>Admin checklist: each failing row links to its fix</li><li>Unpublish an article → gone from AI answers within 2 min</li><li>Re-ask the spam-folder question</li></ul></div>
+      </div>
+      <p><span class="tag w">writes: AI chats, maybe a test article</span><span class="tag w">credits → zero and back only with your OK</span><span class="tag w">“Set up for me” not pressed on the shared desk</span><span class="tag">uses AI credits</span></p>
+    </div>
+  </article>
+
+  <article class="tk" id="t3192">
+    <div class="no">NDC-3192<small>Guided help 4<br>Conversations · Desk Integrations<br>Size L</small></div>
+    <div>
+      <h3>Hand-off to a person, and to a ticket with the conversation</h3>
+      <p>“Talk to a person” moves the same AI chat to a human operator, who sees the AI transcript, with no AI turn spent. When nobody is available the widget says the team is offline and makes “Submit a ticket” the main action, without asking salesIQ (asking would file the chat as Missed). A ticket filed after a chat gets a private “chat transcript” comment with “Open chat”; the description stays as the customer wrote it. If salesIQ already opened a ticket from that chat, the customer is shown that ticket instead of the form. A new “Signed-in visitors only” switch stops anonymous visitors starting chats. The server checks the chat belongs to the signed-in visitor before linking it.</p>
+      <div class="cols">
+        <div><h4>Developer says done (26–28 Nov)</h4><ul><li>“No” → “Talk to a person” reached an operator who sees the AI transcript</li><li>Ticket #1326 has transcript comment C-2118; description unchanged; card “Asked the assistant · 1 answer · Open chat”</li><li>Nobody available (AR, dark, 360 px): offline shown, no operator request</li><li>28 Nov: signed-in “Talk to a person” now works in EN and AR; “Checking who is available” while loading</li></ul></div>
+        <div><h4>What I will check</h4><ul><li>Hand-off from AI view, from the panel, and from the Help Center page; operator sees transcript, path and articles (inbox “From the help visit” block)</li><li>AI turn count does not rise on hand-off</li><li>Offline: no request sent (network), ticket is the main action; Busy-only team counts as available</li><li>Ticket after chat: transcript comment, description untouched, card link; “We also send” lists the chat</li><li>Existing ticket from chat → shown instead of form, no second ticket</li><li>“Signed-in visitors only”: anonymous visitor with the widget key cannot start or reopen a chat; Desk settings warning names affected sites/forms</li><li>Security (API): a chat id of another visitor or visit is not linked, ticket still files</li></ul></div>
+      </div>
+      <p><span class="tag w">writes: chats, 1–3 tickets</span><span class="tag w">needs an operator account</span><span class="tag">related: NDC-3439, NDC-3422, NDC-3443</span></p>
+    </div>
+  </article>
+
+  <article class="tk" id="t3193">
+    <div class="no">NDC-3193<small>Guided help 5<br>Help Center · AI Agent<br>Size L</small></div>
+    <div>
+      <h3>AI for guests behind the captcha and limits</h3>
+      <p>A guest (not signed in) can use the AI only when “AI for guests” is on, the guest captcha is on with keys set, the Help Center is not “registration required”, and the chat widget is “signed-in visitors only”. The guest passes a captcha once per visit and gets a 30-minute pass for one browser. Limits: 10 AI answers a day per guest, 300 a day per Help Center (both adjustable), 5 assistant starts an hour per address. A guest chat can never reach a person by any path; in the salesIQ inbox it shows “Guest, AI only” with reply, pick, assign, transfer, take over and Join disabled. Signing in keeps the chat and allows a person.</p>
+      <div class="cols">
+        <div><h4>Developer says done (26–28 Nov)</h4><ul><li>Captcha screen EN and AR-dark-360; bad captcha refused; reused pass refused</li><li>Guest gets AI answer; “Talk to a person” → sign-in notice, chat stays unassigned</li><li>Sign-in keeps the chat and lifts the limit; inbox badge shows</li><li>Guest chats 9f8b0c9f and 0efc5f58 kept for QA</li></ul>
+          <h4 class="r">Developer did NOT check</h4><ul><li>Solving a real captcha (pass was minted by an internal route)</li><li>A guest ticket carrying the guest's own AI transcript</li></ul></div>
+        <div><h4>What I will check</h4><ul><li>Real captcha in a headed browser (you solve it); one captcha per visit</li><li>Guest AI off → sign-in prompt; setting disabled with reason while captcha off; turning captcha off turns guest AI off</li><li>Limit message “You've reached today's limit…” (I lower the per-guest limit to 2 for the test, then restore)</li><li>Operator side: on a guest chat, reply / pick / assign / transfer / take over / Join are disabled with reason</li><li>Guest ticket after AI chat carries only that guest's transcript</li><li>Sign in → same chat continues → can reach a person</li></ul></div>
+      </div>
+      <p><span class="tag w">writes: guest chats, a ticket, limit setting (restored)</span><span class="tag w">needs you for captcha</span><span class="tag">related: NDC-3453 (JWT guest sign-in)</span></p>
+    </div>
+  </article>
+
+  <article class="tk" id="t3194">
+    <div class="no">NDC-3194<small>In-app support 6<br>Help Center · API &amp; Platform<br>Size L</small></div>
+    <div>
+      <h3>Accounts keyed by deployment, tenant and user</h3>
+      <p>A person who signs in through a namespaced widget (e.g. namespace <code>tavi</code>) gets an account keyed by namespace + user id from the token, never by email. Two people with the same email get two accounts, two Desk contacts and two ticket lists. Their Desk contact is “marked”: no email, web form, chat, phone, CRM sync or merge can find or join it. The token's company creates a Desk account named “Company (namespace)”. A company admin sees a read-only “Company” tab with colleagues' tickets; losing admin hides it at once. Plus: a merge now moves an email account only to a contact with that address.</p>
+      <div class="cols">
+        <div><h4>Developer says done (26–28 Nov)</h4><ul><li>Two tokens, one email → two accounts and two contacts</li><li>org_admin shows Company tab; next token without it hides it</li><li>Merge with a marked contact refused (<code>marked_record_merge</code>)</li><li>28 Nov: reused refresh token revokes only that session (iam #132, #133)</li></ul>
+          <h4 class="r">Developer side note (possible bug)</h4><ul><li>A token with a single “name” puts the whole name in last name; first name empty</li></ul></div>
+        <div><h4>What I will check</h4><ul><li>Same email, two users → separate lists, 404 on the other's ticket</li><li>Email to the desk, web form, guest ticket, chat ticket with that email/phone → new unmarked contact, not the marked one</li><li>Merge and merge preview refused; email-account merge rule</li><li>Copied-on ticket not visible to a namespaced account</li><li>Sign-in, forgot password, invitation, email change never reach a namespaced account</li><li>Two tenants with the same name → two Desk accounts; admin tab on/off at once</li><li>Namespace field rules and lock; 10 origins accepted, 11th refused; widget without namespace unchanged</li></ul></div>
+      </div>
+      <p><span class="tag w">writes: test accounts, contacts, tickets</span><span class="tag">1–2 Dec run already passed C5, C6, K1, K9, G6, G7</span><span class="tag">related: NDC-3418, NDC-3384</span></p>
+    </div>
+  </article>
+
+  <article class="tk" id="t3195">
+    <div class="no">NDC-3195<small>In-app support 7<br>API &amp; Platform · Web Widget<br>Size L</small></div>
+    <div>
+      <h3>A Help menu in the Tavi apps</h3>
+      <p>The “?” icon in the shared app header becomes a Help menu in six apps (CRM, Desk, salesIQ, Analytics, Archive, Social). “Get help” loads the support widget on first click, gets a 10-minute single-use token from IAM, and signs the user in with no second login, on Tavi's own articles. CRM keeps “Keyboard shortcuts” in the menu. If Help is off for the deployment or the app's address is not on the list, there is no Get help (greyed “Help isn't available on this page”) and no token request. A failure shows “Help can't load right now” with Try again (no page reload). Admins can rotate the widget secret with an overlap of up to 30 days, then retire the old one.</p>
+      <div class="cols">
+        <div><h4>Developer says done (26–28 Nov)</h4><ul><li>Help from CRM and Desk (EN light), a sample in AR dark; token reaches widget; owner sees Company tab</li><li>28 Nov: no top-bar overlaps in five apps; one click on salesIQ; 429 with Retry-After; widget follows app language and direction</li></ul>
+          <h4 class="r">Developer only partly checked</h4><ul><li>“Menu hidden on an unlisted origin” was simulated by editing the config answer in the browser</li><li>New widget has no greeting, so Arabic header shows “Hi there”</li></ul></div>
+        <div><h4>What I will check</h4><ul><li>All six apps: menu, spinner on first click, widget opens on guided home, launcher hidden, no second login</li><li>Token refused after 10 min and on second use (API replay)</li><li>Secret never in a response, page source or network log</li><li>Real unlisted origin (if one is reachable) → greyed item, no token request</li><li>Try again recovers without reload (block the loader once)</li><li>Read-only (expired trial) tenant still gets help; integration client refused</li><li>Rotate / overlap / retire on a <b>QA widget only</b> (never on the live support widgets)</li><li>360 px header: no overlaps, every tap lands</li></ul></div>
+      </div>
+      <p><span class="tag w">writes: QA widget for secret rotation (deleted after)</span><span class="tag">SUPPORT_HELP_ENABLED=off cannot be tested (server .env)</span><span class="tag">related: NDC-3440, NDC-3419, NDC-3438</span></p>
+    </div>
+  </article>
+
+  <article class="tk" id="t3197">
+    <div class="no">NDC-3197<small>In-app support 8<br>Web Widget<br>Size M</small></div>
+    <div>
+      <h3>Ticket context and opt-in diagnostics</h3>
+      <p>A ticket filed from a Tavi app carries where it came from: tenant, company and user (from the signed sign-in, trusted) and app, page path, browser, build and the last ten request ids (reported by the browser, shown under a separate heading). The page path is cut at “?” or “#”. On the ticket step the user may add a screenshot (browser's own capture prompt, switched on per widget) and page errors (a list, each removable, sent as one text file). Nothing is uploaded before Submit; a failed upload shows “Couldn't attach” and never blocks the submit.</p>
+      <div class="cols">
+        <div><h4>Developer says done (26–28 Nov)</h4><ul><li>Ticket #1328 from CRM Help carries <code>page-errors.txt</code></li><li>Card shows “From the signed sign-in” and “Reported by the browser”</li><li>28 Nov: card contrast fixed in dark</li></ul>
+          <h4 class="r">Developer did NOT check</h4><ul><li>The screenshot (“Add a screenshot” captured nothing in automated Chromium)</li><li>Ticket #1327 got a 500 on submit under load</li></ul></div>
+        <div><h4>What I will check</h4><ul><li>Ticket from each app: all context fields, under the right heading</li><li>Path with query and fragment arrives cut</li><li>Tamper (API): reported value claiming another tenant does not change the signed tenant</li><li>Screenshot in a real browser: prompt, thumbnail, full size, Remove; cancelled capture leaves form usable</li><li>Page errors: list, Remove each, nothing uploaded when all removed</li><li>Failed upload (offline) → “Couldn't attach”, submit still works</li><li>Ticket from widget outside the guided flow still has context</li><li>Screenshot switch per widget</li></ul></div>
+      </div>
+      <p><span class="tag w">writes: 3–6 test tickets</span><span class="tag w">open bug NDC-3407 (Add Screenshot does nothing) is this exact part</span><span class="tag">related: NDC-3384</span></p>
+    </div>
+  </article>
+
+  <article class="tk" id="t3199">
+    <div class="no">NDC-3199<small>In-app support 10<br>Help Center<br>Size M</small></div>
+    <div>
+      <h3>Known issues</h3>
+      <p>A new Help Center feature: notices. A notice has a kind (issue, maintenance, information), English and Arabic title and text, an optional link, a start, an end and an audience (namespaces or companies). Active notices show on the widget home and above the ticket form, even when guided help is off. “This is my problem” ends a guided visit as “known issue” (new report tile) or, outside a visit, hides the notice and thanks the customer. Admins manage them in Desk → Help Center → Known issues (add, edit, end now, delete ended). The control plane posts them through an integration route with its own key and a reason.</p>
+      <div class="cols">
+        <div><h4>Developer says done (26–28 Nov)</h4><ul><li>Integration route: works with key + Idempotency-Key, repeat returns the same notice; 401 without key; refuses missing reason</li><li>Namespace notice shows to namespaced account, not to a guest; “This is my problem” ends the visit; ending removes it</li><li>Fix live: notice now shows on first open from CRM (client-engine #965)</li><li>Test notice bfdd32b2 left active for QA</li></ul>
+          <h4 class="r">Not deployed / note</h4><ul><li>Control plane “Post a known issue” screen (controlPlane #79) → BLOCKED</li><li>Links refused on tavi (no link hosts set) — safe default</li></ul></div>
+        <div><h4>What I will check</h4><ul><li>Desk admin list: add, edit, end now, delete ended; field errors keep typed values</li><li>Audience: shows to my test account only, not to another namespace/company or a guest</li><li>Ends on its own at the end time, no deploy (set 5 min ahead)</li><li>Markup in title/text is shown as text, never run</li><li>Widget home and ticket form; with guided help off too; AR text, other language falls back to EN</li><li>“This is my problem” in and outside a visit; report tile counts it</li><li>Integration route rules (key, reason, idempotency)</li></ul></div>
+      </div>
+      <p><span class="tag w">writes: notices — audience limited to my QA company, so real tavi users never see them</span><span class="tag">ends dev's notice bfdd32b2 only if you say so</span></p>
+    </div>
+  </article>
+</div>
+
+<div class="band" id="plan">
+  <h2>Proposed retest plan</h2>
+  <p>No priority is set on any ticket, so I order by dependency, and put the chat tickets (which need an operator and you for the captcha) last.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>#</th><th>Ticket</th><th>Title</th><th>Retest via</th><th>Writes data</th><th>Needs</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>NDC-3189</td><td>Article suggestions on ticket forms</td><td>Browser + API</td><td>little</td><td>customer account</td></tr>
+      <tr><td class="num">2</td><td>NDC-3194</td><td>Accounts keyed by deployment, tenant, user</td><td>API + browser</td><td>accounts, contacts, tickets</td><td>QA JWT widget or 2 tenants</td></tr>
+      <tr><td class="num">3</td><td>NDC-3195</td><td>Help menu in the Tavi apps</td><td>Browser (6 apps) + API</td><td>QA widget for secret rotation</td><td>app user on tavi</td></tr>
+      <tr><td class="num">4</td><td>NDC-3197</td><td>Ticket context and diagnostics</td><td>Browser (headed) + API</td><td>tickets</td><td>you approve screen share once</td></tr>
+      <tr><td class="num">5</td><td>NDC-3199</td><td>Known issues</td><td>Browser + API</td><td>notices (QA audience)</td><td>— (console part BLOCKED)</td></tr>
+      <tr><td class="num">6</td><td>NDC-3191</td><td>AI answers for signed-in customers</td><td>Browser</td><td>chats; credits only with OK</td><td>AI credits</td></tr>
+      <tr><td class="num">7</td><td>NDC-3192</td><td>Hand-off to a person and ticket</td><td>Browser, 2 profiles + API</td><td>chats, tickets</td><td>operator account</td></tr>
+      <tr><td class="num">8</td><td>NDC-3193</td><td>AI for guests behind captcha</td><td>Headed browser + API</td><td>guest chats, limit (restored)</td><td>you solve captcha</td></tr>
+    </tbody>
+  </table></div>
+  <p>Everything I create is named <b>QA RT …</b>, logged, and removed once at the end. Evidence: annotated screenshot per ticket. Nothing goes to Plane without your approval of the draft.</p>
+</div>
+
+<div class="band" id="bugs">
+  <h2>Open bugs already filed in this area</h2>
+  <p>From our 1–6 Dec Help Widget runs, all still in Bug. If one reproduces inside a ticket's scope I will name it in the result, not file it again.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Bug</th><th>Pri.</th><th>Title (short)</th><th>Touches</th></tr></thead>
+    <tbody>
+      <tr><td>NDC-3407</td><td>High</td><td>Add Screenshot does nothing in the widget ticket form</td><td>3197</td></tr>
+      <tr><td>NDC-3418</td><td>High</td><td>Widget sign-in accepts a token whose email is not verified</td><td>3194, 3195</td></tr>
+      <tr><td>NDC-3443</td><td>High</td><td>Chat reply while widget closed: no toast, badge or sound</td><td>3192</td></tr>
+      <tr><td>NDC-3384</td><td>Med.</td><td>Widget sign-in 503 under load (contact update)</td><td>3194, 3197</td></tr>
+      <tr><td>NDC-3419</td><td>Med.</td><td>routeTo('tickets') refuses after sign-in</td><td>3195</td></tr>
+      <tr><td>NDC-3422</td><td>Med.</td><td>Operators see only a display name for widget chats</td><td>3192</td></tr>
+      <tr><td>NDC-3439</td><td>Med.</td><td>Chats go to the chat widget's department; pre-chat asks again</td><td>3192</td></tr>
+      <tr><td>NDC-3453</td><td>Med.</td><td>JWT mode sends a signed-out visitor to Help Center sign-in</td><td>3193, 3195</td></tr>
+      <tr><td>NDC-3440</td><td>Low</td><td>IAM help config says “enabled” for any app name</td><td>3195</td></tr>
+      <tr><td>NDC-3438</td><td>Low</td><td>Disabled widget reports “origin_not_allowed”</td><td>3195</td></tr>
+      <tr><td>others</td><td></td><td>NDC-3420, 3421, 3423–3426, 3428, 3429, 3437, 3441, 3442, 3449, 3450, 3452, 3502, 3389 · gap list NDC-3499 (Backlog)</td><td>widget admin, not these phases</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="band" id="ask">
+  <h2>Decisions I need before starting</h2>
+  <ol class="q">
+    <li><b>Which tickets?</b> Default: all 8 in the order above.</li>
+    <li><b>Environment and accounts:</b> tavi / tenant anywarestg (the developer's) — confirm the URL, which admin, customer and operator accounts to use, and whether a second tavi tenant is available for the “two tenants, same email” checks.</li>
+    <li><b>Writing data on the shared support desk:</b> OK to create QA RT tickets, chats, Help Center accounts, a QA JWT widget and audience-limited notices, all removed at the end?</li>
+    <li><b>AI credits:</b> OK to spend some AI answers, and to set credits to zero for one check and restore them (3191)? Or skip that check?</li>
+    <li><b>Your hands:</b> are you available to solve the Turnstile captcha (3193) and approve one screen-share prompt (3197) in a window I open?</li>
+    <li><b>Developer leftovers:</b> leave notice bfdd32b2, guest chats 9f8b0c9f / 0efc5f58 and the GH6 test accounts as they are?</li>
+  </ol>
+  <p class="sub">Sources: Plane descriptions and comments of NDC-3187, 3188, 3189, 3191–3195, 3197, 3199 read 8 Dec 2026; earlier run files in executions/execu_2026-12-01_help-widgets.</p>
+</div>
+
+</body>
+</html>

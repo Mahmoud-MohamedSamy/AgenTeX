@@ -1,0 +1,6 @@
+// node g8.js "label1" "label2" ... : open widget, click each label in turn (exact-ish text), dump the panel text + button list after each
+const {open,openHelp,SS,saveState}=require('./uihelp');const path=process.argv.slice(2);
+(async()=>{const {b,p,net}=await open('ndc-staging-owner');globalThis.PG=p;const o=[];const f=await openHelp(p,'https://staging-crm.taviportal.com');
+const dump=async()=>({text:(await f.locator('body').innerText()).replace(/\s+/g,' ').slice(0,900),buttons:(await f.locator('button:visible,a:visible').allInnerTexts()).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,30)});
+for(const [i,l] of path.entries()){await f.getByText(l,{exact:false}).first().click({timeout:15000});await p.waitForTimeout(3500);o.push({clicked:l,...await dump()});await p.screenshot({path:SS+`g8-${i}.png`})}
+await saveState(p.context());await b.close();console.log(JSON.stringify(o,null,1));console.log('NET',JSON.stringify(net.filter(x=>/guided|assistant|chat/i.test(x.u)).map(x=>x.m+' '+x.s+' '+x.u.replace(/https:\/\/[^/]+/,'')).slice(-15),null,1))})().catch(async e=>{await globalThis.PG?.screenshot({path:SS+'g8-err.png'}).catch(()=>{});console.error('ERR',e.message.split('\n')[0]);process.exit(1)});

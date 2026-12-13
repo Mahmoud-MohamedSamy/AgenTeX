@@ -1,0 +1,10 @@
+const path=require('path');const P='D:/Software Testing/Automation/Agentex Installation/Agentex Installation';const {chromium}=require(path.join(P,'node_modules/playwright-core'));
+const RUN=path.resolve(__dirname,'..');const SS=RUN+'/screenshots/raw/';const HOME='https://staging-crm.taviportal.com/help/hc1.a7a7a7a7000000000000000000000004.rDvrZfW_-TBcbb_XkySGodjzQfiQLj80dsTNfdLteDw/';
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:true});const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();
+const net=[];p.on('response',r=>{if(/kb\/articles|suggest/.test(r.url()))net.push(r.status()+' '+r.url().replace(/.*public\/[^/]+/,''))});
+const errs=[];p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,150))});
+await p.goto(HOME+'tickets/new',{waitUntil:'networkidle',timeout:90000});await p.getByText('Choose a department').first().click();await p.getByRole('option',{name:'Tech'}).click();await p.waitForTimeout(2000);
+await p.getByLabel(/subject/i).first().pressSequentially('forgot password',{delay:50});await p.waitForTimeout(2500);
+await p.locator('[class*=suggestions__row]').first().click();await p.waitForTimeout(8000);
+console.log(JSON.stringify({panel:(await p.locator('.hc-suggested').innerText()).slice(0,300),net,errs}));
+await p.screenshot({path:SS+'3189-1280-article-loaded.png'});await b.close()})();

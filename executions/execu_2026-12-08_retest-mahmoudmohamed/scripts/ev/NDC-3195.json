@@ -1,0 +1,242 @@
+{
+ "out": "NDC-3195-retest-FAIL.png",
+ "ticket": "NDC-3195",
+ "title": "In-app support 7: a Help menu in the Tavi apps",
+ "verdict": "FAIL",
+ "date": "8–9 Dec 2026",
+ "env": "NDC-Staging apps (staging-crm / desk / omnichannel / analytics / archive.taviportal.com) → widget \"Tavi support (staging apps)\" on the live support desk · Edge · ndc-staging-owner (Owner) · live: QA RT 3194 widget",
+ "panels": [
+  {
+   "img": "3195-stg-crm-widget.png",
+   "w": 1440,
+   "h": 900,
+   "crop": [
+    1040,
+    200,
+    400,
+    700
+   ],
+   "caption": "Staging CRM → Help → Get help: widget opens signed in on the guided home, header \"Help · CRM\"",
+   "boxes": [
+    {
+     "b": [
+      1052,
+      228,
+      1150,
+      256
+     ],
+     "n": 1,
+     "kind": "PASS"
+    },
+    {
+     "b": [
+      1366,
+      828,
+      1420,
+      880
+     ],
+     "n": 2
+    }
+   ]
+  },
+  {
+   "img": "3195-01-stg-crm-closed.png",
+   "w": 1440,
+   "h": 900,
+   "crop": [
+    1040,
+    200,
+    400,
+    700
+   ],
+   "caption": "After closing the widget: a round \"?\" launcher bubble stays at the bottom right (expected hidden)",
+   "boxes": [
+    {
+     "b": [
+      1304,
+      826,
+      1360,
+      880
+     ],
+     "n": 3,
+     "kind": "FAIL"
+    }
+   ]
+  },
+  {
+   "img": "3195-05-stg-loadfail.png",
+   "w": 1440,
+   "h": 900,
+   "crop": [
+    1000,
+    0,
+    440,
+    300
+   ],
+   "caption": "Loader blocked: \"Help can't load right now\" + Try again (Try again then opens the widget, no reload)",
+   "boxes": [
+    {
+     "b": [
+      1096,
+      56,
+      1294,
+      128
+     ],
+     "n": 4,
+     "kind": "PASS"
+    }
+   ]
+  },
+  {
+   "img": "3195-09-stg-crm-ar.png",
+   "w": 1440,
+   "h": 900,
+   "crop": [
+    0,
+    200,
+    440,
+    300
+   ],
+   "caption": "App in Arabic: widget right to left, lang ar, Arabic greeting",
+   "boxes": [
+    {
+     "b": [
+      22,
+      216,
+      396,
+      330
+     ],
+     "n": 5,
+     "kind": "PASS"
+    }
+   ]
+  },
+  {
+   "img": "3195-api.png",
+   "w": 1600,
+   "h": 900,
+   "crop": [
+    0,
+    0,
+    1600,
+    500
+   ],
+   "full": true,
+   "caption": "API checks: token lifetime/reuse/expiry, no secret, burst limit, secret rotation, live unlisted address",
+   "boxes": [
+    {
+     "b": [
+      30,
+      96,
+      1570,
+      280
+     ],
+     "n": 6,
+     "kind": "PASS"
+    },
+    {
+     "b": [
+      30,
+      284,
+      1570,
+      328
+     ],
+     "n": 7,
+     "kind": "PASS"
+    },
+    {
+     "b": [
+      30,
+      331,
+      1570,
+      443
+     ],
+     "n": 8,
+     "kind": "PASS"
+    },
+    {
+     "b": [
+      30,
+      446,
+      1570,
+      490
+     ],
+     "n": 9,
+     "kind": "DECISION"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  [
+   "1",
+   "Help opens in every app (01)",
+   "Spinner, then widget signed in on guided home, \"Help · <app>\"; other menu items kept",
+   "CRM, Desk, Omnichannel, Analytics, Archive: yes; CRM still has Keyboard shortcuts. Vault/Social not reachable signed in",
+   "PASS"
+  ],
+  [
+   "2–3",
+   "Launcher after closing (01)",
+   "Floating launcher stays hidden; Help is reopened from the app menu",
+   "A \"?\" launcher bubble stays at the bottom right after close",
+   "FAIL"
+  ],
+  [
+   "4",
+   "Help can't load (05)",
+   "Clear message + Try again, no page reload",
+   "\"Help can't load right now\" + Try again; Try again opens the widget",
+   "PASS"
+  ],
+  [
+   "5",
+   "Arabic (09)",
+   "RTL widget in the app language",
+   "dir rtl, lang ar, Arabic greeting; app set back to EN",
+   "PASS"
+  ],
+  [
+   "6",
+   "Token (02, 03)",
+   "Short-lived, one use, no secret in the browser",
+   "300 s, jti, replay refused, expired after 11 min; no secret found",
+   "PASS"
+  ],
+  [
+   "7",
+   "Burst (06)",
+   "Rate limit, app keeps working",
+   "429 after 28 with Retry-After 60",
+   "PASS"
+  ],
+  [
+   "8",
+   "Secret rotation (08)",
+   "Overlap ≤ allowed, both secrets work, retire kills the old one",
+   "1-day overlap OK on staging + live QA widget; 31 days refused but with vague \"The widget is not valid.\"",
+   "PASS"
+  ],
+  [
+   "—",
+   "360 px (10)",
+   "Help reachable, no sideways scroll",
+   "Get help in the More menu + floating \"?\"; widget opens; no sideways scroll (CRM, Desk, Omnichannel)",
+   "PASS"
+  ],
+  [
+   "9",
+   "Unlisted address (04)",
+   "Greyed \"Get help\" + \"Help isn't available on this page\"",
+   "Live desk.anyware.software: Help button not shown, no token request. Staging: no unlisted app to sign in to",
+   "DECISION"
+  ],
+  [
+   "—",
+   "Read-only tenant (07); live production apps",
+   "—",
+   "Not run: no read-only tenant / integration client; no production *.taviportal.com account",
+   "BLOCKED"
+  ]
+ ]
+}

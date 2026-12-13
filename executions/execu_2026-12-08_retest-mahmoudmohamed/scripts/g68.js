@@ -1,0 +1,10 @@
+eval(fs.readFileSync(path.join(RUN,"scripts/lib3194.js"),"utf8").replace(/\bconst /g,"var ").replace(/^(async )?function (\w+)/gm,(m,a,n)=>"var "+n+"="+(a||"")+"function "));
+const o={};const S0=st();const C='e8dc0a24-c645-4346-929d-42e1016bc112';const s=S('ndc-staging-owner');const se=await login(S0.key,{sub:'qa-rt-u1',given_name:'QA RT',family_name:'Visitor'});
+const av=async()=>{const a=await hcApi(se,'GET','guided/assistant?fresh=1');return a.s+' '+JSON.stringify(a.j?.data)};const rows=async()=>(await s('GET','/help-centers/e74f2abb-e28d-400e-908c-f2c54862e389/assistant')).j?.data?.rows?.filter(x=>!x.ok).map(x=>x.key+':'+x.reason+' fix='+x.fix);
+o.before=await av();
+let r=await s('POST',`/salesiq/channels/${C}/toggle`,{enabled:false});o.off=r.s+' '+r.t.slice(0,200);
+ledger('STG: QA chat widget e8dc0a24 disabled briefly for 3191-07');o.enabledNow=(await s('GET','/salesiq/channels/'+C)).j.data.enabled;
+o.whileOff=await av();o.rowsOff=await rows();
+r=await s('POST',`/salesiq/channels/${C}/enable`,{});o.on=r.s;
+o.enabledAfter=(await s('GET','/salesiq/channels/'+C)).j.data.enabled;ledger('STG: QA chat widget e8dc0a24 enabled again → '+o.enabledAfter);o.after=await av();o.rowsAfter=await rows();
+return o;

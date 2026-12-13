@@ -1,0 +1,2 @@
+const s=S('ndc-staging-owner');const o={};const f=(await s('GET','/desk/web-forms/a7dd0efc'.replace('a7dd0efc',JSON.parse(fs.readFileSync(path.join(RUN,'out/stg-3194-state.json'),'utf8')).fid)));o.fid=f.s+' '+JSON.stringify({name:f.j?.data?.name,dept:f.j?.data?.department_id,status:f.j?.data?.status,keys:Object.keys(f.j?.data||{}).join(',').slice(0,300)});
+const l=await s('GET','/desk/web-forms?limit=100');o.list=l.s+' '+JSON.stringify(arr(l.j?.data?.forms||l.j?.data).map(x=>x.name+'|'+String(x.department_id).slice(0,8)+'|'+x.status)).slice(0,700);return o;

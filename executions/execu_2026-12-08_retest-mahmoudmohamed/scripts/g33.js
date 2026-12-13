@@ -1,0 +1,5 @@
+const s=S('ndc-staging-owner');const o={};const D='1c06bdfa-f06a-46f1-9d97-41c2cfa3467b',W='e8dc0a24-c645-4346-929d-42e1016bc112';const st=(r)=>r.s+' '+r.t.slice(0,160);
+const tries=[['PATCH',`/desk/departments/${D}`,{live_chat_widget_id:W}],['PUT',`/desk/departments/${D}/live-chat-widget`,{widget_id:W}],['PUT',`/desk/departments/${D}/chat-widget`,{channel_id:W}],['PATCH',`/desk/departments/${D}/channels/chat`,{is_enabled:true,configuration:{salesiq_channel_id:W}}],['PUT',`/desk/departments/${D}/channels/chat`,{is_enabled:true,configuration:{salesiq_channel_id:W}}],['POST',`/desk/departments/${D}/channels`,{channel_type:'chat',is_enabled:true,configuration:{salesiq_channel_id:W}}]];
+for(const [m,u,b] of tries){const r=await s(m,u,b);const a=(await s('GET',`/desk/departments/${D}`)).j.data;o[m+' '+u.replace(D,'D')]=st(r)+' → lcw='+a.live_chat_widget_id;if(a.live_chat_widget_id){ledger(`STG: desk dept QA RT 3191 linked to chat widget ${W} via ${m} ${u}`);break}}
+const v=await s('PATCH',`/desk/departments/${D}`,{visibility:'public'});o.vis=st(v)+' → '+(await s('GET',`/desk/departments/${D}`)).j.data.visibility;
+return o;

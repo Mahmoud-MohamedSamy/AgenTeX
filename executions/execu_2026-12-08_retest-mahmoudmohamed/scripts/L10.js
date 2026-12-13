@@ -1,0 +1,14 @@
+eval(fs.readFileSync(path.join(RUN,"scripts/liblive.js"),"utf8").replace(/\bconst /g,"var ").replace(/^(async )?function (\w+)/gm,(m,a,n)=>"var "+n+"="+(a||"")+"function "));
+const o={};const S0=st();const p=P('owner');
+const hc=JSON.parse(fs.readFileSync(RUN+'/out/live-hc-baseline-9dec.json','utf8'));const HK=hc.help_center_key||JSON.parse(JSON.stringify(hc)).help_center_key;
+const ins=async()=>{const d=(await p('GET','/desk/kb/insights?date_preset=today')).j?.data||{};return{keys:Object.keys(d).join(','),searches:d.searches??d.total_searches,terms:[...(d.top_searches||[]),...(d.no_result_searches||[])].filter(t=>/zebrafax|okapi|جوال/.test(t.term))}};
+o.insBefore=await ins();
+const A=await login(S0.key,{sub:T1+':qa-rt-same',tenant:T1,last_name:'QA RT User A'});
+const sug=async(text,se,lang='en')=>{const r=await pf('POST',`/${encodeURIComponent(se?se.hk:A.hk)}/kb/suggestions`,{ws:se?.ws,hc:se?.hc,body:{text,language:lang}});return r.s+' '+JSON.stringify(arr(r.j?.data?.items||r.j?.data).map(i=>i.title.replace('QA RT 3189 ','*')))};
+o.hkSame=A.hk===HK;
+for(const t of ['zebrafax billing','zebrafax'])o['05 guest '+t]=await sug(t,null);
+for(const t of ['zebrafax billing','zebrafax'])o['05 signed '+t]=await sug(t,A);
+for(const t of ['تغيير رقم الجوال','رقم الجواله','تغير رقم الجوال','الجوال','استرجاع فلوسي'])o['04 signed '+t]=await sug(t,A,'ar');
+o['04 guest الجوال']=await sug('الجوال',null,'ar');
+o['03 sanity reset password guest']=await sug('reset password',null);
+setSt({hk:A.hk});return o;

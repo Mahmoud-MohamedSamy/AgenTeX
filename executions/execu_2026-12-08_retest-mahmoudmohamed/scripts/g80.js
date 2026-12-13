@@ -1,0 +1,3 @@
+eval(fs.readFileSync(path.join(RUN,"scripts/lib3194.js"),"utf8").replace(/\bconst /g,"var ").replace(/^(async )?function (\w+)/gm,(m,a,n)=>"var "+n+"="+(a||"")+"function "));
+const S0=st();const se=await login(S0.key,{sub:'qa-rt-u1',given_name:'QA RT',family_name:'Visitor'});const o={fid:String(S0.fid).slice(0,8)};
+for(const p of ['forms','tickets/forms','forms?department_id=1c06bdfa-f06a-46f1-9d97-41c2cfa3467b']){const r=await hcApi(se,'GET',p);o[p]=r.s+' '+JSON.stringify(arr(r.j?.data?.forms||r.j?.data).map(f=>({id:f.id,name:f.name,dept:f.department_id||f.department?.name}))).slice(0,400)}return o;

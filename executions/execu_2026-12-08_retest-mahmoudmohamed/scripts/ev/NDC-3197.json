@@ -1,0 +1,201 @@
+{
+ "out": "NDC-3197-retest-FAIL.png",
+ "ticket": "NDC-3197",
+ "title": "In-app support 8: ticket context and opt-in diagnostics",
+ "verdict": "FAIL",
+ "date": "9 Dec 2026",
+ "env": "NDC-Staging apps (staging-crm / staging-desk / staging-analytics.taviportal.com) → widget \"Tavi support (staging apps)\" on the live support desk desk.anyware.software · Edge · account ndc-staging-owner (Owner, Wonder Travel)",
+ "panels": [
+  {
+   "img": "3197-05-stg-desk-errors-left.png",
+   "w": 1440,
+   "h": 900,
+   "crop": [
+    1040,
+    470,
+    385,
+    250
+   ],
+   "caption": "Staging Desk, Submit a ticket: 1 page error kept (one was removed with its ×), nothing uploaded yet",
+   "boxes": [
+    {
+     "b": [
+      1062,
+      488,
+      1402,
+      566
+     ],
+     "n": 1,
+     "kind": "PASS"
+    },
+    {
+     "b": [
+      1060,
+      620,
+      1404,
+      663
+     ],
+     "n": 2
+    }
+   ]
+  },
+  {
+   "img": "3197-stg-desk-errors-result.png",
+   "w": 1440,
+   "h": 900,
+   "crop": [
+    1040,
+    470,
+    385,
+    250
+   ],
+   "caption": "Same form about 50 s after Submit: \"Something went wrong. Try again.\" No ticket was filed",
+   "boxes": [
+    {
+     "b": [
+      1060,
+      612,
+      1404,
+      650
+     ],
+     "n": 3,
+     "kind": "FAIL"
+    }
+   ]
+  },
+  {
+   "img": "3197-05-api-scanning.png",
+   "w": 1600,
+   "h": 900,
+   "crop": [
+    0,
+    0,
+    1600,
+    390
+   ],
+   "full": true,
+   "caption": "Network: the page-errors.txt upload works, then every submit gets 503 HELP_CENTER_UNAVAILABLE reason scanning (7 tries); the same form with no file is filed",
+   "boxes": [
+    {
+     "b": [
+      30,
+      140,
+      1570,
+      324
+     ],
+     "n": 4,
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      30,
+      323,
+      1570,
+      372
+     ],
+     "n": 5,
+     "kind": "PASS"
+    }
+   ]
+  },
+  {
+   "img": "3197-stg-analytics-failupload-result.png",
+   "w": 1440,
+   "h": 900,
+   "crop": [
+    1040,
+    470,
+    385,
+    260
+   ],
+   "caption": "Staging Analytics, upload blocked: \"Couldn't attach · Retry\" and the ticket is not filed",
+   "boxes": [
+    {
+     "b": [
+      1222,
+      498,
+      1362,
+      523
+     ],
+     "n": 6,
+     "kind": "FAIL"
+    },
+    {
+     "b": [
+      1060,
+      619,
+      1404,
+      673
+     ],
+     "n": 7,
+     "kind": "FAIL"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  [
+   "1–2",
+   "Page errors list + remove (05)",
+   "Each error listed, each can be removed, nothing sent before Submit",
+   "Listed (uncaught errors and unhandled rejections), × removes one, no upload before Submit",
+   "PASS"
+  ],
+  [
+   "3–5",
+   "Submit with page errors kept (05)",
+   "Ticket is filed with page-errors.txt attached",
+   "Upload OK, then submit → 503 HELP_CENTER_UNAVAILABLE \"scanning\" ×7 in ~50 s → \"Something went wrong. Try again.\" No ticket (3 of 3 runs). Same form without the file is filed (#126, #127)",
+   "FAIL"
+  ],
+  [
+   "6–7",
+   "Upload fails (07)",
+   "Failed upload never blocks submit: ticket is filed and the agent sees it was not attached",
+   "\"Couldn't attach · Retry\" + \"Something couldn't be attached. Retry it, or remove it and submit without it.\" Ticket not filed",
+   "FAIL"
+  ],
+  [
+   "—",
+   "Add a screenshot (04)",
+   "Screen capture prompt, image attached",
+   "Nothing happens; console: \"Permissions policy violation: display-capture is not allowed in this document\" (open bug NDC-3407)",
+   "FAIL"
+  ],
+  [
+   "—",
+   "Context sent with the ticket (01, 08)",
+   "Page, app version, last request ids sent; signed workspace from the token",
+   "host_reported app/page/build/10 request ids sent from Tickets → Submit a ticket; agent-context shows Wonder Travel / Owner. Desk ticket cards not viewed (session limit) — please check #126–#128",
+   "INFO"
+  ],
+  [
+   "—",
+   "Page path privacy (02)",
+   "No query string or #fragment sent",
+   "/?q=secret123#partX → \"/\", /hq?q=secret123#partX → \"/hq\"",
+   "PASS"
+  ],
+  [
+   "—",
+   "Faked host context (03)",
+   "Signed workspace/role/user cannot be changed by the page",
+   "Ticket #128 sent fake tenant/company/app/page; still Wonder Travel / Owner / ndc-staging-owner",
+   "PASS"
+  ],
+  [
+   "—",
+   "Per-workspace switch (09)",
+   "Screenshots off → no screenshot option",
+   "No \"Add a screenshot\"; page errors still offered; restored to on",
+   "PASS"
+  ],
+  [
+   "—",
+   "Live column",
+   "Same checks from the production Tavi apps",
+   "Not run: needs a production *.taviportal.com account",
+   "BLOCKED"
+  ]
+ ]
+}

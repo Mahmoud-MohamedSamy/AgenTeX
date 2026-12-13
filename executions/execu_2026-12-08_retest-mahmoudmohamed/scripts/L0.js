@@ -1,0 +1,10 @@
+const p=P('owner');const o={};
+const hc=(await p('GET',`/help-centers/${HC}`)).j.data;
+save('live-hc-baseline-9dec.json',hc);
+o.hcKeys=Object.keys(hc).join(' ');o.access=hc.access;o.key=hc.key||hc.public_key||hc.help_center_key;o.urls=JSON.stringify({u:hc.url,pu:hc.public_url,d:hc.domain}).slice(0,300);
+const w=(await p('GET',`/help-centers/${HC}/widgets`));o.widgets=arr(w.j?.data).map(x=>[x.id,x.name,x.auth_mode,x.identity_namespace,x.status||x.enabled,(x.allowed_origins||[]).length]);
+const a=await p('GET','/desk/kb/articles?limit=100');const l=arr(a.j?.data);o.nArticles=l.length;
+o.articles=l.map(x=>[x.title.slice(0,50),x.status,x.visibility||x.permission,x.department?.name||String(x.department_id).slice(0,8),x.language]);
+save('live-kb-articles.json',l.map(x=>({id:x.id,title:x.title,status:x.status,visibility:x.visibility,dept:x.department?.name||x.department_id,lang:x.language,slug:x.slug})));
+const ins=await p('GET','/desk/kb/insights?date_preset=today');o.insights=ins.s+' searches='+ins.j?.data?.searches;
+return o;

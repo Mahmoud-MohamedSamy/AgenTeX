@@ -1,0 +1,1 @@
+const s=S('ndc-staging-owner'),p=P('owner');const o={};for(const u of ['/agents/runtime-status','/agents/health','/ai/health']){const a=await s('GET',u),b=await p('GET',u);o[u]={stg:a.s+' '+JSON.stringify(a.j?.data).slice(0,400),live:b.s+' '+JSON.stringify(b.j?.data).slice(0,400)}}return o;

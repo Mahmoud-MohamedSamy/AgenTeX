@@ -1,0 +1,4 @@
+const s=S('ndc-staging-owner');const o={};const S0=JSON.parse(fs.readFileSync(path.join(RUN,'out/stg-3191-state.json'),'utf8'));const sq=async()=>arr((await s('GET','/salesiq/articles?page=1&page_size=50&q=QA%20RT')).j?.data?.articles).map(x=>x.title.slice(12,40)+'|'+x.status);
+o.before=await sq();let r=await s('POST',`/desk/kb/articles/${S0.kbArt}/unpublish`,{});o.unpub=r.s+' '+(r.s>=300?r.t.slice(0,200):'');const t0=Date.now();ledger(`STG: KB article ${S0.kbArt} unpublished (3191-09) — republish after`);
+for(const w of [30,60,90,120]){await sleep(30000);o['t'+w]=await sq()}
+const runs=(await s('GET','/salesiq/desk-integration/kb-sync')).j.data.runs.slice(0,2).map(r=>r.trigger+' '+r.started_at.slice(11,19)+' withdrawn='+r.withdrawn);o.runs=runs;o.unpubAt=new Date(t0).toISOString().slice(11,19);return o;

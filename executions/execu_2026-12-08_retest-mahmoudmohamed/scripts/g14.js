@@ -1,0 +1,2 @@
+const p=P('owner');const me=(await p('GET','/salesiq/operators/me/profile')).j?.data||{};const op=(await p('GET','/salesiq/operators/0fc744eb-42a2-4382-9546-c84f77b268bc')).j?.data||{};
+return {meIsSupportOperator:me.user_id===op.user_id||me.id===op.user_id,manual_status:op.manual_status,current_status:op.current_status,is_connected:op.is_connected,can_take_chats:op.can_take_chats,active:op.active_chat_count};

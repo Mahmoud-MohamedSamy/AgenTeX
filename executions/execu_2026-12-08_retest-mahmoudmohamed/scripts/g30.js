@@ -1,0 +1,2 @@
+const s=S('ndc-staging-owner'),p=P('owner');const l=(await p('GET','/desk/departments/becb205b-e6be-4229-8575-a6c8a4fbd49c')).j?.data;const q=(await s('GET','/desk/departments/1c06bdfa-f06a-46f1-9d97-41c2cfa3467b')).j?.data;
+const diff={};for(const k of new Set([...Object.keys(l||{}),...Object.keys(q||{})])){if(/^(id|name|created|updated|description)/.test(k))continue;const a=JSON.stringify(l?.[k]),b=JSON.stringify(q?.[k]);if(a!==b)diff[k]=[String(a).slice(0,120),String(b).slice(0,120)]}return diff;

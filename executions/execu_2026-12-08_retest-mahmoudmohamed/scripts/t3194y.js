@@ -1,0 +1,11 @@
+eval(fs.readFileSync(path.join(RUN,"scripts/lib3194.js"),"utf8").replace(/\bconst /g,"var ").replace(/^(async )?function (\w+)/gm,(m,a,n)=>"var "+n+"="+(a||"")+"function "));
+const o={};const S0=st();const e=r=>r.s+' '+(r.j?.error?.code||'')+' '+mask(JSON.stringify(r.j?.error?.details||r.j?.error?.message||'')).slice(0,180);
+const HK='hc1.a7a7a7a7000000000000000000000004.rDvrZfW_-TBcbb_XkySGodjzQfiQLj80dsTNfdLteDw';const hk=p=>`/${encodeURIComponent(HK)}/${p}`;
+o.signIn=e(await pf('POST',hk('sign-in'),{body:{email:X,password:'QaRt-3194-NotSet!'}}));
+o.forgot=e(await pf('POST',hk('password/forgot'),{body:{email:X}}));
+const accs=async()=>arr((await WT('GET',`/help-centers/${HCS}/accounts?limit=50&q=qa.rt.3194`)).j?.data?.accounts).filter(a=>a.email===X).map(a=>({id:a.id,ns:a.identity_namespace,st:a.status,mail:a.last_email_status,pw:a.pending_email}));
+const before=await accs();o.before=before.map(a=>a.id.slice(0,8)+' ns='+a.ns+' mail='+a.mail);
+const inv=await WT('POST',`/help-centers/${HCS}/invitations`,{emails:[X]});o.invite=inv.s+' '+mask(JSON.stringify(inv.j?.data||inv.j?.error)).slice(0,300);ledger('STG: HC invitation to X (3194-06) — DELETE any new non-namespaced HC account for X');
+await sleep(3000);const after=await accs();o.after=after.map(a=>a.id.slice(0,8)+' ns='+a.ns+' st='+a.st+' mail='+a.mail);
+const newOnes=after.filter(a=>!before.some(b=>b.id===a.id));o.newAccounts=newOnes.map(a=>a.id.slice(0,8)+' ns='+a.ns);setSt({invAcc:newOnes.map(a=>a.id)});
+return o;

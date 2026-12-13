@@ -1,0 +1,2 @@
+const s=S('ndc-staging-owner'),p=P('owner');const a=(await s('GET','/ai/policy')).j.data;const b=JSON.parse(fs.readFileSync(path.join(RUN,'out/g-stg-ai-policy-baseline-9dec.json'),'utf8'));
+const lv=(await p('GET','/ai/policy')).j.data;return {verNow:a.version,verBase:b.version,agents:a.descriptor.features.agents,liveAgents:lv.descriptor.features.agents,liveDefaults:lv.descriptor.defaults,stgDefaults:a.descriptor.defaults,liveOther:Object.keys(lv.descriptor).join(',')};

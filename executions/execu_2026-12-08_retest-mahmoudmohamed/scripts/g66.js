@@ -1,0 +1,2 @@
+const s=S('ndc-staging-owner');const C='e87931fb-7730-4a2e-8e24-49e975d7c34c';const m=await s('GET',`/salesiq/conversations/${C}/messages`);const l=arr(m.j?.data?.messages||m.j?.data);
+return {keys:Object.keys(l[0]||{}).join(','),rows:l.map(x=>JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k,v])=>/type|sender|created|sent|kind|citation|source|visib|author|internal/i.test(k)).map(([k,v])=>[k,typeof v==='object'?JSON.stringify(v).slice(0,200):v]))))};

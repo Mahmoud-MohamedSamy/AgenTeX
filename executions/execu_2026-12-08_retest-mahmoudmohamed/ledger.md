@@ -1,0 +1,110 @@
+- 2026-12-08T14:23:59 NDC-Staging HC e74f2abb: access.ticket_suggestions false -> true (3189). Restore to false.
+- 2026-12-08T14:25:23 NDC-Staging KB article "QA RT 3189 تغيير رقم الجوال في حسابك" 6cdbf534-5b94-4520-a213-6e863598b48a (3189)
+- 2026-12-08T14:25:24 NDC-Staging KB article "QA RT 3189 zebrafax guide 1" 998671dd-f488-40cb-9119-3539d9217018 (3189)
+- 2026-12-08T14:25:28 NDC-Staging KB article "QA RT 3189 zebrafax guide 2" 9c0982ef-dac0-404d-b585-a23803a0b122 (3189)
+- 2026-12-08T14:25:31 NDC-Staging KB article "QA RT 3189 zebrafax guide 3" 20460a55-f784-4254-a573-83a38b08afa6 (3189)
+- 2026-12-08T14:25:33 NDC-Staging KB article "QA RT 3189 zebrafax guide 4" 4ea69d1c-037e-4791-90ae-3d7391788f9e (3189)
+- 2026-12-08T14:25:36 NDC-Staging KB article "QA RT 3189 zebrafax guide 5" 226edd48-50e9-4871-a729-6ecc0296dd14 (3189)
+- 2026-12-08T14:25:39 NDC-Staging KB article "QA RT 3189 zebrafax guide 6" bc0c8425-e87f-4024-b535-86e91048761f (3189)
+- 2026-12-08T14:31:43 NDC-Staging HC e74f2abb: access.mode sign_in_to_submit -> open (3189 guest form). Restore to sign_in_to_submit.
+- 2026-12-08T14:43:18 NDC-Staging HC e74f2abb: access restored to baseline (ticket_suggestions=false, mode=sign_in_to_submit).
+- 2026-12-08T14:43:54 NDC-Staging HC e74f2abb: access.mode -> open (3189-01 UI off check)
+- 2026-12-08T14:44:24 NDC-Staging HC e74f2abb: access.mode -> sign_in_to_submit (3189-01 UI off check)
+- 8 Dec: doc Result dropdown got option Skipped; NDC-Staging column of 3199 (9 rows) and 3191/3192/3193 (23 rows) set to Skipped with a note under 3199 and 3193 tables (doc rev 69). No tenant writes.
+- 2026-12-08T20:14:18 STG: created widget "QA RT 3194 widget" 1414bb75-7bc6-41dc-93f4-ec0824cf7c21 on HC e74f2abb-e28d-400e-908c-f2c54862e389 — DELETE at cleanup
+- 2026-12-08T20:16:06 STG: QA RT 3194 widget workspaces QA RT Tenant 1/2 added + on (deleted with the widget)
+- 2026-12-08T20:17:03 STG: tickets #null "QA RT 3194 A" + #8014 "QA RT 3194 B" via QA RT 3194 widget (JWT, email X qa.rt.3194@example.com) — DELETE+PURGE, plus their contacts/accounts
+- 2026-12-08T20:19:08 STG: ticket #8015 QA RT 3194 D — DELETE
+- 2026-12-08T20:19:44 STG: HC e74f2abb access.colleague_tickets → true (3194-08) — REVERT false
+- 2026-12-08T20:20:04 STG: colleague_tickets reverted false 200 
+- 2026-12-08T20:21:00 STG: HC e74f2abb access.colleague_tickets → true (3194-08) — REVERT false
+- 2026-12-08T20:21:19 STG: colleague_tickets reverted false 200 
+- 2026-12-08T20:21:47 STG: widget "QA RT 3194 ns rules" 21d068e8-4d94-49a3-9e96-78fedb516d7c — DELETE
+- 2026-12-08T20:21:57 STG: widget QA RT 3194 ns rules deleted 204
+- 2026-12-08T20:22:15 STG: colleague_tickets → true (3194-08 read-only) — REVERT
+- 2026-12-08T20:22:22 STG: colleague_tickets reverted false 200
+- 2026-12-08T20:22:34 STG: ticket #8016 QA RT 3194 single name (contact qa.rt.3194.single) — DELETE
+- 2026-12-08T20:22:46 STG: colleague_tickets → true (3194-08 reply) — REVERT
+- 2026-12-08T20:22:49 STG: colleague_tickets reverted false 200
+- 2026-12-08T20:23:51 STG: colleague_tickets → true (3194-08 reply) — REVERT
+- 2026-12-08T20:23:54 STG: colleague_tickets reverted false 200
+- 2026-12-08T20:29:00 STG: HC guest_captcha → false (3194-03 guest ticket) — REVERT true
+- 2026-12-08T20:29:03 STG: guest_captcha reverted true 200
+- 2026-12-08T20:29:18 STG: HC guest_captcha false + mode open (3194-03) — REVERT captcha true, mode sign_in_to_submit
+- 2026-12-08T20:29:23 STG: guest_captcha true + mode sign_in_to_submit reverted 200
+- 2026-12-08T20:29:39 STG: HC guest_captcha false + mode open (3194-03) — REVERT captcha true, mode sign_in_to_submit
+- 2026-12-08T20:29:57 STG: guest_captcha true + mode sign_in_to_submit reverted 200
+- 2026-12-08T20:30:16 STG: guest ticket #8017 QA RT 3194 guest + unmarked contact 4cfbacc2 — DELETE
+- 2026-12-08T20:31:32 STG: CC qa.rt.3194@example.com added on guest ticket (deleted with ticket)
+- 2026-12-08T20:32:07 STG: HC invitation to X (3194-06) — DELETE any new non-namespaced HC account for X
+- 2026-12-08T20:32:22 STG: HC guest_captcha false + cc_tickets true (3194-05/06) — REVERT captcha true, cc_tickets false
+- 2026-12-08T20:32:35 STG: captcha true + cc_tickets false reverted 200
+- 2026-12-09T09:00:49 LIVE: created widget "QA RT 3194 widget" 5456bb76-2934-47b0-8b96-f9df8c1850f9 on live HC bcfbc85d-2433-4235-b825-a6f7b4d95843 — DELETE at cleanup
+- 2026-12-09T09:02:05 LIVE: QA RT 3194 widget workspaces QA RT Tenant 1/2 added + on (deleted with the widget)
+- 2026-12-09T09:02:45 LIVE: tickets #120 "QA RT 3194 A" + #121 "QA RT 3194 B" via QA RT 3194 widget (email qa.rt.3194@example.com) — DELETE+PURGE with contacts/accounts
+- 2026-12-09T09:05:04 LIVE: ticket #122 QA RT 3194 CC + contact/HC account qa.rt.3194.other@example.com — DELETE
+- 2026-12-09T09:06:00 LIVE: ticket #123 QA RT 3194 CC + contact/HC account qa.rt.3194.other@example.com — DELETE
+- 2026-12-09T09:06:38 LIVE: HC invitation to qa.rt.3194@example.com (3194-06) — DELETE the new non-namespaced HC account
+- 2026-12-09T09:11:08 LIVE: ticket #124 QA RT 3194 single name + contact qa.rt.3194.single — DELETE
+- 2026-12-09T09:13:44 STG: ticket #8092 QA RT 3194 single name 2 + contact qa.rt.3194.single2@example.com + HC account — DELETE
+- 2026-12-09T09:14:42 LIVE: KB article "QA RT 3189 تغيير رقم الجوال في حسابك" 60e4422c-8022-4c66-b039-67717deeeced (registered_users) — DELETE+PURGE
+- 2026-12-09T09:14:43 LIVE: KB article "QA RT 3189 zebrafax members billing guide" 5f5eba4a-bdec-4b8f-910b-0a268baaf072 (registered_users) — DELETE+PURGE
+- 2026-12-09T09:16:00 LIVE: ticket #125 QA RT 3189 submit during limit — DELETE
+- 2026-12-09T09:43:06 STG: QA RT 3194 widget secret rotated + previous retired (3195-08); widget deleted at cleanup
+- 2026-12-09T09:43:18 LIVE: QA RT 3194 widget secret rotated + previous retired (3195-08); widget deleted at cleanup
+- 2026-12-09T09:46:03 LIVE desk (from NDC-Staging crm Help): ticket "QA RT context crm errors" by ndc-staging-owner — DELETE
+- 2026-12-09T09:46:58 LIVE desk (from NDC-Staging crm Help): ticket "QA RT context crm errors" by ndc-staging-owner — DELETE
+- 2026-12-09T09:47:50 LIVE desk (from NDC-Staging desk Help): ticket "QA RT context desk errors" by ndc-staging-owner — DELETE
+- 2026-12-09T10:00:48 LIVE desk (from NDC-Staging desk Help): ticket "QA RT context desk errors" by ndc-staging-owner — DELETE
+- 2026-12-09T10:02:20 LIVE desk (from NDC-Staging analytics Help): ticket "QA RT context analytics failupload" by ndc-staging-owner — DELETE
+- 2026-12-09T10:07:25 LIVE desk (from NDC-Staging desk Help): ticket "QA RT context desk errors" by ndc-staging-owner — DELETE
+- 2026-12-09T10:14:37 LIVE desk (from NDC-Staging crm Help): ticket "QA RT context crm fake-tenant" — DELETE
+- 2026-12-09T10:20:27 LIVE staging-apps widget, Wonder Travel row: capabilities.screenshots -> false (3197-09) — RESTORE to true
+- 2026-12-09T10:21:22 LIVE staging-apps widget, Wonder Travel row: capabilities.screenshots -> true (3197-09) RESTORED
+- 2026-12-09 LIVE desk cleanup list (9 Dec): QA RT 3194 widget 5456bb76 (+ workspaces), tickets #120-#125 + extra 140502b4 (#122) + #126 #127 #128 (QA RT context crm …), contacts qa.rt.3194*, accounts "QA RT Co (qa-rt-3194)…", HC accounts ns qa-rt-3194 (15385171, d3b533a5, 21d6a0d1 + others with qa.rt.3194*), invited HC account 9da454d9, 2 KB articles QA RT 3189 (out/live-3194-state.json articles). Staging extra: ticket #8092 + contact/HC account qa.rt.3194.single2. Uploaded page-errors.txt files (never attached) may remain in storage.
+- 2026-12-09T14:52:14 STG: department "QA RT 3191 Help AI" 1c06bdfa-f06a-46f1-9d97-41c2cfa3467b created — DELETE
+- 2026-12-09T14:52:15 STG: HC e74f2abb-e28d-400e-908c-f2c54862e389 assistant/setup on dept 1c06bdfa-f06a-46f1-9d97-41c2cfa3467b → 400 (creates AI bot/agent/settings) — UNDO
+- 2026-12-09T15:01:55 LIVE HC bcfbc85d-2433-4235-b825-a6f7b4d95843: 3193-01 settings rules start (guest_captcha/guest_ai), baseline captcha=true guest_ai=false
+- 2026-12-09T15:01:58 LIVE HC: 3193-01 restored captcha=true guest_ai=false access identical to baseline=true
+- 2026-12-09T15:13:48 STG: salesiq department "QA RT 3191 Help AI" 625a2e0c-7e48-4081-b799-a881840de508 — DELETE
+- 2026-12-09T15:13:58 STG: salesiq brand "QA RT Help AI" e1464169-6363-4f80-9c0a-5774c0fc14c4 — DELETE
+- 2026-12-09T15:14:31 STG: web chat widget "QA RT Help AI chat" e8dc0a24-c645-4346-929d-42e1016bc112 — DELETE
+- 2026-12-09T15:18:37 STG: desk dept QA RT 3191 channels: chat → widget e8dc0a24-c645-4346-929d-42e1016bc112
+- 2026-12-09T15:19:00 STG: HC e74f2abb-e28d-400e-908c-f2c54862e389 assistant/setup on QA RT 3191 dept → 200 — UNDO at cleanup
+- STG: setup created zobot "AI assistant (QA RT 3191 Help AI)" 973f5d41-3175-5c1f-b5ed-fc888a60a430 — DELETE
+- 2026-12-09T15:20:51 STG: AI agent "QA RT Help AI assistant" c4ff96d4-bc45-5f60-8666-8952b10d9bd5 — DELETE
+- 2026-12-09T15:23:05 STG: KB category "QA RT 3191 Help" d71031d8-e248-4b56-af3d-c755b4831da8 — DELETE
+- 2026-12-09T15:23:10 STG: KB article "QA RT 3191 How to reset your password" f216346a-61fc-46c9-a841-2385fb7bc392 — DELETE+PURGE
+- 2026-12-09T15:23:59 STG: AI policy features.agents false→true (v54→v55) — RESTORE from out/g-stg-ai-policy-baseline-9dec.json
+- 2026-12-09T15:26:59 STG: kb-sync was switched ON by assistant/setup at 15:18:53 (enabled_at) — RESTORE enabled=false at cleanup (check with dev if it should stay)
+- 2026-12-09T15:27:52 STG: chat (salesiq) article synced "QA RT 3191 How to reset your password" 55ee217f-eae0-46d2-9d7f-a7b70fe46690 — goes with the Desk article (withdraw/delete)
+- 2026-12-09T15:28:19 STG: HC e74f2abb-e28d-400e-908c-f2c54862e389 access guided_help false→true, ai_department_id null→QA RT 3191 — RESTORE from out/g-stg-hc-baseline-9dec.json
+- 2026-12-09T15:29:59 STG: QA RT 3194 widget 1414bb75 dept Tech→QA RT 3191 Help AI, chat module on (widget deleted at cleanup anyway)
+- 2026-12-09T15:32:14 NOTE: guided/tree 204 on the live HC page was a headless-UA artefact (HeadlessChrome gets 204); with a normal UA the live HC Get help page shows the guided questions. Finding withdrawn.
+- 2026-12-09T15:33:26 STG: KB article "QA RT 3191 Change your email address" a40a8a9a-cf59-435f-85fe-07018fc9e80f — DELETE+PURGE
+- 2026-12-09T15:33:29 STG: guided tree b03f2a44-64a7-4095-b2be-6c7a5e9d534c for QA RT 3194 widget — DELETE at cleanup
+- 2026-12-09T15:51:18 STG: QA chat widget e8dc0a24 disabled briefly for 3191-07
+- 2026-12-09T15:51:22 STG: QA chat widget e8dc0a24 enabled again → true
+- 2026-12-09T15:51:41 STG: QA chat widget e8dc0a24 disabled briefly for 3191-07
+- 2026-12-09T15:51:46 STG: QA chat widget e8dc0a24 enabled again → true
+- 2026-12-09T15:52:05 STG: QA bot 973f5d41-3175-5c1f-b5ed-fc888a60a430 unpublish (3191-07) → 204
+- 2026-12-09T15:52:50 STG: QA bot 973f5d41-3175-5c1f-b5ed-fc888a60a430 publish (3191-07) → 409
+- 2026-12-09T15:53:11 STG: QA bot restore attempt → {"status":"draft","enabled":false} bots=["973f5d41-3175-5c1f-b5ed-fc888a60a430 AI assistant (QA RT 3191 Help AI) draft"]
+- 2026-12-09T15:53:27 STG: QA bot restore attempt 2 → {"status":"draft","enabled":false,"unpub":false}
+- 2026-12-09T15:53:34 STG: QA bot restore attempt 2 → {"status":"draft","enabled":false,"unpub":false}
+- 2026-12-09T15:53:55 STG: QA bot enable/publish → {"status":"draft","enabled":false} setup 422
+- 2026-12-09T15:54:07 STG: QA bot 973f5d41-3175-5c1f-b5ed-fc888a60a430 deleted (stuck unpublished) → 204
+- 2026-12-09T15:54:11 STG: setup re-created QA bot 973f5d41-3175-5c1f-b5ed-fc888a60a430 — DELETE at cleanup
+- 2026-12-09T15:54:27 STG: setup with agent_id → 200 ["ai_feature:ok","ai_credits:ok","bot:ok","agent:ok","ag
+- 2026-12-09T15:59:46 STG: KB article f216346a-61fc-46c9-a841-2385fb7bc392 unpublished (3191-09) — republish after
+- 2026-12-09T16:04:21 STG: KB article f216346a-61fc-46c9-a841-2385fb7bc392 republished
+- 2026-12-09T16:14:51 STG: ticket #8096 (3192-07 ownOtherVisit) — DELETE
+- 2026-12-09T16:15:46 STG: ticket #8096 c01522c8-e759-4200-ab24-acd8abef7000 "QA RT 3192-07 own chat other visit" — DELETE
+- 2026-12-09T16:15:49 STG: ticket #8095 d8b1b67a-da00-4b1d-a82f-db13bc76d909 "QA RT 3192-07 other visitor chat" — DELETE
+- 2026-12-09T16:28:13 STG: ticket #8097 a555c41b-151e-4a16-8c68-6208381f5d55 "QA RT after chat" — DELETE
+- 2026-12-10T07:41:19 STG: one browser sign-in as ndc-staging-owner on staging-omnichannel.taviportal.com (operator cases)
+- 2026-12-10T07:50:48 STG: salesiq dept QA RT 3191 Help AI 625a2e0c-7e48-4081-b799-a881840de508 operator_ids []→[staging owner] for operator cases — dept deleted at cleanup
+- 2026-12-10T07:51:21 STG: FINDING PATCH /salesiq/departments/{id} with {name,operator_ids} reset is_public true→false and is_enabled true→false; restored with full body → 200
+- 2026-12-10T08:27:48 STG: QA Team 1 provisioned as Omnichannel operator e82f62cb-9904-42c7-a13c-77a7449820b9 (profile …203, dept QA RT 3191 Help AI only) — REMOVE at cleanup
+- 2026-12-10T08:28:11 STG: one browser sign-in as QA Team 1 on staging-omnichannel.taviportal.com (operator cases)
+- 2026-12-10T08:39:07 STG: FINDING convert chat to Desk ticket: operator QA Team 1 (has Desk app) → 503 DESK_NOT_AVAILABLE on /desk-ticket/options; owner → convertible false reason missing_identity (signed-in help visitor shows as Unknown visitor). Also menu item 'Send to Zoho Desk' in Omnichannel.

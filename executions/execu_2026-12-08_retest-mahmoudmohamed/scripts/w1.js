@@ -1,0 +1,36 @@
+// Staging QA widget host page on http://localhost:8789, signed-in QA visitor, step driver.
+// node w1.js "<step>" ... steps: open | click:<text> | clickre:<regex> | type:<text> | enter | wait:<ms> | shot:<name> | text | back | dark | ar | w360
+const path=require('path'),http=require('http'),fs=require('fs'),crypto=require('crypto');const {chromium}=require(path.join('D:/Software Testing/Automation/Agentex Installation/Agentex Installation','node_modules/playwright-core'));
+const SS=path.resolve(__dirname,'../screenshots/raw')+'/';const SCR='C:/Users/Dell/AppData/Local/Temp/claude/s/212491373539/scratchpad';
+const snippet=fs.readFileSync(SCR+'/stgembed/snippet.txt','utf8').replace(' nonce="YOUR_NONCE"','');const sec=JSON.parse(fs.readFileSync(SCR+'/r30/qa3194-secret.json','utf8')).cur;
+const b64u=b=>Buffer.from(b).toString('base64url');function sign(c){const h=b64u(JSON.stringify({alg:'HS256',typ:'JWT'})),p=b64u(JSON.stringify(c));return h+'.'+p+'.'+crypto.createHmac('sha256',sec).update(h+'.'+p).digest('base64url')}
+const USER=process.env.QAUSER||'qa-rt-u1';function tok(){const now=Math.floor(Date.now()/1000);return sign({sub:USER,email:(process.env.QAEMAIL||'qa.rt.3194')+'@example.com',email_verified:true,given_name:'QA RT',family_name:'Visitor',org:{id:'a7a7a7a7-0000-0000-0000-00000000aa01',name:'QA RT Co'},org_admin:false,iat:now,exp:now+300,jti:crypto.randomUUID()})}
+const LANG=process.env.LANG2||'en';const page=`<!doctype html><html lang="${LANG}" dir="${LANG==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><title>QA RT host</title></head><body style="font-family:sans-serif"><h1>QA RT 3191 host page</h1><p>Test page for the staging help widget.</p>${snippet}
+<script>window.__login=async()=>{for(let i=0;i<60&&!window.AnywareHelp;i++)await new Promise(r=>setTimeout(r,250));try{await window.AnywareHelp.login(()=>window.__tok());return 'ok'}catch(e){return 'err '+JSON.stringify(e)}}</script></body></html>`;
+const srv=http.createServer((q,r)=>{r.writeHead(200,{'content-type':'text/html'});r.end(page)}).listen(8789);
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:process.env.HEADED?false:true});const W=process.env.W360?360:1280;
+const ctx=await b.newContext({userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0',viewport:{width:W,height:860},colorScheme:process.env.DARK?'dark':'light',locale:LANG==='ar'?'ar-EG':'en-US'});const p=await ctx.newPage();const o={steps:[]};const net=[],cons=[];
+await p.exposeFunction('__tok',()=>tok());
+p.on('response',r=>{const u=r.url();if(/guided|assistant|salesiq|chat|widget|visits|person|session|bootstrap|omni|socket|realtime/i.test(u)&&!/\.js$|\.css$/.test(u))net.push(r.status()+' '+r.request().method()+' '+u.replace(/\?.*/,'').replace(/h[wc]1\.[\w.-]+/g,'K').replace(/^https:\/\/[^/]+/,'').slice(0,110))});
+if(process.env.LOGBODY)ctx.on('request',r=>{const u=r.url();if(/salesiq[/]widget[/](bootstrap|identify|messages)/.test(u)){const h=r.headers();o.req=(o.req||[]);o.req.push(r.method()+' '+u.split('?')[0]+' hdr='+Object.keys(h).filter(k=>/^x-|authorization/i.test(k)).join(',')+' body='+String(r.postData()||'').replace(/("[a-z_]*(token|secret|signature|jwt|hash|key)[a-z_]*":")[^"]+/gi,'$1<redacted>').slice(0,400))}});
+p.on('console',m=>{if(m.type()==='error')cons.push(m.text().slice(0,160))});
+await p.goto('http://localhost:8789/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(3000);if(process.env.BLOCKCHAT){let n=0;await p.route(u=>u.href.includes('omnichannel')&&u.href.includes('widget/index.html'),r=>{n++;if(n<=Number(process.env.BLOCKCHAT))return r.abort();return r.continue()})}o.login=process.env.NOLOGIN?'skipped':await p.evaluate(()=>window.__login());await p.waitForTimeout(1500);
+const fr=()=>p.frames().find(f=>/embed\/help|help-widget|widget\/index/.test(f.url())&&f!==p.mainFrame())||p.frames().filter(f=>f!==p.mainFrame()).pop();
+const txt=async()=>{const f=fr();const parts=[];for(const g of p.frames().filter(x=>x!==p.mainFrame())){try{parts.push((await g.locator('body').innerText({timeout:3000})).replace(/\s+/g,' ').slice(0,900))}catch{}}return parts.join(' || ')};
+let n=0;for(const st of process.argv.slice(2)){n++;const [k,...rest]=st.split(':');const v=rest.join(':');try{
+ if(k==='open'){await p.evaluate(()=>window.AnywareHelp.open&&window.AnywareHelp.open());await p.waitForTimeout(3500)}
+ else if(k==='click'||k==='clickre'){let done=false;for(const g of p.frames()){const loc=k==='click'?g.getByText(v,{exact:false}):g.getByText(new RegExp(v,'i'));const c=await loc.count().catch(()=>0);if(c){await loc.last().click({timeout:5000});done=true;break}}o.steps.push(n+' '+st+(done?' ✓':' ✗ not found'));await p.waitForTimeout(3500)}
+ else if(k==='type'){let done=false;for(const g of [...p.frames()].reverse()){const t=g.locator('textarea:visible,input[type=text]:visible').last();if(await t.count().catch(()=>0)){await t.fill(v);done=true;break}}o.steps.push(n+' type'+(done?' ✓':' ✗'))}
+ else if(k==='enter'){await p.keyboard.press('Enter');await p.waitForTimeout(parseInt(v||'12000'))}
+ else if(k==='role'){let done=false;for(const g of p.frames()){const loc=g.getByRole('button',{name:new RegExp(v,'i')});if(await loc.count().catch(()=>0)){await loc.first().click({timeout:5000});done=true;break}}o.steps.push(n+' '+st+(done?' ✓':' ✗'));await p.waitForTimeout(3000)}
+ else if(k==='clickc'){const g=p.frames().find(f=>/omnichannel/.test(f.url()));let done=false;if(g){const loc=g.getByText(new RegExp(v,'i'));if(await loc.count().catch(()=>0)){await loc.last().click({timeout:5000});done=true}}o.steps.push(n+' '+st+(done?' ✓':' ✗'));await p.waitForTimeout(4000)}
+ else if(k==='clickh'){const g=p.frames().find(f=>f.url().includes('embed/help/app'));let done=false;if(g){const loc=g.getByText(new RegExp(v,'i'));if(await loc.count().catch(()=>0)){await loc.first().click({timeout:5000});done=true}}o.steps.push(n+' '+st+(done?' ✓':' ✗'));await p.waitForTimeout(3500)}
+ else if(k==='url'){o['url'+n]=p.url()+' | pages='+ctx.pages().length+' '+ctx.pages().map(x=>x.url().split('?')[0].replace(/h[wc]1[.][A-Za-z0-9._-]+/g,'K').slice(0,90)).join(' ; ')}
+ else if(k==='evalc'){const g=p.frames().find(f=>/omnichannel/.test(f.url()));o['evalc'+n]=g?await g.evaluate(v).catch(e=>'ERR '+e.message.slice(0,100)):'no chat frame'}
+ else if(k==='fillh'){const g=p.frames().find(f=>f.url().includes('embed/help/app'));const [lab,...val]=v.split('=');let done=false;if(g){const loc=g.getByLabel(new RegExp(lab,'i'));if(await loc.count().catch(()=>0)){await loc.first().fill(val.join('='));done=true}}o.steps.push(n+' fillh '+lab+(done?' ✓':' ✗'))}
+ else if(k==='wait'){await p.waitForTimeout(parseInt(v))}
+ else if(k==='shot'){await p.screenshot({path:SS+v+'.png'});o.steps.push(n+' shot '+v)}
+ else if(k==='text'){o['text'+n]=await txt()}
+ else if(k==='eval'){o['eval'+n]=await p.evaluate(v)}
+}catch(e){o.steps.push(n+' '+st+' ERR '+e.message.split('\n')[0].slice(0,140))}}
+o.frames=p.frames().map(f=>f.url().split('?')[0].replace(/h[wc]1[.][A-Za-z0-9._-]+/g,'K').slice(0,90));o.net=[...new Set(net)].slice(-40);o.console=cons.slice(-8);await b.close();srv.close();console.log(JSON.stringify(o,null,1))})().catch(e=>{console.error('ERR',e.message.split('\n')[0]);srv.close();process.exit(1)});

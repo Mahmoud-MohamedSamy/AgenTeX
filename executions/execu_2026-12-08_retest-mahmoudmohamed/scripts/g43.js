@@ -1,0 +1,1 @@
+const s=S('ndc-staging-owner'),p=P('owner');const o={};for(const b of ['/ai','/documents','/ai-assist','/crm/ai']){const a=await s('GET',b+'/settings/features');if(a.s===200){o.base=b;o.stg=a.j.data;o.live=(await p('GET',b+'/settings/features')).j?.data;break}o[b]=a.s}return o;

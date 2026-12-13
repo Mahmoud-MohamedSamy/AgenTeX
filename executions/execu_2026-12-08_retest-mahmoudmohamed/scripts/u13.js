@@ -1,0 +1,13 @@
+// 3195-04 live: desk.anyware.software is not on the Tavi support widget's origin list. Reuse the API session (no new sign-in).
+const path=require('path'),os=require('os'),fs=require('fs');const {chromium}=require(path.join('D:/Software Testing/Automation/Agentex Installation/Agentex Installation','node_modules/playwright-core'));const SS=path.resolve(__dirname,'../screenshots/raw/');
+const st=JSON.parse(fs.readFileSync(path.join(os.tmpdir(),'qa-tavi-tokens','r30-P-owner.json'),'utf8'));
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:true});const exp=Math.floor(Date.now()/1000)+3600;
+const ctx=await b.newContext({viewport:{width:1440,height:900},storageState:{cookies:['aw','aw_desk'].flatMap(n=>[{name:n+'_access_token',value:st.a,domain:'.anyware.software',path:'/',expires:exp,httpOnly:false,secure:true,sameSite:'Lax'},{name:n+'_refresh_token',value:st.r,domain:'.anyware.software',path:'/',expires:exp,httpOnly:false,secure:true,sameSite:'Lax'}]),origins:[{origin:'https://desk.anyware.software',localStorage:[{name:'aw_auth_tenant_id',value:'a7a7a7a7-0000-0000-0000-000000000007'}]}]}});
+const p=await ctx.newPage();const net=[];p.on('request',r=>{if(/widget-token|embed\/help|support\/config/.test(r.url()))net.push(r.method()+' '+r.url().replace(/hw1\.[\w.-]+/,'K').slice(0,100))});
+await p.goto('https://desk.anyware.software/',{waitUntil:'domcontentloaded'});for(let i=0;i<40;i++){await p.waitForTimeout(1000);if(await p.locator('button[aria-label="Help"],button[aria-label="Get help"],input[type=password]').count())break}await p.waitForTimeout(2000);
+const o={url:p.url(),signedIn:!(await p.$('input[type=password]'))};
+if(o.signedIn){o.helpButtons=await p.$$eval('button[aria-label*="elp"]',e=>e.map(x=>[x.getAttribute('aria-label'),x.getAttribute('aria-haspopup'),x.disabled,x.getAttribute('aria-disabled'),x.title].join('/')));
+ const h=p.locator('button[aria-label="Help"],button[aria-label="Get help"]').first();if(await h.count()){await h.click().catch(e=>o.clickErr=e.message.slice(0,80));await p.waitForTimeout(1500);o.menu=(await p.locator('[role=menu],[role=tooltip]').allInnerTexts()).join('|').replace(/\s+/g,' ');
+  o.getHelpItem=await p.getByRole('menuitem',{name:/get help|help isn/i}).first().evaluate(e=>({dis:e.getAttribute('aria-disabled')||e.getAttribute('data-disabled'),txt:e.innerText.replace(/\s+/g,' ')})).catch(()=>null)}
+ await p.waitForTimeout(3000);await p.screenshot({path:SS+'/3195-04-live-desk-unlisted.png'})}
+o.net=net;console.log(JSON.stringify(o,null,1));await b.close()})().catch(e=>{console.error('ERR',e.message.split('\n')[0]);process.exit(1)});

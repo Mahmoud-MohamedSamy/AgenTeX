@@ -1,0 +1,20 @@
+const K='hc1.a7a7a7a7000000000000000000000004.rDvrZfW_-TBcbb_XkySGodjzQfiQLj80dsTNfdLteDw';const B='https://staging-crm.taviportal.com/api/v1/help-center/public/'+K;
+const post=async(b)=>{const r=await fetch(B+'/kb/suggestions',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch{};return{s:r.status,items:arr(j?.data),t:t.slice(0,200),ra:r.headers.get('retry-after')}};
+const T=x=>x.items.map(i=>i.title.replace('QA RT 3189 ',''));const o={};
+let r=await post({text:'zebrafax',language:'en'});o['02 zebrafax (6 match)']=r.s+' n='+r.items.length+' '+JSON.stringify(T(r));
+o['02 fields']=JSON.stringify(Object.keys(r.items[0]||{}));
+r=await post({text:'password',language:'en'});o['03 password']=JSON.stringify(T(r));
+r=await post({text:'password wifi vpn connection',language:'en'});o['03 password+wifi vpn']=JSON.stringify(T(r));
+r=await post({text:'I cannot connect to the office network over vpn when working from home',language:'en'});o['03 long question']=JSON.stringify(T(r));
+r=await post({text:'my booking confirmation email never arrived',language:'en'});o['03 booking long']=JSON.stringify(T(r));
+r=await post({text:'e-ticket',language:'en'});o['03 e-ticket']=JSON.stringify(T(r));
+r=await post({text:'print itinerary',language:'en'});o['03 print itinerary']=JSON.stringify(T(r));
+for(const q of ['تغيير رقم الجوال','الجوال','الجواله','جوال','رقم','تغير رقم الجوال']){r=await post({text:q,language:'ar'});o['04 ar '+q]=r.s+' '+JSON.stringify(T(r))}
+r=await post({text:'تغيير رقم الجوال',language:'en'});o['04 ar text, lang en']=JSON.stringify(T(r).concat(r.items.map(i=>i.language)));
+r=await post({text:'two-step verification',language:'en'});o['05 guest registered-only']=JSON.stringify(T(r));
+r=await post({text:'QA RT18 KB article',language:'en'});o['05 guest agents-only']=JSON.stringify(T(r));
+r=await post({text:'zzqqxx nothingmatches',language:'en'});o['07 empty']=r.s+' n='+r.items.length;
+r=await post({text:'',language:'en'});o['edge empty text']=r.s+' '+r.t;
+r=await post({text:'<script>alert(1)</script> password',language:'en'});o['edge markup']=r.s+' n='+r.items.length;
+r=await post({text:'password'.repeat(500),language:'en'});o['edge 4000 chars']=r.s+' '+r.t.slice(0,120);
+return o;

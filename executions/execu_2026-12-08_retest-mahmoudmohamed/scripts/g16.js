@@ -1,0 +1,4 @@
+const {open,SS,saveState}=require('./uihelp');const pages=process.argv.slice(2);
+(async()=>{const {b,p}=await open('ndc-staging-owner');const o={};const api=[];p.on('request',r=>{const u=r.url();if(/\/api\/v1\//.test(u)&&!/permissions|me\/profile|notifications|presence|unread/.test(u))api.push(r.method()+' '+u.replace(/^https:\/\/[^/]+\/api\/v1/,'').replace(/\?.*/,''))});
+for(const pg of pages){api.push('--- '+pg);await p.goto('https://staging-omnichannel.taviportal.com'+pg,{waitUntil:'domcontentloaded'});await p.waitForTimeout(9000);o[pg]=(await p.locator('main,body').first().innerText()).replace(/\s+/g,' ').slice(0,500);await p.screenshot({path:SS+'g16'+pg.replace(/\W+/g,'-')+'.png'})}
+await saveState(p.context());await b.close();console.log(JSON.stringify(o,null,1));console.log([...new Set(api)].join('\n'))})().catch(e=>{console.error('ERR',e.message.split('\n')[0]);process.exit(1)});

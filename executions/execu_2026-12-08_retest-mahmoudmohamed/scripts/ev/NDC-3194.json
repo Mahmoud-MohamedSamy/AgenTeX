@@ -1,0 +1,86 @@
+{
+ "out": "NDC-3194-retest-FAIL.png",
+ "ticket": "NDC-3194",
+ "title": "In-app support 6: accounts keyed by deployment, tenant and user (live desk)",
+ "verdict": "FAIL",
+ "label": "LIVE: 7 PASS · 1 FAIL · 2 BLOCKED",
+ "date": "9 Dec 2026",
+ "env": "Live support desk desk.anyware.software (Help Center bcfbc85d) · temporary \"QA RT 3194 widget\", namespace qa-rt-3194 · API with signed widget tokens · NDC-Staging re-run of 10 the same day",
+ "panels": [
+  {
+   "img": "3194-live-api.png",
+   "w": 1600,
+   "h": 900,
+   "crop": [
+    0,
+    0,
+    1600,
+    545
+   ],
+   "full": true,
+   "caption": "Live desk: each row is a call made with the QA widget and what the desk returned",
+   "boxes": [
+    {
+     "b": [
+      30,
+      96,
+      1570,
+      397
+     ],
+     "n": 1,
+     "kind": "PASS"
+    },
+    {
+     "b": [
+      30,
+      399,
+      1570,
+      465
+     ],
+     "n": 2,
+     "kind": "BLOCKED"
+    },
+    {
+     "b": [
+      30,
+      467,
+      1570,
+      533
+     ],
+     "n": 3,
+     "kind": "FAIL"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  [
+   "1",
+   "01, 02, 04, 05, 06, 07, 09",
+   "Same as NDC-Staging",
+   "Same results: identity matched, no duplicates (409), CC'd ticket hidden (404), namespaced account cannot sign in with password, org shown, namespace locked",
+   "PASS"
+  ],
+  [
+   "2",
+   "03 guest/email/web form; 08 colleague tickets",
+   "—",
+   "Not run on live: needs tenant-wide settings changed (sign in to submit + captcha, colleague tickets off) or a real mailbox",
+   "BLOCKED"
+  ],
+  [
+   "3",
+   "10 name sent as one field",
+   "Help Center account and Desk contact store the same name; no guessed split",
+   "HC account: last name \"QA RT Single\" (whole name). Desk contact: split at the last space into first + last. Same on NDC-Staging (#8092: \"QA RT Single\" + \"Two\")",
+   "FAIL"
+  ],
+  [
+   "—",
+   "Token with ws claim",
+   "—",
+   "Live desk accepts it (staging desk refused it as malformed)",
+   "INFO"
+  ]
+ ]
+}
