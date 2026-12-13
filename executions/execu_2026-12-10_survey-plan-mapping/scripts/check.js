@@ -1,0 +1,13 @@
+const path=require('path');const P='D:/Software Testing/Automation/Agentex Installation/Agentex Installation';const R=P+'/executions/execu_2026-12-10_survey-plan-mapping';
+const {chromium}=require(path.join(P,'node_modules/playwright-core'));
+(async()=>{const b=await chromium.launch({channel:'msedge'});const p=await b.newPage({viewport:{width:1400,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+ await p.goto('file:///'+R+'/plan-v2-preview.html');await p.waitForTimeout(1500);
+ const cnt=async()=>p.textContent('#count');console.log('all',await cnt());
+ await p.selectOption('#fs','19');console.log('S19',await cnt());await p.selectOption('#fs','20');console.log('S20',await cnt());await p.selectOption('#fs','');
+ await p.selectOption('#ftk','NDC-3587');console.log('3587',await cnt());await p.selectOption('#ftk','none');console.log('none',await cnt());await p.selectOption('#ftk','');
+ await p.selectOption('#fn','new');console.log('new',await cnt());await p.selectOption('#fn','');
+ await p.fill('#fq','Zoho:');await p.dispatchEvent('#fq','input');console.log('zoho text',await cnt());await p.fill('#fq','');await p.dispatchEvent('#fq','input');
+ await p.locator('#tickets').scrollIntoViewIfNeeded();await p.screenshot({path:R+'/shots/v2-tickets.png'});
+ await p.locator('#zoho10').scrollIntoViewIfNeeded();await p.screenshot({path:R+'/shots/v2-zoho.png'});
+ await p.selectOption('#ftk','NDC-3588');await p.locator('#catalogue').scrollIntoViewIfNeeded();await p.screenshot({path:R+'/shots/v2-cat.png'});
+ console.log('errors',errs.length,errs.slice(0,3));await b.close()})();

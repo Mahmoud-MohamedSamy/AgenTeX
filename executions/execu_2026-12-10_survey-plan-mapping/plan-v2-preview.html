@@ -1,0 +1,760 @@
+<title>TAVI Surveys Test Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky contents on the left, reading column on the right; the case catalogue is a filterable table. */
+:root{
+  --bg:#f6f8f8; --surface:#ffffff; --fg:#17201f; --muted:#5a6866; --line:#d9e1e0;
+  --accent:#0f7a6c; --accent-soft:#e2f2ef; --p0:#9a2f2f; --p0-soft:#fbe6e4; --p1:#7a4b0f; --p1-soft:#fbefdc; --p2:#3d5a80; --p2-soft:#e4ecf6;
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1615; --surface:#162120; --fg:#e4ecea; --muted:#9aaba8; --line:#2a3836; --accent:#4cc3b1; --accent-soft:#16332f;
+  --p0:#ef8f86; --p0-soft:#3b1d1b; --p1:#e7b46a; --p1-soft:#3a2b16; --p2:#9dbbe6; --p2-soft:#1c2a3d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1615; --surface:#162120; --fg:#e4ecea; --muted:#9aaba8; --line:#2a3836; --accent:#4cc3b1; --accent-soft:#16332f;
+  --p0:#ef8f86; --p0-soft:#3b1d1b; --p1:#e7b46a; --p1-soft:#3a2b16; --p2:#9dbbe6; --p2-soft:#1c2a3d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:13px}
+nav.toc p{font-family:var(--font-display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--muted);margin:0 0 8px}
+nav.toc ol{margin:0;padding-left:20px;display:grid;gap:4px}
+nav.toc a{color:var(--fg);text-decoration:none}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);text-decoration:underline}
+main{min-width:0}
+header.top{border-bottom:1px solid var(--line);padding-bottom:22px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+h1{font-family:var(--font-display);font-size:2.2rem;line-height:1.15;margin:6px 0 12px;text-wrap:balance}
+h2{font-family:var(--font-display);font-size:1.4rem;margin:44px 0 10px;scroll-margin-top:16px;text-wrap:balance}
+h3{font-family:var(--font-display);font-size:1.05rem;margin:22px 0 6px}
+p,li{max-width:76ch}
+a{color:var(--accent)}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--muted);margin-top:10px}
+.tbl{overflow-x:auto;margin:12px 0 4px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--font-display);font-weight:600;font-size:12.5px;background:var(--accent-soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;min-width:0}
+.box h4{margin:0 0 6px;font-family:var(--font-display);font-size:.96rem}
+.box ul{margin:0;padding-left:18px}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.pill.P0{background:var(--p0-soft);color:var(--p0)} .pill.P1{background:var(--p1-soft);color:var(--p1)} .pill.P2{background:var(--p2-soft);color:var(--p2)}
+.pill.t{background:var(--accent-soft);color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0 8px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.filters label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.filters input,.filters select{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg);min-width:0}
+.filters input{width:220px;max-width:100%}
+.filters input:focus-visible,.filters select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.count{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+#cases td:nth-child(1){font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+#cases td:nth-child(3){min-width:260px}
+#cases td:nth-child(4){min-width:280px;color:var(--fg)}
+#cases td.exp{color:var(--muted)}
+#cases td:nth-child(7){min-width:118px}
+#cases td:nth-child(8),td.mono{font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.pill.new{background:var(--p2-soft);color:var(--p2);margin-left:4px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 16px;border-radius:6px;margin:14px 0;max-width:80ch}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px}nav.toc{position:static;border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--surface)}h1{font-size:1.75rem}.count{margin-left:0}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#scope">Scope</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#types">Test types</a></li>
+    <li><a href="#env">Environment and data</a></li>
+    <li><a href="#criteria">Entry and exit criteria</a></li>
+    <li><a href="#tickets">Ticket map</a></li>
+    <li><a href="#zoho10">Zoho live check 10 Dec</a></li>
+    <li><a href="#phases">Coverage by phase</a></li>
+    <li><a href="#catalogue">Case catalogue</a></li>
+    <li><a href="#e2e">End-to-end journeys</a></li>
+    <li><a href="#risks">Risks</a></li>
+    <li><a href="#deliver">Deliverables and defects</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <div class="eyebrow">QA · TEST PLAN · V2 · 10 DEC 2026</div>
+  <h1>TAVI Surveys test plan</h1>
+  <p>This plan covers the TAVI Surveys module, which is modelled on Zoho Survey. It goes with the explainer page <a href="https://claude.ai/artifact/Xoa6RapV4SRd7k14jKFnXd">Zoho Survey, explained for the build team</a>. <b>Version 2</b> maps every case to its Plane ticket and adds 197 cases: the requirements in the Sprint 19 and 20 Survey tickets, and Zoho Survey behaviour seen live on 10 Dec. Where a ticket and Zoho differ, the ticket wins and the Zoho behaviour is noted in the expected result.</p>
+  <div class="meta"><span>Reference: Zoho Survey (live trial + help centre)</span><span>Target: NDC-Staging (CRM + Desk + Surveys)</span><span>Plane: Survey tickets NDC-3587 to NDC-3605 (Sprint 19, Sprint 20, not in a sprint)</span></div>
+</header>
+
+<section id="scope">
+<h2>1. Scope</h2>
+<div class="cols">
+<div class="box"><h4>In scope</h4><ul>
+<li>Survey list and lifecycle: draft, published, closed, trash</li>
+<li>Builder: pages, 28 question types, validation, logic, variables</li>
+<li>Settings, themes, languages (Arabic RTL first)</li>
+<li>Publishing: link, embed, pop-up, QR, email invites, unique links</li>
+<li>Restrictions and quotas</li>
+<li>Respondent pages on desktop and mobile</li>
+<li>Responses, reports, NPS/CSAT maths, exports</li>
+<li>CRM and Desk hooks, trigger email, webhook</li>
+<li>Roles, sharing, audit log, encryption</li>
+<li>Survey API (whatever TAVI exposes)</li>
+</ul></div>
+<div class="box"><h4>Out of scope for now</h4><ul>
+<li>Buying panel responses (Zoho "Buy Responses")</li>
+<li>Native offline/kiosk mobile apps, until the PRD includes them</li>
+<li>Third-party apps outside TAVI (Mailchimp, Salesforce, Slack…)</li>
+<li>Zoho plan gating. TAVI licensing gets its own cases once defined</li>
+<li>AI survey creation, unless it is in the PRD</li>
+</ul></div>
+<div class="box"><h4>Questions for product</h4><ul>
+<li>Archived brand: do non-admins still see it in the switcher? (BR-10)</li>
+<li>Empty survey list: empty state, or jump to Create like Zoho? (LS-05)</li>
+<li>Deleting a parent profile with children (PR-11)</li>
+<li>Responses collected while a CRM integration is paused: sent later or never? (CI-15)</li>
+<li>Arabic text after the English changes: marked outdated? (ED-17)</li>
+<li>The developers' spec files (survey-functional-spec.md, survey-settings-and-brands.md, survey-users-roles-permissions.md) and the design demo link, for exact limits and texts</li>
+</ul></div>
+</div>
+</section>
+
+<section id="approach">
+<h2>2. Approach</h2>
+<ul>
+<li><b>Follow the build phases.</b> The catalogue below is tagged with the six phases from the explainer. Each phase is tested when the devs hand it over, and earlier phases get a regression run.</li>
+<li><b>The ticket comes first, then Zoho.</b> Each case names its Plane ticket. Where the ticket says nothing, we compare against Zoho Survey in the trial portal (read and write allowed there, with cleanup). A parity difference is filed only if the PRD asks for parity. TAVI extras are not bugs.</li>
+<li><b>Two layers: builder and respondent.</b> Each builder feature gets a builder case (can I set it up?) and a runtime case (does the respondent see the right thing?). Most survey bugs show up at runtime.</li>
+<li><b>Data checks.</b> Every runtime case confirms the stored response through the response view or the API: status, answers, metadata, variables.</li>
+<li><b>Automation.</b> P0 and P1 runtime and API cases go into the Selenium/TestNG framework as a new <code>surveys</code> feature (page objects for builder, respondent page and responses). The respondent page is public and needs no sign-in, so it is the cheapest place to automate first.</li>
+<li><b>Priorities.</b> <span class="pill P0">P0</span> blocks release (core flow, data loss, security). <span class="pill P1">P1</span> is main functionality. <span class="pill P2">P2</span> covers edge cases, cosmetics and rare paths.</li>
+</ul>
+</section>
+
+<section id="types">
+<h2>3. Test types</h2>
+<div class="tbl"><table>
+<thead><tr><th>Type</th><th>What we check</th></tr></thead>
+<tbody>
+<tr><td>Functional</td><td>Every builder option and every runtime behaviour in the catalogue</td></tr>
+<tr><td>Negative</td><td>Bad input, missing required answers, invalid regex/email/number, expired links, wrong password, blocked IP</td></tr>
+<tr><td>Boundary</td><td>Limits: page title 100, description 5,000, short answer 255, long answer 5,000, file 10 MB, quota exactly reached, end date at the minute</td></tr>
+<tr><td>Logic matrix</td><td>Every operator × question family, AND/OR patterns, chained skips, hidden mandatory questions, logic after a question is deleted</td></tr>
+<tr><td>Data integrity</td><td>Answers stored per question; edits after publish do not corrupt old responses; partial save on every Next; exports match the grid</td></tr>
+<tr><td>Calculation</td><td>NPS, CSAT, average rating, weighted and quiz scores, continuous sum, cross-tab counts, checked against a hand-made spreadsheet</td></tr>
+<tr><td>UI / i18n / RTL</td><td>Arabic and English, RTL layout of every question type, mixed-direction text, dates and numbers per locale</td></tr>
+<tr><td>Usability / a11y</td><td>Keyboard-only answering, screen reader labels, focus order, error messages tied to fields, colour contrast of themes</td></tr>
+<tr><td>Compatibility</td><td>Respondent page on Chrome, Edge, Firefox, Safari (iOS), Android Chrome; widths 360 / 768 / 1440; embed inside a third-party page</td></tr>
+<tr><td>Security</td><td>Roles and sharing, unauthenticated access to builder/report APIs, tampering with hidden variables or hashed links, XSS in question text and answers, CSV injection in exports, encryption of marked fields</td></tr>
+<tr><td>Performance</td><td>Survey with 200 questions / 20 pages; 10k responses in reports; 200 people answering at once; export of 10k rows</td></tr>
+<tr><td>Integration</td><td>CRM record send / write-back, Desk ticket survey and ticket creation, trigger emails, webhooks, audit log</td></tr>
+<tr><td>API</td><td>Contract, auth, pagination, error codes, rate limits for whatever endpoints TAVI ships</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="env">
+<h2>4. Environment and test data</h2>
+<div class="cols">
+<div class="box"><h4>Environments</h4><ul>
+<li>NDC-Staging: CRM, Desk and the Surveys app</li>
+<li>Zoho Survey trial portal 950309646 (account from 6 Dec, Enterprise trial to 14 Dec 2026). Live check done 10 Dec with create and delete allowed; everything was cleaned up (ledger at zero). Ask for a new trial before Sprint 20 testing</li>
+<li>A plain static test page for embed and pop-up tests</li>
+<li>Test mailboxes for invites, reminders, resume links and trigger emails</li>
+</ul></div>
+<div class="box"><h4>Accounts</h4><ul>
+<li>Survey Admin</li>
+<li>Brand Admin, Survey Editor, Survey Contributor, Report Viewer, and one custom profile</li>
+<li>A user in two brands and a user in one brand (switcher cases)</li>
+<li>A user with no Surveys access</li>
+<li>Anonymous respondent (fresh browser profile)</li>
+</ul></div>
+<div class="box"><h4>Seed surveys</h4><ul>
+<li><b>QA-ALL</b>: one of every question type</li>
+<li><b>QA-LOGIC</b>: 6 pages with skip, display, answer display and disqualify rules</li>
+<li><b>QA-NPS</b>: NPS + Likert + star, for metric maths</li>
+<li><b>QA-AR</b>: Arabic default with an English translation</li>
+<li><b>QA-BIG</b>: 200 questions, plus a response generator for 10k rows</li>
+</ul></div>
+</div>
+<p>All test records are prefixed <code>QA SV</code>. A ledger is kept in the run folder, and everything is deleted (and purged from trash) after each run.</p>
+</section>
+
+<section id="criteria">
+<h2>5. Entry and exit criteria</h2>
+<div class="cols">
+<div class="box"><h4>Entry (per phase)</h4><ul>
+<li>Ticket moved to Ready For Test (or the devs hand the feature over)</li>
+<li>Build deployed on NDC-Staging with release notes</li>
+<li>Devs' smoke check passed: create survey, add question, open link, submit</li>
+<li>Test accounts and seed data ready</li>
+</ul></div>
+<div class="box"><h4>Exit (per phase)</h4><ul>
+<li>100% of P0 and 90%+ of P1 cases run</li>
+<li>No open P0 bug; P1 bugs have an agreed fix date</li>
+<li>Calculation cases match the hand-made spreadsheet exactly</li>
+<li>Earlier phases' P0 regression passes</li>
+<li>Results report published; test data cleaned (ledger at zero)</li>
+</ul></div>
+<div class="box"><h4>Suspension</h4><ul>
+<li>Respondent page cannot submit</li>
+<li>Responses are lost or attached to the wrong survey</li>
+<li>Builder cannot save</li>
+<li>Staging down for more than half a day</li>
+</ul></div>
+</div>
+</section>
+
+<section id="tickets">
+<h2>Ticket map</h2>
+<p>Each case belongs to one ticket. "v1" is the count of cases from the 25 Nov plan; "New" is added in this version. Sprint 19 has 256 cases and Sprint 20 has 112. Tickets that are not in a sprint keep their v1 cases; new cases will be added when they are planned.</p>
+<div class="tbl"><table id="ticketTable">
+<thead><tr><th>Ticket</th><th>Feature</th><th>Sprint</th><th>Dev</th><th class="num">v1</th><th class="num">New</th><th class="num">Total</th><th class="num">P0</th></tr></thead>
+<tbody>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3587/">NDC-3587</a></td><td>Brands and the brand switcher</td><td>Sprint 19</td><td>mfathy</td><td class="num">1</td><td class="num">20</td><td class="num">21</td><td class="num">12</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3588/">NDC-3588</a></td><td>Company info, users, profiles, permissions, sharing, audit log, recycle bin</td><td>Sprint 19</td><td>mfathy</td><td class="num">7</td><td class="num">73</td><td class="num">80</td><td class="num">37</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3593/">NDC-3593</a></td><td>Survey list</td><td>Sprint 19</td><td>madly</td><td class="num">8</td><td class="num">8</td><td class="num">16</td><td class="num">3</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3594/">NDC-3594</a></td><td>Create survey page</td><td>Sprint 19</td><td>madly</td><td class="num">3</td><td class="num">7</td><td class="num">10</td><td class="num">3</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3596/">NDC-3596</a></td><td>Editor: Build, logic, Theme, Settings, Translate</td><td>Sprint 19</td><td>madly</td><td class="num">91</td><td class="num">18</td><td class="num">109</td><td class="num">38</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3597/">NDC-3597</a></td><td>CRM integration</td><td>Sprint 19</td><td>mfathy</td><td class="num">4</td><td class="num">16</td><td class="num">20</td><td class="num">13</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3590/">NDC-3590</a></td><td>Themes</td><td>Sprint 20</td><td>madly</td><td class="num">2</td><td class="num">8</td><td class="num">10</td><td class="num">2</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3591/">NDC-3591</a></td><td>Templates</td><td>Sprint 20</td><td>madly</td><td class="num">0</td><td class="num">7</td><td class="num">7</td><td class="num">1</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3592/">NDC-3592</a></td><td>Tags</td><td>Sprint 20</td><td>madly</td><td class="num">0</td><td class="num">6</td><td class="num">6</td><td class="num">2</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3595/">NDC-3595</a></td><td>Survey summary page</td><td>Sprint 20</td><td>madly</td><td class="num">0</td><td class="num">10</td><td class="num">10</td><td class="num">4</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3602/">NDC-3602</a></td><td>Publish page: collector by audience</td><td>Sprint 20</td><td>mfathy</td><td class="num">14</td><td class="num">8</td><td class="num">22</td><td class="num">7</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3604/">NDC-3604</a></td><td>Home page (respondent screen)</td><td>Sprint 20</td><td>madly</td><td class="num">14</td><td class="num">7</td><td class="num">21</td><td class="num">10</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3605/">NDC-3605</a></td><td>Responses, reports and exports</td><td>Sprint 20</td><td>mfathy</td><td class="num">27</td><td class="num">9</td><td class="num">36</td><td class="num">16</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3589/">NDC-3589</a></td><td>Sender emails</td><td>Not in a sprint</td><td></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3598/">NDC-3598</a></td><td>Desk integration</td><td>Not in a sprint</td><td></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3599/">NDC-3599</a></td><td>Omnichannel integration</td><td>Not in a sprint</td><td></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3600/">NDC-3600</a></td><td>Analytics integration</td><td>Not in a sprint</td><td></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3601/">NDC-3601</a></td><td>Automations (Hub → Automations)</td><td>Not in a sprint</td><td></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td><a href="https://app.plane.so/ahmed-hegazy/browse/NDC-3603/">NDC-3603</a></td><td>Collector types: Offline, Email Invites, Website Embed</td><td>Not in a sprint</td><td></td><td class="num">11</td><td class="num">0</td><td class="num">11</td><td class="num">2</td></tr>
+<tr><td>—</td><td>No ticket yet</td><td>Not in a sprint</td><td></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">1</td></tr>
+<tr><td></td><td><b>Total</b></td><td></td><td></td><td class="num"><b>190</b></td><td class="num"><b>197</b></td><td class="num"><b>387</b></td><td class="num"><b>153</b></td></tr>
+</tbody></table></div>
+<p>"No ticket yet" holds the encrypted answer fields, the survey API list and paging, and API rate limits. They stay in the plan in case product adds them later.</p>
+</section>
+
+<section id="zoho10">
+<h2>Zoho live check 10 Dec</h2>
+<p>Done in a Zoho Survey trial with one survey built from the airline template, a public link, 3 answers (1 complete, 2 partial), a second department, a custom role and a tag. Everything was deleted afterwards and checked through Zoho's API. Where the ticket asks for something else, the ticket wins; these rows tell you what you will see if you compare with Zoho.</p>
+<div class="tbl"><table>
+<thead><tr><th>Area</th><th>Ticket says</th><th>Zoho does</th><th>Cases</th></tr></thead>
+<tbody>
+<tr><td>Brand / Department</td><td>Brands are only archived; the last active brand cannot be archived</td><td>Departments are deleted for good (&quot;Deletion is permanent&quot;); the default department has no Delete</td><td class="mono">BR-07, BR-08</td></tr>
+<tr><td>Brand switcher</td><td>New brand shows at once</td><td>New department appeared in the switcher only after a reload</td><td class="mono">BR-02</td></tr>
+<tr><td>Opening another brand's survey by address</td><td>Clear &quot;no access&quot; message</td><td>Blocked, but the page spins for ever with no message</td><td class="mono">BR-13</td></tr>
+<tr><td>Profiles / Roles</td><td>5 profiles incl. Survey Admin; custom profiles in a parent/child tree</td><td>4 fixed roles (Department Admin, Member, Contractor, Report Viewer) + custom roles; flat list</td><td class="mono">PR-01, PR-09</td></tr>
+<tr><td>Permission values</td><td>Grant, Read only, Deny, Inherit; saved together as pending changes</td><td>Allow / Deny only, plus on/off switches for Builder access and Reports access; saved per role</td><td class="mono">PM-02, PM-03</td></tr>
+<tr><td>Share defaults</td><td>Profile decides</td><td>A new role starts with Share operations and Share reports set to Deny</td><td class="mono">PM-11</td></tr>
+<tr><td>Adding users</td><td>Pick from existing platform users</td><td>Type any email; Zoho invites it</td><td class="mono">US-03, US-04</td></tr>
+<tr><td>Delete a survey</td><td>Recycle Bin page, 60 days, &quot;Expires in N days&quot;</td><td>Trash at once with no confirm; Trashed filter in the list; no expiry shown; purge asks first</td><td class="mono">RB-01, RB-03</td></tr>
+<tr><td>Purge refresh</td><td>Row disappears at once</td><td>Purged survey stayed in the list until a reload</td><td class="mono">RB-09</td></tr>
+<tr><td>Tags</td><td>Coloured, per brand, merge, delete goes to bin</td><td>Plain tags, delete with warning &quot;removed from all associated surveys&quot;; tag stays after its surveys are purged</td><td class="mono">TG-03, TG-06, RB-04</td></tr>
+<tr><td>Create survey page</td><td>5 tabs incl. Copy existing (also from another brand); Import = paste text</td><td>4 tabs; Import = upload .docx / .doc / .txt; no Copy tab; clone dialog has no brand choice</td><td class="mono">CP-01, CP-03, CP-05</td></tr>
+<tr><td>Editor tabs</td><td>Build, Theme, Settings, Translate, Hub, Publish</td><td>Editor, Settings, Themes, Hub, Publish + Advanced Options (Custom Variables, Scoring, Share, Send Copy, Transfer, Export PDF, Print)</td><td class="mono">ED-01</td></tr>
+<tr><td>Translate</td><td>Side-by-side manual translation with % complete</td><td>Settings → Languages: Google Translate or spreadsheet download / upload only</td><td class="mono">ED-15</td></tr>
+<tr><td>Theme editing</td><td>Apply / Discard on the survey</td><td>Reset / Save and Apply; leaving the editor gives no unsaved-changes warning</td><td class="mono">ED-13</td></tr>
+<tr><td>Empty list</td><td>Empty state (to confirm)</td><td>Jumps to the Create page when the department has no surveys</td><td class="mono">LS-05</td></tr>
+<tr><td>Summary (published)</td><td>7 tabs</td><td>Left menu Summary, Builder, Responses, Reports, Audit Logs; reports split into Summary / Individual / Dashboard</td><td class="mono">SM-04</td></tr>
+<tr><td>Publish audiences</td><td>Public Link, Offline Devices, Email Invites, Website Embed</td><td>Also Buy Responses, Email via other services, SMS, Unique URL, Org members, SAML members</td><td class="mono">PU-01</td></tr>
+<tr><td>Audit log</td><td>Brand + survey logs, chips, 12 months</td><td>Portal, department and survey logs; filter by user / date / action; 1 year; &quot;updated&quot; links to what changed</td><td class="mono">AL-01, AL-08, AL-09</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="phases">
+<h2>6. Coverage by phase</h2>
+<div class="tbl"><table id="phaseTable">
+<thead><tr><th>Phase</th><th>Scope</th><th class="num">Cases</th><th class="num">P0</th><th class="num">P1</th><th class="num">P2</th></tr></thead>
+<tbody></tbody>
+</table></div>
+</section>
+
+<section id="catalogue">
+<h2>7. Case catalogue</h2>
+<p>Each case lists what to do and what should happen. "Ref" says where the expected behaviour comes from: <b>Ticket</b> (the Plane ticket), <b>Live 10 Dec</b> or <b>Live</b> (seen in Zoho on 10 Dec or 25 Nov) or <b>Docs</b> (Zoho help centre). "Ticket" is the Plane item the case belongs to. Use the filters to cut the list for a phase or a run.</p>
+<div class="filters" role="search">
+  <label for="fq">Search<input id="fq" type="search" placeholder="e.g. NPS, quota, RTL"></label>
+  <label for="fa">Area<select id="fa"><option value="">All areas</option></select></label>
+  <label for="fp">Priority<select id="fp"><option value="">All</option><option>P0</option><option>P1</option><option>P2</option></select></label>
+  <label for="fph">Phase<select id="fph"><option value="">All</option><option value="1">1 Core</option><option value="2">2 Logic and settings</option><option value="3">3 Distribution</option><option value="4">4 Analytics</option><option value="5">5 Integrations</option><option value="6">6 Advanced</option></select></label>
+  <label for="ft">Type<select id="ft"><option value="">All</option></select></label>
+  <label for="fs">Sprint<select id="fs"><option value="">All</option><option value="19">Sprint 19</option><option value="20">Sprint 20</option><option value="0">Not in a sprint</option></select></label>
+  <label for="ftk">Ticket<select id="ftk"><option value="">All tickets</option></select></label>
+  <label for="fn">Version<select id="fn"><option value="">All</option><option value="new">New in v2</option><option value="old">From v1</option></select></label>
+  <span class="count" id="count"></span>
+</div>
+<div class="tbl"><table id="cases">
+<thead><tr><th>ID</th><th>Pri</th><th>Case</th><th>Expected</th><th>Type</th><th class="num">Ph</th><th>Ref</th><th>Ticket</th></tr></thead>
+<tbody></tbody>
+</table></div>
+</section>
+
+<section id="e2e">
+<h2>8. End-to-end journeys</h2>
+<div class="tbl"><table>
+<thead><tr><th>ID</th><th>Journey</th><th>Checks</th></tr></thead>
+<tbody>
+<tr><td>E2E-01</td><td>Admin builds a customer satisfaction survey from a template, sets an Arabic translation, publishes a public link, three people answer (one stops on page 1), admin reads the summary and exports CSV</td><td>Counts 3 visits / 2 complete / 1 partial; NPS and CSAT match the sheet; CSV matches the grid; Arabic responses show their language</td></tr>
+<tr><td>E2E-02</td><td>Desk agent closes a ticket with the survey link; customer answers; result shows on the ticket and in the agent report</td><td>Ticket ID, requester and agent carried in the link; response linked to the ticket; agent report counts it</td></tr>
+<tr><td>E2E-03</td><td>CRM user sends a survey from a Contact; contact answers; answers write back to Contact fields; trigger email to the owner on a low NPS score</td><td>Related list status changes from "Yet to respond" to responded; mapped fields updated; email received only when NPS ≤ 6</td></tr>
+<tr><td>E2E-04</td><td>Email campaign to 50 contacts with a reminder after 1 day to non-responders; one bounce; one unsubscribe</td><td>Invite statuses correct; reminder only to non-responders; bounced and unsubscribed not reminded; one response per email enforced</td></tr>
+<tr><td>E2E-05</td><td>Quiz with grades, timer and certificate on the end page</td><td>Score and grade correct; timeout auto-submits; end page shows score variables</td></tr>
+<tr><td>E2E-06</td><td>Quota-balanced market survey (60% male / 40% female) on an embedded pop-up</td><td>Over-quota respondents see the Over Quota page; counts stop at the targets; pop-up trigger and "do not show again" work</td></tr>
+<tr><td>E2E-07</td><td>Survey edited after 100 responses (question added, choice renamed, question deleted)</td><td>Old responses intact; reports show the renamed choice; deleted question's data handled as the PRD says; type change blocked</td></tr>
+<tr><td>E2E-08</td><td>Report viewer opens shared and scheduled reports; contractor tries to open another user's survey</td><td>Viewer sees reports only; contractor blocked in UI and API; audit log records each action</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="risks">
+<h2>9. Risks</h2>
+<div class="tbl"><table>
+<thead><tr><th>Risk</th><th>Effect</th><th>What we do</th></tr></thead>
+<tbody>
+<tr><td>Dev spec files and design demo not shared with QA</td><td>Exact limits, texts and screens unknown</td><td>Ask the devs for the three spec files and the demo link; update cases before Sprint 19 testing</td></tr>
+<tr><td>Brand isolation done only in the screen</td><td>Data from one brand leaks into another</td><td>API cases BR-13 to BR-16, CP-04, TM-06, TP-06, TG-04, CI-16</td></tr>
+<tr><td>Editing a live survey</td><td>Old responses lost or shifted</td><td>Dedicated P0 data-integrity cases and E2E-07</td></tr>
+<tr><td>Logic combinations explode</td><td>Missed branch bugs</td><td>Pairwise logic matrix plus the QA-LOGIC seed survey run on every build</td></tr>
+<tr><td>Metric maths</td><td>Wrong NPS/CSAT shown to managers</td><td>Spreadsheet oracle for every metric case</td></tr>
+<tr><td>Public respondent page</td><td>Abuse, spam, XSS, data leaks</td><td>Security cases, CAPTCHA, rate limit, headers</td></tr>
+<tr><td>Email delivery on staging</td><td>Invite and reminder cases blocked</td><td>Agree a test sender and mailbox early</td></tr>
+<tr><td>Zoho trial expiry (14 Dec)</td><td>No live oracle for Sprint 20</td><td>Screens captured 10 Dec in the run folder; request a new trial if more checks are needed</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="deliver">
+<h2>10. Deliverables and defects</h2>
+<ul>
+<li>Per phase: a test-run checklist page with status per case, a results report with evidence screenshots (failed cases shown next to Zoho), and a cleanup ledger.</li>
+<li>Bug titles follow <code>Surveys | Descriptive title</code> and link the ticket the case belongs to. Bugs are drafted first and filed to Plane only after your go.</li>
+<li>Automation: a <code>surveys</code> feature in the Selenium framework with a feature map, so retests reuse it.</li>
+<li>A gap list against Zoho after Phase 1, filed as one "missing functions" item if you want it.</li>
+</ul>
+</section>
+
+<footer>QA test plan v1 25 Nov 2026, v2 10 Dec 2026: mapped to the Plane Survey tickets, new cases from the Sprint 19 and 20 tickets and from a live Zoho Survey check on 10 Dec.</footer>
+</main>
+</div>
+
+<script>
+// [id, priority, phase, type, case, expected, ref, ticket]
+const C = [
+["SL-01","P0",1,"Functional","Create a survey from scratch with name, category and tags","Survey opens in the builder as Draft; appears in My Surveys with created/modified dates","Live","NDC-3593"],
+["SL-02","P0",1,"Negative","Create a survey with an empty name","Blocked with \"Don't forget to name your survey\"; nothing created","Live 10 Dec","NDC-3593"],
+["SL-03","P2",1,"Boundary","Survey name at max length, with Arabic and emoji","Saved and shown in full; list does not break","Docs","NDC-3593"],
+["SL-04","P1",1,"Functional","My Surveys counters and filters: All, Published, Drafts, Closed, Shared by Me, Trashed","Counts and lists match each state","Live","NDC-3593"],
+["SL-05","P1",1,"Functional","Search surveys by name and filter by tag","Only matching surveys listed","Docs","NDC-3593"],
+["SL-06","P0",1,"Functional","Delete a survey from its card","Goes to the Recycle Bin (kept 60 days, see RB-01). Zoho: moves to Trash at once with no confirm","Ticket + Live 10 Dec","NDC-3588"],
+["SL-07","P0",1,"Functional","Restore a survey from Trash","Back in its previous state with questions, settings, collectors and responses (see RB-02)","Ticket","NDC-3588"],
+["SL-08","P0",1,"Functional","Delete permanently from Trash","Confirm first; survey, links and responses gone (see RB-03). Zoho: \"Once deleted permanently, you can't restore it\"","Ticket + Live 10 Dec","NDC-3588"],
+["SL-09","P1",1,"Functional","Duplicate a survey","New draft with all pages, questions, logic and settings; no responses copied; new links","Docs","NDC-3593"],
+["SL-10","P0",1,"Functional","Close a published survey, then reopen it","Respondents see the Closed page while closed; can answer again after reopen","Docs","NDC-3593"],
+["SL-11","P1",1,"Functional","Rename a survey and edit its category and tags","Saved and shown everywhere, including reports and audit log","Docs","NDC-3593"],
+["SL-12","P2",6,"Functional","Transfer a survey to another user","Hand over to another member of the same brand; survey and reports move (see SH-07). Zoho docs: recipient must accept","Ticket","NDC-3588"],
+["CR-01","P1",1,"Functional","Create from a template category","Survey created with the template's pages and questions, fully editable","Live","NDC-3594"],
+["CR-02","P1",1,"Functional","Quick editor: paste a list of questions with choices","Each line becomes the right question and choices","Live","NDC-3594"],
+["CR-03","P2",1,"Boundary","Quick editor / import above the question limit","Clear limit message; nothing half-created","Docs","NDC-3594"],
+["CR-04","P2",6,"Functional","Question bank: add questions from an existing survey","Copies, not links; editing the copy does not change the source","Live","NDC-3596"],
+["PG-01","P0",1,"Functional","Add a page with title and description","Page added after the current one; title shown in the header","Live","NDC-3596"],
+["PG-02","P1",1,"Boundary","Page title 100 chars and description 5,000 chars; then one more character","Limits enforced with counters","Live","NDC-3596"],
+["PG-03","P1",1,"Functional","Reorder pages by drag and by Move Page","Order saved; respondent sees the new order","Docs","NDC-3596"],
+["PG-04","P1",1,"Functional","Clone a page","Copy with all questions; logic references handled (no pointer to the old page)","Docs","NDC-3596"],
+["PG-05","P0",1,"Functional","Delete a page that has questions","Confirmation; questions go to builder Trash; logic that pointed to it is flagged or cleared","Docs","NDC-3596"],
+["PG-06","P2",1,"Functional","Insert Variable in a page title","Variable value shown to respondent","Live","NDC-3596"],
+["QT-01","P0",1,"Functional","Multiple Choice (One Answer): add, type choices one per line, save","Radio list shown in the builder and to respondents","Live","NDC-3596"],
+["QT-02","P1",1,"Functional","MC display formats: vertical 1/2/3 columns, horizontal","Layout matches on desktop; stacks on mobile","Live","NDC-3596"],
+["QT-03","P0",1,"Functional","Multiple Choice (Many Answers) with at least/at most/exactly/between","Count enforced on Next with the error message","Docs","NDC-3596"],
+["QT-04","P1",1,"Functional","Exclusive choice (\"None of the above\")","Selecting it clears and disables the others","Docs","NDC-3596"],
+["QT-05","P0",1,"Functional","Dropdown one and many","Search in long lists; selection saved","Live","NDC-3596"],
+["QT-06","P1",6,"Functional","Image Selection one/many with labels","Images render; selection saved by choice","Docs","NDC-3596"],
+["QT-07","P2",6,"Boundary","Image choice larger than 1050 KB","Rejected with a size message","Docs","NDC-3596"],
+["QT-08","P0",1,"Functional","Rating Scale Likert 1–5 with end labels","Scale and labels render; value stored","Docs","NDC-3596"],
+["QT-09","P1",6,"Functional","Rating Scale Weighted Choice with weights and \"show weightage\"","Weights used in average; shown only when set","Docs","NDC-3596"],
+["QT-10","P0",1,"Functional","Star Rating 3–10 stars and N/A","Stars render; N/A stored separately","Docs","NDC-3596"],
+["QT-11","P0",1,"Functional","NPS 0–10 with end labels and representations","11 options; labels at 0 and 10","Live","NDC-3596"],
+["QT-12","P1",6,"Functional","Slider: start, end, step, initial position, %","Respondent can only pick valid steps; value stored","Docs","NDC-3596"],
+["QT-13","P1",6,"Functional","Continuous Sum with \"validate sum equal to 100\"","Total shown; Next blocked until sum valid","Docs","NDC-3596"],
+["QT-14","P1",6,"Functional","Ranking by drag and by keyboard","Every item gets a unique rank","Docs","NDC-3596"],
+["QT-15","P1",1,"Functional","Boolean Yes/No toggle and checkbox","Default No; stored as yes/no","Docs","NDC-3596"],
+["QT-16","P0",1,"Functional","Matrix Choice one answer per row","One radio per row; required rows enforced","Live","NDC-3596"],
+["QT-17","P2",1,"Functional","Matrix force ranking (one answer per column)","Column reuse blocked","Docs","NDC-3596"],
+["QT-18","P1",1,"Functional","Matrix Choice many answers","Checkbox grid; required counts per row","Live","NDC-3596"],
+["QT-19","P1",6,"Functional","Matrix Rating Scale and Matrix Star","Scale per row; stored per row","Live","NDC-3596"],
+["QT-20","P1",6,"Functional","Matrix Dropdown, Matrix Grid, Matrix Textbox","Per-column formats validated (number, email, date, dropdown)","Live","NDC-3596"],
+["QT-21","P0",1,"Functional","Short Answer with regex, contains, length validation","Invalid input blocked with the custom message","Docs","NDC-3596"],
+["QT-22","P1",1,"Boundary","Short Answer 255 and 256 characters","255 accepted; 256 blocked or cut as the PRD says","Docs","NDC-3596"],
+["QT-23","P0",1,"Functional","Long Answer with min/max length up to 5,000","Limits enforced; line breaks kept","Docs","NDC-3596"],
+["QT-24","P0",1,"Negative","Number with min, max and decimals","Text, out-of-range and wrong decimals blocked","Docs","NDC-3596"],
+["QT-25","P0",1,"Negative","Email question with bad formats","Bad addresses blocked","Docs","NDC-3596"],
+["QT-26","P1",1,"Functional","Date/Time with format, range and time","Out-of-range dates blocked; stored as a date, shown per locale","Docs","NDC-3596"],
+["QT-27","P1",1,"Functional","Multiple Textboxes with per-field formats","Each field validated separately","Live","NDC-3596"],
+["QT-28","P1",1,"Functional","Full Name and Contact Information","Sub-fields and labels editable; stored separately","Live","NDC-3596"],
+["QT-29","P1",6,"Functional","Signature on mouse and touch","Image stored; redo works; viewable in the response","Live","NDC-3596"],
+["QT-30","P0",6,"Functional","File Upload with type, size and count rules","Allowed files upload; others blocked; files downloadable from the response","Docs","NDC-3596"],
+["QT-31","P1",6,"Boundary","File Upload at 10 MB and just over","10 MB accepted; over rejected","Docs","NDC-3596"],
+["QT-32","P1",1,"Functional","Heading/Description block","Shown as text; not counted as a question; no answer stored","Live","NDC-3596"],
+["QT-33","P1",1,"Functional","Change question type within its family before publish","Allowed; choices kept","Docs","NDC-3596"],
+["QT-34","P0",1,"Negative","Change question type after publish","Blocked","Docs","NDC-3596"],
+["QS-01","P0",1,"Functional","Mark as Mandatory with a custom error message","Respondent cannot go on without answering; message shown at the question","Live","NDC-3596"],
+["QS-02","P1",1,"Functional","Add \"Other\" field with custom label","Text box appears when Other is picked; text stored","Live","NDC-3596"],
+["QS-03","P1",1,"Functional","Not applicable option on rating types","N/A excluded from averages and NPS","Docs","NDC-3596"],
+["QS-04","P1",2,"Functional","Choice order: randomise, flip, rotate, keep last N","Order changes per respondent; fixed choices stay last","Live","NDC-3596"],
+["QS-05","P2",1,"Functional","Comments field and question hint","Shown and stored","Live","NDC-3596"],
+["QS-06","P1",1,"Functional","Predefined choice lists (countries, ages…)","List inserted and editable","Live","NDC-3596"],
+["QS-07","P1",1,"Functional","Clone, move (to page, before/after) and trash a question","Works; trashed question restorable from builder Trash","Docs","NDC-3596"],
+["QS-08","P0",1,"Security","Rich text question with script/HTML injection","Rendered safely in builder, respondent page, reports and exports","Docs","NDC-3596"],
+["QS-09","P2",6,"Functional","Validate with JavaScript snippet","Custom rule blocks invalid answers; script sandboxed","Live","NDC-3596"],
+["LG-01","P0",2,"Functional","Page skip: if NPS less than 7, skip to Survey End Page","Detractors end the survey after page 1; others continue","Live","NDC-3596"],
+["LG-02","P0",2,"Functional","Page skip to a specific later page","Pages in between are skipped and not required","Live","NDC-3596"],
+["LG-03","P0",2,"Functional","Page skip to Disqualification Page","Respondent sees the disqualification page; status Disqualified","Live","NDC-3596"],
+["LG-04","P1",2,"Functional","Several skip conditions on one page; first match wins","Order of conditions decides the target","Live","NDC-3596"],
+["LG-05","P1",2,"Functional","Default flow when no condition matches","Goes where Default Flow says","Live","NDC-3596"],
+["LG-06","P0",2,"Functional","Display logic: display only if / hide only if","Question shows and hides live on the same page and across pages","Live","NDC-3596"],
+["LG-07","P0",2,"Functional","Hidden mandatory question","Not required when hidden; no answer stored","Docs","NDC-3596"],
+["LG-08","P1",2,"Functional","AND/OR with 3 conditions and an edited condition pattern","Evaluates as the pattern says, e.g. (C1 and C2) or C3","Docs","NDC-3596"],
+["LG-09","P1",2,"Functional","All operators per family: equal, not equal, less, greater, between, answered, not answered, contains, starts, ends","Each behaves correctly; check on choice, number, NPS and text","Live","NDC-3596"],
+["LG-10","P1",6,"Functional","Answer display logic hides choices","Hidden choices not offered; question hides if too few remain","Live","NDC-3596"],
+["LG-11","P0",2,"Data integrity","Delete a question used in logic","Warning or cleanup; survey never breaks at runtime","Docs","NDC-3596"],
+["LG-12","P1",2,"Functional","Back button after a skip","Previous returns to the page actually seen, not the skipped one","Docs","NDC-3596"],
+["LG-13","P1",2,"Functional","Change an answer that drove a skip, then go forward again","New path taken; answers on now-skipped pages cleared or ignored as the PRD says","Docs","NDC-3596"],
+["LG-14","P2",2,"Functional","Question randomisation: all and selected","Order changes per respondent; logic-linked questions stay put","Live","NDC-3596"],
+["LG-15","P1",2,"Functional","Conditional end pages (End Page Logic)","Each group sees its own end page","Docs","NDC-3596"],
+["LG-16","P2",6,"Security","Custom script condition tries window/document/eval","Blocked by the sandbox","Docs","NDC-3596"],
+["VR-01","P0",2,"Functional","Custom variable from a URL parameter","Value stored with the response and shown in reports under its label","Live","NDC-3596"],
+["VR-02","P1",2,"Negative","Variable type Number/Email with a bad value in the URL","Rejected or stored as the PRD says; no crash","Docs","NDC-3596"],
+["VR-03","P1",2,"Functional","Piping an earlier answer into a question","Text shows the answer; question hidden when the value is empty","Docs","NDC-3596"],
+["VR-04","P1",2,"Functional","Prefill from a URL parameter, editable and locked","Value pre-set; locked value cannot be changed","Docs","NDC-3596"],
+["VR-05","P2",2,"Functional","Skip first page when all its questions are prefilled","Respondent starts on page 2","Docs","NDC-3596"],
+["VR-06","P1",6,"Functional","Carry forward: answered / not answered / all choices","Correct subset offered","Live","NDC-3596"],
+["VR-07","P0",2,"Security","Tamper with a hidden variable in the URL","Only allowed if the PRD says; hashed links reject changed values","Docs","NDC-3596"],
+["ST-01","P1",2,"Functional","Introduction page with title, description and Begin label","Shown before page 1","Live","NDC-3596"],
+["ST-02","P1",2,"Functional","Terms and Conditions checkbox","Next disabled until accepted","Live","NDC-3596"],
+["ST-03","P0",1,"Functional","Default thank-you end page","Shown after submit","Live","NDC-3604"],
+["ST-04","P1",2,"Functional","End page: custom message with variables; show submitted answers; redirect with parameters","Each option works; redirect carries the parameters","Docs","NDC-3596"],
+["ST-05","P1",2,"Functional","Preferences: progress bar, question numbers, previous button, button labels","Each switch changes the respondent page","Live","NDC-3596"],
+["ST-06","P1",2,"Functional","Header logo and title, footer","Shown on every page","Live","NDC-3596"],
+["ST-07","P1",2,"Functional","Save and Continue Later","Resume link emailed; reopens on the right page with answers","Live","NDC-3596"],
+["ST-08","P1",6,"Functional","Survey timer and page timer","Countdown shown; auto-submit at zero; Previous disabled","Live","NDC-3596"],
+["ST-09","P1",2,"Functional","Custom Closed / Over Quota / Disqualification / IP Restriction / Editing Restriction pages","Each shows its own text in the right situation","Live","NDC-3596"],
+["ST-10","P2",3,"Functional","Social media preview title, description and image","Shown when the link is shared","Live","NDC-3602"],
+["ST-11","P1",2,"Functional","CAPTCHA switch","Challenge on submit; bots blocked","Docs","NDC-3596"],
+["TH-01","P1",2,"Functional","Apply a ready theme and a custom theme (colours, font, background, buttons)","Theme applies to builder preview and respondent page; Apply / Discard (see ED-13)","Ticket + Live 10 Dec","NDC-3596"],
+["TH-02","P2",2,"Functional","Delete the theme in use","Survey falls back to the default theme","Docs","NDC-3590"],
+["TH-03","P2",2,"Accessibility","Theme with low-contrast text","Warning or blocked if the PRD asks; contrast checked","Docs","NDC-3590"],
+["LN-01","P0",2,"i18n/RTL","Survey with Arabic as default language","Whole respondent page right-to-left: text, choices, matrices, sliders, buttons, errors","Docs","NDC-3596"],
+["LN-02","P1",2,"i18n/RTL","Add English as a second language; translate","English and Arabic both work; translation is done in the Translate tab side by side (see ED-15). Zoho: Google Translate or spreadsheet only","Ticket + Live 10 Dec","NDC-3596"],
+["LN-03","P1",2,"i18n/RTL","Response language stored and filterable","Each response shows its language; reports filter by it","Docs","NDC-3605"],
+["LN-04","P2",2,"i18n/RTL","Mixed Arabic/English and numbers in one answer","Displayed and exported in the right order","Docs","NDC-3596"],
+["LN-05","P1",2,"i18n/RTL","Builder UI in Arabic","Labels translated; layout RTL; no clipped text","Docs","NDC-3596"],
+["PB-01","P0",1,"Functional","Publish with a public web link","Survey status Published; link opens the survey for anonymous users","Docs","NDC-3602"],
+["PB-02","P1",3,"Functional","Several collectors on one survey","Each has its own link; responses tagged with the collector","Docs","NDC-3602"],
+["PB-03","P1",3,"Functional","Stop and restart a collector","Its link shows Closed while stopped; others keep working","Docs","NDC-3602"],
+["PB-04","P1",3,"Functional","Embed with iframe on a third-party page","Loads, resizes, submits; thank-you inside the frame or whole window as set","Docs","NDC-3603"],
+["PB-05","P1",3,"Functional","Pop-up: after N seconds, on scroll %, on exit intent, by script call","Appears at the right moment and position","Docs","NDC-3603"],
+["PB-06","P2",3,"Functional","Pop-up minimise and \"do not show again\"","Remembered for that visitor","Docs","NDC-3603"],
+["PB-07","P1",3,"Functional","QR code copy and download","QR opens the same collector","Docs","NDC-3602"],
+["PB-08","P1",3,"Functional","Unique links from a CSV","One link per row; variables from the CSV stored with the response","Docs","NDC-3603"],
+["PB-09","P2",3,"Functional","Social share buttons","Open share dialogs with the survey link","Docs","NDC-3602"],
+["EM-01","P0",3,"Functional","Send invites to 10 contacts now","Each gets a personal link; statuses Sent","Docs","NDC-3603"],
+["EM-02","P1",3,"Functional","Email template: logo, colours, variables, button label","Variables filled per contact","Docs","NDC-3589"],
+["EM-03","P1",3,"Functional","Schedule a send and a recurring send","Sent at the set times in the right time zone","Docs","NDC-3603"],
+["EM-04","P1",3,"Functional","Invite statuses: opened, responded, partial, bounced, unsubscribed, failed","Counts and filters correct","Docs","NDC-3603"],
+["EM-05","P0",3,"Functional","Reminder to non-responders and partial responders only","Responders not emailed","Docs","NDC-3603"],
+["EM-06","P1",3,"Negative","Import with bad emails and duplicates","Bad rows reported; duplicate rule follows the PRD (Zoho sends twice)","Docs","NDC-3603"],
+["EM-07","P1",3,"Functional","Unsubscribe link","Contact not emailed again for this survey","Docs","NDC-3603"],
+["RS-01","P0",2,"Functional","End date and time","Closed page after the minute passes, in the owner's time zone","Docs","NDC-3596"],
+["RS-02","P0",2,"Boundary","Response limit reached exactly","Last allowed response saves; next visitor sees Closed","Docs","NDC-3596"],
+["RS-03","P0",3,"Functional","One response per email (unique link)","Second visit shows the editing restriction page or resumes as set","Docs","NDC-3602"],
+["RS-04","P1",3,"Functional","One response per device (cookie) and per IP","Second attempt blocked; clearing cookies behaves as documented","Docs","NDC-3602"],
+["RS-05","P1",3,"Functional","Respondent edit modes: never / until complete / any time","Each mode behaves as named","Docs","NDC-3602"],
+["RS-06","P0",2,"Security","Password-protected collector","Wrong password refused with message; right password opens","Docs","NDC-3602"],
+["RS-07","P1",3,"Security","IP allow and deny rules","Blocked IPs see the IP restriction page","Docs","NDC-3602"],
+["RS-08","P1",3,"Functional","Collector quota with each \"when full\" action","Close / over-quota page / continue as over quota","Docs","NDC-3602"],
+["RS-09","P1",6,"Functional","Conditional and balanced quotas","Stops each group at its target","Docs","NDC-3602"],
+["RS-10","P2",3,"Functional","Turn off IP, user agent and location capture","Those fields empty in responses and exports","Docs","NDC-3602"],
+["RT-01","P0",1,"Functional","Answer a 3-page survey and submit","Status Completed; all answers stored correctly","Live","NDC-3604"],
+["RT-02","P0",1,"Data integrity","Leave after page 1","Status Partial; page 1 answers stored","Docs","NDC-3604"],
+["RT-03","P0",1,"Functional","Required answers checked per page","Error shown at the question; page does not advance","Live","NDC-3604"],
+["RT-04","P1",1,"Functional","Previous keeps answers","Going back and forward keeps all answers","Docs","NDC-3604"],
+["RT-05","P0",1,"Compatibility","Mobile respondent page (360 px) for every question type","Usable without horizontal scroll; touch works","Docs","NDC-3604"],
+["RT-06","P1",1,"Compatibility","Chrome, Edge, Firefox, Safari iOS, Android Chrome","Same behaviour","Docs","NDC-3604"],
+["RT-07","P1",1,"Negative","Network drops while submitting","Clear error; retry works; no duplicate response","Docs","NDC-3604"],
+["RT-08","P1",1,"Negative","Double click on Submit","One response only","Docs","NDC-3604"],
+["RT-09","P1",1,"Negative","Open the link of a deleted or draft survey","Friendly not-available page; no data shown","Docs","NDC-3604"],
+["RT-10","P1",1,"Functional","Preview mode","Looks like the live survey; preview answers not saved","Live","NDC-3604"],
+["RT-11","P1",1,"Accessibility","Answer every question type using only the keyboard","Possible with visible focus","Docs","NDC-3604"],
+["RT-12","P1",1,"Accessibility","Screen reader labels and errors","Questions, choices and errors announced","Docs","NDC-3604"],
+["RP-01","P0",1,"Functional","Responses list with default columns","Response ID, status, start time, questions shown","Docs","NDC-3605"],
+["RP-02","P0",1,"Functional","Individual response view with Previous/Next","All answers, skipped markers, metadata","Docs","NDC-3605"],
+["RP-03","P1",4,"Functional","Show, hide and pin columns; custom views","Saved per user","Docs","NDC-3605"],
+["RP-04","P1",4,"Functional","Tags and notes on a response","Saved; tag filter works; notes exported","Docs","NDC-3605"],
+["RP-05","P1",1,"Functional","Owner edits a response","Change saved and tracked in the timeline/audit","Docs","NDC-3605"],
+["RP-06","P0",1,"Functional","Delete a response; restore from trash","Leaves and returns to reports and counts","Docs","NDC-3605"],
+["RP-07","P1",4,"Functional","Bulk delete by filter and by date range","Only matching responses deleted","Docs","NDC-3605"],
+["RP-08","P0",1,"Data integrity","Responses after editing the survey (add question, rename choice, delete question)","Old answers intact and readable","Docs","NDC-3605"],
+["RP-09","P1",1,"Functional","Metadata: start, end, duration, collector, IP, user agent, language","Values correct","Docs","NDC-3605"],
+["AN-01","P0",1,"Functional","Summary report per question with counts and %","Matches the hand count","Docs","NDC-3605"],
+["AN-02","P0",4,"Calculation","NPS score","% promoters − % detractors; N/A excluded","Docs","NDC-3605"],
+["AN-03","P0",4,"Calculation","CSAT score on 5-point, 10-point and NPS questions","Positive = 4–5 / 6–10 / 9–10, ÷ answered × 100","Docs","NDC-3605"],
+["AN-04","P1",4,"Calculation","Average rating with N/A answers","N/A not counted","Docs","NDC-3605"],
+["AN-05","P0",4,"Functional","Filters: status, date (fixed and relative), collector, tag, language, answer","Report and counts follow the filter","Docs","NDC-3605"],
+["AN-06","P1",4,"Functional","Saved filters with match all / match any","Saved and reused","Docs","NDC-3605"],
+["AN-07","P1",4,"Calculation","Cross-tab of two choice questions","Cell counts and % match the sheet","Docs","NDC-3605"],
+["AN-08","P1",4,"Calculation","Trend of NPS by week","Each point equals that week's NPS","Docs","NDC-3605"],
+["AN-09","P1",4,"Functional","Dashboard with widgets and a filter","Widgets update with the filter","Docs","NDC-3605"],
+["AN-10","P1",4,"Security","Shared report link: specific people, organisation, public, password","Each access level enforced; text answers hidden if set","Docs","NDC-3605"],
+["AN-11","P1",4,"Functional","Scheduled report email","Arrives at the set time with the right format","Docs","NDC-3605"],
+["AN-12","P0",1,"Data integrity","Export CSV and XLSX","Rows and columns match the grid; Arabic text intact (UTF-8)","Docs","NDC-3605"],
+["AN-13","P0",4,"Security","Export with answers starting with = + - @","Cells escaped (no CSV formula injection)","Docs","NDC-3605"],
+["AN-14","P1",4,"Functional","PDF export of one response and of the summary","Readable, RTL correct","Docs","NDC-3605"],
+["AN-15","P2",4,"Functional","Word cloud and sentiment on long answers","Shown for English text as the PRD says","Docs","NDC-3605"],
+["HB-01","P0",5,"Integration","Send survey from a CRM Contact","Link carries the record ID; related list shows sent, then responded","Docs","NDC-3597"],
+["HB-02","P0",5,"Integration","Write answers back to CRM fields (add / update / add-or-update)","Fields updated on the right record; formats correct","Docs","NDC-3597"],
+["HB-03","P0",5,"Integration","Desk: survey link in a ticket reply and on close","Link carries ticket ID, requester, agent; response linked to the ticket","Docs","NDC-3598"],
+["HB-04","P1",5,"Integration","Desk: create a ticket from each response","Ticket in the chosen department with mapped fields and PDF","Docs","NDC-3598"],
+["HB-05","P0",5,"Integration","Trigger email with conditions and variables","Sent only when conditions match; variables filled; PDF attached when set","Docs","NDC-3601"],
+["HB-06","P1",5,"Integration","Webhook POST (JSON and form data) with headers","Payload has the chosen keys; failures listed with retry","Docs","NDC-3601"],
+["HB-07","P1",5,"Integration","Responses received before an integration was set up","Need manual sync, as documented","Docs","NDC-3597"],
+["HB-08","P1",5,"Integration","Integration sync status list","Successful / untried / failed with retry","Docs","NDC-3597"],
+["AD-01","P0",6,"Security","Roles: admin, user, contractor, report viewer","Replaced by the TAVI profiles: see PR and PM cases. Each profile sees only what it is allowed","Ticket","NDC-3588"],
+["AD-02","P1",6,"Functional","Share a survey with Read/Write and Read Only co-owners","TAVI: Can view / Can edit / reports only, same-brand members only (see SH cases)","Ticket + Live 10 Dec","NDC-3588"],
+["AD-03","P1",6,"Functional","Audit log records create, update, delete, download","Entries show who, what, when; filter by user/date/action","Live","NDC-3588"],
+["AD-04","P1",6,"Functional","Reviewer link for comments on a draft","Reviewer can comment, not edit; link expires","Docs","NDC-3596"],
+["AD-05","P0",6,"Security","Encrypted answer fields","Stored encrypted; filters limited to equal / not equal / answered","Docs",""],
+["AD-06","P0",1,"Security","Builder and report APIs without a session or with another org's IDs","401/403; no data leak","Docs","NDC-3587"],
+["API-01","P1",5,"API","List surveys, get a survey, list responses with paging","Contract matches the spec; paging stable","Docs",""],
+["API-02","P1",5,"API","Send invitations through the API","Recipients receive links; error codes for limits and bad input","Docs","NDC-3603"],
+["API-03","P2",5,"API","Rate limit","Over-limit calls get a clear error","Docs",""],
+["PF-01","P1",4,"Performance","Builder with 200 questions / 20 pages","Opens and saves within the agreed time","Docs","NDC-3596"],
+["PF-02","P1",4,"Performance","Reports and filters on 10k responses","Load within the agreed time","Docs","NDC-3605"],
+["PF-03","P1",4,"Performance","200 respondents submitting at once","No errors, no lost or duplicate responses","Docs","NDC-3604"],
+["PF-04","P2",4,"Performance","Export 10k responses","Runs in the background and completes","Docs","NDC-3605"],
+["BR-01","P0",1,"Functional","Open Settings → Brands","Every brand is listed with status, number of members, number of surveys, default theme, default language and created date","Ticket","NDC-3587"],
+["BR-02","P0",1,"Functional","Survey Admin creates a brand with name, short name, colour, logo, website, default language and default theme","Brand is listed as Active and shows in the brand switcher at once, without a page reload. Zoho: a new department appears in the switcher only after a reload","Ticket + Live 10 Dec","NDC-3587"],
+["BR-03","P1",1,"Negative","Create a brand with an empty name, then with the name of an existing brand","Both are blocked with a clear message; nothing is created. Zoho: Department Name is required (*)","Ticket + Live 10 Dec","NDC-3587"],
+["BR-04","P2",1,"Boundary","Brand name at max length and in Arabic; logo of a wrong type and over the size limit","Long and Arabic names are saved and shown in full; wrong or oversized logos are refused with a message","Ticket","NDC-3587"],
+["BR-05","P1",1,"Functional","Edit a brand's name, colour, logo and defaults","Saved; new name and colour show in the Brands list and the top bar","Ticket","NDC-3587"],
+["BR-06","P0",1,"Functional","Archive a brand that has a published survey","Brand shows as Archived; its survey links stop collecting (respondent sees the Closed page); its surveys, themes and tags open read-only for everyone","Ticket","NDC-3587"],
+["BR-07","P0",1,"Negative","Try to archive the last active brand","Blocked with a message. Zoho: the default department has no Delete button","Ticket + Live 10 Dec","NDC-3587"],
+["BR-08","P0",1,"Security","Look for a Delete action on a brand in the UI, and send a delete request to the brand API","There is no Delete; the API refuses. Brands are only archived. Zoho: departments are deleted for good (\"Deletion is permanent\"), so this is a TAVI rule","Ticket + Live 10 Dec","NDC-3587"],
+["BR-09","P1",1,"Functional","Restore an archived brand","Brand is Active again; its surveys can be edited and open collectors collect again","Ticket","NDC-3587"],
+["BR-10","P1",1,"Functional","Open the switcher and the Brands page while one brand is archived","The archived brand is clearly marked and opens read-only. Ask product whether non-admins still see it in the switcher","Ticket","NDC-3587"],
+["BR-11","P0",1,"Functional","Sign in as a user with one brand, then as a user with three brands","One brand: the top bar shows its name, no switcher. Three brands: a switcher lists exactly those three. Zoho: the switcher lists departments plus \"Shared with Me\"","Ticket + Live 10 Dec","NDC-3587"],
+["BR-12","P0",1,"Functional","Switch from brand A to brand B","Survey list, templates, themes and tags reload and show brand B items only. Zoho: an empty department opens on the Create page","Ticket + Live 10 Dec","NDC-3587"],
+["BR-13","P0",1,"Security","While in brand B, open the address of a brand A survey (summary, editor, reports)","Refused with a clear \"no access\" message; no data shown. Zoho: blocked but the page spins for ever with no message","Ticket + Live 10 Dec","NDC-3587"],
+["BR-14","P0",1,"Security","With a brand B user's session, call the API for brand A survey, responses, export, tags and themes by ID","Every call is refused (403/404) with no data; the server checks the brand, not only the screen","Ticket","NDC-3587"],
+["BR-15","P0",1,"Security","Search for a brand A survey name while in brand B","No result from brand A","Ticket","NDC-3587"],
+["BR-16","P0",4,"Security","Run reports and exports in brand B","They contain brand B data only","Ticket","NDC-3587"],
+["BR-17","P1",1,"Security","User who is not a member of brand C opens the switcher and the Brands page","Brand C is not shown (Survey Admin sees all brands)","Ticket","NDC-3587"],
+["BR-18","P1",1,"Functional","Create a new survey in a brand with a default theme and default language","The survey starts with that theme and language","Ticket","NDC-3587"],
+["BR-19","P2",1,"UI","Look at the top bar and switcher for brands with colour and logo","Each brand shows its own colour or logo","Ticket","NDC-3587"],
+["BR-20","P1",1,"Functional","Create, edit, archive and restore a brand, then open the Audit Log","Each action has an entry with who, when and the brand","Ticket","NDC-3587"],
+["CO-01","P1",1,"Functional","Open Company information → Company Details and edit the details","Card shows logo, name, Org ID, description and contact details; Edit opens a form and the saved values show at once (same look as CRM Company Details)","Ticket","NDC-3588"],
+["CO-02","P2",1,"Negative","Upload a company logo of a wrong type and over the size limit","Refused with a message; the old logo stays","Ticket","NDC-3588"],
+["CO-03","P1",1,"Functional","Copy the Access URL from its card","Copied text is the start of every survey link in this account","Ticket","NDC-3588"],
+["CO-04","P1",1,"Functional","Change Locale time zone and date format","Dates in the survey list, summary and reports follow the new settings","Ticket","NDC-3588"],
+["CO-05","P1",1,"Functional","Open Plan & Usage","Plan and used vs limit for brands, surveys, users and responses; numbers match the real counts. Zoho: Portal Information shows plan, trial period and \"Users 1 of 3 used\"","Ticket + Live 10 Dec","NDC-3588"],
+["CO-06","P1",1,"Security","Non-admin user looks for Company information","Menu item hidden; direct link refused","Ticket","NDC-3588"],
+["US-01","P0",1,"Functional","Users → By user: pick a person","Every brand they belong to is listed with their profile in each; add to more brands and remove work","Ticket","NDC-3588"],
+["US-02","P0",1,"Functional","Users → By brand: pick a brand","Its members and their profiles are listed; add and remove members work","Ticket","NDC-3588"],
+["US-03","P0",1,"Functional","Add an existing platform user to a brand with a profile","The user sees that brand after their next page load, with that profile's rights. Zoho: add by email address plus a role","Ticket + Live 10 Dec","NDC-3588"],
+["US-04","P1",1,"Negative","Try to add someone who is not a platform user","Not offered; there is no separate sign-up. Zoho takes any email and invites it","Ticket","NDC-3588"],
+["US-05","P0",1,"Security","Brand Admin of brand A opens Users","Only brand A members can be managed; other brands are hidden","Ticket","NDC-3588"],
+["US-06","P0",1,"Security","Brand Admin tries to give someone the Brand Admin profile (UI and API)","Option not offered; the API refuses","Ticket","NDC-3588"],
+["US-07","P0",1,"Data integrity","Remove a member who owns surveys","Asked who takes over the surveys first; after confirm the surveys, their responses and shares belong to the chosen person","Ticket","NDC-3588"],
+["US-08","P1",1,"Functional","Remove a user from one of their brands","They lose that brand only; other brands are unchanged","Ticket","NDC-3588"],
+["US-09","P1",1,"Security","Change a member's profile while they are signed in","New rights apply on their next action without signing in again","Ticket","NDC-3588"],
+["US-10","P2",1,"Negative","Add the same user to the same brand twice","No duplicate row; clear message","Ticket","NDC-3588"],
+["US-11","P1",1,"Functional","Add a member, change their profile, remove them; open the Audit Log","Three entries with who, whom, brand and profile","Ticket","NDC-3588"],
+["PR-01","P0",1,"Functional","Open Profiles on a new account","Survey Admin, Brand Admin, Survey Editor, Survey Contributor and Report Viewer exist. Zoho roles: Department Admin, Member, Contractor, Report Viewer (\"cannot be customized\")","Ticket + Live 10 Dec","NDC-3588"],
+["PR-02","P0",1,"Security","Try to edit, rename or delete Survey Admin (UI and API)","No actions on the row; the API refuses","Ticket","NDC-3588"],
+["PR-03","P1",1,"Functional","Create a custom profile with only a name","Saved and listed (description is optional). Zoho: a role saves with only a name and gets edit / clone / view / delete actions","Ticket + Live 10 Dec","NDC-3588"],
+["PR-04","P1",1,"Negative","Create a profile with an empty name, then with an existing name","Both blocked with a message","Ticket","NDC-3588"],
+["PR-05","P1",1,"Functional","Clone a profile","Copy with the same permissions under a new name","Ticket + Live 10 Dec","NDC-3588"],
+["PR-06","P1",1,"Functional","Rename a custom profile that has users","Users keep it; the new name shows on Users and Permissions","Ticket","NDC-3588"],
+["PR-07","P0",1,"Negative","Delete a profile that has users","Blocked until its users are moved to another profile","Ticket","NDC-3588"],
+["PR-08","P1",1,"Functional","Delete an unused custom profile","Confirm dialog, then gone; Audit Log entry. Zoho: \"This action is irreversible. Are you sure you want to delete this role?\"","Ticket + Live 10 Dec","NDC-3588"],
+["PR-09","P1",1,"UI","Look at the Profiles page","Tree of parent and child profiles with rank and number of users, same as CRM","Ticket","NDC-3588"],
+["PR-10","P1",1,"Functional","Click the key icon on a profile row","That profile's permissions open","Ticket","NDC-3588"],
+["PR-11","P2",1,"Negative","Delete a parent profile that has child profiles","Blocked, or the children are moved up; ask product which","Ticket","NDC-3588"],
+["PM-01","P0",1,"Functional","Open Permissions","Profiles on the left; on the right the groups Brand (other users' surveys, members, themes, tags, images, exports, audit log), Survey (builder, basic operations, publish, response actions, export, share) and Reports (open reports, report operations, individual responses, delete responses)","Ticket","NDC-3588"],
+["PM-02","P0",1,"Functional","Open the value list of any permission","Grant, Read only, Deny and Inherit. Zoho: only Allow / Deny, plus on/off switches for Builder access and Reports access","Ticket + Live 10 Dec","NDC-3588"],
+["PM-03","P0",1,"Functional","Change three permissions, then Save; repeat and Cancel","Changes show as pending until Save, then all three save together; Cancel drops them all","Ticket","NDC-3588"],
+["PM-04","P1",1,"Functional","Leave the page with pending changes","Warning before leaving; nothing saved unless confirmed","Ticket","NDC-3588"],
+["PM-05","P0",1,"Functional","Save permission changes, open the Audit Log","One entry per save showing profile, permission and old/new value","Ticket","NDC-3588"],
+["PM-06","P0",1,"Functional","Set a child permission to Inherit, then change the parent","The child follows the parent's new value","Ticket","NDC-3588"],
+["PM-07","P0",1,"Security","Deny \"other users' surveys\" for a profile","Its users see and open only their own surveys (like the Zoho Contractor role)","Ticket + Live 10 Dec","NDC-3588"],
+["PM-08","P0",1,"Security","Deny Survey builder","Build, Theme, Settings, Translate, Hub and Publish are not shown; editor API calls refused. Zoho: Builder access covers Editor, Settings, Integrations and Publish","Ticket + Live 10 Dec","NDC-3588"],
+["PM-09","P0",3,"Security","Deny Publish","No Publish tab, no collector create/close; API refused. Zoho's Publish operations cover distribution, campaigns, offline, visibility, restrictions, password and close survey","Ticket + Live 10 Dec","NDC-3588"],
+["PM-10","P1",1,"Security","Deny survey Export","No copy, export or print of the survey","Ticket + Live 10 Dec","NDC-3588"],
+["PM-11","P1",1,"Security","Deny Share","No Share action anywhere. Zoho: a new role starts with Share operations and Share reports set to Deny","Ticket + Live 10 Dec","NDC-3588"],
+["PM-12","P0",4,"Security","Deny Open reports","No Responses, Reports or Dashboard tabs; report API refused","Ticket","NDC-3588"],
+["PM-13","P0",4,"Security","Deny Individual responses but allow reports","Summary charts only; no single-response view or response table; API refused","Ticket + Live 10 Dec","NDC-3588"],
+["PM-14","P0",4,"Security","Deny Delete responses","No delete or trash on responses (single or bulk); API refused","Ticket + Live 10 Dec","NDC-3588"],
+["PM-15","P1",1,"Security","Set themes, tags and images to Read only","They can be seen and used, but not created, edited or deleted","Ticket","NDC-3588"],
+["PM-16","P0",1,"UI","Sign in as a Report Viewer and look at every page","Anything not allowed is hidden, not shown disabled","Ticket","NDC-3588"],
+["PM-17","P0",1,"Security","Share a survey as \"Can edit\" with a user whose profile denies the builder","The user still cannot edit: a share never gives more than the profile allows","Ticket","NDC-3588"],
+["PM-18","P0",1,"Security","For each Deny in PM-07 to PM-14, call the matching API directly","Every call refused; the server follows the same order: Survey Admin → brand member → profile → owner → share","Ticket","NDC-3588"],
+["PM-19","P1",1,"Security","Deny Audit log in the Brand group","No Audit Log menu; direct link refused","Ticket","NDC-3588"],
+["PM-20","P1",1,"Functional","Use \"View as\" in the top bar for each profile (design #roles)","The screen shows only what that profile can use","Ticket","NDC-3588"],
+["SH-01","P0",1,"Functional","Owner shares a survey with a brand member as Can view","Member opens it read-only. Zoho share dialog: Add Collaborators with Read / Write or Read-Only","Ticket + Live 10 Dec","NDC-3588"],
+["SH-02","P0",1,"Functional","Owner shares as Can edit","Member can edit the survey","Ticket","NDC-3588"],
+["SH-03","P1",4,"Functional","Owner shares reports only","Member sees reports, not the builder","Ticket","NDC-3588"],
+["SH-04","P0",1,"Security","Open the share picker","Only members of the same brand are offered","Ticket","NDC-3588"],
+["SH-05","P1",1,"Functional","Open Shared with Me and Shared by Me","Each lists the right surveys with counts. Zoho: \"Shared with Me\" sits in the department switcher and \"Shared by Me\" in the list filter","Ticket + Live 10 Dec","NDC-3588"],
+["SH-06","P1",1,"Security","Remove a share","Access is gone on the member's next action","Ticket","NDC-3588"],
+["SH-07","P0",1,"Functional","Hand ownership of a survey to another brand member","New person is owner with full rights; old owner loses owner rights; responses stay. Zoho: Advanced Options → Transfer Survey","Ticket + Live 10 Dec","NDC-3588"],
+["SH-08","P1",1,"Functional","Share, unshare and hand over a survey; open the Audit Log","An entry for each","Ticket","NDC-3588"],
+["AL-01","P0",1,"Functional","Open the Audit Log after some activity","Timeline grouped by Today, Yesterday and older dates; each line says who did what with time, type, IP and brand (same look as CRM). Zoho: per-day groups, lines like \"Admin created a survey - QA SV Live 1\"","Ticket + Live 10 Dec","NDC-3588"],
+["AL-02","P1",1,"Functional","Filter by brand, user, action and period","Filters show as removable chips; results match every chip. Zoho: filter by user, date and action","Ticket + Live 10 Dec","NDC-3588"],
+["AL-03","P1",1,"Functional","Export the Audit Log with a filter on","File holds the filtered lines only","Ticket + Live 10 Dec","NDC-3588"],
+["AL-04","P2",1,"Functional","Use Refresh and Show more","New entries appear; older entries load in pages without duplicates","Ticket","NDC-3588"],
+["AL-05","P0",1,"Security","Try to edit or delete an entry (UI and API)","Not possible; the log is read-only","Ticket","NDC-3588"],
+["AL-06","P0",1,"Security","Brand Admin of brand A opens the Audit Log","Only brand A entries","Ticket","NDC-3588"],
+["AL-07","P2",1,"Data integrity","Ask devs to place a 13-month-old entry, then open the log","Entries older than 12 months are gone. Zoho note: \"The latest one year of history will be retained\"","Ticket + Live 10 Dec","NDC-3588"],
+["AL-08","P1",1,"Functional","Create, edit, publish, delete and restore a survey; collect responses; save permissions; download an export","Each shows in the log. Zoho logs survey create, update (with a link to what changed), \"3 unknown responses have been collected\" and role create","Ticket + Live 10 Dec","NDC-3588"],
+["AL-09","P1",4,"Functional","Open a survey's own Audit Logs tab","Only that survey's events. Zoho has this per survey (left menu)","Ticket + Live 10 Dec","NDC-3595"],
+["RB-01","P0",1,"Functional","Delete a survey, open Settings → Recycle Bin","Row shows name, type, brand, deleted by, when and \"Expires in 60 days\". Zoho: the list moves it to Trash at once with no confirm, and the Trashed filter shows no expiry","Ticket + Live 10 Dec","NDC-3588"],
+["RB-02","P0",1,"Data integrity","Restore a deleted survey that had responses and collectors","Back in its old state with responses, collectors and settings","Ticket","NDC-3588"],
+["RB-03","P0",1,"Functional","Delete a survey forever from the bin","Confirm first; then the survey and its responses are gone and its link shows not found. Zoho: \"Once deleted permanently, you can't restore it\"","Ticket + Live 10 Dec","NDC-3588"],
+["RB-04","P1",1,"Functional","Delete a template, a theme, a collector and a tag, then restore each","All four are in the bin and come back. Zoho deletes tags directly with a warning","Ticket + Live 10 Dec","NDC-3588"],
+["RB-05","P1",1,"Functional","Select several rows → Restore; then Restore All; then Empty Bin","Each works; Empty Bin asks first","Ticket","NDC-3588"],
+["RB-06","P1",1,"Data integrity","Ask devs to age an item past 60 days","It is removed for good","Ticket","NDC-3588"],
+["RB-07","P1",1,"Functional","Restore and delete forever, then open the Audit Log","An entry for each","Ticket","NDC-3588"],
+["RB-08","P1",1,"Security","Brand Admin and Report Viewer open the Recycle Bin","Brand Admin sees own brands only; Report Viewer has no bin","Ticket","NDC-3588"],
+["RB-09","P2",1,"UI","Delete forever and watch the bin list","The row disappears at once. Zoho kept the row until a page reload","Live 10 Dec","NDC-3588"],
+["LS-01","P1",1,"Functional","Check the sidebar: All Surveys, Shared with Me, Shared by Me, Drafts, Published, Closed, Survey Templates","Each shows its count and lists the right surveys. Zoho: filter menu All, Published, Drafts, Closed, Shared by Me, Trashed","Ticket + Live 10 Dec","NDC-3593"],
+["LS-02","P1",1,"UI","Look at the left summary panel","Big total, Published / Drafts / Closed counts, Create survey button and tags. Zoho shows the same panel","Ticket + Live 10 Dec","NDC-3593"],
+["LS-03","P1",1,"UI","Look at survey rows","Name, modified and created dates and response count; a draft shows a Publish button instead. Zoho shows the same","Ticket + Live 10 Dec","NDC-3593"],
+["LS-04","P1",1,"Functional","Hover a survey row","Actions: edit, duplicate, share, delete. Zoho: same four icons","Live 10 Dec","NDC-3593"],
+["LS-05","P1",1,"UI","Open the list in a brand with no surveys","A clear empty state with Create survey. Zoho jumps straight to the Create page; ask product which","Ticket + Live 10 Dec","NDC-3593"],
+["LS-06","P1",1,"UI","Compare the sidebar with Desk and CRM","Same shared platform sidebar","Ticket","NDC-3593"],
+["LS-07","P1",1,"Functional","Publish, close and delete surveys while the list is open","Counts and rows update without a reload","Ticket","NDC-3593"],
+["LS-08","P2",1,"UI","Look for a dark theme switch","Light theme only","Ticket","NDC-3593"],
+["CP-01","P0",1,"Functional","Click Create survey","A full page (not a dialog) with tabs Create new survey (from scratch, Quick editor, AI), Create using AI, Import, Choose from template, Copy existing survey. Zoho has the first four tabs; no Copy tab","Ticket + Live 10 Dec","NDC-3594"],
+["CP-02","P0",1,"Functional","Create from scratch with name, category and type","Editor opens on the new draft. Zoho asks name (required: \"Don't forget to name your survey\"), category (optional) and tags","Ticket + Live 10 Dec","NDC-3594"],
+["CP-03","P1",1,"Functional","Copy existing survey from another brand the user belongs to","New draft in the current brand with all pages, logic and settings; no responses","Ticket","NDC-3594"],
+["CP-04","P0",1,"Security","Look for surveys of a brand the user does not belong to in Copy existing (UI and API)","Not listed; API refuses","Ticket","NDC-3594"],
+["CP-05","P1",1,"Functional","Import: paste questions as text","Each line becomes the right question and choices. Zoho imports by uploading a .docx, .doc or .txt file","Ticket + Live 10 Dec","NDC-3594"],
+["CP-06","P1",1,"Functional","Create using AI with a goal","Editable draft with questions that fit the goal","Ticket","NDC-3594"],
+["CP-07","P2",1,"Functional","Leave the Create page without finishing","Nothing is created","Ticket","NDC-3594"],
+["ED-01","P0",1,"Functional","Open the editor","Exactly six tabs: Build, Theme, Settings, Translate, Hub, Publish, plus Preview, Publish and Close editor. Zoho: Editor, Settings, Themes, Hub, Publish, an Advanced Options menu and Preview; languages sit under Settings","Ticket + Live 10 Dec","NDC-3596"],
+["ED-02","P0",1,"UI","Select a question in Build","Three columns: question types left, survey middle, the question's settings right","Ticket","NDC-3596"],
+["ED-03","P0",1,"Functional","Use the page bar","Shows Welcome, each page, + Add page, End and Disqualified; clicking one shows only that page. Zoho lists P1…P6 on the right","Ticket + Live 10 Dec","NDC-3596"],
+["ED-04","P1",1,"Functional","Drag a question onto another page in the page bar","Question moves to that page; logic still works","Ticket","NDC-3596"],
+["ED-05","P0",1,"Data integrity","Make changes and reload without pressing anything","Every change was saved automatically","Ticket","NDC-3596"],
+["ED-06","P1",1,"Functional","Undo and redo an add, a delete, a move and a text edit","Each is undone and redone correctly","Ticket","NDC-3596"],
+["ED-07","P0",2,"Functional","Open a choice question's settings, then a text question's","Tabs Editor, Validation, Display Logic, Answer Display Logic for choice; no Answer Display Logic for text. No separate Logic page","Ticket","NDC-3596"],
+["ED-08","P0",2,"Functional","Display logic on a variable, a score and a collector","Question shows or hides correctly for each","Ticket","NDC-3596"],
+["ED-09","P1",2,"Functional","Answer display logic: Always show / Show when / Hide when per option; carry forward choices","Options appear exactly as set at runtime","Ticket","NDC-3596"],
+["ED-10","P0",2,"Functional","Set page skip logic from the page header","Skip works at runtime. Zoho: \"Logic\" in each page header","Ticket + Live 10 Dec","NDC-3596"],
+["ED-11","P0",2,"Functional","Delete a question used by a rule, open Logic rules","The list shows every rule and marks the broken one","Ticket","NDC-3596"],
+["ED-12","P0",2,"Negative","Try to publish with a broken rule","Publishing blocked with a message pointing to the rule","Ticket","NDC-3596"],
+["ED-13","P1",2,"Functional","Theme tab: pick a brand theme, change colours just for this survey, then Discard; repeat and Apply","Preview is live; Discard goes back; only Apply saves. Zoho uses Reset / Save and Apply and leaves the theme editor without a warning","Ticket + Live 10 Dec","NDC-3596"],
+["ED-14","P1",2,"Functional","Settings tab","Progress bar, question numbers, back button, CAPTCHA, button labels, anonymous responses, response limits, close date, scoring, special page texts and languages; no default-language field. Zoho Preferences: progress bar, question numbers, CAPTCHA, previous button, skip prefilled first page, button labels","Ticket + Live 10 Dec","NDC-3596"],
+["ED-15","P0",2,"i18n/RTL","Translate tab: add Arabic and translate","Every question, option, page title, special page, button and error message side by side with the original; shows % complete. Zoho only offers Google Translate or a spreadsheet download/upload","Ticket + Live 10 Dec","NDC-3596"],
+["ED-16","P1",2,"i18n/RTL","Leave some Arabic text empty, then answer in Arabic","Missing text shows the original language","Ticket","NDC-3596"],
+["ED-17","P1",2,"i18n/RTL","Change an English question after translating","The Arabic text is marked missing or outdated, and the % complete drops","Ticket","NDC-3596"],
+["ED-18","P1",1,"Functional","Click Close editor","Returns to the survey summary","Ticket","NDC-3596"],
+["TM-01","P1",2,"Functional","Open Themes","Brand themes plus read-only ready-made themes. Zoho: My themes and Customizable (Basic, Indigo, Emerald, Graphite, Tangerine, Cornflower, Plain)","Ticket + Live 10 Dec","NDC-3590"],
+["TM-02","P1",2,"Functional","Create a theme with colours, English and Arabic fonts, logo, header, background and buttons","Saved and listed; preview matches. Zoho sections: General, Background, Header, Body, Footer, Language specific styles","Ticket + Live 10 Dec","NDC-3590"],
+["TM-03","P1",2,"Functional","Duplicate and edit a theme","Copy saved; edits do not change the original","Ticket","NDC-3590"],
+["TM-04","P0",2,"Security","Try to edit or delete a ready-made theme (UI and API)","Not allowed; it can only be copied","Ticket","NDC-3590"],
+["TM-05","P1",2,"Functional","Set a theme as the brand default","New surveys in that brand use it","Ticket","NDC-3590"],
+["TM-06","P0",2,"Security","Open Themes in brand B","Brand A themes are not shown","Ticket","NDC-3590"],
+["TM-07","P2",2,"i18n/RTL","Answer an Arabic survey with a theme that sets an Arabic font","Arabic text uses that font","Ticket","NDC-3590"],
+["TM-08","P2",2,"UI","Preview a theme as page and as pop-up, and on another page","Preview follows each. Zoho has Web / Pop-Up and a page picker","Live 10 Dec","NDC-3590"],
+["TP-01","P1",1,"Functional","Open ready-made templates","Read-only; can be used or copied. Zoho: categories (e.g. Customer Satisfaction → Airline Passenger Experience Feedback Form, 17 questions, 6 pages)","Ticket + Live 10 Dec","NDC-3591"],
+["TP-02","P1",1,"Functional","Create a manual template from scratch","Saved under the brand's manual templates","Ticket","NDC-3591"],
+["TP-03","P1",1,"Functional","Save an existing survey as a template, then use it","Pages, questions, logic and theme come across; no responses","Ticket","NDC-3591"],
+["TP-04","P1",1,"Functional","Edit, duplicate and delete a manual template","Each works; delete goes to the Recycle Bin","Ticket","NDC-3591"],
+["TP-05","P1",1,"UI","Open a template preview","Full screen with desktop / tablet / mobile buttons and Use this","Ticket","NDC-3591"],
+["TP-06","P0",1,"Security","Open templates in brand B","Brand A manual templates are not shown","Ticket","NDC-3591"],
+["TP-07","P2",1,"UI","Look at a template card","Shows its question and page count (Zoho does)","Live 10 Dec","NDC-3591"],
+["TG-01","P1",1,"Functional","Create coloured tags; put them on a survey and on a response","Tag shows with its colour on both","Ticket","NDC-3592"],
+["TG-02","P1",1,"Functional","Merge two tags","Every item of both now has the merged tag; one tag remains","Ticket","NDC-3592"],
+["TG-03","P0",1,"Functional","Delete a tag used on surveys","Warning first, then removed everywhere. Zoho: \"This tag will be deleted from all its associated surveys\"","Ticket + Live 10 Dec","NDC-3592"],
+["TG-04","P0",1,"Security","Open tags in brand B","Brand A tags not shown","Ticket","NDC-3592"],
+["TG-05","P1",1,"Functional","Add tags while creating a survey","Saved on the survey. Zoho has ADD TAG on the create dialog (space separated)","Live 10 Dec","NDC-3592"],
+["TG-06","P2",1,"Data integrity","Delete forever the only survey that used a tag","Tag stays in the brand's tag list (Zoho keeps it); confirm TAVI","Live 10 Dec","NDC-3592"],
+["SM-01","P0",1,"Functional","Click a survey in the list","Its summary opens (not the editor); header has back, name, status, Editor, Preview and ⋯","Ticket","NDC-3595"],
+["SM-02","P0",1,"Functional","Open a draft survey's summary","Tabs Summary, Exports, Audit Logs; created and modified dates, Edit survey, Publish now, theme picture, Questions and Pages counts. Zoho draft: Summary, Builder, Audit Logs; Edit survey, Publish now, applied theme, 17 Questions / 6 Pages","Ticket + Live 10 Dec","NDC-3595"],
+["SM-03","P1",1,"UI","Open the summary of a survey with no questions","\"Your survey is empty\" with Add your first question","Ticket","NDC-3595"],
+["SM-04","P0",4,"Functional","Open a published survey's summary","Tabs Summary, Responses, Summary of Responses, Individual Responses, Dashboard, Exports, Audit Logs. Zoho: left menu Summary, Builder, Responses, Reports, Audit Logs","Ticket + Live 10 Dec","NDC-3595"],
+["SM-05","P0",4,"Calculation","Answer 3 times (1 complete, 2 partial) and open the summary","Published on, a ring with 3 responses, latest response, visits, days active and today's responses all match. Zoho: 3 total, Visits 6, Active for 1 day, Today's responses 3","Ticket + Live 10 Dec","NDC-3595"],
+["SM-06","P1",4,"Calculation","Check the responses-per-day chart","Bars match responses per day","Ticket + Live 10 Dec","NDC-3595"],
+["SM-07","P1",4,"Functional","Check the survey link, collectors and collaborators on the summary","Link copies; collectors and collaborators match the real ones","Ticket + Live 10 Dec","NDC-3595"],
+["SM-08","P1",1,"Functional","Open ⋯ on a draft and on a published survey","Actions fit the status (e.g. close only when published)","Ticket","NDC-3595"],
+["SM-09","P2",4,"UI","Look at the responses ring","Complete and partial responses are told apart (Zoho uses two colours)","Live 10 Dec","NDC-3595"],
+["PU-01","P0",3,"Functional","Open Publish on a survey with no collectors","\"Create collector based on your audience\": Public access (Public Link, Offline Devices) and Private audience (Email Invites, Website Embed). Zoho also offers Buy Responses, SMS, Unique URL and Org invites (not in scope)","Ticket + Live 10 Dec","NDC-3602"],
+["PU-02","P0",3,"Functional","Create a Public Link","Collector page with name, link ID, restrictions, survey URL, copy, QR and embed codes; survey is published. Zoho shows the same plus hyperlink, iFrame and pop-up script","Ticket + Live 10 Dec","NDC-3602"],
+["PU-03","P0",3,"Functional","Open Publish on a survey with collectors","Collector list with status filter, search, copy link, QR and ⋯ menu by status. Zoho: My Collectors with Add New Collector and responses per collector","Ticket + Live 10 Dec","NDC-3602"],
+["PU-04","P1",3,"Functional","Click + New collector","The audience page opens again","Ticket","NDC-3602"],
+["PU-05","P0",3,"Functional","Set up a collector on a draft, open its link, then publish","Link does not collect before publish; collects after","Ticket","NDC-3602"],
+["PU-06","P1",3,"Functional","Use ⋯ on an open and a closed collector","Actions fit the status (close / reopen / rename / delete)","Ticket","NDC-3602"],
+["PU-07","P1",3,"Functional","Rename a collector and change its link ID","New name and link work; old link handled as the spec says","Live 10 Dec","NDC-3602"],
+["PU-08","P1",3,"Calculation","Answer through two collectors","Each collector shows its own response count (Zoho: \"3 Responses\" on the collector)","Live 10 Dec","NDC-3602"],
+["HP-01","P0",1,"Functional","Open a survey with a welcome page","Welcome page first, then page 1 after Begin","Ticket","NDC-3604"],
+["HP-02","P0",1,"Functional","Answer a survey with skip and display logic","One page at a time, logic applied, progress shown","Ticket","NDC-3604"],
+["HP-03","P0",2,"i18n/RTL","Answer the Arabic version","Whole page right-to-left; questions, buttons and errors in Arabic","Ticket","NDC-3604"],
+["HP-04","P0",2,"Functional","Reach the End, Disqualified, Closed and Limit-reached pages","Each shows its own text","Ticket","NDC-3604"],
+["HP-05","P0",1,"Functional","Open Preview from the editor; press Exit, then Esc","Same screen as respondents; Exit and Esc go back; preview answers are not counted","Ticket","NDC-3604"],
+["HP-06","P1",1,"Data integrity","Answer page 1 and close the tab","Counted as a partial response. Zoho counted 2 partial after people stopped","Live 10 Dec","NDC-3604"],
+["HP-07","P1",1,"Functional","Open the link of a survey in an archived brand","Closed page","Ticket","NDC-3604"],
+["RR-01","P0",4,"Functional","Open Responses","Table with saved views, column picker and filters. Zoho columns: Response ID, status, start time, tags and one per answer; filter operators equal, not equal, contains, doesn't contain, starts, ends, answered, not answered","Ticket + Live 10 Dec","NDC-3605"],
+["RR-02","P0",4,"Functional","Open Summary of Responses","A chart per question and links to custom report, cross-tab and trend (Zoho: Default, Custom, Cross-tab and Trend reports)","Ticket + Live 10 Dec","NDC-3605"],
+["RR-03","P0",4,"Functional","Open Individual Responses","One response at a time with previous / next","Ticket + Live 10 Dec","NDC-3605"],
+["RR-04","P1",4,"Calculation","Open Dashboard","Visits, responses, completion rate and question cards; same numbers as the summary","Ticket + Live 10 Dec","NDC-3605"],
+["RR-05","P0",4,"Functional","Export Excel, CSV and PDF","Each export shows status and a download; the file matches the table. Zoho: As Spreadsheet, As PDF, Open in Zoho Sheet","Ticket + Live 10 Dec","NDC-3605"],
+["RR-06","P0",4,"Calculation","Compare visits, total, completed and partial across summary, reports and dashboard","Same numbers everywhere. Zoho: 6 visits, 3 total, 1 completed, 2 partial","Live 10 Dec","NDC-3605"],
+["RR-07","P0",4,"Calculation","Check CSAT per question and overall","Matches the spreadsheet. Zoho shows negatives, neutrals, positives and a CSAT score per question","Live 10 Dec","NDC-3605"],
+["RR-08","P1",4,"Functional","Use the response actions","Edit, timeline, trash, PDF and print work. Zoho has these under Actions","Live 10 Dec","NDC-3605"],
+["RR-09","P1",4,"Functional","Use the report actions","Schedule report, trash responses and share work (Zoho)","Live 10 Dec","NDC-3605"],
+["CI-01","P0",5,"Integration","Settings → Apps & Services → CRM","Status, number of surveys using it, Manage and Disconnect. Zoho lists CRM among other apps with Connect","Ticket + Live 10 Dec","NDC-3597"],
+["CI-02","P0",5,"Integration","Disconnect the CRM account","Warning with the number of surveys using it; their integrations pause","Ticket","NDC-3597"],
+["CI-03","P0",5,"Integration","Open a survey's Hub → Integrations → CRM card","Status Not connected / Active / Paused / Error, last run, Edit, Pause / Resume, History, Disconnect. Zoho Hub: Integrations (CRM, Desk, Sheets…) and Triggers","Ticket + Live 10 Dec","NDC-3597"],
+["CI-04","P0",5,"Integration","Open the CRM card while the account connection is off","Card cannot be used and says why","Ticket","NDC-3597"],
+["CI-05","P0",5,"Integration","Edit the CRM card","Settings open in the same tab with a back link: module, action, matching, owner, field per question and overwrite","Ticket","NDC-3597"],
+["CI-06","P0",5,"Integration","Create a Lead from a response","Lead created with the mapped answers and owner","Ticket","NDC-3597"],
+["CI-07","P0",5,"Integration","Update a Contact matched by email with overwrite off, then on","Off keeps existing values; on replaces them","Ticket","NDC-3597"],
+["CI-08","P1",5,"Integration","Create or update when no record matches","A new record is created","Ticket","NDC-3597"],
+["CI-09","P0",5,"Integration","Survey sent from a Booking; answer it","CSAT written to that Booking","Ticket","NDC-3597"],
+["CI-10","P0",5,"Integration","Open the contact after they answer","Timeline entry with survey name, date, NPS/CSAT and a link to the response","Ticket","NDC-3597"],
+["CI-11","P1",5,"Integration","Open the contact's Surveys list","Shows what was sent and what was answered","Ticket","NDC-3597"],
+["CI-12","P1",5,"Integration","Filter and report on Last NPS / Last CSAT","Fields hold the latest values and work in filters and reports","Ticket","NDC-3597"],
+["CI-13","P0",5,"Integration","Send a survey from a CRM record","Pick survey and collector, preview, send; the contact gets a personal link","Ticket","NDC-3597"],
+["CI-14","P1",5,"Integration","Make a run fail (e.g. a required CRM field), then Retry","History shows response, time, result and error; Retry succeeds after the fix","Ticket","NDC-3597"],
+["CI-15","P1",5,"Integration","Pause, collect a response, resume","Settings kept; ask product whether the paused response is sent later","Ticket","NDC-3597"],
+["CI-16","P0",5,"Security","Open the CRM connection from brand B","Brand A's connection and runs are not visible","Ticket","NDC-3597"]
+];
+const NEWIDS = new Set(["BR-01","BR-02","BR-03","BR-04","BR-05","BR-06","BR-07","BR-08","BR-09","BR-10","BR-11","BR-12","BR-13","BR-14","BR-15","BR-16","BR-17","BR-18","BR-19","BR-20","CO-01","CO-02","CO-03","CO-04","CO-05","CO-06","US-01","US-02","US-03","US-04","US-05","US-06","US-07","US-08","US-09","US-10","US-11","PR-01","PR-02","PR-03","PR-04","PR-05","PR-06","PR-07","PR-08","PR-09","PR-10","PR-11","PM-01","PM-02","PM-03","PM-04","PM-05","PM-06","PM-07","PM-08","PM-09","PM-10","PM-11","PM-12","PM-13","PM-14","PM-15","PM-16","PM-17","PM-18","PM-19","PM-20","SH-01","SH-02","SH-03","SH-04","SH-05","SH-06","SH-07","SH-08","AL-01","AL-02","AL-03","AL-04","AL-05","AL-06","AL-07","AL-08","AL-09","RB-01","RB-02","RB-03","RB-04","RB-05","RB-06","RB-07","RB-08","RB-09","LS-01","LS-02","LS-03","LS-04","LS-05","LS-06","LS-07","LS-08","CP-01","CP-02","CP-03","CP-04","CP-05","CP-06","CP-07","ED-01","ED-02","ED-03","ED-04","ED-05","ED-06","ED-07","ED-08","ED-09","ED-10","ED-11","ED-12","ED-13","ED-14","ED-15","ED-16","ED-17","ED-18","TM-01","TM-02","TM-03","TM-04","TM-05","TM-06","TM-07","TM-08","TP-01","TP-02","TP-03","TP-04","TP-05","TP-06","TP-07","TG-01","TG-02","TG-03","TG-04","TG-05","TG-06","SM-01","SM-02","SM-03","SM-04","SM-05","SM-06","SM-07","SM-08","SM-09","PU-01","PU-02","PU-03","PU-04","PU-05","PU-06","PU-07","PU-08","HP-01","HP-02","HP-03","HP-04","HP-05","HP-06","HP-07","RR-01","RR-02","RR-03","RR-04","RR-05","RR-06","RR-07","RR-08","RR-09","CI-01","CI-02","CI-03","CI-04","CI-05","CI-06","CI-07","CI-08","CI-09","CI-10","CI-11","CI-12","CI-13","CI-14","CI-15","CI-16"]);
+const TK = {"NDC-3587":["Brands and the brand switcher",19],"NDC-3588":["Company info, users, profiles, permissions, sharing, audit log, recycle bin",19],"NDC-3593":["Survey list",19],"NDC-3594":["Create survey page",19],"NDC-3596":["Editor: Build, logic, Theme, Settings, Translate",19],"NDC-3597":["CRM integration",19],"NDC-3590":["Themes",20],"NDC-3591":["Templates",20],"NDC-3592":["Tags",20],"NDC-3595":["Survey summary page",20],"NDC-3602":["Publish page: collector by audience",20],"NDC-3604":["Home page (respondent screen)",20],"NDC-3605":["Responses, reports and exports",20],"NDC-3589":["Sender emails",0],"NDC-3598":["Desk integration",0],"NDC-3599":["Omnichannel integration",0],"NDC-3600":["Analytics integration",0],"NDC-3601":["Automations (Hub → Automations)",0],"NDC-3603":["Collector types: Offline, Email Invites, Website Embed",0],"":["No ticket yet",0]};
+const PH = {1:"Core builder and runtime",2:"Logic and settings",3:"Distribution",4:"Analytics",5:"TAVI integrations",6:"Advanced"};
+const AREA = {"SL":"Survey list","CR":"Create methods","PG":"Pages","QT":"Question types","QS":"Question settings","LG":"Logic","VR":"Variables","ST":"Settings","TH":"Themes","LN":"Languages / RTL","PB":"Publishing","EM":"Email invites","RS":"Restrictions","RT":"Respondent page","RP":"Responses","AN":"Reports","HB":"Integrations","AD":"Admin / roles","API":"API","PF":"Performance","BR":"Brands","CO":"Company info","US":"Users","PR":"Profiles","PM":"Permissions","SH":"Sharing","AL":"Audit log","RB":"Recycle bin","LS":"List (v2)","CP":"Create page","ED":"Editor","TM":"Themes (v2)","TP":"Templates","TG":"Tags","SM":"Summary page","PU":"Publish page","HP":"Respondent (v2)","RR":"Responses (v2)","CI":"CRM integration"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+Object.entries(AREA).forEach(([k,v]) => $("fa").insertAdjacentHTML("beforeend", `<option value="${k}">${esc(v)}</option>`));
+[...new Set(C.map(c => c[3]))].sort().forEach(t => $("ft").insertAdjacentHTML("beforeend", `<option>${esc(t)}</option>`));
+Object.keys(TK).filter(Boolean).forEach(t => $("ftk").insertAdjacentHTML("beforeend", `<option value="${t}">${t} ${esc(TK[t][0])}</option>`));
+$("ftk").insertAdjacentHTML("beforeend", '<option value="none">No ticket yet</option>');
+const ptb = $("phaseTable").querySelector("tbody");
+Object.entries(PH).forEach(([n,name]) => {
+  const r = C.filter(c => c[2] == n), k = p => r.filter(c => c[1] === p).length;
+  ptb.insertAdjacentHTML("beforeend", `<tr><td>${n}</td><td>${esc(name)}</td><td class="num">${r.length}</td><td class="num">${k("P0")}</td><td class="num">${k("P1")}</td><td class="num">${k("P2")}</td></tr>`);
+});
+const k = p => C.filter(c => c[1] === p).length;
+ptb.insertAdjacentHTML("beforeend", `<tr><td></td><td><b>Total</b></td><td class="num"><b>${C.length}</b></td><td class="num">${k("P0")}</td><td class="num">${k("P1")}</td><td class="num">${k("P2")}</td></tr>`);
+function render(){
+  const q = $("fq").value.trim().toLowerCase(), a = $("fa").value, p = $("fp").value, ph = $("fph").value, t = $("ft").value, s = $("fs").value, tk = $("ftk").value, n = $("fn").value;
+  const rows = C.filter(c => (!a || c[0].split("-")[0] === a) && (!p || c[1] === p) && (!ph || c[2] == ph) && (!t || c[3] === t)
+    && (!s || String(TK[c[7]][1]) === s) && (!tk || (tk === "none" ? c[7] === "" : c[7] === tk))
+    && (!n || (n === "new") === NEWIDS.has(c[0])) && (!q || c.join(" ").toLowerCase().includes(q)));
+  $("cases").querySelector("tbody").innerHTML = rows.map(c => `<tr><td>${c[0]}${NEWIDS.has(c[0]) ? '<span class="pill new">new</span>' : ''}</td><td><span class="pill ${c[1]}">${c[1]}</span></td><td>${esc(c[4])}</td><td class="exp">${esc(c[5])}</td><td><span class="pill t">${esc(c[3])}</span></td><td class="num">${c[2]}</td><td>${esc(c[6])}</td><td>${c[7] || "—"}</td></tr>`).join("") || `<tr><td colspan="8">No cases match these filters.</td></tr>`;
+  $("count").textContent = `${rows.length} of ${C.length} cases`;
+}
+["fq","fa","fp","fph","ft","fs","ftk","fn"].forEach(id => $(id).addEventListener(id === "fq" ? "input" : "change", render));
+render();
+</script>

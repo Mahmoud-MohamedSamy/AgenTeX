@@ -1,0 +1,11 @@
+const path=require('path'),fs=require('fs');const P='D:/Software Testing/Automation/Agentex Installation/Agentex Installation';const R=P+'/executions/execu_2026-12-10_survey-plan-mapping';
+const {chromium}=require(path.join(P,'node_modules/playwright-core'));
+(async()=>{const b=await chromium.launch({headless:false,channel:'msedge',args:['--disable-http2']});
+ const ctx=await b.newContext({viewport:{width:1600,height:1000},storageState:R+'/zsv-state.json'});const page=await ctx.newPage();
+ await page.goto('https://survey.zoho.com/survey/newui#/portal/950309646/setup',{waitUntil:'domcontentloaded',timeout:120000});await page.waitForTimeout(15000);
+ const bx=await page.getByText('Roles and Permissions',{exact:true}).first().boundingBox();await page.mouse.click(bx.x+20,bx.y+8);await page.waitForTimeout(5000);
+ await page.mouse.click(1225,149);await page.waitForTimeout(4000);
+ await page.mouse.click(1441,469);await page.waitForTimeout(2500);await page.screenshot({path:R+'/shots/role-dd-other.png'});
+ await page.keyboard.press('Escape');await page.mouse.click(1200,400);await page.waitForTimeout(1000);
+ await page.mouse.move(1200,600);await page.mouse.wheel(0,1500);await page.waitForTimeout(2000);await page.screenshot({path:R+'/shots/role-bottom.png'});
+ await b.close()})().catch(e=>{console.error('ERR',e.message.split('\n')[0]);process.exit(1)});
