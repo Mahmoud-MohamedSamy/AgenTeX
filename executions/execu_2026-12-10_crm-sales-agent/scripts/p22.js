@@ -1,0 +1,28 @@
+const x=require('./sa.js');const fs=require('fs');(async()=>{const AG=x.AG,O=x.own,E=r=>r.s+(r.s>=300?'('+(r.j?.error?.code||'')+')':'');
+const cur=(await O('GET','/agents/'+AG)).j.data;const base={name:cur.name,description:'',definition:cur.draft_definition};const put=async f=>{const b=JSON.parse(JSON.stringify(base));f(b.definition.sales);return O('PUT','/agents/'+AG+'/draft',b);};
+const rd=async()=>Object.fromEntries(x.arr((await O('GET','/agents/'+AG+'/sales/readiness')).j.data.checks).map(c=>[c.key,(c.ok?'ok':'NO')+(c.reason_code?':'+c.reason_code:'')+(c.detail?' '+String(c.detail).slice(0,60):'')]));
+const ai=s=>{s.first_email_mode='ai';s.first_email_template_id=null;s.first_email_approval='approve_each';};
+let r=await put(s=>{s.sender_mode='company';s.sender_address='ndc-staging-owner@anyware.software';s.sender_name='QA SA';ai(s);});let d=r.s<300?await O('POST','/agents/'+AG+'/deploy',{}):null;const r10=await rd();x.ledger('B10 retry company+ai draft '+r.s+' deploy '+(d&&d.s));
+x.res('B10',r.s<300&&d&&d.s<300?'Pass':(r.s===503||(d&&d.s===503)?'Blocked':'Fail'),'company sender ndc-staging-owner@ + AI first email -> draft '+E(r)+' '+x.err(r).slice(0,100)+', deploy '+(d?E(d):'-')+'; readiness sender='+r10.sender);
+r=await put(s=>{s.sender_mode='company';s.sender_address='ndc-staging-owner@anyware.software';ai(s);s.cover={...s.cover,enabled:true};});x.res('B12',r.s>=300&&r.s!==503?'Pass':(r.s===503?'Blocked':'Fail'),'cover on + company sender (AI first email) -> '+E(r)+' '+x.err(r).slice(0,160));
+r=await put(s=>{s.sender_mode='agent_mailbox';s.sender_address='qa-sa-agent@anyware.software';s.sender_name='QA SA Agent';ai(s);s.replies_enabled=true;s.handoff_rule_id=x.st.rule;});d=r.s<300?await O('POST','/agents/'+AG+'/deploy',{}):null;x.ledger('B11 retry agent_mailbox+ai+replies+handoff draft '+r.s+' deploy '+(d&&d.s));const r11=await rd();
+x.res('B11',r.s<300&&d&&d.s<300?'Pass':(r.s===503||(d&&d.s===503)?'Blocked':'Fail'),'agent mailbox qa-sa-agent@ + AI -> draft '+E(r)+' '+x.err(r).slice(0,100)+', deploy '+(d?E(d)+' '+x.err(d).slice(0,100):'-')+'; readiness sender='+r11.sender+' replies='+r11.replies+' handoff='+r11.handoff_rule+' cover_context='+r11.cover_context);
+if(d&&d.s<300){await x.setActive(x.st.rule,false);const r5=await rd();await x.setActive(x.st.rule,true);x.ledger('QA rule off/on (C5)');x.res('C5',/^NO/.test(r5.handoff_rule)&&/^ok/.test(r11.handoff_rule)?'Pass':'Fail','handoff rule set -> '+r11.handoff_rule+'; rule switched off -> '+r5.handoff_rule);}
+else x.res('C5','Blocked','could not save a sender + handoff rule (mail check 503)');
+r=await put(s=>{s.sender_mode='agent_mailbox';s.sender_address='qa-sa-agent@anyware.software';ai(s);s.cover={...s.cover,enabled:true,users:{mode:'chosen',user_ids:[]}};});x.res('C6',r.s===503?'Blocked':(r.s>=300?'Pass':'Info'),'cover on + chosen + no users -> '+E(r)+' '+x.err(r).slice(0,160));
+r=await put(s=>{s.sender_mode='agent_mailbox';s.sender_address='qa-sa-agent@anyware.software';ai(s);s.cover={...s.cover,enabled:true,users:{mode:'chosen',user_ids:['d23fb4e0-248d-41f6-af60-d28885a7007e','00000000-0000-0000-0000-00000000dead']}};});x.res('J3',r.s===503?'Blocked':(r.s>=300?'Pass':'Finding'),'cover chosen [Samy, non-existent id] -> '+E(r)+' '+x.err(r).slice(0,160));
+// B16 again
+const [d1,d2]=await Promise.all([O('POST','/agents/'+AG+'/deploy',{}),O('POST','/agents/'+AG+'/deploy',{})]);const d3=await O('POST','/agents/'+AG+'/deploy',{});
+x.res('B16',(d1.s<300&&d2.s<300&&d1.j?.data?.version_no!==d2.j?.data?.version_no)||(d1.s>=500&&d2.s>=500)?'Finding':'Pass','two deploys at once -> '+E(d1)+' v'+d1.j?.data?.version_no+' / '+E(d2)+' v'+d2.j?.data?.version_no+'; single deploy right after -> '+E(d3)+' v'+d3.j?.data?.version_no+' (earlier pair: both 503 AGENT_SALES_ASSIGNABLE_FAILED)');
+r=await O('PUT','/agents/'+AG+'/draft',base);d=await O('POST','/agents/'+AG+'/deploy',{});const fin=(await O('GET','/agents/'+AG)).j.data;x.ledger('restored baseline settings, deployed v'+fin.deployed_version_no);console.log('restore',E(r),E(d),'v'+fin.deployed_version_no,fin.draft_definition.sales.sender_mode);
+// L4 team again
+const t1=await O('GET','/agents/'+AG+'/sales/overview?scope=team');const t2=await O('GET','/agents/'+AG+'/sales/conversations?scope=team');x.res('L4',t1.s<300?'Pass':'Fail','owner (scope_team true) ?scope=team: overview '+E(t1)+' '+x.err(t1).slice(0,120)+'; conversations '+E(t2)+'; mine/all 200');
+// A15 check body
+const tok=JSON.parse(fs.readFileSync('C:/Users/Dell/AppData/Local/Temp/claude/s/680718524048/scratchpad/crm/salesagent1210/tok-crm-ndc_staging_owner.json','utf8')).a;
+const q=await fetch('https://staging-crm.taviportal.com/api/v1/agents/sales/status',{headers:{'content-type':'application/json','x-app-key':'crm','x-tenant-id':'a7a7a7a7-0000-0000-0000-000000000001',authorization:'Bearer '+tok}});const qj=await q.json();
+x.res('A15',qj.data?.agent_id===AG?'Pass':'Fail','no token 401, bad token 401; owner token + x-tenant-id of another tenant -> '+q.status+' returns OWN tenant agent ('+(qj.data?.agent_id===AG?'same agent id':'other '+qj.data?.agent_id)+'): header ignored, token tenant wins, no cross-tenant data');
+// M7 profile
+const pl=await O('GET','/iam/profiles?app_key=crm');const P=x.arr(pl.j.data).find(p=>p.name==='Sales Agent');console.log('profile keys',Object.keys(P||{}).join(','));
+const pid=P&&(P.id||P.profile_id);const pp=await O('GET','/iam/profiles/'+pid);fs.writeFileSync(x.RUN+'/baseline/sales-agent-profile.json',JSON.stringify(pp.j,null,1));
+const keys=[...new Set((JSON.stringify(pp.j?.data||{}).match(/"[a-z_]+(\.[a-z_]+){1,}"|"[a-z_]+(:[a-z_]+){1,}"/g)||[]))];console.log('profile',pp.s,keys.length,keys.slice(0,40).join(' '));x.st.saProfile=pid;x.save();
+})();

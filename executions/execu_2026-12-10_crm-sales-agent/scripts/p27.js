@@ -1,0 +1,4 @@
+const x=require('./sa.js');const fs=require('fs');(async()=>{const O=x.own;const g=(await O('GET','/agents/'+x.AG)).j.data;
+console.log('undeployed',g.has_undeployed_changes,'desc',(g.description||'').length,'role',(g.role||g.draft_definition.role||'').length,'instr',g.draft_definition.instructions.length);
+if(g.has_undeployed_changes||g.draft_definition.instructions.length>300){const b=JSON.parse(fs.readFileSync(x.RUN+'/baseline/agent-v3.json','utf8'));const p=await O('PUT','/agents/'+x.AG+'/draft',{name:'QA SA Sales Agent',description:'',definition:{...g.draft_definition,instructions:b.draft_definition.instructions,role:null,description:null}});
+ const h=(await O('GET','/agents/'+x.AG)).j.data;console.log('restored',p.s,x.err(p),'undeployed',h.has_undeployed_changes,'instr',h.draft_definition.instructions.length,'desc',h.description);x.ledger('B4 long values saved to draft -> restored');}})();

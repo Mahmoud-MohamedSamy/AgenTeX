@@ -1,0 +1,2 @@
+const x=require('./sa.js');(async()=>{const TM='a9d87b62-b704-4c2e-b2d5-1b745d7c2065';const f=await x.own('GET',`/modules/${TM}/fields`);const L=x.arr(f.j?.data?.fields||f.j?.data);console.log(f.s,L.length,Object.keys(L[0]||{}).join(','));
+for(const k of ['task_type','priority','task_category','status']){const z=L.find(q=>Object.values(q).includes(k));console.log(k,JSON.stringify(z&&(z.options||z.picklist_values||z.config||z.settings)).slice(0,300));}})();

@@ -1,0 +1,12 @@
+const x=require('./sa.js');(async()=>{const O=x.own,S=x.as('Mahmoud Samy'),E=r=>r.s+(r.s>=300?'('+(r.j?.error?.code||'')+')':'');
+const g=async()=>JSON.stringify((await S('GET','/agents/sales/cover/me')).j.data);
+const a=await S('PUT','/agents/sales/cover/me',{enabled:true});const s1=await g();x.ledger('Samy cover/me enabled=true (baseline restored)');
+const b=await S('PUT','/agents/sales/cover/me',{enabled:false});const s2=await g();
+const c=await S('PUT','/agents/sales/cover/me',{enabled:true});const s3=await g();x.ledger('Samy cover/me off then on (baseline)');
+x.res('J5',/opted_out":true/.test(s2)?'Pass':'Fail','PUT {enabled:false} '+E(b)+' -> '+s2);
+x.res('J6',/opted_out":false/.test(s3)&&/opted_out":false/.test(s1)?'Pass':'Fail','PUT {enabled:true} '+E(a)+' -> '+s1+'; after off/on '+s3);
+const t=await S('PUT','/agents/sales/cover/me',{enabled:'yes'});const u=await S('PUT','/agents/sales/cover/me',{});const s4=await g();
+x.res('J5c','Finding','PUT cover/me without "enabled" (e.g. {opted_out:false} or {}) returns 200 and opts the user OUT: {} -> '+E(u)+' '+s4+'; {enabled:"yes"} -> '+E(t));
+await S('PUT','/agents/sales/cover/me',{enabled:true});console.log('final',await g());
+const acts=x.arr((await O('GET','/agents/'+x.AG+'/sales/activities')).j.data.activities).filter(z=>/cover_opted/.test(z.type)).map(z=>z.outcome+'|'+JSON.stringify(z.params));console.log(acts.slice(0,8).join('\n'));
+})();

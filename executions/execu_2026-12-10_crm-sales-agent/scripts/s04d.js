@@ -1,0 +1,16 @@
+const net=[];page.on('request',q=>{const u=q.url();if(/\/api\/v1\/agents/.test(u)&&q.method()!=='GET'){net.push('REQ '+q.method()+' '+u.replace(/^.*\/api\/v1/,'')+' '+(q.postData()||'').slice(0,150));}});
+page.on('response',r=>{const u=r.url();if(/\/api\/v1\/agents/.test(u)&&r.request().method()!=='GET')r.text().then(t=>net.push('RES '+r.status()+' '+u.replace(/^.*\/api\/v1/,'')+' '+t.slice(0,300))).catch(()=>{});});
+await go('/sales-agent?tab=settings'); await page.getByRole('button',{name:'Edit settings'}).waitFor({timeout:150000}); await sleep(2000);
+await page.getByRole('button',{name:'Edit settings'}).evaluate(b=>b.click()); await sleep(4000);
+const dlg=page.locator('[role=dialog]').last();
+await dlg.getByRole('button',{name:/^Sales$/}).evaluate(b=>b.click()); await sleep(2500);
+const sws=await dlg.locator('[role=switch], input[type=checkbox]').evaluateAll(a=>a.map(b=>(b.getAttribute('aria-label')||b.closest('label')?.innerText||b.id||'').slice(0,50)+'='+(b.getAttribute('aria-checked')||b.checked)));
+log('switches '+JSON.stringify(sws));
+const sw=dlg.locator('[role=switch], input[type=checkbox]').first(); await sw.evaluate(b=>b.click()); await sleep(800);
+log('after '+await sw.evaluate(b=>b.getAttribute('aria-checked')||b.checked)); await shot('b09-sales-step-on');
+await dlg.getByRole('button',{name:'Save Draft'}).evaluate(b=>b.click()); await sleep(7000); await shot('b09-after-save',{fullPage:true});
+const t2=await text(); const i=t2.indexOf('QA SA Sales Agent'); log('B9 '+t2.slice(i,i+500));
+const dep=page.getByRole('button',{name:/^Deploy$/}); log('deploy btns '+await dep.count());
+await dep.first().evaluate(b=>b.click()); await sleep(10000); await shot('b07-after-deploy',{fullPage:true});
+const t3=await text(); const j=t3.indexOf('QA SA Sales Agent'); log('B7 '+t3.slice(j,j+1800));
+log(net);

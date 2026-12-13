@@ -1,0 +1,58 @@
+# Ledger (every tenant write; revert all)
+- 10 Dec ~16:05 CREATE agent 801e38b5-0e07-5284-b5bc-16781e4c642b 'QA SA Sales Agent' (draft) via UI wizard
+- 10 Dec ~16:20 agent: draft saved can_receive_leads=true, DEPLOYED v1 (version b0c81ae0). Revert = delete agent.
+- 13:57Z assignment rule QA SA rule agent 1f0cacc8-e41a-4319-ba47-0c1e4611e6bf
+- 13:58Z lead QA SA D2 one f8c85b70-4b5a-489b-97da-f16fad9c2ff0
+- 14:01Z import session 9f299261-3327-404d-acdb-fbd420443ae7 names QA SA D2 imp1; QA SA D2 imp2
+- 14:01Z lead QA SA D2 imp2 7e4ad081-d126-4f8c-95bf-d6d4010ae1db
+- 14:01Z lead QA SA D2 imp1 062050f0-0b55-4698-870c-cc9917fc73de
+- 14:04Z rule target -> Mahmoud Samy (control)
+- 14:04Z import session 56544b4c-833e-45f3-b2f2-a1bb58c8ae41 names QA SA D2 ctl1
+- 14:04Z lead QA SA D2 ctl1 070cf7b2-b6b3-4b5f-9d87-2a204ac639e9
+- 14:04Z rule target -> agent again
+- 14:05Z lead f8c85b70-4b5a-489b-97da-f16fad9c2ff0 owner -> agent (D8)
+- lead 7e4ad081 owner -> agent via UI Change Owner (D8)
+- 14:10Z agent paused (K1)
+- 14:10Z agent resumed (K2)
+- 14:11Z draft PUT x17 for B5, restored
+- 14:11Z DEPLOYED invalid draft (B5) v2 - restoring
+- deploy v2 (clamped draft) then restored + deployed v3 = baseline sales values
+- 14:12Z access override Samy view=allow
+- 14:12Z access override 1515 manage+view=allow
+- 14:12Z 1515 paused+resumed agent
+- 14:12Z access overrides Samy + 1515 reset
+- 14:13Z access override Samy view=allow
+- 14:13Z access override 1515 manage+view=allow
+- 14:13Z 1515 paused+resumed agent
+- 14:13Z access overrides Samy + 1515 reset
+- 14:13Z Samy cover/me opted_out=true
+- 14:13Z Samy cover/me opted_out=false (baseline)
+- 14:13Z cover exclusion on lead f8c85b70-4b5a-489b-97da-f16fad9c2ff0 true then false
+- 14:13Z draft edits B15 then restored to base
+- 14:14Z Samy cover/me enabled=true (baseline restored)
+- 14:14Z Samy cover/me off then on (baseline)
+- 14:14Z lead QA SA J7 person lead 09a789c4-64a6-4f2b-9fac-5920f1d54160
+- 14:14Z cover exclusion lead 09a789c4-64a6-4f2b-9fac-5920f1d54160 on/off
+- 14:17Z draft name/instructions XSS (M1) -> restore after UI check
+- 14:17Z draft name/instructions restored
+- 14:37Z override 1515 manage=allow view=deny (A13)
+- 14:37Z override 1515 reset
+- 14:37Z B10 company sender draft 503 deploy null
+- 14:37Z B11 agent_mailbox qa-sa-agent@anyware.software + replies + handoff rule; draft 503 deploy null
+- 14:37Z QA rule deactivated (C5)
+- 14:37Z QA rule active again
+- 14:37Z pause/resume (C3)
+- 14:37Z restored baseline sales settings, deployed v4
+- 14:38Z B10 retry company+ai draft 200 deploy 200
+- 14:38Z B11 retry agent_mailbox+ai+replies+handoff draft 200 deploy 503
+- 14:39Z restored baseline settings, deployed v6
+- 14:39Z B16 double deploy -> v8
+- J9 Give read access (UI): Sales Agent profile c2ea9602 GRANT metadata.records.read_all + metadata.records.access (baseline: no permissions)
+- 14:40Z lead QA SA D8 retest 98bcddbf-d5db-4f5b-b396-e0ae11651034
+- 14:41Z lead 98bcddbf-d5db-4f5b-b396-e0ae11651034 owner -> agent (D8 retest after read access)
+- J9 Remove read access (All): profile back to [] (baseline)
+- 14:50Z B4 long values saved to draft -> restored
+- 14:53Z KB doc 6e68b1c5 qa-sa-kb.txt created by upload (B18) -> delete
+- 15:00Z task QA SA Z3 c76f2815-4b2c-4fb3-a897-fb4743d6d0df owner agent due 2026-12-09
+- 15:02Z AGENT DELETED (K4) 204
+- 15:02Z agent restored from Recycle Bin (K5) 200

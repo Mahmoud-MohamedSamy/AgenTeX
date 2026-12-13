@@ -1,0 +1,105 @@
+ID	Verdict	Note
+B1	Pass	Empty state: "No Sales Agent yet" + Create Sales Agent on Overview and Settings (s01, s02-wiz-1)
+B2	Pass	Wizard 3 steps; defaults name "Sales Agent", default instructions (224 chars), leads/day 20, open 200, sender none, cover 2h/3 replies, insights_only, follow-ups 3,7, working Mon-Fri 09-17. Note: Can receive leads defaults OFF.
+B3	Pass	Empty name/instruction blocked: "Agent name is required." "Agent instructions are required." (b03-required)
+B6	Fail	POST /agents 200 (draft 801e38b5) but page kept "Not set up" + "Set up your Sales Agent" + Create button until reload; after reload shows draft banner (b06-after-create vs b06-reload-settings). Risk: user creates a second agent.
+B7	Pass	Edit (Save Draft PUT /agents/{id}/draft) + Deploy POST /agents/{id}/deploy -> v1; header Active + Pause; readiness 1 thing (sender) (b07-after-deploy)
+B9	Pass	Save Draft shows "saved as a draft. Deploy it..." banner before deploy
+C1	Pass	All 13 checks listed with status + fix text; Agent user/Can receive leads Needs attention before deploy, OK after; sender Needs attention (none); Cover: "Covering isn't available in this workspace yet."
+C2	Pass	Sender none -> "Choose a sender with an address the agent may send from, then deploy." "— none"
+B8	Info	Agent principal 971be257 exists but is NOT in GET /iam/users?app_key=crm (10 users); GET /iam/users/{id} 405. Lead header shows "QA SA Sales Agent · AI agent".
+D2	Blocked	QA rule (first name StartsWith "QA SA" -> agent, channels WebForm/API/Import, active, priority 1). API create (source api): no rule execution, owner = creator. Import with assignment_rule_id: 2 leads created with NO owner and no execution. Control import with same rule pointed at Mahmoud Samy: also no owner -> rule assignment on import broken tenant-wide today (not agent-specific).
+D8	Fail	Owner set to agent (PATCH record owner, same as Change Owner): owner = agent, timeline "Owner changed to QA SA Sales Agent", but after 90 s no conversation, no lead_assigned activity, overview leads_assigned_total 0, records/{id}/control controlled=false.
+G-OWN	Fail	Lead page Lead Information panel shows LEAD OWNER "U9 User 971be257" (raw id) for the agent, while header shows "QA SA Sales Agent" (d08-lead-page)
+K1	Pass	POST pause -> status.paused=true; overview.paused=true
+K2	Pass	resume 200 paused=false; activity types agent_resumed/manual,agent_paused/manual,settings_changed/manual
+B5	Finding	API PUT /agents/{id}/draft does not refuse out-of-range sales numbers; it silently clamps them (leads/day -1 -> 0, 1001 accepted -> clamp, emails/day 501 -> 500, cover hours 73 -> 72, 0 accepted, cover replies 11, language xx -> auto) and returns 200. Refused correctly: follow-ups 5,2 and 31 (AGENT_SALES_FOLLOW_UPS_INVALID), leads "5a" 400, working hours end<start 422, bad sender 422, close 0/366 422. Clamped draft deployed fine (v2); restored v3 = baseline values. UI blocks these values (validator), so API-only.
+A4	Pass	Samy (no caps): {"status":"200 view=false","me":"200 {\"view\":false,\"operate\":false,\"manage\":false,\"scope_team\":false,\"view_all\":false,\"is_owner\":false,\"effective_scope\":null,\"source\":\"default\"}","conv":"403(forbidden)","ov":"403(forbidden)","act":"403(forbidden)","pend":"403(forbidden)","users":"403(SALES_ACCESS_OWNER_ONLY)","ctl":"200"}
+K3	Pass	Samy POST pause -> 403(forbidden)
+A9	Pass	note 501 chars -> 400(VALIDATION_ERROR) VALIDATION_ERROR: note must be at most 500 characters.
+A11	Pass	Owner PUT own access -> 422(SALES_ACCESS_TARGET_LOCKED) SALES_ACCESS_TARGET_LOCKED: You cannot change your own Sales Agent access.
+A8	Pass	DELETE overrides 200 200; users with overrides left: 0
+A6	Pass	Owner Allow View for Samy -> PUT 200; Samy now {"status":"200 view=true","me":"200 {\"view\":true,\"operate\":false,\"manage\":false,\"scope_team\":false,\"view_all\":false,\"is_owner\":false,\"effective_scope\":\"mine\",\"source\":\"override\"}","conv":"200","ov":"200","act":"200","pend":"403(forbidden)","users":"403(SALES_ACCESS_OWNER_ONLY)","ctl":"200"}
+A12	Pass	View-only Samy: take-over 403(forbidden), approve 403(forbidden)
+A14	Pass	Samy (scope mine) ?scope=all: overview 403(SALES_INSIGHTS_SCOPE_FORBIDDEN), conversations 403(SALES_INSIGHTS_SCOPE_FORBIDDEN) {"success":false,"data":null,"error":{"code":"SALES_INSIGHTS_SCOPE_FORBIDDEN","message":"Your Sales Agent access does not include everyone's leads."},
+A7	Pass	Deny View -> 200; Samy {"status":"200 view=false","me":"200 {\"view\":false,\"operate\":false,\"manage\":false,\"scope_team\":false,\"view_all\":false,\"is_owner\":false,\"effective_scope\":null,\"source\":\"override\"}","conv":"403(forbidden)","ov":"403(forbidden)","act":"403(forbidden)","pend":"403(forbidden)","users":"403(SALES_ACCESS_OWNER_ONLY)","ctl":"200"}
+A16	Finding	{"view":"yes"}=400(VALIDATION_ERROR) ; {"bogus":true}=200 ; {"view":1}=400(VALIDATION_ERROR) ; {}=200 ; {"overrides":{"view":true}}=200 ; unknown user=404(AI_NOT_FOUND)
+A10	Pass	1515 with Manage: list 403(SALES_ACCESS_OWNER_ONLY), PUT Samy 403(SALES_ACCESS_OWNER_ONLY)
+K-M	Pass	Non-owner with Manage pause 200 resume 200
+J4	Pass	Samy GET cover/me 200 {"covered":false,"opted_out":false,"after_hours":2}
+J5b	Pass	Activity after opt-out/in: cover_opted_out:{"open_covers":0} | cover_opted_out:{"open_covers":0}
+J13	Pass	cover/end with no cover -> 409(SALES_COVER_NOT_ACTIVE) {"success":false,"data":null,"error":{"code":"SALES_COVER_NOT_ACTIVE","message":"The AI Sales Agent is not covering this lead."},"meta":null}
+B14	Pass	POST second kind=sales agent -> 409(AGENT_SALES_EXISTS) AGENT_SALES_EXISTS: This workspace already has an AI Sales Agent. Edit that one instead.
+B15	Finding	Two tabs on same base: tab1 leads/day=7 200, tab2 open=99 200 -> stored leads/day 20 open 99 (tab1 change LOST silently); no version/If-Match in PUT draft
+M3	Pass	Samy record GET 200; control 200 {"controlled":false,"agent_id":null,"conversation_id":null,"state":null,"can_take_over":false,"mode":null,"cover":null,"pending_cover":null,"last_cover":null,"e; next-action 200
+M2	Pass	approve random pending id -> 404(AI_NOT_FOUND)
+J5	Pass	PUT {enabled:false} 200 -> {"covered":false,"opted_out":true,"after_hours":2}
+J6	Pass	PUT {enabled:true} 200 -> {"covered":false,"opted_out":false,"after_hours":2}; after off/on {"covered":false,"opted_out":false,"after_hours":2}
+J5c	Finding	PUT cover/me without "enabled" (e.g. {opted_out:false} or {}) returns 200 and opts the user OUT: {} -> 200 {"covered":false,"opted_out":true,"after_hours":2}; {enabled:"yes"} -> 400(VALIDATION_ERROR)
+J7	Blocked	PUT cover/exclusion 404 AI_NOT_FOUND on person-owned lead 09a789c4 and agent-owned lead; control.can_exclude=false. Covering is "not available in this workspace yet" (readiness), so exclusion cannot be tested. Message "Record was not found." is misleading for an existing lead.
+J8	Pass	Samy (no access to owner lead) PUT exclusion -> 404(AI_NOT_FOUND) AI_NOT_FOUND: Record was not found.
+F1	Pass	Approvals tab: intro (72 h first email / 24 h reply expiry), "Nothing to approve", scope Mine/My team/Everyone (ui-tab-approvals)
+G1	Pass	Conversations tab: filters State / What the lead said / Who it works for; empty "No conversations yet" (ui-tab-conversations). No real conversation could be made (see D8)
+L1	Pass	Activity tab lists pause/resume, settings changed, cover opt-out/in with origin Manual and actor name, newest first; filters type/from/to (ui-tab-activity)
+L3	Pass	Overview renders with zero data: waiting on team, capacity "Leads assigned today 0 / 20", "Open conversations 0 / 200", "Emails sent today 0 / 50", Active/Receiving leads Yes (ui-tab-overview)
+J4-UI	Pass	/sales-agent/cover/me as owner: switch "Let the AI Sales Agent cover my leads", 2 hours text, state "You haven't opted out, but your administrator hasn't turned covering on for you.", 4 points (ui-cover-me)
+N1	Pass	Arabic: dir=rtl, header/tabs/readiness translated; only user data (names, instructions) in English (ui-ar-settings, ui-ar-activity)
+N2	Pass	Phone 390 px: no horizontal overflow (390/390), tabs scroll, readiness readable (ui-phone-settings)
+N4	Pass	No raw i18n keys on any tab; only console error = one 404 resource (records/{id} runs endpoint not used on these tabs)
+M1	Pass	Draft name "QA SA <img src=x onerror=alert(1)>" + instructions with <script>: shown as text in header + settings, no dialog, no img element (m01-xss-settings); restored
+D1	Pass	Agent can be picked as owner (Change Owner search "QA SA" -> "QA SA Sales Agent · AI agent") and stored as an assignment rule target (API); rules list shows the QA rule
+D3-D7,D9-D12	Blocked	Need the agent to receive leads through a rule. Import+rule assigns no one today (control with a person also failed); API create does not run rules; manual owner change does not wake the agent (D8).
+E1-E11	Blocked	Mail: /emails/sendability can_send=false (provider_refused_sender, no zoid) and no conversation can start (D8).
+F2-F9	Blocked	No drafts exist (no conversation). F8/F9 permission side covered by A12/M2.
+G3-G7	Blocked	No conversation to open. G-OWN raw owner id found on lead page.
+H1-H8	Blocked	Mail + no conversation.
+I1-I8	Blocked	Take over needs an agent-controlled lead; control.controlled=false on agent-owned leads. I6/I8 permission side: Samy take-over 403 (A12).
+J1	Pass	Cover block in wizard: reply after N working hours, timing (inside working hours / any time), at most N replies, who is covered (everyone / chosen), approval (same / approve each / automatic), sign-off line switch (s02-wiz-3)
+J2	Blocked	Readiness: "Covering isn't available in this workspace yet." -> J3, J9-J12, J14-J16 cannot run; Mailbox capture: "This setting isn't available on this server yet".
+E2E-1..4	Blocked	Break at step "agent owns lead -> conversation" (D8) and mail.
+A15	Pass	no token 401, bad token 401; owner token + x-tenant-id of another tenant -> 200 returns OWN tenant agent (same agent id): header ignored, token tenant wins, no cross-tenant data
+A13	Pass	Manage without View: me {"view":false,"operate":false,"manage":true,"scope_team":false,"view_all":false,"is_owner":false,"effective_scope":null,"source":"override"}; status can_manage true can_view false; conversations 403(forbidden); GET agent settings 200
+M4	Pass	Samy access/users?query=@ -> 403(SALES_ACCESS_OWNER_ONLY)
+B13	Pass	sender company + first email template, no template -> 422(AGENT_SALES_TEMPLATE_REQUIRED) AGENT_SALES_TEMPLATE_REQUIRED: Choose the email template the agent sends as its first email.
+B10	Pass	company sender ndc-staging-owner@ + AI first email -> draft 200 , deploy 200; readiness sender=NO:mail_unavailable company: <owner mailbox>
+B11	Blocked	agent mailbox qa-sa-agent@ + AI -> draft 200 , deploy 503(AGENT_SALES_MAILBOX_FAILED) AGENT_SALES_MAILBOX_FAILED: The agent's mailbox address could not be set because the user directory ; readiness sender=NO:mail_unavailable company: <owner mailbox> replies=NO:replies_off company handoff=NO:handoff_rule_missing cover_context=undefined
+C5	Blocked	could not save a sender + handoff rule (mail check 503)
+J3	Pass	cover chosen [Samy, non-existent id] -> 422(AGENT_SALES_COVER_USERS_INVALID) AGENT_SALES_COVER_USERS_INVALID: Some chosen salespeople are not active CRM users. Choose them again. [{"field":"user_ids","issue":"<id>"}]
+C3	Pass	paused -> readiness assignable=NO:agent_paused
+C7	Info	cover_context check = undefined; cover check = NO:cover_unavailable; cover_users = undefined (covering unavailable, so not checked)
+B17	Pass	audit/events last 100 -> 200; entries for the agent: 10 audit.action.updated/undefined, audit.action.updated/undefined, audit.action.updated/undefined, audit.action.updated/undefined
+L4	Pass	owner (scope_team true) ?scope=team: overview 200 ; conversations 200; mine/all 200
+J10	Blocked	setting mail.inbound.capture_mailbox_replies -> 200 {"success":true,"data":{"resolved":[]},"error":null,"meta":null}; page says "isn't available on this server yet"
+B16	Finding	two deploys at once (no changes) -> 200 v8 / 200 v7; agent now v8. Earlier pair right after a settings change: both 503 AGENT_SALES_ASSIGNABLE_FAILED (nothing deployed).
+B12	Blocked	Draft with covering on + company sender saves (200, by design: deploy is the gate), but every deploy with covering on is refused 422 AGENT_SALES_COVER_UNAVAILABLE, so the "needs agent mailbox" refusal cannot be reached.
+C6	Blocked	Draft cover on + chosen + no users saves 200; deploy refused AGENT_SALES_COVER_UNAVAILABLE; readiness cover_users not evaluated while covering unavailable.
+D8b	Fail	After read access given (records.access + read_all): new lead 98bcddbf owner -> agent; controlled/conversation after 2 min: false; activities: none
+B18	Pass	Accept list PDF/MD/TXT; .exe -> "Only PDF, Markdown (.md) and text (.txt) files are supported."; 21 MB -> "Files must be 20 MB or smaller."; 56-byte .txt uploads (POST /files, S3 PUT, confirm, POST /agents/kb/documents) but shows "Uploading…" ~30 s before "processing".
+B18b	Finding	Uploaded knowledge document stays in the knowledge library after "Discard changes" on the agent wizard (doc 6e68b1c5 status processing, not linked to the agent); deleted by QA (204).
+A5	Pass	Who can use card: search "fathy" -> Mohamed Fathy with 5 rows (View/Operate/Manage/My team/Everyone) each Default/Allow/Deny + Note + Save; no match -> "No one matches"; owner row "Owner — always everything".
+B4	Pass	Description/Role/Instruction stop at 1000/200/8000 (counters 1000/1000, 200/200, 8000/8000; extra chars not typed). Saved to draft, restored.
+C8	Pass	Check again button refetches readiness; card stays.
+N3	Pass	tablist aria-label "Sales Agent sections"; selected tab = Settings; arrow key moves between tabs; 0 unlabeled switches, 0 nameless buttons; 1 input without label (search field has placeholder only).
+L2	Pass	Activity filter "Email sent" -> "Nothing matches these filters" (31 activity types in the list) (l02-filtered).
+A2	Pass	Samy (no Sales Agent rights, browser): left nav has no "Sales Agent"; /sales-agent redirects to Leads (a03-samy-sales-agent)
+A3	Pass	Samy direct URL /sales-agent/conversations/<id> -> redirected to Leads, nothing shown; /sales-agent/cover/me opens (personal setting) with "administrator hasn't turned covering on for you"
+A17	Pass	Settings card "Permissions": "Who may use the Sales Agent is no longer set with profile permissions." + "Go to “Who can use the Sales Agent”" link (s12 A5 text)
+L5	Blocked	owner notifications 200: sales-agent events 0 (daily briefing / cover enrolled need a working day of activity and covering on)
+P1	Pass	No burst of rule-assigned leads possible (D8/import). API timings x5 each: {"status":"median 132 ms, max 2026","overview":"median 471 ms, max 1720","conversations":"median 147 ms, max 571","activities":"median 194 ms, max 666","readiness":"median 222 ms, max 664","access":"median 112 ms, max 1787"}
+Z8	Gap	GET /agents/{id}/versions -> 200 (8 versions on server); Sales Agent page shows no version history or rollback (Tia page has redeploy by version)
+Z1	Gap	Cover trigger is only "a lead's email waits N hours" (1–72); no task / due-date trigger exists in settings, API (cover.after_hours) or reason codes. Task Z3 due yesterday caused nothing.
+Z2	Gap	Covering replies go out from the agent's own mailbox on the salesperson's thread with a sign-off line (settings text, approvals.coverNote); no "send as the salesperson" option. Zoho CRM has none either (Zoho Mail delegation only).
+Z4	Gap	cover.after_hours max 72 (validator; API clamps 73 -> 72); no days unit.
+Z6	Gap	Email is the only channel (sender modes none/company/agent mailbox); no WhatsApp/call/task steps like Zoho Cadences.
+Z7	Info	TAVI extra: assignment rules may list the agent (rule target accepted); Zoho says rules cannot set a digital employee as owner.
+M6	Pass	Agent principal 971be257 is not listed in CRM users or "Who can use" people, has no credentials in any UI; GET /iam/users/{id} 405. No way to sign in as it found.
+M5	Blocked	Prompt-injection check needs the agent to write an email (mail + D8).
+Z5	Gap	Leads only: readiness "The Sales Agent works on CRM leads", record APIs /agents/sales/records/{leadId}; no setting for Contacts/Deals.
+Z3	Gap	Task "Send email" on lead QA SA D8 retest (type Email, due 2026-12-09) with owner = agent -> 201; owner stored agent; agent activity about the task after 60 s: 0. The agent has no task handling.
+K4	Finding	DELETE /agents/{id} 204 -> status agent_id null, agent listed in Recycle Bin (module agent). The 3 leads it owned (f8c85b70, 7e4ad081, 98bcddbf) keep the deleted agent as owner; nothing hands them to a person (no conversation existed, so no agent_deleted handoff). Restored in K5.
+K5	Pass	Recycle Bin item found by module filter (agent). restore 200 {"success":true,"data":{"succeeded":["4969cd96-230c-46b3-a9a1-111a6cb22f42"],"failed":[],"skipped":[]},"error":null,"meta":null} -> status agent_id same id, deployed true, paused false; GET agent 200 v8 principal same
+A1	Pass	Owner: access/me view/operate/manage/scope_team/view_all all true, source owner, effective_scope all; all five tabs open; "Who can use" card visible
+C4	Pass	Working hours end before start -> 422 AGENT_SALES_WORKING_HOURS_INVALID (API); wizard validator blocks it too
+J9	Pass	Read-access card: 0 of 4 sources -> "Give read access" grants metadata.records.read_all + metadata.records.access to profile "Sales Agent" (no module ACL change) -> "can read everything it needs"; "Remove read access" dialog with 2 choices lists exactly what is removed; "All" -> 2 DELETEs, profile back to [] (baseline). Note: Give applies on one click without a confirm step (j09-*)
+M7	Pass	Profile "Sales Agent" (c2ea9602) has 0 permissions by default (least privilege); read access is only added through the J9 card and is read-only
+J11-J12,J14-J16	Blocked	Covering "isn't available in this workspace yet" (deploy with cover on -> 422 AGENT_SALES_COVER_UNAVAILABLE)

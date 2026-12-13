@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Sales Agent run</title>
+<meta name="claude:search" content="Draft QA test-run report for a CRM AI Sales Agent feature on a staging tenant. Shows a tally of results by verdict, the failed rows, findings, blocked areas, missing features compared with a reference product, and a filterable table of every test row. Looks like a newspaper-style report page with a red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a QA run report for the dev team and lead, conclusion first
+   IDEA a newspaper's weekly leader page: red tab, finding as headline, ruled panels
+   PICTURE one full-width tally bar of all 104 rows by verdict, with the break point of the run beside it
+   COLOUR white ground, ink #121212, red #e3120b for fails, slate #2e6f8e, pale panels #e3ecf0
+   TYPE Source Serif 4 600 headlines + Inter text
+   LAYOUT headline full width, tally bar under it, three ruled figure panels; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#555c61,#9fb0ba);--rule:light-dark(#d4dde2,#2a3a43);--panel:light-dark(#e3ecf0,#18262e);--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#6fb3d4);--amber:light-dark(#b26b00,#f0a63a);--grey:light-dark(#8a959b,#6b7b84);--green:light-dark(#2f7d4f,#5cc08a);--violet:light-dark(#6a4c93,#b195e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;margin-top:28px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);margin:14px 0 12px;max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.lede{font-size:17px;max-width:68ch;margin:0 0 6px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 22px}
+.draft{border:1px solid var(--red);color:var(--red);font-size:14px;padding:8px 12px;margin:0 0 22px;max-width:68ch}
+.tally{display:flex;height:56px;border-radius:2px;overflow:hidden}
+.tally div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend i{width:12px;height:12px;display:inline-block}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:28px}
+.figs>div{padding:16px 18px 18px 0;border-right:1px solid var(--rule)}
+.figs>div+div{padding-left:18px}
+.figs>div:last-child{border-right:0}
+.figs b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.4vw,42px);line-height:1}
+.figs p{margin:6px 0 0;font-size:15px}
+.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:2;margin-top:28px}
+.nav .wrap{display:flex;gap:20px;overflow-x:auto;padding-block:12px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.nav a:hover,.nav a:focus-visible{color:var(--red)}
+section{padding:36px 0 8px;border-bottom:1px solid var(--rule)}
+section>p{max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px}
+.card{border-top:1px solid var(--rule);padding:14px 0 16px}
+.card h3{font-size:17px;margin:0 0 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card p{margin:4px 0 0}
+.pill{font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;color:#fff;white-space:nowrap}
+.sev{font-size:13px;color:var(--mute);font-weight:500}
+ul.plain{padding-left:20px;max-width:76ch}
+ul.plain li{margin:6px 0}
+.panel{background:var(--panel);padding:16px 18px;margin:14px 0}
+.panel p{margin:4px 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 14px}
+.tools input{font:16px Inter,sans-serif;padding:9px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:min(100%,320px);min-height:44px}
+.tools button{font:500 14px Inter,sans-serif;min-height:40px;padding:6px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools button:focus-visible,.tools input:focus-visible,.nav a:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.count{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.id{white-space:nowrap;font-weight:600}
+td.g{color:var(--mute);white-space:nowrap}
+td.n{overflow-wrap:anywhere}
+.empty{padding:18px 0;color:var(--mute)}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:720px){.figs{grid-template-columns:minmax(0,1fr)}.figs>div,.figs>div+div{border-right:0;border-bottom:1px solid var(--rule);padding:14px 0}td.g{white-space:normal}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<span class="tab">Draft run report</span>
+<h1>The Sales Agent sets up and deploys, but does nothing with leads it owns</h1>
+<p class="lede">We ran every row of the spec on NDC-Staging. Setup, settings, access control, pause, delete and restore all work. The core job fails: once the agent becomes a lead's owner, it never starts a conversation (D8). Sending email and covering for salespeople are switched off on this server, so most of the agent's actual work could not be tested.</p>
+<p class="meta">TAVI CRM, NDC-Staging (staging-crm.taviportal.com), 10 Dec 2026. Owner account, Mahmoud Samy (no rights), Edge. Compared with Zoho CRM Zia Agents. No PRD in Plane.</p>
+<p class="draft">Draft. Nothing has been filed in Plane. The QA agent, rule, leads and one task are still on the tenant until you decide (see the last section).</p>
+<div class="tally" id="tally" role="img" aria-label="Results by verdict"></div>
+<div class="legend" id="legend"></div>
+<div class="figs">
+<div><b id="fPass"></b><p>rows pass: access, wizard, limits, readiness, pause/resume, delete and restore, Arabic and phone layouts.</p></div>
+<div><b id="fFail" style="color:var(--red)"></b><p>rows fail and <span id="fFind"></span> are findings. The worst fail (D8) blocks every journey that comes after it.</p></div>
+<div><b id="fBlk" style="color:var(--amber)"></b><p>rows blocked by the server: mail is not connected, and covering is not available in this workspace.</p></div>
+</div>
+</header>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<a href="#fails">Fails</a><a href="#findings">Findings</a><a href="#blocked">Blocked</a><a href="#gaps">Missing features</a><a href="#all">All rows</a><a href="#tenant">Left on the tenant</a>
+</div></nav>
+<main class="wrap">
+<section id="fails">
+<h2>Four fails, one of them stops the whole feature</h2>
+<div class="cards">
+<div class="card"><h3>D8 <span class="pill" style="background:var(--red)">Fail</span><span class="sev">High</span></h3><p>The agent ignores leads it owns. We set it as the owner (Change Owner on the lead page, and the same PATCH from the API). The timeline says "Owner changed to QA SA Sales Agent", but after 90 seconds there is no conversation, no "Lead assigned" activity, and Overview still says 0 leads assigned. The wizard promises "people can make it the owner of a lead".</p></div>
+<div class="card"><h3>D8b <span class="pill" style="background:var(--red)">Fail</span><span class="sev">High, same bug</span></h3><p>The retest after giving the agent read access to records (J9) gave the same result: a new lead owned by the agent, and after 2 minutes still no conversation and no activity. So missing record access is not the cause.</p></div>
+<div class="card"><h3>B6 <span class="pill" style="background:var(--red)">Fail</span><span class="sev">Medium</span></h3><p>After Create, the server makes the draft (200), but the page still says "Not set up" and still shows the Create button until you reload. A user may try to create a second agent.</p></div>
+<div class="card"><h3>G-OWN <span class="pill" style="background:var(--red)">Fail</span><span class="sev">Low</span></h3><p>On the lead page, the Lead Information panel shows the owner as "User 971be257" (a raw id). The page header shows the right name, "QA SA Sales Agent".</p></div>
+</div>
+</section>
+<section id="findings">
+<h2>Seven findings: wrong but not broken</h2>
+<div class="cards">
+<div class="card"><h3>B15 <span class="sev">Lost update</span></h3><p>Two tabs edit settings from the same version. The second save silently drops the first one's change. Saving the draft (PUT) has no version check.</p></div>
+<div class="card"><h3>B16 <span class="sev">Double deploy</span></h3><p>Two deploys at the same moment create two versions (v7 and v8). An earlier pair, sent right after a settings change, both failed with 503 AGENT_SALES_ASSIGNABLE_FAILED.</p></div>
+<div class="card"><h3>K4 <span class="sev">Delete leaves owners</span></h3><p>When the agent is deleted, its 3 leads still list the deleted agent as owner. Nothing hands them back to a person. Restoring from the Recycle Bin brings the agent back with the same id (K5 passes).</p></div>
+<div class="card"><h3>B18b <span class="sev">Orphan file</span></h3><p>A knowledge file uploaded in the wizard stays in the knowledge library after "Discard changes". We deleted it.</p></div>
+<div class="card"><h3>B5 <span class="sev">API only</span></h3><p>Out-of-range numbers are silently clamped and saved with 200 instead of being refused. Examples: emails/day 501 becomes 500, cover hours 73 becomes 72, leads/day -1 becomes 0. The screen blocks them.</p></div>
+<div class="card"><h3>A16 <span class="sev">API only</span></h3><p>The access PUT accepts an empty body or unknown keys with 200 and changes nothing. The old nested "overrides" shape is also accepted and ignored.</p></div>
+<div class="card"><h3>J5c <span class="sev">API only</span></h3><p>PUT cover/me without "enabled" returns 200 and opts the person out of covering. An empty body opts them out.</p></div>
+</div>
+<div class="panel"><p><strong>Not a Sales Agent bug, CRM-wide:</strong> an import with an assignment rule leaves leads with no owner and runs no rule, even for a rule that targets a person (control import). Leads created through the app API never run rules. So in this build no rule can hand the agent a lead, and owner changes don't wake it either (D8).</p></div>
+</section>
+<section id="blocked">
+<h2>Most of the agent's real work could not run</h2>
+<p>18 result rows are blocked, and several of them stand for whole groups (E1–E11, H1–H8, I1–I8 and others), so the blocked share of the spec is larger than the bar shows. Each one needs the server changed before it can be tested.</p>
+<ul class="plain">
+<li><strong>Mail.</strong> /emails/sendability says provider_refused_sender ("No Zoho account found … set the 'zoid' org id on the connection"). With the agent's own mailbox chosen, deploy fails with 503 AGENT_SALES_MAILBOX_FAILED. Please fix the mail connection and give the agent a mailbox so we can test first emails, approvals, replies, follow-ups, handoff and prompt injection (E, F, H, M5).</li>
+<li><strong>Covering.</strong> Readiness says "Covering isn't available in this workspace yet". Every deploy with covering on returns 422 AGENT_SALES_COVER_UNAVAILABLE. Please turn covering on for NDC-Staging so we can test cover, "I'm back", summaries and lead exclusion (J2, J7, J10–J16, B12, C6).</li>
+<li><strong>Salespeople's own replies.</strong> The mailbox-capture setting says "This setting isn't available on this server yet" (J10).</li>
+<li><strong>Leads reaching the agent.</strong> Blocked by D8 and by the import/rule problem above. This also stops conversations, take over and all four end-to-end journeys (D3–D12, G3–G7, I1–I8, E2E-1..4).</li>
+<li><strong>Notifications.</strong> No Sales Agent notifications yet. The daily briefing and the cover messages need a day of agent activity and covering on (L5).</li>
+</ul>
+</section>
+<section id="gaps">
+<h2>What you described is mostly not built</h2>
+<p>Compared with your description (agent follows up on tasks and acts as Fathy after an overdue task) and with Zoho CRM Zia Agents.</p>
+<div class="cards">
+<div class="card"><h3>Z1 Cover after an overdue task</h3><p>Covering starts only when a lead's email waits 1–72 hours for an answer. It has no task or due-date trigger. A "Send email" task owned by the agent and due yesterday caused nothing.</p></div>
+<div class="card"><h3>Z2 Send as the salesperson</h3><p>Covering replies go from the agent's own mailbox, on the salesperson's thread, with a line saying the assistant replied. There is no way to send "as Fathy". Zoho CRM can't do this either; only Zoho Mail delegation can.</p></div>
+<div class="card"><h3>Z3 Work on its own tasks</h3><p>A task can be assigned to the agent (saved, 201), but the agent never acts on it. The agent has no task handling at all.</p></div>
+<div class="card"><h3>Z4 Delay in days</h3><p>The cover delay is set in hours, up to 72. There is no option to give it in days.</p></div>
+<div class="card"><h3>Z5 Leads only</h3><p>The agent works only on Leads, not Contacts or Deals. Zoho agents work on any module.</p></div>
+<div class="card"><h3>Z6 Email only</h3><p>Email is the only channel. Zoho Cadences also have WhatsApp, call and task steps.</p></div>
+<div class="card"><h3>Z8 No version history on the page</h3><p>The server keeps 8 versions, but the Sales Agent page shows no history and has no rollback. The Tia page has one.</p></div>
+<div class="card"><h3>Z7 TAVI extra (not a gap)</h3><p>Assignment rules may target the agent. Zoho says its rules can't set a digital employee as owner.</p></div>
+</div>
+</section>
+<section id="all">
+<h2>Every row of the run</h2>
+<div class="tools">
+<label for="q" class="count">Search</label><input id="q" type="search" placeholder="Row id or text" autocomplete="off">
+<span id="vf"></span>
+<span class="count" id="shown" aria-live="polite"></span>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Row</th><th>Verdict</th><th>Area</th><th>What we saw</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="empty" id="none" hidden>No row matches.</p>
+</section>
+<section id="tenant">
+<h2>Left on the tenant until you decide</h2>
+<ul class="plain">
+<li>QA SA Sales Agent 801e38b5: deployed v8, sender none, can receive leads. It was deleted and restored for K4/K5.</li>
+<li>Assignment rule 1f0cacc8: first name starts with "QA SA", gives leads to the agent.</li>
+<li>6 QA SA leads (3 owned by the agent) and 1 task "Send email" c76f2815, owned by the agent, due 9 Dec.</li>
+<li>Already back to baseline: per-person access, Samy's cover setting, the Sales Agent profile (0 permissions), the agent's settings after the B4 long-text test, the knowledge library (empty; the test file sits in the Recycle Bin). The owner's cover setting was never changed.</li>
+</ul>
+<p>Every write is listed in executions/execu_2026-12-10_crm-sales-agent/ledger.md. The spec is docs/crm-sales-agent/spec-crm-sales-agent.md and the missing list is docs/crm-sales-agent/missing-list-2026-12-10.md.</p>
+</section>
+</main>
+<footer class="wrap">Draft for review. Evidence screenshots are in executions/execu_2026-12-10_crm-sales-agent/evidence/ui. Tokens and credentials appear nowhere in the evidence.</footer>
+<script>
+{
+const D=/*DATA*/[];
+const C={Pass:'var(--green)',Fail:'var(--red)',Finding:'var(--violet)',Blocked:'var(--amber)',Gap:'var(--slate)',Info:'var(--grey)'};
+const order=['Pass','Fail','Finding','Blocked','Gap','Info'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cnt={};for(const r of D)cnt[r.v]=(cnt[r.v]||0)+1;
+const tally=document.getElementById('tally');
+tally.innerHTML=order.filter(v=>cnt[v]).map(v=>`<div style="width:${cnt[v]/D.length*100}%;background:${C[v]}" title="${v} ${cnt[v]}"></div>`).join('');
+document.getElementById('legend').innerHTML=order.filter(v=>cnt[v]).map(v=>`<span><i style="background:${C[v]}"></i>${v} ${cnt[v]}</span>`).join('')+`<span>Total ${D.length} result rows</span>`;
+document.getElementById('fPass').textContent=cnt.Pass||0;
+document.getElementById('fFail').textContent=cnt.Fail||0;
+document.getElementById('fFind').textContent=cnt.Finding||0;
+document.getElementById('fBlk').textContent=cnt.Blocked||0;
+let sel='All';
+const vf=document.getElementById('vf');
+const btns=()=>{vf.innerHTML=['All',...order.filter(v=>cnt[v])].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===sel}">${v}</button>`).join(' ');};
+const q=document.getElementById('q');
+const key=id=>{const m=id.match(/^([A-Z]+[0-9-]*)/);return id;};
+const sorted=[...D].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
+const render=()=>{const t=q.value.trim().toLowerCase();const L=sorted.filter(r=>(sel==='All'||r.v===sel)&&(!t||(r.id+' '+r.n+' '+r.g).toLowerCase().includes(t)));
+document.getElementById('rows').innerHTML=L.map(r=>`<tr><td class="id" data-l="Row">${esc(r.id)}</td><td data-l="Verdict"><span class="pill" style="background:${C[r.v]||'var(--grey)'}">${esc(r.v)}</span></td><td class="g" data-l="Area">${esc(r.g)}</td><td class="n" data-l="Saw">${esc(r.n)}</td></tr>`).join('');
+document.getElementById('none').hidden=L.length>0;document.getElementById('shown').textContent=L.length+' of '+D.length+' rows';};
+vf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.v;btns();render();});
+q.addEventListener('input',render);
+btns();render();
+}
+</script>
+</body>
+</html>

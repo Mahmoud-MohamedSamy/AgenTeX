@@ -1,0 +1,11 @@
+const x=require('./sa.js');(async()=>{const O=x.own;x.ledger('KB doc 6e68b1c5 qa-sa-kb.txt created by upload (B18) -> delete');
+const d=await O('DELETE','/agents/kb/documents/6e68b1c5-2331-5f6d-ba44-2409499ab3bd');console.log('delete',d.s,x.err(d));const l=await O('GET','/agents/kb/documents');console.log('left',x.arr(l.j.data).length);
+x.res('B18','Pass','Accept list PDF/MD/TXT; .exe -> "Only PDF, Markdown (.md) and text (.txt) files are supported."; 21 MB -> "Files must be 20 MB or smaller."; 56-byte .txt uploads (POST /files, S3 PUT, confirm, POST /agents/kb/documents) but shows "Uploading…" ~30 s before "processing".');
+x.res('B18b','Finding','Uploaded knowledge document stays in the knowledge library after "Discard changes" on the agent wizard (doc 6e68b1c5 status processing, not linked to the agent); deleted by QA ('+d.s+').');
+const s=require('../out/s12.json');
+x.res('A5','Pass','Who can use card: search "fathy" -> Mohamed Fathy with 5 rows (View/Operate/Manage/My team/Everyone) each Default/Allow/Deny + Note + Save; no match -> "No one matches"; owner row "Owner — always everything".');
+x.res('B4','Pass','Description/Role/Instruction stop at 1000/200/8000 (counters 1000/1000, 200/200, 8000/8000; extra chars not typed). Saved to draft, restored.');
+x.res('C8','Pass','Check again button refetches readiness; card stays.');
+x.res('N3','Pass','tablist aria-label "Sales Agent sections"; selected tab = Settings; arrow key moves between tabs; 0 unlabeled switches, 0 nameless buttons; 1 input without label (search field has placeholder only).');
+x.res('L2','Pass','Activity filter "Email sent" -> "Nothing matches these filters" (31 activity types in the list) (l02-filtered).');
+})();
