@@ -1,0 +1,146 @@
+ID	verdict	fact
+HR-01	Pass	Role mode, Leads Private, no QA rules: M sees M,X1,S,X2,X3 (RW); X1 sees X1,S,X2,X3 (RW); S,X2,X3 only own. Peers hidden. List search agrees with GET in all 25 cells
+HR-01b	Info	Hierarchy runs down the org-unit tree: HR Manager/Supervisor see a User lead in Team 1 and in Team 2 (under HR); with X3 in Sales (sibling) nobody in HR sees it. Same as Zoho role tree; differs from the 27 Oct note never across org units -> needs user decision. NDC-2412 tenant-wide rank behaviour no longer seen
+HR-01c	Info	Superior has full rights on subordinate lead: access API can_edit, can_delete, can_change_owner true for M on X3 lead; can_share false (M lacks Share permission or not owner)
+HR-02	Info	/iam/me/subordinates returns reporting-manager reportees, not role-hierarchy subordinates (M, X1 get []; S gets test user 2). Expected row was wrong for Role mode
+HR-03	Pass	Rule Sales->HR Read: Sales lead M:R X1:R S:R X2:R X3:-; HR hierarchy matrix unchanged
+HR-04	Pass	Rule HR->Team1 Read: X3 now on HR leads M:R X1:R S:R X2:R; rest of matrix unchanged
+HR-05	Pass	Superiors Allowed on (rule HR->Team1 Read): X1 (Supervisor, HR, above Team 1) gains read on M lead through the rule; S and X2 (User rank, same as the Team 1 user) gain nothing; all hierarchy cells unchanged. Superior = higher profile in an ancestor unit
+HR-06	Pass	Rule HR->HR Read: S on X2 R, X2 on S R, S on M R, X1 on M R; M/X1 keep RW on S,X2: true
+HR-06b	Pass	After deleting HR->HR rule: hierarchy matrix unchanged (S/X2 lost each other, M/X1 kept)
+HR-07	Pass	Criteria rule (M lead) -> HR R/W on: S on M RW, X2 on M RW, X1 on M RW; off: back to hierarchy matrix
+HR-08	Pass	Share X2 lead -> S Full (by ADM): M:RW X1:RW S:RW X2:RW X3:-; after Revoke all: M:RW X1:RW S:- X2:RW X3:-
+HR-09	Pass	ADM lead shared with X3 only: before M:- X1:- S:- X2:- X3:-; shared M:- X1:- S:- X2:- X3:R? (superiors of X3 do not gain access)
+HR-10	Pass	Recalculate Leads (200, completed): hierarchy matrix identical
+HR-11	Pass	Public Read Only: all read, edit only owner+hierarchy; back to Private: matrix identical
+HR-12	Pass	S lead owned by X3 (Team 1): M:R? X1:R? S:- X2:- X3:R?; back to S: M:R? X1:R? S:R? X2:- X3:- (M/X1 keep it because Team 1 is under HR)
+HR-13	Pass	X2 promoted to Supervisor: X2 sees S and X3, X1 loses X2 (same rank), M unchanged; back to User: matrix identical
+HR-14	Pass	S moved HR -> Sales: S lead M:- X1:- S:R? X2:- X3:-; back in HR: matrix identical
+HR-15	Pass	Reporting mode (X3 reports to S): S sees X3 lead, M/X1 see only own; rule Sales->HR still adds: M:R? X1:R? S:R? X2:R? X3:-; back to Role: matrix identical; pref 36 -> 38 value "role"
+HR-16	Pass	Group (HR + sub-units) as rule target: Sales lead M:R? X1:R? S:R? X2:R? X3:R?; hierarchy unchanged; after rule + group delete (204): unchanged
+HR-17	Pass	Report "QA SR HR*": ADM 200:AdmLead,M,S,SalesLead,X1,X2,X3 | M 200:M,S,X1,X2,X3 | X1 200:S,X1,X2,X3 | S 200:S; export M 200:M,S,X1,X2,X3 | S 200:S
+HR-18	Pass	M "Leads Shared to Me" (200 ): QA SR HR AdmLead; hierarchy leads not listed
+HR-20	Pass	Tasks (hierarchy): task owned by S -> M:R?/Y X1:R?/Y S:R?/Y X2:-/N X3:-/N
+A4-S	Pass	S (User): GET /iam/groups=403, POST /iam/groups=403, GET /data-sharing=403, PUT /modules/{leads}/record-visibility=403, GET /modules/{leads}/sharing-rules=403, POST /modules/{leads}/sharing-rules=403, POST /modules/{leads}/sharing-rules/recalculation=403
+A4-X2	Pass	X2 (User): GET /iam/groups=403, POST /iam/groups=403, GET /data-sharing=403, PUT /modules/{leads}/record-visibility=403, GET /modules/{leads}/sharing-rules=403, POST /modules/{leads}/sharing-rules=403, POST /modules/{leads}/sharing-rules/recalculation=403
+A4-X3	Pass	X3 (User): GET /iam/groups=403, POST /iam/groups=403, GET /data-sharing=403, PUT /modules/{leads}/record-visibility=403, GET /modules/{leads}/sharing-rules=403, POST /modules/{leads}/sharing-rules=403, POST /modules/{leads}/sharing-rules/recalculation=403
+A8	Pass	No token GET /iam/groups -> 401
+A7a	Info	Fake token + other tenant id -> 401
+A5	Info	M (Manager, has metadata.modules.manage): GET /data-sharing 200, POST group 403 forbidden: Missing required permission 'crm:group:manage'.
+B3	Pass	Empty name -> 400 GROUP_NAME_REQUIRED: Group name is required.
+B4	Pass	No member -> 400 GROUP_MEMBERS_REQUIRED: Add at least one member to the group.
+B2	Pass	Create QA SR G A (HR + sub-units) -> 201 
+B5 "qa sr g a"	Pass	Duplicate variant -> 409 GROUP_NAME_EXISTS: Group name already exists
+B5 "QA SR G A "	Pass	Duplicate variant -> 409 GROUP_NAME_EXISTS: Group name already exists
+B5 inner spaces	Info	[undoc] "QA  SR G A" (double space) and a no-break-space variant are accepted next to "QA SR G A"; case and leading/trailing spaces are refused (409). Zoho checked live only for case + trailing spaces (L3), so not a bug yet
+B6 name 200	Pass	len 200 -> 201 
+B6 name 201	Pass	len 201 -> 400 GROUP_NAME_TOO_LONG: Group name cannot be longer than 200 characters.
+B6 desc 250	Pass	desc 250 -> 201 
+B6 desc 251	Pass	desc 251 -> 400 GROUP_DESCRIPTION_TOO_LONG: Description cannot be longer than 250 characters.
+B6 char #	Pass	name with # -> 400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {"characters":["#"]}
+B6 char <	Pass	name with < -> 400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {"characters":["<"]}
+B6 char &	Pass	name with & -> 400 GROUP_NAME_INVALID_CHARS: Group name cannot contain any of these characters: ^ ~ # % & * ( ) + = { } [ ] | ; , < > {"characters":["&"]}
+B7	Pass	Arabic + emoji name stored exactly (code points checked)
+B11a	Pass	Unknown user id -> 400 GROUP_MEMBER_INVALID: Some members cannot be added to this group. {"invalid":[{"kind":"user","id":"<id>","reason":"unknown"}]}
+B11b	Pass	kind territory -> 400 GROUP_MEMBER_INVALID: Some members cannot be added to this group. {"invalid":[{"kind":"territory","id":"<id>","reason":"unknown_kind"}]}
+B11c	Pass	Desk-only user (no CRM access) as member -> 400 GROUP_MEMBER_INVALID: Some members cannot be added to this group. {"invalid":[{"kind":"user","id":"<id>","reason":"no_app_access"}]}
+B12	Pass	Two parallel identical POSTs -> 201,409 (1 created)
+B13	Pass	search "QA SR G" -> 200 QA SR G A
+C1	Pass	Group A (HR + sub-units) users: M([object Object]) S([object Object]) X1([object Object]) X2([object Object]) X3([object Object]) other([object Object]) other([object Object]) other([object Object])
+C2	Pass	Org unit HR without sub-units: M([object Object]) S([object Object]) X1([object Object]) X2([object Object]) other([object Object])
+C5	Pass	Nested group (HR only + X3): M([object Object]) S([object Object]) X1([object Object]) X2([object Object]) X3([object Object]) other([object Object])
+C6	Pass	Loop HR only <- Mixed -> 400 GROUP_CYCLE: A group cannot contain itself, directly or through other groups: QA SR G HR only → QA SR G Mixed → QA SR G HR only. {"path":["QA SR G HR only","QA SR G Mixed","QA SR G HR only"],"group_ids":["<id>","<id>","<id>"]}
+C7	Pass	Group contains itself -> 400 GROUP_CYCLE: A group cannot contain itself, directly or through other groups: QA SR G HR only → QA SR G HR only. {"path":["QA SR G HR only","QA SR G HR only"],"group_ids":["<id>","<id>"]}
+C3/C4	Pass	X2 moved to Sales: HR-only group = M S X1 other ; back: M S X1 X2 other
+C12	Pass	GET users/X3/groups 200 {"direct":[{"group_id":"<id>","name":"QA SR G Mixed"}],"inherited":[{"group_id":"<id>","name":"HR including sub-units","via":[{"kind":"org_unit_tree","id":"<id>","name":"HR"}]},{"group_id":"<id>","name":"Main Company Group","via":[{"kind":"user_group","id":"<id>","name":"HR including sub-units"}]},{
+C12b	Pass	X3 GET /iam/me/groups 200 {"direct":[{"group_id":"<id>","name":"QA SR G Mixed"}],"inherited":[{"group_id":"<id>","name":"HR including sub-units","via":[{"kind":"org_unit_tree","id":"<id>","name":"HR"}]},{"group_id":"<id>","nam
+D1	Pass	Edit description -> 204 (saved)
+D3	Pass	Second save with stale version -> 409 GROUP_MODIFIED: Someone else changed this group. Reload it and try again.
+D4	Pass	Used in: 200 {"success":true,"data":{"in_use":true,"usages":[{"service":"metadata-engine","type":"sharing_rule","id":"<id>","name":"QA SR D Rule","app_key":"crm","module_api_name":"leads","route":"/settings/security/data-sharing?tab=sharing-rules&module=leads","blocking":true}],"truncated":false,"unavailable":[]
+D5	Pass	Delete group used by a rule -> 409 GROUP_IN_USE: This group is used in 1 place. Remove it there first. {"usages":[{"service":"metadata-engine","type":"sharing_rule","id":"<id>","name":"QA SR D Rule","route":"/settings/security/data-sharing?tab=sharing-rules&module=leads"}],"truncated":false,"unavailable":[]}
+D5b	Pass	Delete group that is a member of another group -> 409 GROUP_IN_USE: This group is used in 1 place. Remove it there first. {"usages":[{"service":"iam","type":"user_group","id":"<id>","name":"QA SR G Mixed","route":"/settings/security/groups/<id>"}],"truncated":false,"unavailable":[]}
+D7	Pass	Delete unused group -> 204, GET after -> 404
+D9	Pass	Audit group events (last 60): audit.action.deleted:QA SR G HR only | audit.action.deleted:QA SR G Mixed | audit.action.updated:QA SR G Mixed | audit.action.created:QA SR G Mixed | audit.action.created:QA SR G HR only | audit.action.created:QA SR G A
+E3 Private	Pass	PUT 200. Lead by S: X1(Supervisor HR) view,edit,del? | X2(peer) none | X3(Team1 user) none; X2 DELETE -> 403
+E4 Public Read Only	Pass	PUT 200. Lead by S: X1(Supervisor HR) view,edit,del? | X2(peer) view | X3(Team1 user) view; X2 DELETE -> 403
+E5 Public Read/Write	Pass	PUT 200. Lead by S: X1(Supervisor HR) view,edit,del? | X2(peer) view,edit | X3(Team1 user) view,edit; X2 DELETE -> 403
+E6 Public R/W/Delete	Pass	PUT 200. Lead by S: X1(Supervisor HR) view,edit,del? | X2(peer) view,edit,del? | X3(Team1 user) view,edit,del?; X2 DELETE -> 204
+F12	Pass	Rule created while Leads = Public R/W/Delete: effective=false reason=module_level
+E12 {"mode":"private"}	Pass	-> 400 INVALID_RECORD_VISIBILITY: Unknown record visibility mode 'private' for app 'crm'. Expected one of 'public', 'public_read_only', 'public_read_write', 'public_read_write_delete', 'hierarchy'. []
+E12 {"mode":""}	Pass	-> 400 INVALID_RECORD_VISIBILITY: Unknown record visibility mode '' for app 'crm'. Expected one of 'public', 'public_read_only', 'public_read_write', 'public_read_write_delete', 'hierarchy'. []
+E12 {}	Pass	-> 400 INVALID_RECORD_VISIBILITY: Unknown record visibility mode '' for app 'crm'. Expected one of 'public', 'public_read_only', 'public_read_write', 'public_read_write_delete', 'hierarchy'. []
+E12 unknown module	Pass	-> 404 NOT_FOUND: Not Found
+E10	Info	Change level while recalculation runs -> 200 
+F1/F2	Pass	Rule Sales->Team1 read (201): X3 on Sales lead view; X2 (HR) none
+F4	Pass	Rule Sales->Team1 read_write (201): X3 on Sales lead view,edit; X2 (HR) none
+F5	Pass	Rule Sales->Team1 read_write_delete (201): X3 on Sales lead view,edit,del; X2 (HR) none
+F5b	Pass	X3 deletes a Sales lead through an R/W/Delete rule -> 204
+F6	Pass	Group Sales -> Group Team1 read: X3 view, S none
+F7	Pass	All users read: M:view X1:view S:view X2:view X3:view
+F8	Blocked	Effect of a source org unit without sub-units needs a login in the target of a Sales-owned rule plus a child-unit owner; covered indirectly by HR-04 (org_unit target excludes Team 1 sub-units correctly)
+F10 no name	Pass	-> 400 SHARING_RULE_NAME_REQUIRED: The rule needs a name.
+F10 no source	Pass	-> 400 SHARING_RULE_SOURCE_INVALID: The rule's source is not valid. {"reason":"unknown_kind","kind":null,"id":null}
+F10 no target	Pass	-> 400 SHARING_RULE_TARGET_INVALID: The rule's target is not valid. {"reason":"unknown_kind","kind":null,"id":null}
+F10 bad access	Pass	-> 400 SHARING_RULE_ACCESS_INVALID: access_level must be read, read_write or read_write_delete. {"access_level":"admin"}
+F10 superiors "yes"	Pass	-> 400 VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":"superiors_allowed","type":"INVALID","message":"The value is
+F10 name 121	Pass	-> 400 SHARING_RULE_NAME_TOO_LONG: The name can have at most 120 characters. {"max_length":120}
+F10 unknown target	Pass	-> 400 SHARING_RULE_TARGET_INVALID: The rule's target is not valid. {"reason":"not_found","kind":"org_unit","id":"<id>"}
+F10 dup name	Pass	"qa sr dup" next to "QA SR Dup" -> 409 SHARING_RULE_NAME_EXISTS: A sharing rule of this module already has this name. {"name":"qa sr dup"}
+F11	Pass	Read + Read/Write rules for the same pair: S gets view,edit
+H6 (NDC-3488)	Fail	off 200, off again 200, on 200, on again 200
+H3/H12	Pass	Edit -> 200; second edit with old row_version -> 409 SHARING_RULE_MODIFIED: The sharing rule was changed by someone else. Reload it and try again. {"row_version":4,"reason":"stale"}
+H9	Pass	Create while recalculation runs -> 409 SHARING_RECALCULATION_IN_PROGRESS: Sharing is being recalculated for this module. Try again when it has finished.
+G8	Info	criteria-fields 200: 579 fields; types undefined(579); operators sample ""
+G1/G2	Pass	Criteria last_name = Cairo -> Team1: create 201; X3 Cairo true, Delta false
+G3	Pass	Cairo -> Delta: X3 access false; back to Cairo: true
+G4	Pass	New Cairo lead visible to X3 at once: true
+G5/G6	Pass	AND: Cairo false Cairo2 true; OR(Delta|Cairo2): Delta true Cairo2 true Cairo false; stored pattern "1 or 2"
+G7 "(1 and"	Pass	-> 400 SHARING_RULE_CRITERIA_INVALID: The pattern ends unexpectedly. {"index":null,"field":null,"reason":"pattern"}
+G7 "1 and 4"	Pass	-> 400 SHARING_RULE_CRITERIA_INVALID: Criteria 4 does not exist. {"index":null,"field":null,"reason":"pattern"}
+G7 "1 xor 2"	Pass	-> 400 SHARING_RULE_CRITERIA_INVALID: Unknown word "xor" — use criteria numbers, "and", "or" and round brackets. {"index":null,"field":null,"reason
+G7 single "1"	Info	One condition with pattern "1" -> 400 SHARING_RULE_CRITERIA_INVALID: A pattern needs at least two criteria rows. {"index":null,"field":null,"reason":"pattern" (2 Dec: accepted). Check the form sends null for one row
+G9b	Pass	Unknown criteria field -> 400 SHARING_RULE_CRITERIA_INVALID: That field does not exist on this module. {"index":1,"field":"no_such_field","reason":"unknown_field"}
+G11	Pass	11th active criteria rule -> 409 SHARING_RULE_LIMIT: A module can have at most 10 active criteria sharing rules. {"limit":10,"active":10,"scope":"criteria"}
+I1	Pass	User X3 Read + group (X2,X3) Read/Write -> X3 view,edit, X2 view,edit, S none
+I3	Pass	Full access for S -> view,edit,del,owner (no re-share)
+I6	Pass	S (full access) re-shares -> 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share this record.
+I2 kinds	Pass	org unit Team1 -> X3 view; all users -> M view
+I8 owner (NDC-3489)	Fail	Share with the record owner -> 200 
+I7	Pass	S (owner, profile User without Share) shares own lead -> 403 RECORD_SHARE_FORBIDDEN: Only the record's owner, or someone who sees every record, with the Share permission can share t
+I9	Pass	51 principals in one share -> 409 RECORD_SHARE_LIMIT: A record can be shared with at most 50 users, org units or groups. {"limit":50,"count":51}
+I8 no CRM access	Fail (API only)	Record share with a user who has no CRM access (Desk-only Customer Experience Specialists 1) -> 200 and stored (audit 11:09:58 shows the share removed by my Revoke all). Groups refuse the same user with GROUP_MEMBER_INVALID no_app_access
+I5 replace	Info	PUT /shares replaces the whole share list; the Share dialog sends the full list each time
+K4 report (NDC-3486)	Pass	Share a report with a group -> 200 ; member M opens it -> 200
+J6 (NDC-3497)	Fail	Still fails: M report on "QA SR J*" returns no rows although M opens the lead shared directly and the lead shared through a group (warnings rows_filtered_by_access, data_scoped). List view shows them (J1 recheck)
+H11	Pass	Owner rule #15 refused at 25 active -> 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+J11	Pass	Notes follow the lead: M reads notes of a lead shared with M (200) and gets 403 on a hidden lead's notes (my note-create body was wrong, notes came from the 2 Dec data)
+J3	Info	M /search "QA SR J" 504: (index delay applies to new records)
+L1	Pass	M on hidden lead: GET 403, PATCH 403, DELETE 403
+H11b	Pass	After freeing one slot and filling it again, switching the off rule on -> 409
+J1 direct share in list	Pass	Lead shared with M (read, PUT 200): t+0s get 200 search-list true plain-list true | t+5s get 200 search-list true plain-list true | t+20s get 200 search-list true plain-list true | t+60s get 200 search-list true plain-list true
+L3 access number	Pass	-> 400 VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":
+L3 target string	Pass	-> 400 VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":
+L3 is_active "yes"	Pass	-> 400 VALIDATION_ERROR: The request body could not be read. Check the field types and try again. [{"path":
+L3 members string	Pass	group members as a string -> 400 VALIDATION_ERROR: One or more validation errors occurred. {"$.members":["The JSON value could not be
+L4	Pass	Extra keys created_by/row_version/tenant_id/id -> 201; stored created_by is owner: true, id ignored: true, row_version 1
+L5 api	Info	Rule description with HTML stored as text: "<img src=x onerror=alert(1)>" (screen rendering checked in UI smoke)
+G1 UI	Pass	Criteria rule with one condition (Company Equals QA SR UI -> Team 1, Read Only) saved through the form: 201; form sends criteria_pattern null, so the new pattern-1 refusal does not affect the screen
+G7 single "1" (update)	Info	Only API clients sending pattern "1" for one row are refused; the form sends null
+NDC-3487	Pass	Name field now shows "Up to 120 characters." under the input (screenshot u2-filled); API still refuses 121 with SHARING_RULE_NAME_TOO_LONG
+F10 UI ops	Info	Operators offered for a text field: Contains, Does not contain, Equals, Not equal to, Starts with, ...
+NDC-3498	Fail	Still reproduces: with crm-tags/reviews/approvals locale files held 20 s, clicking Criteria hides the page behind the form (Suspense display:none) and Criteria stays unselected even after 27 s (screens u3-slow-criteria, u3-after-load)
+L2 enumeration	Fail	Low: a lead the user cannot open answers 403 PERMISSION_DENIED, a random id answers 404 NOT_FOUND, so a valid id can be told apart (ids are random UUIDs, low risk; general records API, not only sharing)
+E2E-2	Pass	Criteria journey = G1..G4 (value change removes and restores access, new record shared at once)
+E2E-3	Pass	One-record journey = I1, I3, I5, HR-08 (share, edit, revoke one, revoke all; hierarchy access stays)
+E2E-4	Pass	Negative recovery = D4, D5, D5b (group used by a rule or another group cannot be deleted; usage list names the rule with a link)
+E2E-5	Pass	Default change journey = E3..E6 + HR-11 (Private, Public RO, R/W, R/W/D, back to Private; matrix identical after)
+E2E-1	Blocked	NDC area-manager journey on Agencies not run: it would switch Agencies (about 21k real records) to Private; same mechanics proven on Leads by HR-01..HR-16
+K1-K3,K5	Not rerun	Groups in workflow email, approval, assignment, review and mentions passed on 2 Dec; not repeated today
+HR-01 final	Pass	End of run, all sharing activity done: hierarchy matrix identical to the start (list and GET agree)
+HR-19	Pass	data-sharing levels+rule counts: same | groups: same | org units: same | profiles: same | hierarchy pref: "role" v42 (baseline "role" v36; +6 = my 3 switches and their reverts) | users: S,M,X1,X2,X3 CRM+Desk equal to baseline, CRM user count 10
+L2 vs Zoho live	Info	Zoho org946877290 (Free, Leads Private), test agent 2 set to Standard for the check then back to Administrator: GET hidden lead = 204 empty, GET made-up id = 204 empty (same); UI direct URL same message for both. PUT hidden = 403 NO_PERMISSION record not accessible, PUT made-up = 400 INVALID_DATA invalid id (differs). TAVI: GET 403 vs 404 (differs), so TAVI reveals existence on read where Zoho does not; on update both reveal it.
+I8 no CRM access vs Zoho	Not comparable	Zoho org is now Free: no Share action on records, share API NO_PERMISSION for an admin, no way to add a user without Leads access. Only Zoho docs (recipient must have module access) support the finding.
+I8 no CRM access (screen)	Info	Share dialog user picker lists only CRM users (Ahmed Hegazy NDC, mahmoud.mahamed1515, Mahmoud Mohamed, Mahmoud Samy, Mohamed Fathy, test user 1...); searching Customer Experience Specialists 1 gives No results found. The gap is API-only
+HR-21 same-rank (NDC profiles)	Fail	Area Manager Cairo(500)@HR does NOT see Branch Manager(500)@Team1 (403), sees Branch Staff(100)@Team1. Branch Manager sees Branch Staff. NDC Sales Manager Assistants(300)@Organization sees Branch Manager(500)@Team1 and Branch Staff but NOT Area Manager Cairo(500)@HR. Reproduced twice. Zoho role tree: AM sees BM; Assistant SM sees all below. Reverted, users = baseline.
+HR-22 NDC ranks trial	Info	Ranks NDC SM 650, AM* 550, BM 500 (Assistants 600 refused: must be lower than parent profile Manager 500). NDC matrix matches Zoho except Assistants(300)->AM Cairo hidden. Generic Manager/Supervisor/User matrix = HR-01 (no change). All ranks and users reverted to baseline.
+HR-23 NDC ranks + Assistants under NDC SM	Pass	NDC SM 650, Assistants 600 (parent moved Manager -> NDC Sales Manager, effective permissions identical), AM* 550, BM 500, staff 100: NDC matrix 25/25 matches Zoho role tree; generic HR-01 matrix unchanged. All reverted (ranks, parent, permissions, users = baseline).

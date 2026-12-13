@@ -1,0 +1,10 @@
+await require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/executions/execu_2026-12-06_crm-sharing-rules/scripts/route.js')(ctx,log);const out={};const clk=async l=>l.first().evaluate(b=>b.click());
+const ST=JSON.parse(require('fs').readFileSync('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/executions/execu_2026-12-06_crm-sharing-rules/out/state.json'));const L='841043e1-c078-41f9-8d6e-dfd61bee45c3';const id=ST.recs['QA SR E1 Share2'];
+await go('/modules/'+L+'/records/'+id);await page.getByRole('button',{name:/^Share$/}).first().waitFor({timeout:240000});await sleep(2000);
+await clk(page.getByRole('button',{name:/^Share$/}));await sleep(3000);const D=page.getByRole('dialog');
+await clk(D.getByRole('button',{name:/^Add$/}));await sleep(1500);
+await D.getByText(/^Choose a user$/).first().click();await sleep(4000);
+out.options=(await page.getByRole('option').allInnerTexts()).map(s=>s.replace(/\s+/g,' ').replace(/[\w.+-]+@[\w.-]+/g,'<e>').slice(0,50));
+await shot('e1-06-picker-all');
+const inp=page.getByRole('dialog').locator('input:visible').last();await inp.fill('Customer');await sleep(2500);out.customer=(await page.getByRole('option').allInnerTexts()).map(s=>s.replace(/\s+/g,' ').replace(/[\w.+-]+@[\w.-]+/g,'<e>').slice(0,50));await shot('e1-07-search-customer');
+return out;

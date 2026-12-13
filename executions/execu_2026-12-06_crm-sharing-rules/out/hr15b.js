@@ -1,0 +1,2 @@
+const R=require('./run.js');const {U}=R;
+(async()=>{for(const p of ['/settings/history?app_key=general&key=general.company.hierarchy.preference&scope_type=Org&take=5','/settings/history?key=general.company.hierarchy.preference&take=5','/audit/events?limit=15']){const r=await U.ADM('GET',p);console.log(p,r.s,JSON.stringify(r.j&&r.j.data).replace(/"[^"]*@[^"]*"/g,'"<e>"').replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g,'<id>').slice(0,1500));}})();

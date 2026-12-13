@@ -1,0 +1,21 @@
+await require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/executions/execu_2026-12-06_crm-sharing-rules/scripts/route.js')(ctx,log);const out={steps:[]};
+page.on('request',r=>{if(r.method()==='POST'&&/sharing-rules$/.test(r.url()))out.body=r.postData();});
+page.on('response',async r=>{if(r.request().method()==='POST'&&/sharing-rules$/.test(r.url())){out.status=r.status();out.resp=(await r.text().catch(()=>'')).slice(0,400);}});
+await go('/settings/security/data-sharing?tab=sharing-rules&module=leads');await sleep(8000);
+const card=page.locator('div').filter({has:page.getByText('Leads',{exact:true})}).filter({has:page.getByRole('button',{name:/New Sharing Rule/})}).last();
+await card.getByRole('button',{name:/New Sharing Rule/}).first().evaluate(b=>b.click());await sleep(3000);
+const D=page.locator('[role=dialog]').first();
+await D.locator('input.rg-input[value=criteria]').first().evaluate(i=>i.click());await sleep(8000);
+await D.locator('[data-testid=sharing-rule-name]').fill('QA SR UI One');
+const pick=async(btn,txt)=>{await btn.click();await sleep(1500);const s=page.locator('input[placeholder^=Search]:visible').last();if(await s.count()){await s.fill(txt).catch(()=>{});await sleep(1500);}
+ const o=page.getByText(txt,{exact:true}).filter({visible:true});const n=await o.count();out.steps.push(txt+' n='+n);await o.last().click();await sleep(1200);};
+await pick(D.locator('#criteria-field-cr-1'),'Company');
+await shot('u2-op');
+await D.getByRole('button',{name:/^Operator for/}).first().click();await sleep(1200);out.ops=(await page.locator('[role=option]:visible, [role=menuitem]:visible, [role=listbox] :visible').allInnerTexts()).slice(0,20);
+out.opsShot=1;const op=page.getByText(/^(is|equals|Is|Equals|is equal to)$/i).filter({visible:true});out.steps.push('op n='+await op.count());await op.last().click();await sleep(1200);
+const txts=D.locator('input[type=text]:visible');out.valInputs=await txts.count();await txts.last().fill('QA SR UI');await sleep(800);
+await pick(D.getByRole('button',{name:'Share with',exact:true}),'Team 1');
+await shot('u2-filled');
+await D.getByRole('button',{name:'Save',exact:true}).evaluate(b=>b.click());await sleep(6000);
+out.after=(await page.locator('[role=dialog]').count())?(await D.innerText()).slice(0,700):'(dialog closed)';await shot('u2-after-save');
+return out;

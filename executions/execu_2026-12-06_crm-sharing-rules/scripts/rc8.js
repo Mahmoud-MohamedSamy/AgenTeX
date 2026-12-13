@@ -1,0 +1,12 @@
+await require('D:/Software Testing/Automation/Agentex Installation/Agentex Installation/executions/execu_2026-12-06_crm-sharing-rules/scripts/route.js')(ctx,log);const out={};
+await go('/settings/security/data-sharing?tab=sharing-rules&module=leads');await sleep(10000);
+const t=await text();out.rulesTab=t.replace(/\s+/g,' ').slice(0,1500);
+out.selects=await page.locator('select:visible, [role=combobox]:visible, button[aria-haspopup]:visible').allInnerTexts().catch(()=>[]);
+out.recalcBtns=await page.getByRole('button',{name:/recalc/i}).allInnerTexts();
+await shot('rc8-rules-tab',{fullPage:true});
+await go('/modules/841043e1-c078-41f9-8d6e-dfd61bee45c3/records/93075067-3504-4b92-9e68-9967eef1d6b7');
+await page.getByRole('button',{name:/^Share$|Manage Sharing/}).first().waitFor({timeout:240000});await sleep(2000);
+await page.getByRole('button',{name:/^Share$|Manage Sharing/}).first().evaluate(b=>b.click());await sleep(4000);
+const D=page.getByRole('dialog').first();out.dialog=(await D.innerText()).replace(/\s+/g,' ').slice(0,1500);
+out.related=/related/i.test(out.dialog);await shot('rc8-share-dialog');
+await page.keyboard.press('Escape');return out;

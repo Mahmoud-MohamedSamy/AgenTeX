@@ -1,0 +1,516 @@
+- 09:55:11 assignProfile X1 profile=104 ou=5533f730 -> 204 
+- 09:55:13 assignProfile X2 profile=103 ou=5533f730 -> 204 
+- 09:55:14 assignProfile X3 profile=103 ou=ee996ef0 -> 204 
+- 09:55:15 assignProfile S profile=103 ou=5533f730 -> 204 
+- 09:55:36 PATCH org_unit S -> 5533f730 204 
+- 09:55:38 PATCH org_unit X1 -> 5533f730 204 
+- 09:55:39 PATCH org_unit X2 -> 5533f730 204 
+- 09:55:41 PATCH org_unit X3 -> ee996ef0 204 
+- 09:56:40 record QA SR HR M aa80e65c-8a63-41ac-aa6d-6ab3999f3dc9 by M
+- 09:56:44 record QA SR HR X1 0d4ea30f-7ec8-4636-a676-18d573b9acf1 by X1
+- 09:56:46 record QA SR HR S 416985ed-e4b8-40b9-acb0-9ca1ad20d374 by S
+- 09:56:53 record QA SR HR X2 9be7b74e-d8f9-4986-877a-4660238cce7b by X2
+- 09:56:58 record QA SR HR X3 3be6c8af-8850-4938-b9bd-1808d3ae8b2a by X3
+- 09:59:28 PATCH org_unit X3 -> team2 204
+- 09:59:44 PATCH org_unit X3 -> team1 (back) 204
+- 10:00:17 PATCH org_unit X3 -> sales 204
+- 10:00:49 PATCH org_unit X3 -> team1 (back) 204
+- 10:02:16 record QA SR HR SalesLead 8787458e-f38a-4ecb-9ffd-d3d51b285448 by ADM
+- 10:02:19 rule QA SR HR03 Sales to HR 75c966ff-fb54-4247-bee9-5b3358db91e5
+- 10:04:02 deleted rule QA SR HR03 Sales to HR 204
+- 10:04:05 rule QA SR HR04 HR to Team1 ae22ad6f-ec45-47c5-8224-c9f38d5472ea
+- 10:07:08 deleted rule QA SR HR04 HR to Team1 204
+- 10:07:10 rule QA SR HR06 HR to HR f2d36965-69cc-40d5-be63-838cc8acf854
+- 10:08:52 deleted rule QA SR HR06 HR to HR 204
+- 10:12:39 rule QA SR HR07 Crit 804cd7eb-c037-4e9e-b6fb-6f22900f39ef
+- 10:18:18 deleted rule QA SR HR07 Crit 204
+- 10:18:22 share X2 lead -> S full by ADM 200
+- 10:19:20 revoke all shares X2 lead 200
+- 10:19:48 record QA SR HR AdmLead 4cfb964f-5831-4cc9-a515-2b293119fcbb by ADM
+- 10:19:57 share AdmLead -> X3 read 200
+- 10:20:08 revoke AdmLead shares 200
+- 10:22:13 Leads -> public_read_only 200
+- 10:24:22 Leads -> hierarchy (back) 200
+- 10:26:12 S lead owner -> X3 200
+- 10:26:38 S lead owner -> S (back) 200
+- 10:27:34 X2 -> Supervisor 204
+- 10:29:29 X2 -> User (back) 204
+- 10:31:06 S -> Sales 204
+- 10:31:38 S -> HR (back) 204
+- 10:33:03 X3 reporting manager -> S 204
+- 10:33:13 hierarchy pref -> reporting 500
+- 10:34:13 rule QA SR HR15 Sales to HR b8709665-0aff-4d95-85c6-9805049c9b21
+- 10:34:32 deleted rule QA SR HR15 Sales to HR 204
+- 10:34:34 hierarchy pref -> role 200
+- 10:34:37 X3 reporting manager -> null 204
+- 10:36:45 pref -> reporting (repro) 200
+- 10:36:48 pref -> role (repro back) 200
+- 10:37:03 X3 rm -> S (repro) 204
+- 10:37:09 pref -> reporting (repro2) 200
+- 10:37:14 pref -> role (repro2 back) 200
+- 10:37:17 X3 rm -> null 204
+- 10:38:02 group QA SR HR Tree 4996c19b-1012-4f75-b037-71caee13e99d 201
+- 10:38:07 rule QA SR HR16 Sales to Group 6777d75a-8ea6-4d95-9c8c-acbb5beb0a38
+- 10:39:30 deleted rule QA SR HR16 Sales to Group 204
+- 10:39:35 deleted group QA SR HR Tree 204
+- 10:41:53 share AdmLead -> M 200
+- 10:41:54 revoke AdmLead shares 200
+- 10:42:07 share AdmLead -> M 200
+- 10:42:09 revoke AdmLead shares 200
+- 10:42:25 share AdmLead -> M 200
+- 10:42:27 revoke AdmLead shares 200
+- 10:42:44 task QA SR HR Task S 4a1d6d54-f08f-455a-aeb9-e7f2c673da87
+- 10:44:01 group "QA SR G A" d760f192-6bcc-407c-b8c9-a4bff9e681a9
+- 10:44:02 group "QA  SR G A" 79925abb-2f08-46da-b619-068c33120735
+- 10:44:04 deleted group QA  SR G A 204
+- 10:44:05 group "QA SR Lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 5f5df076-1bb9-4fa7-a923-8c0207b7e1ce
+- 10:44:05 deleted group QA SR Lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 204
+- 10:44:06 group "QA SR Desc250" cc2be5f5-4453-4110-8af4-2acf39bcc82a
+- 10:44:07 deleted group QA SR Desc250 204
+- 10:44:08 group "QA SR عربي 😀" fbb5c912-d47b-4e11-b6ef-f7bc6235734f
+- 10:44:09 deleted group QA SR عربي 😀 204
+- 10:44:10 group QA SR Double d8ae8dcd-4b13-4ddc-a570-2c76588ec0d4
+- 10:44:12 deleted group QA SR Double 204
+- 10:44:27 group emoji 36c31a8d-eb6b-42b0-931d-ffc857ab00f5
+- 10:44:28 deleted group emoji 204
+- 10:44:29 group space variant 45bf8387-5694-447d-9f40-500a26486833
+- 10:44:30 deleted 204
+- 10:44:31 group space variant 00868968-82b3-4459-97c3-b3cc9df54f5d
+- 10:44:32 deleted 204
+- 10:44:33 group space variant eda2c489-b097-4a51-aebb-744f295a0821
+- 10:44:34 deleted 204
+- 10:45:16 group QA SR G HR only d501165c-89af-4070-a0e4-a84925c99ebc
+- 10:45:18 group QA SR G Mixed 005e5238-404b-4f5e-8522-7fb9de55f727
+- 10:45:21 X2 -> Sales 204
+- 10:45:26 X2 -> HR back 204
+- 10:45:35 rule QA SR D Rule 5e3de09b-18d8-4b61-98b6-31b10b0dd254
+- 10:45:40 deleted rule QA SR D Rule 204
+- 10:45:43 deleted group QA SR G Mixed 204
+- 10:45:44 deleted group QA SR G HR only 204
+- 10:46:15 Leads -> hierarchy 200
+- 10:46:21 record QA SR E hierarchy eea74493-56d0-48b3-8858-576554675397 by S
+- 10:46:33 X2 delete hierarchy 403
+- 10:46:35 ADM delete hierarchy lead 204
+- 10:46:36 Leads -> public_read_only 200
+- 10:46:41 record QA SR E public_read_only e7fc3605-866b-4d69-b721-b516260acdff by S
+- 10:46:51 X2 delete public_read_only 403
+- 10:46:53 ADM delete public_read_only lead 204
+- 10:47:02 Leads -> public_read_write 200
+- 10:47:11 record QA SR E public_read_write 2c2b9536-dee3-47ff-9e9d-d99ff6838c36 by S
+- 10:47:58 X2 delete public_read_write 403
+- 10:48:00 ADM delete public_read_write lead 204
+- 10:48:02 Leads -> public_read_write_delete 200
+- 10:48:09 record QA SR E public_read_write_delete d0d12dc3-d3da-44da-bc1c-2bada1b4e031 by S
+- 10:48:36 X2 delete public_read_write_delete 204
+- 10:48:37 rule QA SR E NoEffect c5d93a75-ecb7-48e8-bd1e-e8645064064f
+- 10:48:40 deleted rule QA SR E NoEffect 204
+- 10:48:41 Leads -> hierarchy 200
+- 10:48:45 Leads level during recalc 200
+- 10:49:20 Leads -> hierarchy 200
+- 10:50:09 rule QA SR F read 184513ab-028f-4fd3-9f1f-d4a7dab0e85d
+- 10:50:21 deleted rule QA SR F read 204
+- 10:50:23 rule QA SR F read_write 363d3b58-e9f7-4d91-9825-aa79b8c661e4
+- 10:50:30 deleted rule QA SR F read_write 204
+- 10:50:33 rule QA SR F read_write_delete 0c271d98-6ecc-4b1e-aa55-50eaa9c0fd34
+- 10:50:42 deleted rule QA SR F read_write_delete 204
+- 10:50:48 record QA SR F del 292d4a6f-b088-45bc-98b9-734e79a53a7d by ADM
+- 10:50:50 rule QA SR F rwd d65b11e3-2299-46b6-95dd-f71472adc794
+- 10:50:53 X3 deleted F del 204
+- 10:50:57 deleted rule QA SR F rwd 204
+- 10:51:18 groups G Sales 42eb974e-feee-403c-97fa-46837a462a4f G Team1 f77db12f-a80b-462d-9377-5864c80df93f
+- 10:51:21 rule QA SR F grp 3de0e51a-5f92-4256-8884-0aa25503e3c7
+- 10:51:31 deleted rule QA SR F grp 204
+- 10:51:35 rule QA SR F all 78c787b5-3a93-43e9-998a-26a3aaacb1f9
+- 10:51:51 deleted rule QA SR F all 204
+- 10:51:53 deleted rule QA SR F nosub 404
+- 10:52:01 rule QA SR Dup a655d680-2de8-4651-b420-8f3d3280b2a4
+- 10:52:04 rule QA SR Dup RW a526845a-9bd6-4ee0-89bf-915c950e7d47
+- 10:52:40 deleted rule QA SR Dup RW 204
+- 10:52:42 deleted rule QA SR Dup 204
+- 10:53:11 record QA SR G Cairo ca993cff-3d09-4a91-bf3e-04e6db8e2290 by ADM
+- 10:53:13 record QA SR G Delta 96337c26-1c04-4e54-83e7-4ab57875a760 by ADM
+- 10:53:16 rule QA SR G Crit 7b11478b-ce2b-47e1-a63d-4a195471ef8c
+- 10:54:14 record QA SR G Cairo2 26165bc5-6c34-4df4-94e8-3e5a299d7c09 by ADM
+- 10:54:30 deleted rule QA SR G Crit 204
+- 10:54:55 rule QA SR G And fdc80e43-e536-4d15-86ac-3600c05d3271
+- 10:55:42 deleted rule QA SR G And 204
+- 10:56:08 rule QA SR G Or a474a032-fa16-40ff-a330-474224f9d7f1
+- 10:56:38 deleted rule QA SR G Or 204
+- 10:57:22 deleted lead QA SR G Cairo 204
+- 10:57:24 deleted lead QA SR G Delta 204
+- 10:57:24 deleted lead QA SR G Cairo2 204
+- 10:57:53 rule QA SR L crit 1 e70d5e7e-0c0a-4b1a-909b-60e63dfd9dd7
+- 10:58:17 rule QA SR L crit 2 1dd16a12-cc3a-408d-a04a-5302b1960916
+- 10:58:38 rule QA SR L crit 3 4830df42-b8e9-40d9-ad7e-0bd4cdc62154
+- 10:59:09 rule QA SR L crit 4 5f86f6d3-b892-4b97-b29d-369f4452dcb0
+- 10:59:45 rule QA SR L crit 5 1a8d5142-a13a-4619-a81c-55f6a991811e
+- 11:00:38 rule QA SR L crit 6 66c74e2b-3886-49fa-ab03-24b7be87b0cc
+- 11:01:21 rule QA SR L crit 7 43ecba3b-62de-4dbb-8d41-f206ce5d6dc4
+- 11:02:42 rule QA SR L crit 8 a88c6e55-8932-405e-863b-1e7558fdcff0
+- 11:03:54 rule QA SR L crit 9 12f0e48e-e28f-46c8-81b0-1fb5d62a9a1d
+- 11:04:38 rule QA SR L crit 10 60f89cef-1ac6-4e29-9af4-9cbe9e85e65c
+- 11:05:50 rule QA SR L own 1 2ddceaf3-4156-4e92-88e1-fa50f5e127a4
+- 11:06:34 rule QA SR L own 2 bafcd072-6756-48bc-a86e-8944b9437b86
+- 11:07:13 rule QA SR L own 3 048b3a49-97c5-4f22-8ec7-727ed5a20d5a
+- 11:07:45 rule QA SR L own 4 7f6e843c-80d1-4d7e-a166-cfb708da9e7d
+- 11:08:14 rule QA SR L own 5 9b5321a8-ddcd-4dba-86df-31a5a88193f5
+- 11:08:36 rule QA SR L own 6 88d3deec-d4fb-4e3a-9928-578cb6220133
+- 11:08:52 record QA SR I One 79bc3b07-8f50-4159-ba03-3e0be63b657f by ADM
+- 11:08:55 group QA SR I Grp 5ec0a08c-3146-45af-904e-3df8ab3c19bf
+- 11:08:58 share 79bc3b07 ["user:X3:read","user_group:g:read_write"] 200
+- 11:09:15 rule QA SR L own 7 4dab461f-e110-4cf6-b0c2-3d1f2419b0a4
+- 11:09:21 share 79bc3b07 ["user:S:full_access"] 200
+- 11:09:24 share 79bc3b07 ["user:M:read"] 403
+- 11:09:25 share 79bc3b07 ["org_unit:g:read"] 200
+- 11:09:28 share 79bc3b07 ["all_users:g:read"] 200
+- 11:09:36 remove one share S undefined
+- 11:09:53 rule QA SR L own 8 9832d39a-d020-4ab0-89a4-25bf956c3255
+- 11:09:55 share 79bc3b07 ["user:g:read"] 200
+- 11:09:57 share 79bc3b07 ["user:owner:read"] 200
+- 11:09:59 share 416985ed ["user:X2:read"] 403
+- 11:09:59 share 51 org units 409
+- 11:10:30 share I One -> desk-only user 404
+- 11:10:31 share I One -> S,X3 404
+- 11:10:35 rule QA SR L own 9 fbf0f72e-9066-4ffd-ba65-c6f04d0afea7
+- 11:10:59 rule QA SR L own 10 479fe931-1912-4ee4-9ec2-a355c33321fc
+- 11:11:24 rule QA SR L own 11 64e64830-a15a-4ab2-9680-c309cb334db1
+- 11:11:53 rule QA SR L own 12 53b23d32-5ed8-4fc3-993a-f6219c05d05b
+- 11:11:55 group QA SR J Grp 40b05874-2c15-44b9-b053-6492b298fd84
+- 11:12:02 report share group on 03d7cdc2-2dda-4d7e-aa38-a1b9fdd65211
+- 11:12:04 report share removed 204
+- 11:12:10 record QA SR J Direct 0ef51d04-4c4f-4521-b1d8-bec4fdfc5631 by ADM
+- 11:12:17 record QA SR J ViaGroup 0fddc7de-96a4-4115-aa8d-bb75d735c6f1 by ADM
+- 11:12:24 record QA SR J Hidden 8666712a-d05b-4ca0-8569-d32b823ff053 by ADM
+- 11:12:26 rule QA SR L own 13 07f8858f-3d06-44d8-82d3-01c764e757da
+- 11:12:27 shares J Direct->M, J ViaGroup->group
+- 11:13:40 rule QA SR L own 14 d9b52d13-ef10-4fd3-ac13-3755e6b30326
+- 11:15:16 rule QA SR L inactive 5be5e496-6475-4427-a5e2-56a21b2d2c64
+- 11:15:17 deleted record QA SR J Direct 204
+- 11:15:22 deleted record QA SR J ViaGroup 204
+- 11:15:25 deleted record QA SR J Hidden 204
+- 11:15:27 deleted group QA SR J Grp 204
+- 11:15:51 deleted rule QA SR L crit 1 204
+- 11:15:57 record QA SR J2 Direct da7cd92b-5f71-47cb-a11d-14c87fc1fd5d by ADM
+- 11:15:59 share J2 Direct -> M 200
+- 11:16:28 deleted rule QA SR L crit 2 204
+- 11:16:50 deleted rule QA SR L crit 3 204
+- 11:17:32 deleted rule QA SR L crit 4 204
+- 11:18:02 deleted rule QA SR L crit 5 204
+- 11:18:04 deleted record QA SR J2 Direct 204
+- 11:18:29 deleted rule QA SR L crit 6 204
+- 11:19:02 deleted rule QA SR L crit 7 204
+- 11:19:33 deleted rule QA SR L crit 8 204
+- 11:20:15 deleted rule QA SR L crit 9 204
+- 11:20:44 deleted rule QA SR L crit 10 204
+- 11:21:12 deleted rule QA SR L own 1 204
+- 11:21:16 deleted rule QA SR L own 2 204
+- 11:21:18 deleted rule QA SR L own 3 204
+- 11:21:19 deleted rule QA SR L own 4 204
+- 11:21:20 deleted rule QA SR L own 5 204
+- 11:21:24 deleted rule QA SR L own 6 204
+- 11:21:28 deleted rule QA SR L own 7 204
+- 11:21:29 deleted rule QA SR L own 8 204
+- 11:21:31 deleted rule QA SR L own 9 204
+- 11:21:33 deleted rule QA SR L own 10 204
+- 11:21:35 deleted rule QA SR L own 11 204
+- 11:21:36 deleted rule QA SR L own 12 204
+- 11:21:38 deleted rule QA SR L own 13 204
+- 11:21:42 deleted rule QA SR L own 14 204
+- 11:21:47 deleted rule QA SR L inactive 204
+- 11:22:17 rule QA SR L4 9971e3b3-b424-4f9a-95ea-000263ec6627
+- 11:22:19 deleted rule QA SR L4 204
+- 11:22:20 rule QA SR L5 bae1fd77-7b65-4f1c-9bd3-58de6a093f84
+- 11:22:26 deleted rule QA SR L5 204
+- 11:29:42 rule QA SR UI One b03ecce0-7360-4b72-8ba7-2d29ade38a36 (UI)
+- 11:30:31 deleted rule QA SR UI One 204
+- 11:35:44 cleanup deleted QA SR HR M 204
+- 11:35:49 cleanup deleted QA SR HR X1 204
+- 11:35:53 cleanup deleted QA SR HR S 204
+- 11:35:57 cleanup deleted QA SR HR X2 204
+- 11:36:00 cleanup deleted QA SR HR X3 204
+- 11:36:03 cleanup deleted QA SR HR SalesLead 204
+- 11:36:09 cleanup deleted QA SR HR AdmLead 204
+- 11:36:15 cleanup deleted QA SR HR Task S 204
+- 11:36:21 cleanup deleted QA SR I One 204
+- 11:36:27 cleanup deleted group QA SR G A 204
+- 11:36:28 cleanup deleted group QA SR G Sales 204
+- 11:36:28 cleanup deleted group QA SR G Team1 204
+- 11:36:30 cleanup deleted group QA SR I Grp 204
+- 11:37:02 restore S profile User @Organization 204
+- 11:37:04 restore S org unit Organization 204
+- 11:37:04 remove CRM profile X1 204
+- 11:37:06 revoke CRM membership X1 200
+- 11:37:06 remove CRM profile X2 204
+- 11:37:07 revoke CRM membership X2 200
+- 11:37:11 remove CRM profile X3 204
+- 11:37:12 revoke CRM membership X3 200
+- 12:38:26 record QA SR E1 Share af067635-0571-4248-afa1-b57f8d9c50de by ADM
+- 12:40:24 deleted QA SR E1 Share 204
+- 12:40:44 record QA SR E1 Share2 53d12bf0-530d-4448-a60d-3bf244e2ac87 by ADM
+- 12:41:23 deleted QA SR E1 Share2 204
+- 13:01:06 RK assign M Area Manager Cairo(500)@HR 204
+- 13:01:09 RK ou M 204
+- 13:01:10 RK assign X1 Branch Manager(500)@Team1 204
+- 13:01:11 RK ou X1 204
+- 13:01:12 RK assign X2 Branch Staff(100)@Team1 204
+- 13:01:13 RK ou X2 204
+- 13:01:14 RK assign X3 NDC Sales Manager Assistants(300)@Organization 204
+- 13:01:14 RK ou X3 204
+- 13:01:35 record QA SR RK M e1d8cbc5-211b-4976-8bcc-329333b415a0 by M
+- 13:01:35 RK lead QA SR RK M by M 201
+- 13:01:53 record QA SR RK X1 1654985a-a378-4436-b352-b29a9f3e745d by X1
+- 13:01:53 RK lead QA SR RK X1 by X1 201
+- 13:02:12 record QA SR RK X2 c5be896f-beb1-44a7-bae9-21ddafbad9ae by X2
+- 13:02:12 RK lead QA SR RK X2 by X2 201
+- 13:02:22 record QA SR RK X3 9af11554-a896-43d7-b25e-e0f9ed5c3cdf by X3
+- 13:02:22 RK lead QA SR RK X3 by X3 201
+- 13:02:57 RK delete QA SR RK M 204
+- 13:03:00 RK delete QA SR RK X1 204
+- 13:03:04 RK delete QA SR RK X2 204
+- 13:03:08 RK delete QA SR RK X3 204
+- 13:03:11 RK restore M Manager@HR 204
+- 13:03:13 RK restore M ou HR 204
+- 13:03:14 RK revoke X1 204/200
+- 13:03:17 RK revoke X2 204/200
+- 13:03:19 RK revoke X3 204/200
+- 13:04:01 RK assign M Area Manager Cairo(500)@HR 204
+- 13:04:03 RK ou M 204
+- 13:04:04 RK assign X1 Branch Manager(500)@Team1 204
+- 13:04:05 RK ou X1 204
+- 13:04:05 RK assign X2 Branch Staff(100)@Team1 204
+- 13:04:06 RK ou X2 204
+- 13:04:07 RK assign X3 NDC Sales Manager Assistants(300)@Organization 204
+- 13:04:08 RK ou X3 204
+- 13:04:25 record QA SR RK M 26145d8c-2ba6-4af8-b838-a0eac533f444 by M
+- 13:04:25 RK lead QA SR RK M by M 201
+- 13:04:34 record QA SR RK X1 fa7d0ffd-0209-425f-91c0-23f1649298bf by X1
+- 13:04:34 RK lead QA SR RK X1 by X1 201
+- 13:04:40 record QA SR RK X2 9955a5e9-4d60-4db4-9548-979da7d43a2d by X2
+- 13:04:40 RK lead QA SR RK X2 by X2 201
+- 13:04:45 record QA SR RK X3 17314f60-0466-49e7-8c14-dfdbace62bb8 by X3
+- 13:04:45 RK lead QA SR RK X3 by X3 201
+- 13:05:40 RK delete QA SR RK M 204
+- 13:05:43 RK delete QA SR RK X1 204
+- 13:05:43 RK delete QA SR RK X2 204
+- 13:05:44 RK delete QA SR RK X3 204
+- 13:05:45 RK restore M Manager@HR 204
+- 13:05:46 RK restore M ou HR 204
+- 13:05:49 RK revoke X1 204/200
+- 13:05:51 RK revoke X2 204/200
+- 13:05:53 RK revoke X3 204/200
+- 14:51:30 RK3 rank NDC Sales Manager 500->650 204
+- 14:51:30 RK3 rank NDC Sales Manager Assistants 300->600 400
+- 14:51:31 RK3 rank Area Manager Cairo 500->550 204
+- 14:51:32 RK3 rank Area Manager Delta 500->550 204
+- 14:51:33 RK3 rank Area Manager Saudi Arabia 500->550 204
+- 14:51:35 RK3 rank Area Manager UAE 500->550 204
+- 14:51:35 RK3 rank Area Manager Upper Egypt 500->550 204
+- 14:51:36 RK3 rank Branch Manager 500->500 204
+- 14:51:37 RK3 assign S NDC Sales Manager 204/204
+- 14:51:38 RK3 assign X3 NDC Sales Manager Assistants 204/204
+- 14:51:40 RK3 assign M Area Manager Cairo 204/204
+- 14:51:42 RK3 assign X1 Branch Manager 204/204
+- 14:51:45 RK3 assign X2 Branch Staff 204/204
+- 14:52:06 record QA SR RK3 S 68e6bfbe-01fa-4be6-b69c-03b9b288df97 by S
+- 14:52:06 RK3 lead QA SR RK3 S 201
+- 14:52:17 record QA SR RK3 X3 5524ea38-b19f-47e1-a6d5-003d6e678244 by X3
+- 14:52:17 RK3 lead QA SR RK3 X3 201
+- 14:52:27 record QA SR RK3 M ffb5ccbf-f3cb-4afa-bb5a-738819521b5f by M
+- 14:52:27 RK3 lead QA SR RK3 M 201
+- 14:52:39 record QA SR RK3 X1 dc12228e-fac3-46df-b5a3-4fafa7027f9e by X1
+- 14:52:39 RK3 lead QA SR RK3 X1 201
+- 14:52:49 record QA SR RK3 X2 46c98009-c8b5-4b7a-878d-3a6d44f8504a by X2
+- 14:52:49 RK3 lead QA SR RK3 X2 201
+- 14:53:12 RK3 delete QA SR RK3 S 204
+- 14:53:13 RK3 delete QA SR RK3 X3 204
+- 14:53:14 RK3 delete QA SR RK3 M 204
+- 14:53:16 RK3 delete QA SR RK3 X1 204
+- 14:53:20 RK3 delete QA SR RK3 X2 204
+- 14:53:55 RK3 generic S 204/204
+- 14:54:00 RK3 generic X3 204/204
+- 14:54:02 RK3 generic M 204/204
+- 14:54:13 RK3 generic X1 204/204
+- 14:54:27 RK3 generic X2 204/204
+- 14:54:38 record QA SR RK3G S 69baf224-39bf-4435-aa93-9a1f16cb8886 by S
+- 14:54:38 RK3 lead QA SR RK3G S 201
+- 14:54:43 record QA SR RK3G X3 43ec5012-3339-4401-bc21-934a03b59717 by X3
+- 14:54:43 RK3 lead QA SR RK3G X3 201
+- 14:54:47 record QA SR RK3G M 29005731-4361-4a93-b127-b270becd12c5 by M
+- 14:54:47 RK3 lead QA SR RK3G M 201
+- 14:54:53 record QA SR RK3G X1 c305d63f-4a2c-4ccf-8621-44632f60df8d by X1
+- 14:54:53 RK3 lead QA SR RK3G X1 201
+- 14:54:57 record QA SR RK3G X2 cc8b3413-4fdb-435a-8375-0e08c76b0619 by X2
+- 14:54:57 RK3 lead QA SR RK3G X2 201
+- 14:55:25 RK3 delete QA SR RK3G S 204
+- 14:55:26 RK3 delete QA SR RK3G X3 204
+- 14:55:28 RK3 delete QA SR RK3G M 204
+- 14:55:29 RK3 delete QA SR RK3G X1 204
+- 14:55:32 RK3 delete QA SR RK3G X2 204
+- 14:55:32 RK3 revert rank NDC Sales Manager ->500 204
+- 14:55:33 RK3 revert rank NDC Sales Manager Assistants ->300 204
+- 14:55:35 RK3 revert rank Area Manager Cairo ->500 204
+- 14:55:37 RK3 revert rank Area Manager Delta ->500 204
+- 14:55:37 RK3 revert rank Area Manager Saudi Arabia ->500 204
+- 14:55:38 RK3 revert rank Area Manager UAE ->500 204
+- 14:55:38 RK3 revert rank Area Manager Upper Egypt ->500 204
+- 14:55:39 RK3 revert rank Branch Manager ->500 204
+- 14:55:40 RK3 restore M 204
+- 14:55:42 RK3 restore S 204
+- 14:55:44 RK3 revoke X1 200
+- 14:55:44 RK3 revoke X2 200
+- 14:55:46 RK3 revoke X3 200
+- 15:12:32 RK4 rank NDC Sales Manager 500->650 204
+- 15:12:33 RK4 rank Area Manager Cairo 500->550 204
+- 15:12:33 RK4 rank Area Manager Delta 500->550 204
+- 15:12:34 RK4 rank Area Manager Saudi Arabia 500->550 204
+- 15:12:34 RK4 rank Area Manager UAE 500->550 204
+- 15:12:34 RK4 rank Area Manager Upper Egypt 500->550 204
+- 15:12:35 RK4 rank Branch Manager 500->500 204
+- 15:12:36 RK4 Assistants parent -> NDC Sales Manager 204
+- 15:12:37 RK4 Assistants rank 300->600 204
+- 15:12:39 RK4 assign S NDC Sales Manager 204/204
+- 15:12:42 RK4 assign X3 NDC Sales Manager Assistants 204/204
+- 15:12:44 RK4 assign M Area Manager Cairo 204/204
+- 15:12:46 RK4 assign X1 Branch Manager 204/204
+- 15:12:50 RK4 assign X2 Branch Staff 204/204
+- 15:13:07 record QA SR RK4 S c0c15ca1-f31b-4e28-827e-dd974807a40f by S
+- 15:13:07 RK4 lead QA SR RK4 S 201
+- 15:13:20 record QA SR RK4 X3 70131094-b805-431f-bdab-e30788099f05 by X3
+- 15:13:20 RK4 lead QA SR RK4 X3 201
+- 15:13:25 record QA SR RK4 M 2097c266-c25b-4105-82ff-2a2c39c238eb by M
+- 15:13:25 RK4 lead QA SR RK4 M 201
+- 15:13:33 record QA SR RK4 X1 ddfae7fd-f61e-4f37-9d33-90f808645f52 by X1
+- 15:13:33 RK4 lead QA SR RK4 X1 201
+- 15:13:42 record QA SR RK4 X2 fd39f72e-33f0-4623-b4fe-518203587078 by X2
+- 15:13:42 RK4 lead QA SR RK4 X2 201
+- 15:14:11 RK4 delete QA SR RK4 S 204
+- 15:14:12 RK4 delete QA SR RK4 X3 204
+- 15:14:13 RK4 delete QA SR RK4 M 204
+- 15:14:15 RK4 delete QA SR RK4 X1 204
+- 15:14:17 RK4 delete QA SR RK4 X2 204
+- 15:14:18 RK4 generic S 204/204
+- 15:14:19 RK4 generic X3 204/204
+- 15:14:21 RK4 generic M 204/204
+- 15:14:24 RK4 generic X1 204/204
+- 15:14:26 RK4 generic X2 204/204
+- 15:14:36 record QA SR RK4G S 9761cb32-1025-46dc-a592-f5c6c630e87d by S
+- 15:14:36 RK4 lead QA SR RK4G S 201
+- 15:14:45 record QA SR RK4G X3 133c595a-b77b-43dd-a93a-a141fdb0be0a by X3
+- 15:14:45 RK4 lead QA SR RK4G X3 201
+- 15:14:55 record QA SR RK4G M dad284ec-306b-4150-bf31-76fb6f492e6e by M
+- 15:14:55 RK4 lead QA SR RK4G M 201
+- 15:15:10 record QA SR RK4G X1 7820f797-4a64-4649-99aa-6e49f72f803c by X1
+- 15:15:10 RK4 lead QA SR RK4G X1 201
+- 15:15:17 record QA SR RK4G X2 572b4df5-e14c-406f-a6b7-667752d77ef5 by X2
+- 15:15:17 RK4 lead QA SR RK4G X2 201
+- 15:16:03 RK4 delete QA SR RK4G S 204
+- 15:16:07 RK4 delete QA SR RK4G X3 204
+- 15:16:10 RK4 delete QA SR RK4G M 204
+- 15:16:15 RK4 delete QA SR RK4G X1 204
+- 15:16:16 RK4 delete QA SR RK4G X2 204
+- 15:16:18 RK4 revert Assistants rank 300 204
+- 15:16:20 RK4 revert Assistants parent 204
+- 15:16:21 RK4 revert rank NDC Sales Manager ->500 204
+- 15:16:22 RK4 revert rank Area Manager Cairo ->500 204
+- 15:16:22 RK4 revert rank Area Manager Delta ->500 204
+- 15:16:23 RK4 revert rank Area Manager Saudi Arabia ->500 204
+- 15:16:23 RK4 revert rank Area Manager UAE ->500 204
+- 15:16:23 RK4 revert rank Area Manager Upper Egypt ->500 204
+- 15:16:24 RK4 revert rank Branch Manager ->500 204
+- 15:16:25 RK4 restore M 204
+- 15:16:27 RK4 restore S 204
+- 15:16:29 RK4 revoke X1 200
+- 15:16:35 RK4 revoke X2 200
+- 15:16:39 RK4 revoke X3 200
+- 08:01:54 NDC apply rank NDC Sales Manager 500->650 204
+- 08:01:54 NDC apply rank Area Manager Cairo 500->550 204
+- 08:01:55 NDC apply rank Area Manager Delta 500->550 204
+- 08:01:55 NDC apply rank Area Manager Saudi Arabia 500->550 204
+- 08:01:56 NDC apply rank Area Manager UAE 500->550 204
+- 08:01:56 NDC apply rank Area Manager Upper Egypt 500->550 204
+- 08:01:56 NDC apply rank Branch Manager 500->500 204
+- 08:01:57 NDC apply rank NDC Finance Manager 500->450 204
+- 08:01:58 NDC apply Assistants parent -> NDC Sales Manager 204
+- 08:01:59 NDC apply Assistants rank 600 204
+- 08:02:01 NDC apply Agency record-visibility public -> hierarchy 200
+- 08:02:05 NDC apply group Cairo 201 undefined
+- 08:02:06 NDC apply rule Agency "NDC Zoho | NDC Project Manager -> SM Delta" 400 SHARING_RULE_ACCESS_INVALID: access_level must be read, read_write or read_write_delete. {"access_level":"full_access"}
+- 08:02:06 NDC apply rule Agency "NDC Zoho | NDC Project Manager -> NDC Sales Manager" 400 SHARING_RULE_ACCESS_INVALID: access_level must be read, read_write or read_write_delete. {"access_level":"full_access"}
+- 08:02:06 NDC apply rule Agency "NDC Zoho | NDC Project Manager -> SM Upper Egypt" 400 SHARING_RULE_ACCESS_INVALID: access_level must be read, read_write or read_write_delete. {"access_level":"full_access"}
+- 08:02:06 NDC apply rule Agency "NDC Zoho | Assistant SM (+subs) -> Technical Support" 400 SHARING_RULE_ACCESS_INVALID: access_level must be read, read_write or read_write_delete. {"access_level":"full_access"}
+- 08:02:32 NDC apply rule Agency "NDC Zoho | NDC Project Manager -> SM Delta" 201 09aeb583-7ae4-406b-a963-5a2679ac12b4
+- 08:02:33 NDC apply rule Agency "NDC Zoho | NDC Project Manager -> NDC Sales Manager" 201 a5c42f2a-499c-4902-b7eb-bae0b6b1fe16
+- 08:02:35 NDC apply rule Agency "NDC Zoho | NDC Project Manager -> SM Upper Egypt" 201 2995adbf-dab4-4f51-9ece-e452abdd11cb
+- 08:02:36 NDC apply rule Agency "NDC Zoho | Assistant SM (+subs) -> Technical Support" 201 938375e9-6d0d-4f12-8b98-4945b65d95f2
+- 08:02:36 NDC apply rule Agency "NDC Zoho | Menoufia Branch Manager (+subs) -> Menoufia Staff" 201 d948cbda-8045-4251-8a9c-248faa2a52c7
+- 08:02:37 NDC apply rule Agency "NDC Zoho | NDC Project Manager (+subs) -> Technical Support Manager" 201 582ea67b-ebd6-405a-8e15-f7a9dd962458
+- 08:02:39 NDC apply rule Agency "NDC Zoho | NDC Sales Manager -> Dubai Staff" 201 a915b95e-81b4-457e-84c3-b590a2662d72
+- 08:02:40 NDC apply rule Agency "NDC Zoho | Dubai Branch Manager (+subs) -> Dubai Staff (+subs)" 201 5f4a80b8-ad5c-44ff-b676-a3e3061e4482
+- 08:02:42 NDC apply rule Agency "NDC Zoho | Tahrir Branch Manager (+subs) -> Tahrir Staff (+subs)" 201 06688365-9268-41c3-b862-a56901393913
+- 08:02:43 NDC apply rule Agency "NDC Zoho | SM Saudi Arabia (+subs) -> Saudi Arabia staff (+subs)" 201 324eaeb3-8616-444f-a46f-f33377d6860e
+- 08:02:44 NDC apply rule Agency "NDC Zoho | Mansoura Branch Manager (+subs) -> Mansoura Staff (+subs)" 201 e9530529-36aa-47e7-ab7f-c1a9f8b6014f
+- 08:02:47 NDC apply rule Agency "NDC Zoho | Alexandria Branch Manager (+subs) -> Alexandria Staff (+subs)" 201 c2fe4dea-c4be-49aa-b9e6-9669375db4f1
+- 08:02:48 NDC apply rule Agency "NDC Zoho | Sohag Branch Manager -> Sohag Staff (+subs)" 201 ed0d6a58-01e6-4f9b-b808-8bc88df6dbad
+- 08:02:50 NDC apply rule Agency "NDC Zoho | group Cairo -> group Cairo" 201 a004ae91-fa9d-4876-b866-0b8eb248f781
+- 08:02:53 NDC apply rule Tasks "NDC Zoho | NDC Sales Manager (+subs) -> SM Delta" 201 d8f0d415-c904-474a-9066-8ed4465cf095
+- 08:02:54 NDC apply rule Tasks "NDC Zoho | NDC Sales Manager (+subs) -> SM Upper Egypt" 201 e9d44d97-33f3-4496-86fb-e13c173bd5e0
+- 08:02:55 NDC apply rule Tasks "NDC Zoho | NDC Sales Manager (+subs) -> Assistant SM" 201 862156b2-3af5-41f6-a8c5-68961c5b7085
+- 08:02:57 NDC apply rule Tasks "NDC Zoho | NDC Sales Manager (+subs) -> NDC Operation Manager" 201 ffbc1592-f7d7-4531-be3c-fa8d605d2e0c
+- 08:02:57 NDC apply rule Tasks "NDC Zoho | NDC Project Manager (+subs) -> Technical Support Manager" 201 b8a57194-9ab2-4e38-b4e2-56d8b32412b3
+- 08:02:59 NDC apply rule Agency "NDC Peers | CEO" 201 eff333df-b2f1-4881-b934-8944c4f13453
+- 08:02:59 NDC apply rule Agency "NDC Peers | NDC Sales Manager" 201 f340f1da-31c1-47d4-8806-a0126d147a89
+- 08:03:00 NDC apply rule Agency "NDC Peers | Assistant SM" 201 53d79edb-ec4c-4d4e-80f0-893f0e4362c6
+- 08:03:01 NDC apply rule Agency "NDC Peers | SM Dubai" 201 ecc8fcc8-b21a-4942-b1ba-a67e533ee081
+- 08:03:02 NDC apply rule Agency "NDC Peers | SM Upper Egypt" 201 adb4c0bc-209e-43ad-88eb-71d1a7107305
+- 08:03:03 NDC apply rule Agency "NDC Peers | SM Saudi Arabia" 201 0cf29a4e-dfee-4012-972c-c3837698d6b2
+- 08:03:04 NDC apply rule Agency "NDC Peers | Dubai Branch Manager" 201 14278458-ea41-4060-9474-0ef66c8cff22
+- 08:03:05 NDC apply rule Agency "NDC Peers | Alexandria Branch Manager" 201 416f9c33-d4af-48bf-a73e-c18f654ba0b2
+- 08:03:07 NDC apply rule Agency "NDC Peers | Saudi Arabia Branch Manager" 201 99574431-e7b0-41ea-86a5-08620d0176f3
+- 08:03:08 NDC apply rule Agency "NDC Peers | GDS Support Manager" 201 dea03a26-1deb-4ae7-9982-d5f7beb4dd15
+- 08:03:09 NDC apply rule Agency "NDC Peers | Quality team" 201 9914af28-1950-4af8-90c6-9252bd63119e
+- 08:03:11 NDC apply rule Agency "NDC Peers | Finance Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:12 NDC apply rule Agency "NDC Peers | Technical Support" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:13 NDC apply rule Agency "NDC Peers | GDS Support Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:14 NDC apply rule Agency "NDC Peers | Complaint Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:16 NDC apply rule Agency "NDC Peers | NDC Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:16 NDC apply rule Agency "NDC Peers | Saudi Arabia staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:16 NDC apply rule Agency "NDC Peers | Dubai Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:17 NDC apply rule Agency "NDC Peers | ElHady Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:18 NDC apply rule Agency "NDC Peers | Alexandria Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:19 NDC apply rule Agency "NDC Peers | Qina Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:20 NDC apply rule Agency "NDC Peers | Sohag Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:20 NDC apply rule Agency "NDC Peers | Menoufia Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:21 NDC apply rule Agency "NDC Peers | Mansoura Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:22 NDC apply rule Agency "NDC Peers | Zagazig Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:23 NDC apply rule Agency "NDC Peers | ElMinia Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:24 NDC apply rule Agency "NDC Peers | Tahrir Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:25 NDC apply rule Agency "NDC Peers | Bani Suef Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:26 NDC apply rule Tasks "NDC Peers | CEO" 201 ffbfeb33-c23c-40a7-9b77-2f1f784dcf2f
+- 08:03:27 NDC apply rule Tasks "NDC Peers | NDC Sales Manager" 201 c34f9c58-1dad-4967-addf-fdbadd8c7b57
+- 08:03:28 NDC apply rule Tasks "NDC Peers | Assistant SM" 201 b1b07e86-bd1f-4945-8dc2-914e2025b2c2
+- 08:03:30 NDC apply rule Tasks "NDC Peers | SM Dubai" 201 a1b95029-dff3-465b-adbc-30361b915fe3
+- 08:03:31 NDC apply rule Tasks "NDC Peers | SM Upper Egypt" 201 6d8137a8-6860-4702-8711-1519e0205eaf
+- 08:03:32 NDC apply rule Tasks "NDC Peers | SM Saudi Arabia" 201 3a4676fb-4ecd-41f9-93c3-b1583e5d1c0b
+- 08:03:33 NDC apply rule Tasks "NDC Peers | Dubai Branch Manager" 201 240e8d5e-e188-45d8-87ad-11366105fbef
+- 08:03:34 NDC apply rule Tasks "NDC Peers | Alexandria Branch Manager" 201 fcd10e40-a6b5-400a-acde-3a4868eaa599
+- 08:03:35 NDC apply rule Tasks "NDC Peers | Saudi Arabia Branch Manager" 201 08d44863-750b-4941-be66-e3650fa8a133
+- 08:03:37 NDC apply rule Tasks "NDC Peers | GDS Support Manager" 201 b30030aa-dfc9-4705-a559-84ea0b2bbe65
+- 08:03:38 NDC apply rule Tasks "NDC Peers | Quality team" 201 e5046584-12ce-4808-bc13-e23c3d3106d0
+- 08:03:39 NDC apply rule Tasks "NDC Peers | Finance Staff" 201 5ea06fb2-8138-411c-9dff-61302718f399
+- 08:03:42 NDC apply rule Tasks "NDC Peers | Technical Support" 201 5697bb17-784c-4459-9e8a-290a66c01c9b
+- 08:03:44 NDC apply rule Tasks "NDC Peers | GDS Support Staff" 201 445c41cb-ea56-49aa-a241-e53329918630
+- 08:03:45 NDC apply rule Tasks "NDC Peers | Complaint Staff" 201 638e6009-7089-46a7-9f79-97dff8997aa4
+- 08:03:46 NDC apply rule Tasks "NDC Peers | NDC Staff" 201 096d296c-39ab-449b-a174-643a336dea2e
+- 08:03:48 NDC apply rule Tasks "NDC Peers | Saudi Arabia staff" 201 45c92bae-5ab5-4476-964f-d0b04de064c6
+- 08:03:49 NDC apply rule Tasks "NDC Peers | Dubai Staff" 201 61ebe45a-84de-47ea-9d60-9841a696f2b9
+- 08:03:50 NDC apply rule Tasks "NDC Peers | ElHady Staff" 201 ad1e6ee2-4128-43cd-8ec5-f94ea0cce366
+- 08:03:51 NDC apply rule Tasks "NDC Peers | Alexandria Staff" 201 520960fd-ce27-4925-8cbb-180e02964d92
+- 08:03:52 NDC apply rule Tasks "NDC Peers | Qina Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:53 NDC apply rule Tasks "NDC Peers | Sohag Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:53 NDC apply rule Tasks "NDC Peers | Menoufia Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:54 NDC apply rule Tasks "NDC Peers | Mansoura Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:54 NDC apply rule Tasks "NDC Peers | Zagazig Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:55 NDC apply rule Tasks "NDC Peers | ElMinia Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:56 NDC apply rule Tasks "NDC Peers | Tahrir Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 08:03:57 NDC apply rule Tasks "NDC Peers | Bani Suef Staff" 409 SHARING_RULE_LIMIT: A module can have at most 25 active sharing rules. {"limit":25,"active":25,"scope":"all"}
+- 8 Dec recheck (read-only, build index-DfY6V_nb): item 28 related-list share still missing (recordShare strings + shares API have no related option); Sharing Rules filters = status/access/rule type only, no module filter; recalc only per module (no all-modules route, 404). Kanban group share correction still unposted.

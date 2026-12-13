@@ -1,0 +1,2 @@
+- 14:19 Zoho org946877290: test agent 2 (7666662000000632581) profile Administrator(7666662000000026011) -> Standard for E2; must revert
+- 14:21 reverted test agent 2 -> Administrator
