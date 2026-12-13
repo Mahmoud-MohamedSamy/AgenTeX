@@ -1,0 +1,25 @@
+const F = k => page.locator(`[data-rule-field="${k}"]`).first();
+const open = async k => { await F(k).locator('[role=combobox]').first().click(); await sleep(900); };
+const opts = async k => { await open(k); const o = await page.locator('[role=option]:visible').allInnerTexts(); await page.keyboard.press('Escape'); await sleep(400); return o.map(x => x.trim()).filter(Boolean); };
+const pick = async (k, v) => { await open(k); const inp = page.locator('[role=listbox] input:visible, [role=dialog] input[type=search]:visible').first(); if (await inp.count()) { await inp.fill(v); await sleep(600); }
+  await page.locator('[role=option]:visible', { hasText: v }).first().click(); await sleep(700); if (await page.locator('[role=listbox]:visible').count()) await page.keyboard.press('Escape'); };
+const step = async (n, f) => { try { const r = await f(); log(n + ': ' + (typeof r === 'string' ? r : JSON.stringify(r))); } catch (e) { log(n + ' ERROR ' + String(e.message).split('\n')[0]); } };
+await go('/modules/a9d87b62-b704-4c2e-b2d5-1b745d7c2065/records/new?layout=40c084f2-f062-45d5-ac70-132a7597fac0'); await sleep(5000);
+await step('subject free text', async () => { const i = F('subject').locator('input'); await i.fill('QA free text subject'); await sleep(500); await page.keyboard.press('Escape'); return await i.inputValue(); });
+await step('branch', () => pick('branch', 'Tahrir'));
+await step('status', () => pick('status', 'Completed'));
+await step('priority', () => pick('priority', 'Normal'));
+await step('task type', () => pick('task_type', 'Visit'));
+await step('country', () => pick('country', 'Egypt'));
+await step('task category', () => pick('task_category', 'Visits'));
+await step('due date', async () => { const i = F('due_date').locator('input').first(); await i.fill('2026-12-20T10:00'); return await i.inputValue(); });
+await step('related to', async () => { const r = F('related_to'); await r.locator('button[role=combobox]').click(); await sleep(1200); await shot('u3-related-dialog');
+  const d = page.locator('[role=dialog]:visible').last(); await d.locator('input:visible').first().fill('QA NDC'); await sleep(2500);
+  await d.getByText(/QA NDC-TASKS/).first().click(); await sleep(1000); return (await r.innerText()).replace(/\s+/g, ' '); });
+await page.keyboard.press('Escape'); await sleep(300);
+const save = async n => { await page.getByRole('button', { name: 'Save', exact: true }).click(); await sleep(4000); await shot(n); await shot(n + '-full', { fullPage: true });
+  const toasts = await page.locator('[role=alert], [role=status], [data-sonner-toast]').allInnerTexts();
+  const lines = (await text()).split('\n').filter(l => /required|valid|pick the Subject|Before completing|failed|error/i.test(l)).slice(0, 12); return { url: page.url().slice(-50), toasts, lines }; };
+await step('P3 save #1 (free subject, Completed, no location)', () => save('u3-p3-save1'));
+await step('subject Call', async () => { const i = F('subject').locator('input'); await i.fill('Call'); await sleep(400); await page.keyboard.press('Escape'); return await i.inputValue(); });
+await step('P3 save #2 (Completed, no location)', () => save('u3-p3-save2'));

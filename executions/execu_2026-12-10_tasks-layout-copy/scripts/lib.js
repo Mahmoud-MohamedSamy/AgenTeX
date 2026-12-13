@@ -1,0 +1,20 @@
+// Tasks layout copy prod -> NDC-Staging, 10 Dec 2026.
+const api = as('ndc-staging-owner');
+const OUTD = RUN + '/staging';
+const TASKS = 'a9d87b62-b704-4c2e-b2d5-1b745d7c2065', STD = '40c084f2-f062-45d5-ac70-132a7597fac0';
+const rd = f => JSON.parse(fs.readFileSync(RUN + '/' + f, 'utf8')).data;
+const stgFields = async () => arr((await api('GET', `/modules/${TASKS}/fields`)).j);
+const val = v => (v && typeof v === 'object' && !Array.isArray(v)) ? { kind: 'object', properties: Object.fromEntries(Object.entries(v).map(([a, b]) => [a, enc(b)])) } : enc(v);
+const data = o => Object.entries(o).map(([k, v]) => ({ field: k, value: val(v) }));
+const due = new Date(Date.now() + 3 * 864e5).toISOString();
+const LEAD = fs.readFileSync(RUN + '/out/lead.txt', 'utf8').trim();
+const base = n => ({ name: 'QA NDC-TASKS ' + n, task_type: 'Visit', branch: 'Tahrir', related_to: LEAD, subject: 'Call', due_date: due, priority: 'normal', status: 'Not Started', description: 'QA NDC-TASKS test - delete' });
+const LOC = () => ({ lat: 30.0444, lng: 31.2357, source: 'manual', accuracy_m: 10, captured_at: new Date().toISOString() });
+const R3 = "Average ⭐⭐⭐"; const EGY_REG = { eg_reg_customer_name: "QA", eg_reg_customer_phone: "+201000000000", eg_reg_live_chat_rating: R3, eg_reg_sales_team_rating: R3, eg_reg_ndc_prices_rating: R3, eg_reg_most_used_airlines: ["Air cairo"], eg_reg_other_source: ["نساس"], eg_reg_pending_problems: "No", eg_reg_refund_void_explained: "No", eg_reg_system_problems: "No", eg_reg_umrah_groups_need: "No", eg_reg_timelimit_pdf_email: "No" };
+const mk = (n, v) => api('POST', `/modules/${TASKS}/records`, { layout_id: STD, data: data({ ...base(n), ...v }) });
+const msg = r => r.j && r.j.error ? `${r.j.error.code}: ${r.j.error.message}${r.j.error.details ? ' | ' + JSON.stringify(r.j.error.details).slice(0, 400) : ''}` : String(r.t).slice(0, 300);
+const created = [];
+const keep = r => { const id = r.j && r.j.data && (r.j.data.id || r.j.data.record_id); if (id) { created.push(id); fs.appendFileSync(RUN + '/out/created.txt', id + '\n'); } return id; };
+const PF = rd('prod/tasks-fields.json');
+const fill = pre => { const o = {}; for (const f of PF.filter(x => x.apiName.startsWith(pre) && !x.apiName.endsWith('_comment'))) { const av = (f.config || {}).allowed_values || [];
+  o[f.apiName] = f.datatypeKey === 'pick_list' ? av[0] : f.datatypeKey === 'multi_select' ? [av[0]] : f.datatypeKey === 'phone' ? '+201000000000' : f.datatypeKey === 'date' ? new Date().toISOString().slice(0, 10) : f.datatypeKey === 'email' ? 'qa@example.com' : 'QA'; } return o; };

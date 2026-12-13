@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDC Tasks points run</title>
+<meta name="claude:search" content="QA test report for nine feedback points on a CRM Tasks module, run on a staging copy of the production setup. A tally strip shows which points were confirmed, which work on web and server, and which were not reproduced, followed by one section per point with a screenshot. Also lists the setup copy, method and cleanup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a QA run report for colleagues, finding first, calm and exact
+   IDEA a survey map legend: nine stations, each marked by what was found there
+   PICTURE the tally strip of the nine points coloured by verdict, with the counts beside it
+   COLOUR land #fbfbf2 ground, ink #13242e, route magenta for confirmed bugs, sea blue for works, contour brown for open
+   TYPE Overpass 800 display + Overpass text
+   LAYOUT title and summary across the top, tally strip full width beneath; then a table, then one section per point with text beside its screenshot; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef1);--mute:light-dark(#4d5f68,#9fb2ba);--rule:light-dark(#d9dccb,#23404d);--panel:light-dark(#ffffff,#122733);--bug:light-dark(#c3106f,#f05aa5);--ok:light-dark(#1f6f8b,#6cc3dc);--open:light-dark(#a8551b,#e39a5e);--sea:light-dark(#bfe3ee,#173a48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:800;font-size:24px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;max-width:72ch}
+.meta{color:var(--mute);font-size:14px;margin-bottom:18px}
+.top{background:var(--sea)}
+.tally{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:22px}
+.cell{border-radius:6px;padding:12px 10px 10px;color:#fff;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
+.cell b{font-size:30px;line-height:1;font-weight:800}
+.cell span{font-size:13px;line-height:1.25}
+.c-bug{background:var(--bug)}.c-ok{background:var(--ok)}.c-open{background:var(--open)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.nav{display:flex;gap:6px 18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;white-space:nowrap}
+.nav a{color:var(--ink);flex:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td:first-child{white-space:nowrap;font-weight:800}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.pt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding:28px 0;border-top:1px solid var(--rule)}
+.pt:first-of-type{border-top:0}
+.pt figure{margin:0}
+.pt img{width:100%;max-width:100%;border:1px solid var(--rule);border-radius:6px;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.kv{font-size:15px;margin:10px 0 0;padding:0;list-style:none}
+.kv li{padding:6px 0;border-top:1px dashed var(--rule)}
+code{font-size:14px;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
+.alt{background:var(--panel);border-top:1px solid var(--rule)}
+@media(max-width:760px){.pt,.grid2{grid-template-columns:minmax(0,1fr)}.tally{grid-template-columns:repeat(3,minmax(0,1fr))}.cell{min-height:92px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<h1>Five of NDC's nine Tasks points are confirmed on staging; three are mobile-only</h1>
+<p class="lede">I copied the NDC production Tasks setup to NDC-Staging and tested each point there. Points 2, 4, 5, 6 and 7 are real. Points 1, 8 and 9 behave correctly on the server (and on the web where checked), so the fault is in the mobile app, which this run did not test. Point 3 did not happen on the web.</p>
+<div class="meta">Run 10 Dec 2026 · NDC-Staging, Tasks module, Standard layout · Web and API only, mobile skipped · Nothing filed in Plane yet</div>
+<div class="tally" id="tally"></div>
+<div class="legend"><span><i style="background:var(--bug)"></i>Confirmed: 2, 4, 5, 6, 7</span><span><i style="background:var(--ok)"></i>Server (and web) behave, mobile not tested: 1, 8, 9</span><span><i style="background:var(--open)"></i>Not reproduced on web: 3</span></div>
+</div>
+</header>
+<nav class="nav"><a href="#summary">Summary</a><a href="#p1">1 Survey filter</a><a href="#p2">2 Subject list</a><a href="#p3">3 Error message</a><a href="#p4">4 Completed tasks</a><a href="#p5">5 Empty fields</a><a href="#p6">6 Dashboards</a><a href="#p7">7 Permissions</a><a href="#p89">8–9 Mobile items</a><a href="#setup">Setup copied</a><a href="#cleanup">Cleanup</a></nav>
+
+<section class="band" id="summary"><div class="wrap">
+<h2>Each point in one line</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>Point</th><th>Result</th><th>What was seen</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>What was found, point by point</h2>
+
+<div class="pt" id="p1"><div>
+<h3>1 · Survey dropdown filters work on the web</h3>
+<p>Country and Task category narrow the Survey list, as the dependency map and the layout rule "Survey options by Task category" define.</p>
+<ul class="kv"><li>Nothing chosen: all 7 surveys</li><li>Egypt: Not selected, Egy Regular, Egy Inspection</li><li>Egypt + Visits: Not selected, Egy Regular</li><li>Egypt + Inspection: Not selected, Egy Inspection</li>
+<li>Server, Egypt + UAE Regular: refused, <code>DEPENDENCY_VALUE_NOT_ALLOWED</code></li><li>Server, Visits + Egy Inspection: refused, "Egy Inspection Survey is only for Inspection tasks…"</li></ul>
+<p style="margin-top:12px">The mobile app showing every option is an app fault.</p>
+</div><figure><img src="evidence/u3-p1-survey-open.png" alt="Create Task form with Country Egypt and Task category Visits; the Survey list shows only Not selected and Egy Regular Survey"><figcaption>Egypt + Visits: only two Survey options are offered.</figcaption></figure></div>
+
+<div class="pt" id="p2"><div>
+<h3>2 · Subject accepts free text, and its type can't be changed</h3>
+<p>The Subject box suggests the 10 list values but also takes typed text. There is no "list values only" setting.</p>
+<p>Changing Subject to a pick list is refused: <code>FIELD_DATATYPE_LOCKED</code>, "From single_line it may only become: multi_line. Create a new field with the data type you need instead."</p>
+<p>NDC's validation rule "Subject must be picked from the list" blocks free text on save, on the web and the server, with their message. That works as a stop-gap, but the box still invites typing.</p>
+</div><figure><img src="evidence/u3-p2-subject-list.png" alt="Subject field open with the list Follow up, Send email, Call, Send quote, Demo, Webinar, Meeting, Prepare proposal; placeholder says Type or pick a subject"><figcaption>"Type or pick a subject": the list is a suggestion, not a limit.</figcaption></figure></div>
+
+<div class="pt" id="p3"><div>
+<h3>3 · The web shows the real message</h3>
+<p>Create, full edit and section edit all checked the rules in the browser before sending. Each showed the rule's own text and "This field is required" under the field. A bare "Validation failed." never appeared.</p>
+<p>The server's top message is always <code>Validation failed.</code>, with the real reasons in <code>error.details</code>. Any screen that prints only the top message shows what NDC saw. The mobile app is the likely place.</p>
+<p><strong>Needed from NDC:</strong> the screen or device where they saw it.</p>
+</div><figure><img src="evidence/u3-p3-save1.png" alt="Create Task form with a red banner showing the Subject list message and the before-completing message"><figcaption>Saving a completed task with a free-text Subject: both rule messages, in full.</figcaption></figure></div>
+
+<div class="pt" id="p4"><div>
+<h3>4 · Completed tasks without a location can't be edited at all</h3>
+<p>I made a completed task with no Check-in Location or Survey, as older tasks are, by switching the two completion rules off for a minute. Then I edited only the description, then only the priority.</p>
+<ul class="kv"><li>Server: both edits refused, "Check-in Location is required." The status did not change.</li><li>Cause on the server: the layout rule "Check-in location and survey required to complete task" runs on every save while the status is Completed.</li><li>The validation rule "Survey must be chosen to complete task" did not block the server edit. It runs only when the status changes, which is what NDC wants.</li><li>Web: the edit form blocks too, before sending. It checks both the layout rule and the validation rule on every edit.</li></ul>
+<p style="margin-top:12px">Expected: run these checks only when the status changes to Completed.</p>
+</div><figure><img src="evidence/u6-edit-save.png" alt="Edit form of the completed task showing This field is required under Check-in Location"><figcaption>Editing only the description of an old completed task: blocked on Check-in Location.</figcaption></figure></div>
+
+<div class="pt" id="p5"><div>
+<h3>5 · Empty fields are folded away</h3>
+<p>The record page shows "17 of 36 filled" and a "Show 19 empty fields" button. Survey questions that are still empty are hidden behind it. I found no layout or field setting to always show fields.</p>
+</div><figure><img src="evidence/u5-record.png" alt="Task record page with Task Information panel showing 17 of 36 filled and a Show 19 empty fields link"><figcaption>Record page: "Show 19 empty fields".</figcaption></figure></div>
+
+<div class="pt" id="p6"><div>
+<h3>6 · Dashboard charts don't open their records</h3>
+<p>On the staging dashboard, clicking a chart bar only showed a tooltip: the page stayed put and nothing opened. The widget's ⋮ menu offers Refresh, "Open underlying report", Print, Add to favorites and Add to home page. That opens the whole report, not the records behind the clicked value.</p>
+<p>I tested a bar chart. Clicking a KPI number wasn't tested separately.</p>
+</div><figure><img src="evidence/u14-after-chart.png" alt="Dashboard with bar chart showing a tooltip after a click, page unchanged"><figcaption>After clicking a bar: a tooltip, no list of records.</figcaption></figure></div>
+
+<div class="pt" id="p7"><div>
+<h3>7 · No separate Delete, Import or Export permissions</h3>
+<p>The Records permissions are Access, <strong>Manage</strong> (create, edit and delete together), Convert, View All, Change Owner, Tags, <strong>Mass Delete</strong>, Shared Views and Share, plus an owner-only read-all. There's nothing for Import, Export or the recycle bin, and the CRM permission catalog has none either.</p>
+<p>Recycle bin, as the non-admin "Manager" profile (rank 500):</p>
+<ul class="kv"><li>Sees all deleted items: 100 listed, other users' deletions included</li><li>Permanently deleted a bin item: 200. I purged only my own QA task, never "empty all".</li></ul>
+<p style="margin-top:12px">A lower profile such as Sales Staff wasn't tried, because there's no staging login for one.</p>
+</div><figure><img src="evidence/u12-permissions.png" alt="Permissions settings page, Records category: Access, Manage, Convert, View All, Change Owner, Tags, Mass Delete, Shared Views, Share, Read all"><figcaption>Settings › Permissions › Records: no Delete, Import or Export entries.</figcaption></figure></div>
+
+<div class="pt" id="p89" style="grid-template-columns:minmax(0,1fr)"><div>
+<h3>8 and 9 · Web and server behave; the mobile app is the suspect</h3>
+<div class="grid2">
+<div><p><strong>8 · New task without a location.</strong> A new task that isn't completed and has no Check-in Location saves on the server (201), and the rule's condition is Status = Completed. NDC reports the web saves it too; I didn't re-check that in the browser. So the "required" block NDC sees on a new task comes from how the app reads the layout rule, or from a failed location capture.</p></div>
+<div><p><strong>9 · Hidden fields.</strong> I set Agency to hidden for the Manager profile for the test. The Manager's layout dropped Agency, and sending it was refused: <code>FIELD_PERMISSION_DENIED</code>, "Field 'agency' is hidden for your profile and cannot be written." Without Agency, the same task saved.</p>
+<p><strong>Lead for the app team:</strong> the Manager's fields list (<code>GET /modules/{id}/fields</code>) still includes Agency, with nothing marking it hidden. An app that builds its form from that list will show and send hidden fields.</p></div>
+</div>
+</div></div>
+
+</div></section>
+
+<section class="band" id="setup"><div class="wrap grid2">
+<div>
+<h2>What was copied to staging first</h2>
+<p>Production was only read (GET). Everything went into staging's default Tasks layout, "Standard". The old layout is backed up in the run folder.</p>
+<ul class="plain"><li>100 missing fields created; all 141 production fields now exist with the same types and options</li><li>Active Statuses and Visit Area pick lists set to production values</li><li>Standard layout: 8 detail sections (130 fields), create 31, quick create 16, with section IDs kept for the rules</li><li>3 layout rules, 3 validation rules and 2 dependency maps (Country → Visit Area, Country → Survey), each read back identical to production</li><li>Not copied: 58 field permissions, because profile IDs differ</li></ul>
+</div>
+<div>
+<h2>How it was tested</h2>
+<ul class="plain"><li>Server checks through the API, as ndc-staging-owner and as a Manager-profile user</li><li>Web checks in Edge against staging-crm, with screenshots</li><li>Every test record was named "QA NDC-TASKS …"</li><li>Rules switched off for a minute for point 4 were switched back on and checked</li><li>Mobile parts of 1, 8 and 9 were skipped: the only app build points at production</li></ul>
+</div>
+</div></section>
+
+<section class="band alt" id="cleanup"><div class="wrap grid2">
+<div>
+<h2>Cleanup is complete</h2>
+<ul class="plain"><li>All 6 QA tasks and the QA lead were deleted and purged from the recycle bin</li><li>The temporary Agency permission on Manager was removed (0 left)</li><li>All 3 layout rules and all 3 validation rules are active</li><li>The copied production setup stays on staging for further checks</li></ul>
+</div>
+<div>
+<h2>Suggested next steps</h2>
+<ul class="plain"><li>File bugs for 2, 4, 5, 6 and 7, and one mobile ticket covering 1, 8 and 9 with the fields-list lead</li><li>Ask NDC where they saw "Validation failed." (point 3)</li><li>Test the mobile half once a staging app build exists, or on production with one named test task</li></ul>
+<p style="margin-top:12px;color:var(--mute);font-size:14px">Run folder: executions/execu_2026-12-10_tasks-layout-copy (PROGRESS.md, ledger.md, scripts, screenshots).</p>
+</div>
+</div></section>
+
+<script>
+{
+const P=[
+[1,'Survey dropdown filters','ok','Web and server work','Web lists narrow by Country and Task category; the server refuses wrong picks. App-only fault.'],
+[2,'Subject: list only','bug','Confirmed','Free text accepted, no list-only setting, type change locked. Validation rule is a stop-gap.'],
+[3,'"Validation failed." message','open','Not reproduced on web','Web shows the full rule text. The bare message is the server’s top line; ask NDC where they saw it.'],
+[4,'Old completed tasks can’t be edited','bug','Confirmed','Any edit refused: "Check-in Location is required". The layout rule runs on every save, not only on status change.'],
+[5,'Empty fields hidden','bug','Confirmed','"Show 19 empty fields"; no setting to always show.'],
+[6,'Dashboard click-through','bug','Confirmed','Clicking a chart does nothing; only "Open underlying report" from the menu.'],
+[7,'Separate permissions; recycle bin','bug','Confirmed','One Manage permission for create, edit and delete; no Import or Export. A non-admin sees and purges the whole bin.'],
+[8,'Mobile: location required on new task','ok','Server works','The server saves a new task that isn’t completed without a location. App-only fault.'],
+[9,'Mobile: hidden fields shown and sent','ok','Web and server work','Hidden Agency is dropped from the layout and refused by the server; the fields list still includes it.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const anchor=n=>n>=8?'#p89':'#p'+n;
+document.getElementById('tally').innerHTML=P.map(p=>`<a class="cell c-${p[2]}" href="${anchor(p[0])}"><b>${p[0]}</b><span>${esc(p[3])}</span></a>`).join('');
+document.getElementById('rows').innerHTML=P.map(p=>`<tr><td>${p[0]}</td><td><a href="${anchor(p[0])}" style="color:inherit">${esc(p[1])}</a></td><td><span class="tag c-${p[2]}">${esc(p[3])}</span></td><td>${esc(p[4])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

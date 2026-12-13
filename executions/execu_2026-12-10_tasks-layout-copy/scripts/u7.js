@@ -1,0 +1,12 @@
+const id = require('fs').readFileSync(require('path').resolve('out/p4-id.txt'), 'utf8').trim();
+const resp = []; page.on('response', async r => { if (['PATCH', 'PUT', 'POST'].includes(r.request().method()) && /records/.test(r.url())) { let b = ''; try { b = (await r.text()).slice(0, 400); } catch (e) { } resp.push(r.request().method() + ' ' + r.status() + ' ' + b); } });
+await go(`/modules/a9d87b62-b704-4c2e-b2d5-1b745d7c2065/records/${id}`); await sleep(5000);
+const pen = page.locator('button[aria-label=Edit][title=Edit]').first();
+const box = await pen.boundingBox(); log('pen at ' + JSON.stringify(box));
+await pen.click(); await sleep(2500); await shot('u7-inline-open');
+const ta = page.locator('textarea:visible, input[type=text]:visible').first(); log('editable count ' + await page.locator('textarea:visible').count());
+await ta.fill('QA NDC-TASKS inline edit - delete'); await sleep(400);
+const sv = page.getByRole('button', { name: /^(Save|✓)$/ }).last(); log('save btns ' + await page.getByRole('button', { name: /^Save$/ }).count());
+await sv.click(); await sleep(4000); await shot('u7-inline-save');
+log('toasts ' + JSON.stringify((await page.locator('[role=alert], [role=status], [data-sonner-toast]').allInnerTexts()).filter(Boolean)));
+log('responses ' + JSON.stringify(resp));

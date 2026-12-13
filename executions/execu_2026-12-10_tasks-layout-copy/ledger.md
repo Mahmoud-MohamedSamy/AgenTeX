@@ -1,0 +1,41 @@
+- 2026-12-10T11:41:24 created Tasks fields map → 201
+- 2026-12-10T11:41:37 created Tasks fields check_in_location, visit_photo, survey, uae_insp_customer_first_name, uae_insp_customer_last_name, uae_insp_customer_phone, uae_insp_follow_up_agent, uae_insp_sales_agent, uae_insp_difficulty_reaching_sales, uae_insp_offers_compared → 201
+- 2026-12-10T11:41:47 created Tasks fields uae_insp_sales_added_value, uae_insp_visit_on_time, uae_insp_portal_livechat_clear, uae_insp_pending_problem, uae_insp_support_team_introduced, uae_insp_support_team_promoted, uae_insp_other_comment, uae_reg_current_supplier, uae_reg_airlines_mostly_issuing, uae_reg_live_chat_rating → 201
+- 2026-12-10T11:41:52 created Tasks fields uae_reg_portal_satisfaction, uae_reg_next_step, eg_insp_customer_name, eg_insp_phone, eg_insp_follow_up_agent, eg_insp_last_visit_date, eg_insp_sales_satisfied, eg_insp_portal_offers_told, eg_insp_pending_problem, eg_reg_customer_name → 201
+- 2026-12-10T11:41:55 created Tasks fields eg_reg_customer_phone, eg_reg_live_chat_rating, eg_reg_sales_team_rating, eg_reg_ndc_prices_rating, eg_reg_most_used_airlines, eg_reg_other_source, eg_reg_pending_problems, eg_reg_refund_void_explained, eg_reg_other_specialty, eg_reg_system_problems → 201
+- 2026-12-10T11:41:59 created Tasks fields eg_reg_umrah_groups_need, eg_reg_timelimit_pdf_email, uae_insp_difficulty_reaching_sales_comment, uae_insp_offers_compared_comment, uae_insp_sales_added_value_comment, uae_insp_visit_on_time_comment, uae_insp_portal_livechat_clear_comment, uae_insp_pending_problem_comment, uae_insp_support_team_introduced_comment, uae_insp_support_team_promoted_comment → 201
+- 2026-12-10T11:42:01 created Tasks fields eg_insp_sales_satisfied_comment, eg_insp_portal_offers_told_comment, eg_insp_pending_problem_comment, eg_reg_pending_problems_comment, eg_reg_refund_void_explained_comment, eg_reg_system_problems_comment, eg_reg_umrah_groups_need_comment, eg_reg_timelimit_pdf_email_comment, uae_insp_follow_up_agent_comment, uae_insp_sales_agent_comment → 201
+- 2026-12-10T11:42:01 created Tasks fields uae_reg_live_chat_rating_comment, uae_reg_portal_satisfaction_comment, uae_reg_next_step_comment, eg_reg_live_chat_rating_comment, eg_reg_sales_team_rating_comment, eg_reg_ndc_prices_rating_comment, eg_reg_most_used_airlines_comment, eg_reg_other_source_comment, eg_reg_other_specialty_comment, ksa_insp_follow_up_email → 201
+- 2026-12-10T11:42:03 created Tasks fields ksa_insp_agency_rep_name, ksa_insp_sales_visited_last_week, ksa_insp_sales_visited_last_week_comment, ksa_insp_services_explained, ksa_insp_services_explained_comment, ksa_insp_pricing_explained, ksa_insp_pricing_explained_comment, ksa_insp_refund_void_explained, ksa_insp_refund_void_explained_comment, ksa_insp_sales_rep_rating → 201
+- 2026-12-10T11:42:04 created Tasks fields ksa_insp_sales_rep_rating_comment, ksa_insp_pending_problem, ksa_insp_pending_problem_comment, ksa_reg_business_activity, ksa_reg_agency_rep_name, ksa_reg_rep_phone, ksa_reg_booking_systems, ksa_reg_booking_systems_comment, ksa_reg_biggest_challenge, ksa_reg_most_used_airline → 201
+- 2026-12-10T11:42:05 created Tasks fields ksa_reg_most_used_destination, ksa_reg_ticket_prices_rating, ksa_reg_ticket_prices_rating_comment, ksa_reg_issuance_speed_rating, ksa_reg_issuance_speed_rating_comment, ksa_reg_response_time_rating, ksa_reg_response_time_rating_comment, ksa_reg_additional_services, agency_type → 201
+- 2026-12-10T11:42:32 set active_statues pick list to prod values → 200
+- 2026-12-10T11:42:34 set visit_area pick list to prod values → 200
+- 2026-12-10T11:43:13 replaced Tasks Standard layout views with prod copy → 422
+- 2026-12-10T11:43:27 replaced Tasks Standard layout views with prod copy → 200
+- 2026-12-10T11:43:43 created dependency-maps "7503f6e3-cf54-4dd8-8b44-f6640f16c258>25673126-e9e7-4980-ae0f-27fe30a878b4" → 201
+- 2026-12-10T11:43:43 created dependency-maps "7503f6e3-cf54-4dd8-8b44-f6640f16c258>a0887b32-cffd-47a5-bdfb-ced11bfd8630" → 201
+- 2026-12-10T11:43:46 created layout-rules "Check-in location and survey required to complete task" → 201
+- 2026-12-10T11:43:47 created layout-rules "Survey - show and require the chosen survey" → 201
+- 2026-12-10T11:43:48 created layout-rules "Survey options by Task category" → 201
+- 2026-12-10T11:43:51 created validation-rules "Subject must be picked from the list" → 201
+- 2026-12-10T11:43:51 created validation-rules "Survey must be chosen to complete task" → 201
+- 2026-12-10T11:43:52 created validation-rules "Survey must match Task category" → 201
+- 2026-12-10T12:07:16 created lead QA NDC-TASKS Lead 328e79dd-0d2c-4dcf-8793-9688ce613f5e
+- 2026-12-10T12:08:55 layout-rules "Check-in location and survey required to complete task" → inactive: 422
+- 2026-12-10T12:08:56 validation-rules "Survey must be chosen to complete task" → inactive: 422
+- 2026-12-10T12:09:03 layout-rules "Check-in location and survey required to complete task" → active: 200
+- 2026-12-10T12:09:04 validation-rules "Survey must be chosen to complete task" → active: 200
+- 2026-12-10T12:09:24 layout-rules "Check-in location and survey required to complete task" → disabled: 200
+- 2026-12-10T12:09:25 validation-rules "Survey must be chosen to complete task" → disabled: 200
+- 2026-12-10T12:09:36 layout-rules "Check-in location and survey required to complete task" → active: 200
+- 2026-12-10T12:09:36 validation-rules "Survey must be chosen to complete task" → active: 200
+- 2026-12-10T12:09:59 layout rule "Check-in location and survey required to complete task" → disabled: 200
+- 2026-12-10T12:10:05 layout rule "Check-in location and survey required to complete task" → active: 200
+- 2026-12-10T12:11:03 field permission Agency hidden for Manager → 200
+- 2026-12-10T12:11:15 removed field permission agency → 204
+- 2026-12-10T12:22:55 Manager tried purging own QA task bin item 21ea3a03-577d-4635-9c4d-4565b20c9499 → 200
+- 2026-12-10T12:27:37 deleted QA tasks bbaa1b3e-8c80-40f6-b262-909ceb9b5e39,d0cccd4e-af4c-46d8-a7d7-1dbcdd233ed8,53b6bad9-2af1-42de-a6c7-6730eb442829,a1d9088f-a36c-45ff-8b35-406d2e1e236b,29aec896-9fd8-4ef4-b423-d9f1ccc5c928 → 204
+- 2026-12-10T12:27:40 deleted QA lead 328e79dd-0d2c-4dcf-8793-9688ce613f5e → 204
+- 2026-12-10T12:27:48 purged 5 QA items from bin → 200
+- 2026-12-10T12:28:03 purged QA QA NDC-TASKS Lead → 200

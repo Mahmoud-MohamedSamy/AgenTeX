@@ -1,0 +1,3 @@
+for (const p of ['/settings/profiles', '/settings/users-and-control/profiles', '/settings/security/profiles']) { await go(p); await sleep(3500); const t = await text(); log(p + ' → ' + page.url().replace(H, '') + ' | ' + t.slice(200, 400).replace(/\n+/g, ' | ')); if (/Manager/.test(t) && /Profile/i.test(t)) { await shot('u11-profiles'); break; } }
+await page.getByText('Manager', { exact: true }).first().click().catch(e => log('no click')); await sleep(5000); await shot('u11-manager', { fullPage: true });
+const t = await text(); log('lines: ' + JSON.stringify(t.split('\n').map(s => s.trim()).filter(l => /task|delete|import|export|recycle|permission|module/i.test(l)).slice(0, 50)));
