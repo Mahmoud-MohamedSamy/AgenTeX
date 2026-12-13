@@ -1,0 +1,264 @@
+<title>Widget Assignment Manual Run</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky run header (progress + filters) over area groups of case cards, one column, max 860px */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#17202b; --muted:#5d6876; --line:#dde1e7; --accent:#0f6e78; --accent-soft:#e2f1f2;
+  --pass:#1b7f45; --pass-bg:#e3f4ea; --fail:#c62f2f; --fail-bg:#fbe7e7; --block:#b45f06; --block-bg:#fcefdc; --skip:#3f5f9a; --skip-bg:#e7edf8;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1a2129; --fg:#e6eaef; --muted:#9aa5b2; --line:#2c3540; --accent:#4fc0c9; --accent-soft:#16343a;
+  --pass:#5fd18e; --pass-bg:#173326; --fail:#ff7b7b; --fail-bg:#3a1c1e; --block:#f0a54d; --block-bg:#3a2a16; --skip:#8fb0ee; --skip-bg:#1d2a42; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1a2129; --fg:#e6eaef; --muted:#9aa5b2; --line:#2c3540; --accent:#4fc0c9; --accent-soft:#16343a;
+  --pass:#5fd18e; --pass-bg:#173326; --fail:#ff7b7b; --fail-bg:#3a1c1e; --block:#f0a54d; --block-bg:#3a2a16; --skip:#8fb0ee; --skip-bg:#1d2a42; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:14px 12px;display:grid;gap:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+h1{font-size:20px;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.env{color:var(--muted);font-size:13px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar span{display:block;height:100%;transition:width .3s}
+.counts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.counts b{color:var(--fg)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.chip:focus-visible,.st button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sep{width:1px;background:var(--line);margin:2px 4px}
+main .wrap{padding-block:18px 60px;display:grid;gap:26px}
+.note{font-size:13px;color:var(--muted);background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:0}
+.pre{font-size:13px;color:var(--muted);margin:0;padding-left:18px}
+.pre li{margin:2px 0}
+section{display:grid;gap:10px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0;display:flex;justify-content:space-between;gap:10px}
+h2 small{font-weight:500;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:8px;min-width:0}
+.card[data-s="Pass"]{border-left-color:var(--pass)}.card[data-s="Fail"]{border-left-color:var(--fail)}
+.card[data-s="Blocked"]{border-left-color:var(--block)}.card[data-s="Skipped"]{border-left-color:var(--skip)}
+.head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.id{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.pri{font-family:var(--mono);font-size:11.5px;padding:0 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.pri.P0{color:var(--fail);border-color:currentColor}
+.title{font-weight:600;flex:1 1 220px;min-width:0}
+.tk{font-family:var(--mono);font-size:12px;color:var(--muted)}
+ol{margin:0;padding-left:20px;color:var(--fg)}ol li{margin:1px 0}
+.exp{font-size:14px;color:var(--muted)}.exp b{color:var(--fg);font-weight:600}
+.st{display:flex;flex-wrap:wrap;gap:6px}
+.st button{font:inherit;font-size:13px;font-weight:500;padding:5px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;min-height:34px}
+.st button[aria-pressed="true"][data-v="Pass"]{background:var(--pass-bg);border-color:var(--pass);color:var(--pass)}
+.st button[aria-pressed="true"][data-v="Fail"]{background:var(--fail-bg);border-color:var(--fail);color:var(--fail)}
+.st button[aria-pressed="true"][data-v="Blocked"]{background:var(--block-bg);border-color:var(--block);color:var(--block)}
+.st button[aria-pressed="true"][data-v="Skipped"]{background:var(--skip-bg);border-color:var(--skip);color:var(--skip)}
+.st button:disabled{opacity:.5;cursor:default}
+textarea{font:inherit;font-size:14px;width:100%;box-sizing:border-box;min-height:40px;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--bg);color:var(--fg)}
+.meta{font-size:12px;color:var(--muted);min-height:16px}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+
+<header><div class="wrap">
+  <div class="top"><h1>Help Widget Assignment — Manual Run</h1><span class="env">TAVI Desk + Omnichannel · NDC-Staging (Wonder Travel) · desk.taviportal.com · Zoho Desk qaanywarehw</span></div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="counts" id="counts"></div>
+  <div class="filters" id="filters"></div>
+</div></header>
+<main><div class="wrap">
+  <p class="note" id="note">Mark each case Pass, Fail, Blocked or Skip, and write what you saw in the comment box (ticket number, time, what the history showed). Results save as you go, and Claude can read them back.</p>
+  <ul class="pre">
+    <li><b>What this checks:</b> tickets submitted from the Help widget are assigned by Desk assignment rules (to a specific agent, or by round robin), and chats started from the widget are routed by Omnichannel. Start with the 0 · Setup cards.</li>
+    <li><b>Accounts (NDC-Staging, from the TAVI Desk credentials file):</b> admin ndc-staging-owner; agents A1 Test User 1, A2 Mahmoud Samy, A3 Customer Experience Specialists 2. Chat operators O1 QA Team 1, O2 Mahmoud Mohamed (they need Omnichannel operator access — add them in Omnichannel → Operators). desk.taviportal.com: test-owner@taviportal.com.</li>
+    <li><b>Naming:</b> prefix every ticket, rule, department and chat with <b>QA HWA</b> and match rules on "Subject starts with QA HWA …". After each case open the ticket's <b>History</b> tab. Round-robin owners appear 5–30 s after submit.</li>
+    <li><b>The grey tag on each card</b> is Claude's result from the automated run on 6–7 Dec (ticket numbers are already deleted). Your Pass/Fail and comments save as you go, and Claude can read them back.</li>
+    <li><b>Known so far:</b> R-04 skill-based round robin leaves tickets without a skill unassigned (finding, not filed); the widget API sometimes answers 503 on the first call and works on retry 20–25 s later; HW-F1 withdrawn (R-14).</li>
+  </ul>
+  <div id="list"></div>
+</div></main>
+
+<script>
+const CASES=[
+["S-01","P0","0 · Setup","Master switches are on before you start",["Settings → Automation → Assignment Rules","Look at the two switches \"Direct Assignment Rules\" and \"Round Robin Rules\"","If either is off, turn it on and note it so you turn it back off at the end"],"Both switches on. If they were off, no rule runs at all (that is what happened on 6 Dec before the run).","Claude 6 Dec: both were OFF on NDC-Staging"],
+["S-02","P0","0 · Setup","Agents are online",["Sign in to Desk as A1 Test User 1, A2 Mahmoud Samy and A3 Customer Experience Specialists 2 (one browser profile each)","In each, set availability to Online with the Email channel on","Keep the tabs active (agents idle for 10 minutes go offline)"],"All three show as online in the department's agent list.",""],
+["S-03","P0","0 · Setup","Widget sends tickets to the QA department",["Settings → Organization → Departments → create \"QA HWA Dept T\" (public, active) with A1, A2, A3","Settings → Self-service → Help widgets → Test Help Widget → set Department to QA HWA Dept T (note the old value: Tech)","Open the Test Help Widget standalone page (Settings → Self-service → Help widgets → Test Help Widget → Install → standalone page link) in a private window","Check that the ticket form offers QA HWA Dept T"],"The widget form submits into QA HWA Dept T.",""],
+["T-01","P1","1 · Tickets: direct rule (specific agent)","Signed-in Help Center visitor",["Settings → Automation → Assignment Rules → Direct Assignment → New Direct Assignment rule \"QA HWA DIR to A2\": department QA HWA Dept T, Execute on Create, Subject starts with \"QA HWA DIR\" → agent A2; Save","Open the Test Help Widget standalone page (Settings → Self-service → Help widgets → Test Help Widget → Install → standalone page link) in a private window, sign in with a Wonder Travel Help Center account","Tickets → New ticket, subject \"QA HWA DIR T01\", submit","Open the ticket in Desk → History tab"],"Owner = A2 within a few seconds. History shows the auto-assignment with rule name \"QA HWA DIR to A2\".","Claude 7 Dec: Partial — signed-in tickets created; rule assigned 1 of 3 (D11)"],
+["T-02","P0","1 · Tickets: direct rule (specific agent)","Guest visitor",["Keep rule \"QA HWA DIR to A2\"","Open the Test Help Widget standalone page (Settings → Self-service → Help widgets → Test Help Widget → Install → standalone page link) in a private window without signing in","New ticket as guest: name, email qa.hwa.guest@example.com, subject \"QA HWA DIR T02\"; pass the security check; submit","Open the ticket in Desk → History tab"],"Owner = A2; a guest contact is created with that email.","Claude 6 Dec: Pass #7857"],
+["T-03","P0","1 · Tickets: direct rule (specific agent)","JWT-signed visitor (website sign-in)",["Use a widget in JWT mode on a test page (2 Dec test page: executions/execu_2026-12-01_help-widgets/widget-host/qa-host-wt-jwt.html)","Visitor is signed in by the page; file \"QA HWA DIR T03\"","Open the ticket in Desk → History tab","Open the contact"],"Owner = A2; contact email = the JWT email, not a guest.","Claude 6 Dec: Pass #7858"],
+["T-04","P1","1 · Tickets: direct rule (specific agent)","Criteria on the visitor's email domain",["Settings → Automation → Assignment Rules → Direct Assignment → rule \"QA HWA DOM to A3\": Email contains \"@qa-hwa-dom.test\" → A3","From the widget as guest file \"QA HWA DOM 1\" with email x@qa-hwa-dom.test","File \"QA HWA DOM 2\" with email x@example.com"],"First ticket → A3. Second ticket is not assigned by this rule.","Claude 6 Dec: Pass #7859/#7860"],
+["T-05","P0","1 · Tickets: direct rule (specific agent)","Criteria on channel = Web (widget only)",["Rule \"QA HWA CH to A1\": Channel is Web → A1","File \"QA HWA CH 1\" from the widget","In Desk, New Ticket \"QA HWA CH 2\" in QA HWA Dept T with no owner"],"Widget ticket (channel Web) → A1. Desk-created ticket does not match and stays unassigned.","Claude 6 Dec: Pass #7861/#7866"],
+["T-06","P1","1 · Tickets: direct rule (specific agent)","Criteria on a field the visitor fills (Classification or a custom field)",["Rule \"QA HWA CLS to A2\": Classification is Problem → A2 (or a custom field shown on the widget form)","From the widget file \"QA HWA CLS 1\" with Classification = Problem","File \"QA HWA CLS 2\" with Classification = Question"],"Problem → A2; Question → not assigned by this rule.","Claude 6 Dec: Pass (form has no custom fields; used Classification)"],
+["T-07","P1","1 · Tickets: direct rule (specific agent)","Criteria on priority",["Rule \"QA HWA PRI to A1\": Priority is High → A1","Widget ticket \"QA HWA PRI 1\" with priority High","Widget ticket \"QA HWA PRI 2\" with priority Low"],"High → A1; Low → not assigned by this rule.","Claude 6 Dec: Pass #7864/#7865"],
+["T-08","P2","1 · Tickets: direct rule (specific agent)","Rule assigns to a team",["Create team \"QA HWA Team\" (A1, A3) in the department","Rule \"QA HWA TEAM\": Subject starts with QA HWA TEAM → team QA HWA Team","Widget ticket \"QA HWA TEAM 1\""],"Team = QA HWA Team; owner as the team assignment decides (left unassigned if no team round robin).","Claude 6 Dec: Pass #7868 (note: team created with members added none; add them on the team page)"],
+["T-09","P0","1 · Tickets: direct rule (specific agent)","Direct rule while the agent is offline",["Sign A2 out of Desk (or set Offline)","Widget ticket \"QA HWA DIR T09\"","Open the ticket in Desk → History tab"],"Still assigned to A2: direct rules ignore presence.","Claude 6 Dec: Pass #7874"],
+["T-10","P0","1 · Tickets: direct rule (specific agent)","Rule order: first match wins",["Create a second rule \"QA HWA DIR2 to A1\" with the same criteria (Subject starts with QA HWA DIR)","Widget ticket \"QA HWA DIR T10a\" → note owner","Settings → Automation → Assignment Rules → Direct Assignment → drag DIR2 above DIR → Save order","Widget ticket \"QA HWA DIR T10b\""],"T10a → A2 (first rule); after reordering T10b → A1.","Claude 6 Dec: Pass #7870/#7871"],
+["T-11","P0","1 · Tickets: direct rule (specific agent)","Inactive rule is skipped",["Switch both DIR rules inactive","Widget ticket \"QA HWA DIR T11\"","Switch \"QA HWA DIR to A2\" active again"],"T11 stays Unassigned (or goes to the next active rule).","Claude 6 Dec: Pass #7872"],
+["T-12","P1","1 · Tickets: direct rule (specific agent)","Rule moves the ticket to another department and assigns",["Create department \"QA HWA Dept T2\" (public) with A1","Rule: Subject starts with QA HWA MOVE → move to QA HWA Dept T2, owner A1","Signed-in/JWT visitor files \"QA HWA MOVE 1\"","Visitor opens My tickets in the widget"],"Ticket is in Dept T2, owner A1; the visitor still sees it in My tickets.","Claude 6 Dec: Pass #7873"],
+["T-13","P1","1 · Tickets: direct rule (specific agent)","Rule on Update fires on a visitor reply",["Rule \"QA HWA UPD to A3\": Execute on Update, Subject starts with QA HWA UPD and Status is Open → A3","Visitor files \"QA HWA UPD 1\" (unassigned), agent closes it","Visitor replies on it from My tickets in the widget"],"The reply reopens the ticket and the rule assigns A3. A reply on an already-open ticket changes no field, so the rule does not run.","Claude 6 Dec: Pass #7875/#7876"],
+["T-14","P2","1 · Tickets: direct rule (specific agent)","Ticket with an attachment",["Widget ticket \"QA HWA DIR T14\" with a PDF attached","Open the ticket in Desk → History tab"],"Assigned to A2 like any other ticket; attachment present.","Claude 6 Dec: Pass #7867"],
+["T-15","P1","1 · Tickets: direct rule (specific agent)","Ticket from a guided-help dead end",["Turn guided help on for the Wonder Travel Help Center and publish a small QA HWA tree ending in \"Create a ticket\"","Rule: Subject contains \"QA HWA GT\" → A2 (the guided path is in the subject)","In the widget follow the tree to the dead end → submit the ticket"],"Assigned to A2 by the rule.","Claude 7 Dec: Pass — subject prefilled with the guided path, rule assigned it; 2 early tickets missed the rule, same as API tickets (D11)"],
+["T-16","P2","1 · Tickets: direct rule (specific agent)","Ticket after the AI assistant step",["Signed-in visitor asks the AI step a question it cannot answer → \"Create a ticket\"","Subject \"QA HWA AI 1\"","Open the ticket in Desk → History tab"],"Assigned by the matching rule like a normal widget ticket.","Claude 7 Dec: Partial — AI path works (assistant answers, ticket prefilled, transcript attached); rule assigned #7982, missed #7981 (D11); control #7983 assigned"],
+["T-17","P0","1 · Tickets: direct rule (specific agent)","Widget does not preset an owner",["Widget ticket \"QA HWA NONE 1\" that matches no rule","Open the ticket in Desk → History tab"],"Owner = Unassigned (not the creator, not a default agent).","Claude 6 Dec: Pass #7855/#7860"],
+["R-01","P0","2 · Tickets: round robin","Sequential, 2 agents",["Settings → Automation → Assignment Rules → Round Robin → New rule \"QA HWA RR seq\": department QA HWA Dept T, Subject starts with QA HWA RR, agents A1, A2, Round robin type Sequential Assignment; Save","From the widget file 4 tickets \"QA HWA RR 1..4\", one every 30 s","Wait 30 s after each, then check owners"],"A1, A2, A1, A2. Owners appear 5–30 s after submit, not instantly.","Claude 6 Dec: Pass #7884–#7887"],
+["R-02","P0","2 · Tickets: round robin","Sequential, 3 agents",["Add A3 to the rule","File 6 tickets \"QA HWA RR 5..10\""],"Each agent in turn, continuing the rotation (A3, A1, A2, …).","Claude 6 Dec: Pass #7888–#7893"],
+["R-03","P1","2 · Tickets: round robin","Load based",["Note each agent's open + on-hold count","Change the rule's type to Load based","File 4 tickets"],"The agent with the fewest open tickets gets tickets until loads even out.","Claude 6 Dec: Pass #7902–#7905"],
+["R-04","P0","2 · Tickets: round robin","Skill based: with and without a skill",["Settings → Customization → Skills: skill \"QA HWA Refund\" (criteria Subject contains refund), agent A3 only","Rule type Skill based","File \"QA HWA RR refund 1\" and \"QA HWA RR plain 1\"","Open the ticket in Desk → History tab on both"],"Refund ticket → A3. Plain ticket (no skill) stays Unassigned — this is how Zoho works too (RR-9 in the requirements doc is out of date).","Claude 6 Dec: plain tickets stay Unassigned (#7912/#7914/#7915) — same in Zoho (7 Dec), not a bug"],
+["R-05","P2","2 · Tickets: round robin","Team pool",["Rule targets team QA HWA Team (A1, A3), Sequential","File 4 tickets"],"Team members in turn (alphabetical).","Claude 6 Dec: Pass #7925–#7928"],
+["R-06","P0","2 · Tickets: round robin","Offline agent is skipped",["Sign A2 out","File 3 tickets","Open the ticket in Desk → History tab"],"All go to A1; A2 skipped.","Claude 6 Dec: Pass #7929–#7931"],
+["R-07","P0","2 · Tickets: round robin","Assign tickets to offline agents",["Settings → Automation → Assignment Rules → Round Robin → Preferences (QA HWA Dept T) → turn on \"Assign tickets to offline agents\" → Save","A2 still offline; file 3 tickets","Turn the option off again"],"A1, A2, A1 (A2 included while offline).","Claude 6 Dec: Pass #7932–#7934"],
+["R-08","P0","2 · Tickets: round robin","All offline → backlog → agent comes online",["Settings → Automation → Assignment Rules → Round Robin → Preferences (QA HWA Dept T) → Assign backlogs on","Sign all agents out; file \"QA HWA RR BL 1\"","Check the ticket: Unassigned, in backlog","Sign A2 in (Online, Email on) and wait up to 1 minute"],"Ticket goes to A2 within about a minute.","Claude 6 Dec: Pass #7941"],
+["R-09","P1","2 · Tickets: round robin","Department threshold reached",["Settings → Automation → Assignment Rules → Round Robin → Preferences (QA HWA Dept T) → Department threshold on, set it to the current open count of the least-loaded agent","File a ticket","Turn the threshold off"],"Ticket waits in backlog; after the threshold is off it is assigned (about 40 s).","Claude 6 Dec: Pass #7942"],
+["R-10","P2","2 · Tickets: round robin","Agent level threshold",["Settings → Automation → Assignment Rules → Round Robin → Preferences (QA HWA Dept T) → Agent level threshold: A1 = 1, A2 = 200","File 3 tickets"],"A2, A2, A2 (A1 is over its limit). Note: counts open tickets in this department only.","Claude 6 Dec: Pass #7948–#7950"],
+["R-11","P2","2 · Tickets: round robin","Assign tickets on closure",["Settings → Automation → Assignment Rules → Round Robin → Preferences (QA HWA Dept T) → Assign tickets on closure on; threshold so a new ticket goes to backlog","File a ticket (goes to backlog)","A1 closes one of their tickets"],"The backlog ticket goes to A1 within about 10 s.","Claude 6 Dec: Pass #7951"],
+["R-12","P2","2 · Tickets: round robin","Round robin master switch off",["Turn \"Round Robin Rules\" off","File a ticket","Turn it back on and wait 1 minute"],"Unassigned, not in backlog, and not picked up later.","Claude 6 Dec: Pass #7940"],
+["R-13","P0","2 · Tickets: round robin","Round robin rule inactive",["Set \"QA HWA RR seq\" inactive; file a ticket","Set it active; file another"],"First Unassigned; second assigned.","Claude 6 Dec: Pass #7938/#7939"],
+["R-14","P0","2 · Tickets: round robin","Department with no round robin rule",["Settings → Organization → Departments → QA HWA Dept T → read the Ticket routing section","Delete or deactivate all QA rules; file a widget ticket"],"Form says routing is decided by assignment rules; the ticket stays Unassigned (expected, not a bug).","Claude 6 Dec: Pass — HW-F1 withdrawn"],
+["R-15","P0","2 · Tickets: round robin","One rotation across channels",["Sequential rule A1, A2 active","Alternate: widget ticket, Desk New Ticket (no owner), widget, Desk"],"A1, A2, A1, A2 across both channels.","Claude 6 Dec: Pass #7898–#7901"],
+["R-16","P0","2 · Tickets: round robin","Direct rule and round robin in the same department",["Direct rule: Subject starts with QA HWA RRX D → A3","RR rule on QA HWA RRX (A1, A2)","File RRX 1, RRX D1, RRX 2, RRX D2, RRX 3"],"A1, A3, A2, A3, A1 — direct matches do not use up a rotation turn.","Claude 6 Dec: Pass #7906–#7910"],
+["R-17","P1","2 · Tickets: round robin","Burst of tickets",["Open 3 widget tabs","Submit 9 tickets within about 10 s","After 1 minute, list the tickets by owner"],"3 / 3 / 3, every ticket has one owner, none assigned twice.","Claude 6 Dec: Pass #7916–#7924"],
+["R-18","P1","2 · Tickets: round robin","Online but Email channel off",["A2 Online but Email channel availability off","File 3 tickets"],"A2 skipped (all to A1).","Claude 6 Dec: Pass #7935–#7937"],
+["C-01","P0","3 · Chats: Omnichannel routing","Department round robin (default)",["Omnichannel → Settings → Departments: QA department with operators O1 QA Team 1, O2 Mahmoud Mohamed; routing Round robin","O1 and O2 open the operator console and set Available","Signed-in visitor starts 4 chats from the chat-enabled QA widget (one at a time, end each)"],"Chats offered O1, O2, O1, O2.","Claude: running"],
+["C-02","P0","3 · Chats: Omnichannel routing","Routing rule to a specific operator",["Omnichannel → Settings → Chat routing → Add Chat Routing Rule: Visitor question starts with \"QA HWA ROUTE\" → Specific operators O2","Visitor starts a chat with \"QA HWA ROUTE 1\"","Open the chat details / audit"],"Goes to O2; audit says \"Matched a chat routing rule\".","Claude 2 Dec: Pass; 6 Dec: running"],
+["C-03","P1","3 · Chats: Omnichannel routing","Least busy",["Department routing Least busy; O1 has 1 open chat, O2 none","Visitor starts a chat"],"Goes to O2.","Claude: running"],
+["C-04","P1","3 · Chats: Omnichannel routing","All at once (simultaneous)",["Rule method All at once for O1 + O2","Visitor starts a chat","O1 accepts"],"Both are offered; after O1 accepts, O2's offer disappears. Audit: offered to everyone.","Claude: running"],
+["C-05","P2","3 · Chats: Omnichannel routing","Last attendee",["Rule target Last attendee","Visitor who chatted with O2 before starts a new chat"],"Goes to O2 if online; otherwise falls back to the department.","Claude: running"],
+["C-06","P2","3 · Chats: Omnichannel routing","Contact owner",["Make O1 the owner of the visitor's contact","Rule target CRM owner","Visitor starts a chat"],"Goes to O1.","Claude: running"],
+["C-07","P2","3 · Chats: Omnichannel routing","Best skill match",["Department routing Best skill match; skill on O2; rule/question that maps to that skill","Visitor starts a chat"],"Goes to O2.","Claude: running"],
+["C-08","P0","3 · Chats: Omnichannel routing","Operator 'online' but console closed",["O1 Available, then close the operator console tab; O2 console open","Visitor starts a chat"],"Offered only to O2. If no console is open → missed (2 Dec result).","Claude 2 Dec: Inconclusive"],
+["C-09","P1","3 · Chats: Omnichannel routing","Operator does not accept",["Method One by one; O1 first in turn","Visitor starts a chat; O1 ignores the offer"],"After the offer timeout the chat moves to O2 (note the seconds). If there is no timeout setting, record that.","Claude: running"],
+["C-10","P1","3 · Chats: Omnichannel routing","Concurrent chat limit",["Set O1 limit 1 (operator or department)","O1 has 1 active chat; visitor starts another"],"Goes to O2 or waits; never to O1.","Claude: running"],
+["C-11","P0","3 · Chats: Omnichannel routing","Nobody available",["All operators unavailable","Visitor starts a chat"],"Visitor sees the \"nobody is available\" message and can leave a message; chat recorded as missed.","Claude 6 Dec on desk.taviportal.com: missed, message shown"],
+["C-12","P2","3 · Chats: Omnichannel routing","Rule inactive and rule order",["Two rules match \"QA HWA ROUTE\" (→O1, →O2); start a chat; reorder; start again; set the first inactive; start again"],"First rule in order wins; inactive is skipped.","Claude: running"],
+["C-13","P0","3 · Chats: Omnichannel routing","Which department routes the chat",["Help widget department ≠ chat widget department","Visitor starts a chat","Open the chat in Omnichannel"],"Record the department used. 2 Dec: chat used the chat widget's department, not the help widget's.","Claude 2 Dec: Finding (J4)"],
+["C-14","P1","3 · Chats: Omnichannel routing","JWT-signed visitor",["JWT visitor starts a chat","Operator opens visitor info"],"Routed normally; visitor shown with JWT name/email; pre-chat form does not ask again.","Claude: running"],
+["C-15","P2","3 · Chats: Omnichannel routing","Transfer",["O1 owns a chat → Transfer to O2","O2 accepts"],"Owner O2; history shows the transfer.","Claude: running"],
+["C-16","P2","3 · Chats: Omnichannel routing","Guest cannot chat",["Open the Test Help Widget standalone page (Settings → Self-service → Help widgets → Test Help Widget → Install → standalone page link) in a private window as guest"],"No chat module offered to guests (NDC-2819).","Claude 6 Dec: Inconclusive (chat off on that widget)"],
+["C-17","P0","3 · Chats: Omnichannel routing","Missed chat becomes a ticket and rules assign it",["Omnichannel → Desk integration: Automatic tickets for Missed chats → QA HWA Dept C","Desk direct rule: Subject contains QA HWA → A2","With no operator online, visitor chats \"QA HWA missed\" and leaves a message"],"A Desk ticket is created and assigned to A2 by the rule.","Claude: running"],
+["C-18","P1","3 · Chats: Omnichannel routing","Answered chat converted to a ticket",["Operator answers, ends the chat, converts to ticket (or automatic on end)","Open the ticket"],"Ticket owner = the operator (or rules if none); transcript attached.","Claude: running"],
+["X-01","P0","4 · Tenants and the in-app widget","NDC-Staging app widget lands on desk.taviportal.com",["Sign in to staging-desk.taviportal.com as a Wonder Travel user","Open the in-app Help widget → New ticket \"QA HWA X01\"","Start a chat \"QA HWA X01 chat\"","Sign in to desk.taviportal.com as test-owner@taviportal.com → Tickets (Support) and Omnichannel"],"Ticket in Support linked to account Wonder Travel; chat in Omnichannel (brand Tavi support). Nothing in NDC-Staging's own Desk. Today both stay unassigned (Support has no rules; no operator online).","Claude 6 Dec: Pass #98, chat C-141 (both cleaned)"],
+["X-02","P1","4 · Tenants and the in-app widget","Wonder Travel's own widget uses Wonder Travel's rules",["Open the Test Help Widget standalone page (Settings → Self-service → Help widgets → Test Help Widget → Install → standalone page link) in a private window","File a ticket matching an active Wonder Travel rule"],"Assigned in Wonder Travel's Desk by its rule.","Claude 6 Dec: Pass (all T/R cases)"],
+["X-03","P2","4 · Tenants and the in-app widget","Workspace department override",["desk.taviportal.com → Help widgets → Tavi support (staging apps) → Wonder Travel workspace → department","File from the NDC-Staging app"],"Ticket goes to that department and its rules run.","Not run (live config change)"],
+["X-04","P2","4 · Tenants and the in-app widget","Workspace turned off after assignment",["Turn the Wonder Travel workspace off, then on"],"Assigned tickets keep their owner; widget refuses while off.","Not run (live config change)"],
+["N-01","P0","5 · Notifications and history","Agent is notified",["After any assignment above, look at the assignee's bell and email"],"Bell: \"Ticket #N assigned to you: <subject>\" once per assignment; email per notification settings.","Claude 6 Dec: Pass (bell; email not checked)"],
+["N-02","P0","5 · Notifications and history","History names the rule",["Open the ticket in Desk → History tab"],"Auto-assigned line with rule name and Direct/Round robin.","Claude 6 Dec: Pass"],
+["N-03","P2","5 · Notifications and history","Visitor sees who is helping",["Visitor opens the ticket in My tickets / the chat header"],"Agent/operator name shown once assigned.","Claude: running (chat side)"],
+["N-04","P2","5 · Notifications and history","No reassignment on update",["Owned widget ticket; update it so it matches another rule"],"Owner unchanged; no reassignment notification.","Claude 6 Dec: Pass #7877"],
+["Z-01","P2","6 · Zoho comparison","Zoho ASAP ticket + direct rule",["Zoho Desk qaanywarehw: direct assignment rule Subject starts with QA HWA → agent","Submit a ticket from the ASAP widget / Help Center"],"Record owner and history.","Claude 7 Dec: direct rule assigned #102 at once (API ticket, channel Web; portal has no ASAP widget)"],
+["Z-02","P2","6 · Zoho comparison","Zoho ASAP ticket + round robin",["Round robin between 2 agents; one offline","Submit ASAP tickets"],"Record rotation and offline behaviour.","Claude 7 Dec: Pass (same as TAVI) — new trial, Sequential alternates Agent1/Agent2, offline agent skipped, Load Based → fewest open"],
+["Z-03","P2","6 · Zoho comparison","Zoho chat routing from ASAP",["Zoho SalesIQ / Desk IM routing settings"],"List the routing methods Zoho offers.","Claude 7 Dec: Route to All available / Specific / Last attendee / Do not route; types First available, Least loaded, One by one, Simultaneous"],
+["E2E-1","P0","7 · End to end","Article → ticket → rule → reply",["Visitor reads an article in the widget, then files \"QA HWA E2E 1\"","Rule assigns A2; A2 replies","Visitor opens My tickets"],"Visitor sees A2's reply.","Claude 6 Dec: Pass #7952"],
+["E2E-2","P1","7 · End to end","Burst → backlog → closure",["RR + department threshold; submit 6 tickets so some go to backlog","An agent closes a ticket"],"Owners correct throughout; backlog ticket goes to the closing agent.","Claude 6 Dec: Pass (pieced from R-17/R-09/R-11)"],
+["E2E-3","P0","7 · End to end","Chat → missed → message → ticket assigned",["No operator online; visitor chats and leaves a message","Check Desk"],"Ticket created and assigned by the rule; visitor sees it in My tickets.","Claude: running"],
+["CL-01","P0","8 · Cleanup","Put everything back",["Delete all QA HWA tickets, contacts, rules, skills, teams, departments, widgets, chats","Recycle Bin → purge only your QA HWA items","Test Help Widget department back to Tech; master switches back to how S-01 found them"],"Nothing named QA HWA left; settings as before.",""]
+];
+const STATES=["Pass","Fail","Blocked","Skipped"];
+const LABEL={Pass:"Pass",Fail:"Fail",Blocked:"Blocked",Skipped:"Skip"};
+const COLOR={Pass:"var(--pass)",Fail:"var(--fail)",Blocked:"var(--block)",Skipped:"var(--skip)"};
+const FILTERS=[["all","All"],["P0","P0"],["P1","P1"],["P2","P2"],["|"],["Not run","Not run"],["Fail","Fail"],["Blocked","Blocked"],["Skipped","Skipped"]];
+let results={}, filter="all", db=null, canWrite=true;
+const pending={};
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function statusOf(id){return (results[id]&&results[id].status)||"Not run"}
+function fmt(t){if(!t)return"";try{return new Date(t).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
+
+function renderFilters(){
+  document.getElementById("filters").innerHTML=FILTERS.map(f=>f[0]==="|"?'<span class="sep"></span>':
+    `<button class="chip" data-f="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]}</button>`).join("");
+}
+function renderSummary(){
+  const n=CASES.length,c={Pass:0,Fail:0,Blocked:0,Skipped:0};
+  CASES.forEach(k=>{const s=statusOf(k[0]);if(c[s]!==undefined)c[s]++});
+  const done=c.Pass+c.Fail+c.Blocked+c.Skipped;
+  document.getElementById("bar").innerHTML=STATES.map(s=>`<span style="width:${c[s]/n*100}%;background:${COLOR[s]}"></span>`).join("");
+  document.getElementById("counts").innerHTML=`<span><b>${done}/${n}</b> run</span>`+
+    STATES.map(s=>`<span><i class="dot" style="background:${COLOR[s]}"></i>${LABEL[s]} <b>${c[s]}</b></span>`).join("")+
+    `<span>Not run <b>${n-done}</b></span>`;
+}
+function matches(k){
+  if(filter==="all")return true;
+  if(/^P\d$/.test(filter))return k[1]===filter;
+  return statusOf(k[0])===filter;
+}
+function tkHTML(tk){return tk?`<span class="tk">${esc(tk)}</span>`:""}
+function cardHTML(k){
+  const [id,pri,area,title,steps,exp,tk]=k, r=results[id]||{}, s=statusOf(id);
+  return `<article class="card" data-id="${id}" data-s="${s}">
+    <div class="head"><span class="id">${id}</span><span class="pri ${pri}">${pri}</span><span class="title">${esc(title)}</span></div>
+    ${tkHTML(tk)}
+    <ol>${steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <div class="exp"><b>Expected:</b> ${esc(exp)}</div>
+    <div class="st" role="group" aria-label="Result for ${id}">${STATES.map(v=>`<button data-v="${v}" aria-pressed="${s===v}" ${canWrite?"":"disabled"}>${LABEL[v]}</button>`).join("")}</div>
+    <textarea id="c-${id}" placeholder="What you saw (ticket number, time, History order…)" aria-label="Comment for ${id}" ${canWrite?"":"disabled"}>${esc(r.comment||"")}</textarea>
+    <div class="meta" id="m-${id}">${r.updatedAt?"Saved "+fmt(r.updatedAt):""}</div>
+  </article>`;
+}
+function renderList(){
+  const groups=[];CASES.forEach(k=>{if(!matches(k))return;let g=groups.find(x=>x.a===k[2]);if(!g)groups.push(g={a:k[2],items:[]});g.items.push(k)});
+  const el=document.getElementById("list");
+  if(!groups.length){el.innerHTML='<p class="empty">No cases match this filter.</p>';return}
+  el.innerHTML=groups.map(g=>{const d=g.items.filter(k=>statusOf(k[0])!=="Not run").length;
+    return `<section><h2>${esc(g.a)}<small>${d}/${g.items.length} run</small></h2>${g.items.map(cardHTML).join("")}</section>`}).join("");
+  el.style.display="grid";el.style.gap="26px";
+}
+function updateCard(id){
+  const card=document.querySelector(`.card[data-id="${id}"]`);if(!card)return;
+  const r=results[id]||{},s=statusOf(id);card.dataset.s=s;
+  card.querySelectorAll(".st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===s));
+  const ta=document.getElementById("c-"+id);if(ta&&document.activeElement!==ta&&!pending[id])ta.value=r.comment||"";
+  const m=document.getElementById("m-"+id);if(m&&!pending[id])m.textContent=r.updatedAt?"Saved "+fmt(r.updatedAt):"";
+}
+function groupCounts(){
+  document.querySelectorAll("#list section").forEach(sec=>{const ids=[...sec.querySelectorAll(".card")].map(c=>c.dataset.id);
+    const area=(CASES.find(k=>k[0]===ids[0])||[])[2];const all=CASES.filter(k=>k[2]===area&&matches(k));
+    const sm=sec.querySelector("h2 small");if(sm)sm.textContent=all.filter(k=>statusOf(k[0])!=="Not run").length+"/"+all.length+" run"});
+}
+function renderAll(){renderFilters();renderSummary();renderList()}
+
+const queue={};
+async function save(id,patch){
+  const cur=results[id]||{};const next={id,status:cur.status||"Not run",comment:cur.comment||"",...patch,updatedAt:new Date().toISOString()};
+  results[id]=next;renderSummary();updateCard(id);groupCounts();
+  if(!db){const m=document.getElementById("m-"+id);if(m)m.textContent="Not saved: storage is not available here";return}
+  queue[id]=(queue[id]||Promise.resolve()).then(async()=>{
+    const m=document.getElementById("m-"+id);
+    try{await db.collection("results").doc(id).set(results[id]);if(m)m.textContent="Saved "+fmt(results[id].updatedAt)}
+    catch(e){if(e&&e.code==="invalid_argument"){canWrite=false;renderList();document.getElementById("note").textContent="You can view this run, but only its owner can record results."}
+      else if(m)m.textContent="Could not save. Check your connection and try again."}
+  });
+}
+
+document.addEventListener("click",e=>{
+  const f=e.target.closest(".chip");if(f){filter=f.dataset.f;renderFilters();renderList();return}
+  const b=e.target.closest(".st button");if(b&&!b.disabled){const id=b.closest(".card").dataset.id;
+    const v=statusOf(id)===b.dataset.v?"Not run":b.dataset.v;
+    save(id,{status:v});}
+});
+document.addEventListener("input",e=>{
+  if(e.target.tagName!=="TEXTAREA")return;const id=e.target.id.slice(2);
+  const m=document.getElementById("m-"+id);if(m)m.textContent="Typing…";
+  clearTimeout(pending[id]);pending[id]=setTimeout(()=>{delete pending[id];save(id,{comment:e.target.value})},900);
+});
+document.addEventListener("focusout",e=>{
+  if(e.target.tagName!=="TEXTAREA")return;const id=e.target.id.slice(2);
+  if(pending[id]){clearTimeout(pending[id]);delete pending[id];save(id,{comment:e.target.value})}
+});
+
+renderAll();
+(async()=>{
+  try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  if(!db){document.getElementById("note").textContent="Results can't be saved in this view. Open the artifact signed in to claude.ai to record them.";return}
+  try{const u=await window.claude.use("user");if(u&&u.can){const w=await u.can("data.write");if(w===false){canWrite=false;renderList();document.getElementById("note").textContent="You can view this run, but only its owner can record results."}}}catch(e){}
+  db.collection("results").onSnapshot(snap=>{
+    snap.docChanges().forEach(ch=>{const id=ch.doc.id;
+      if(ch.type==="removed")delete results[id];else results[id]=ch.doc.data();
+      updateCard(id)});
+    renderSummary();groupCounts();
+  },err=>{document.getElementById("note").textContent="Lost the live connection to saved results. Reload the page."});
+})();
+</script>

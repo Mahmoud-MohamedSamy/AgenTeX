@@ -1,0 +1,10 @@
+const HR = '5533f730-cd59-4432-970b-86090192787d', GRP = '0c13cde7-d460-41ad-b527-56e8c2604f69';
+const ul = arr((await api('GET', '/iam/users?app_key=crm&per_page=100&page=1')).j?.data);
+const o = { now: new Date().toISOString().slice(11, 19) };
+o.hrUsers = ul.filter(u => u.orgUnitId === HR && u.status === 'active').map(u => u.displayName + ' [' + JSON.stringify(u.profileNames) + ']');
+o.supervisors = ul.filter(u => JSON.stringify(u.profileNames).includes('Supervisor')).map(u => u.displayName);
+o.group = arr((await api('GET', `/iam/groups/${GRP}/users?page=1&per_page=50`)).j?.data).map(x => x.display_name);
+const rows = arr((await api('GET', '/audit/login-history?limit=100')).j?.data);
+o.activeSessions = rows.filter(x => x.status === 'active' && new Date(x.expires_at) > new Date()).map(x => x.user_name + ' ' + x.login_at.slice(11, 16) + '→' + x.expires_at.slice(11, 16) + ' ' + (x.user_agent === 'node' ? 'api' : 'browser'));
+const led = fs.readFileSync(RUN + '/../execu_2026-12-06_crm-sharing-rules/ledger.md', 'utf8').trim().split('\n'); o.sharingLedgerLast = led.slice(-3);
+return o;

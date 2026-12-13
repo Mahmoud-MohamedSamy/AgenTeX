@@ -1,0 +1,5 @@
+# Draft ticket (8 Dec 2026) - NOT FILED
+
+Title: Sharing Rules | No module filter and no way to recalculate all modules at once
+
+<p><strong>Summary:</strong> two Zoho Sharing Rules options are missing from CRM's Data Sharing Settings. Found in the NDC-3382 run and still missing after a recheck on 8 Dec 2026.</p><p><strong>Missing 1, filter by module:</strong> Zoho lets the admin pick one module and see only its sharing rules. In CRM the Sharing Rules tab lists every module one under another, and the filters are status, access level and rule type only. With many modules and rules, finding one module's rules means scrolling through all of them.</p><p><strong>Missing 2, recalculate all modules:</strong> Zoho can recalculate sharing access for all modules in one action. In CRM each module has its own Recalculate button ("Recalculate access for {module}"), so the admin has to run it module by module.</p><p><strong>Where:</strong> Setup, Data Sharing Settings, Sharing Rules tab.</p><p><strong>Related:</strong> NDC-3382 (feature), NDC-3506 (share data with peers).</p><p><strong>Environment:</strong> NDC-Staging, 8 Dec 2026, admin account.</p>

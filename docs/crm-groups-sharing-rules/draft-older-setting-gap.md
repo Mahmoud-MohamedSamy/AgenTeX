@@ -1,0 +1,13 @@
+Title: Data Sharing | 18 modules still use the legacy "older setting" record visibility with no migration to the Zoho levels
+
+Type: Gap (not a bug). Suggested: State Backlog, Priority Medium, Module CRM, Sprint 18, Assignees eahmed, Mahmoud Mohamed, Hegazy. Parent / related: NDC-3382.
+
+Summary: In Settings > Modules and Fields > ⋮ > Access Control, 18 CRM modules still have Record visibility "Public Read/Write/Delete (older setting)". It is a fifth option next to the four Zoho levels (Public Read/Write/Delete, Public Read/Write, Public Read Only, Private). There is no migration, no warning on the module, and the name is almost the same as the first real option.
+Modules on the older setting (18): Campaigns, Customers, Transactions, Agency Code, Calls, Meetings, Subscriptions, Agency, Services, Daily Move, Cases, Purchase Orders, Sales Orders, NDCAgencies, QA FX Matrix, QA FX Matrix Ops, QA LF Source, QA LF Target. On Private: Leads, Tasks.
+Why it matters: the older setting is not the same as Public Read/Write/Delete. Users whose profile can edit records see, edit and delete all records (same). Users whose profile cannot edit records see only their own records (Public Read/Write/Delete shows them all). So the label suggests one level while the module behaves like a mix of two, and sharing rules on these modules show "no effect".
+Steps: 1. Sign in as the owner on NDC-Staging. 2. Settings > Modules and Fields. 3. Open ⋮ > Access Control on Calls (or any module above). 4. Open the Record visibility list.
+Actual: The module shows "Public Read/Write/Delete (older setting)" and the list has 5 options, two of them named "Public Read/Write/Delete". Leads (already moved to Private) shows only the 4 levels, so the older value disappears only after an admin saves a level by hand.
+Expected: Like Zoho, every module has one of the 4 levels. Please add a one-time migration where each module gets a suggested level and the admin confirms it (an automatic switch would change who sees records, e.g. read-only users would suddenly see all records). Until then, show a clear warning on modules still on the older setting and give the option a name that cannot be mixed up with Public Read/Write/Delete.
+Zoho reference: Zoho CRM sets organization-wide default access per module in Data Sharing Settings with only Private, Public Read Only, Public Read/Write and Public Read/Write/Delete; there is no legacy value.
+Environment: staging-crm.taviportal.com, Edge, 3 Dec 2026, owner account. Nothing was changed on the tenant.
+Attachment: the user's screenshot of Access Control · Tasks with the 5 options open.

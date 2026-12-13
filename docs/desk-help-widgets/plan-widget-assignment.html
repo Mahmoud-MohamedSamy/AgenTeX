@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Widget assignment test plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a QA test plan for review: plain, exact, nothing decorative.
+   IDEA: a routing board: each visitor entry point flows to a rule and then to an agent.
+   PICTURE: a flow diagram (widget → ticket/chat → rule type → agent) with case counts on each path.
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk headings, Inter body.
+   LAYOUT: title + mint summary band with the diagram, then filterable case tables per group, then questions. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#111,#eee);--mut:light-dark(#555,#aaa);--line:light-dark(#ddd,#2a2a2a);--mint:light-dark(#b8f5d0,#123b25);--mintink:light-dark(#0d3b22,#b8f5d0);--soft:light-dark(#f4f4f4,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:26px;margin-top:1.6em}h3{font-size:18px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:70ch;color:var(--mut);font-size:17px}
+.hero{background:var(--mint);color:var(--mintink)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat b{display:block;font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif}.stat span{font-size:14px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--soft)}
+.bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0}
+.filters input{font:16px Inter,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;flex:1 1 220px}
+.filters button{font:14px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 4px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.tag.p1{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.pass{background:var(--mint);color:var(--mintink);border-color:transparent}
+.tag.find{border-color:#c0392b;color:light-dark(#a02a1d,#ff8a7a)}
+.tag.inc{border-style:dashed}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px;margin:12px 0;max-width:90ch}
+ol li,ul li{margin:.3em 0}
+.empty{color:var(--mut);padding:10px 0;display:none}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:820px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="band"><div class="wrap">
+<h1>Do Help Widget tickets and chats reach the right agent?</h1>
+<p class="lead">A test plan for review. Tickets submitted from the Help widget should be assigned by Desk assignment rules, either directly to an agent or by round robin. Chats started from the widget should be routed by Omnichannel chat routing. Every case is listed below. None has been run yet. Results from the 1–2 Dec Help Widgets run are shown next to the cases they cover. Drafted 6 Dec 2026.</p>
+</div></section>
+
+<section class="band hero"><div class="wrap grid">
+<div>
+<div class="stats" id="stats"></div>
+<p style="margin-top:18px;font-size:15px">Every case is run end to end through the widget, the way a visitor would use it. Results are checked on the ticket or chat: who it is assigned to, its history or audit line, and the agent's notification.</p>
+</div>
+<div class="fig" aria-label="Flow from widget to agent"><svg id="flow" role="img"></svg></div>
+</div></section>
+
+<nav class="band bar" style="padding-block:0"><div class="wrap">
+<div class="scroll" id="nav"></div>
+<div class="filters"><input id="q" type="search" placeholder="Search cases, e.g. offline, skill, JWT" aria-label="Search cases">
+<button data-f="all" aria-pressed="true">All</button><button data-f="P1" aria-pressed="false">P1 only</button><button data-f="new" aria-pressed="false">Never run</button><button data-f="known" aria-pressed="false">Has 2 Dec result</button></div>
+</div></nav>
+
+<section class="band" style="padding-top:12px"><div class="wrap">
+<h2 id="scope">Scope and setup</h2>
+<div class="note"><b>In scope:</b> how tickets and chats coming from the Help widget are assigned. This covers signed-in, JWT-signed and guest visitors; ticket form, guided help and AI step entry points; direct and round-robin assignment rules; round-robin preferences (offline agents, thresholds, backlog); skills; Omnichannel chat routing (all methods and routing rules); workspace department override; the shared widget against Wonder Travel's own widget; notifications and history.<br><b>Out of scope:</b> widget appearance, KB, security and the JS API. These were already covered on 1–3 Dec.</div>
+<ol>
+<li><b>Tenant:</b> NDC-Staging (Wonder Travel's own widget) is proposed as the main ground. The shared "Tavi support (staging apps)" widget on desk.anyware.software is used only for the X cases. See question 1.</li>
+<li><b>People:</b> one QA department, <b>QA HWA Dept</b>, with 3 agents who can sign in (A1, A2, A3) plus the owner. Their presence is held online or offline by a keep-alive script. For chats, each agent keeps an operator console open, because 2 Dec showed that API presence alone gets no chats.</li>
+<li><b>Visitors:</b> one signed-in Help Center account, one JWT visitor (temporary JWT widget) and one guest. Guests can file tickets but cannot chat (NDC-2819).</li>
+<li><b>Backup before the run:</b> the department's rules, rule order, round-robin preferences, skills, chat routing settings and rules, and the widget and workspace rows. Everything created is written to the ledger with the "QA HWA" prefix, then deleted and purged afterwards.</li>
+<li><b>Evidence:</b> a screenshot only for failed cases, with live Zoho next to TAVI where Zoho has the same feature.</li>
+</ol>
+<div id="groups"></div>
+<p class="empty" id="none">No case matches this filter.</p>
+
+<h2 id="questions">Questions before the run</h2>
+<ol>
+<li><b>Where to run:</b> NDC-Staging only? Or also the live Support department on desk.anyware.software for the shared-widget cases X-01..X-03? The live run needs a temporary QA rule in Support again, which is removed afterwards, as on 2 Dec.</li>
+<li><b>Chat-to-ticket (C-17, C-18):</b> it is off on the tenant ("integration_disabled"). May I turn it on for QA HWA Dept and turn it off again afterwards?</li>
+<li><b>Department "Round robin" with no rule (R-14):</b> the 2 Dec finding HW-F1 was never filed. Should it be confirmed in this run and then filed?</li>
+<li><b>Zoho comparison (Z cases):</b> may I use the Zoho trial to check ASAP ticket assignment and SalesIQ routing? Changes would be kept small and cleaned up, as with Guided Conversations.</li>
+</ol>
+<footer><p>Sources: docs/desk-help-widgets/spec-desk-help-widgets.md (groups I and J); executions/execu_2026-12-01_help-widgets/results.md and ledger.md (round 3: tickets #90–#94, chat routing rule); spec-v2-assignment-rules-skills.md (rule and round-robin behaviour). Status chips show the 2 Dec results; the plan re-runs every case.</p></footer>
+</div></section>
+
+<script>{
+const G=[
+{id:'T',name:'Tickets: direct rules (specific agent)',c:[
+['T-01','Signed-in visitor files a ticket; direct rule "Subject starts with QA HWA → A2"','Assigned to A2; history names the rule','P1','Passed 2 Dec (#62, #63, #80)'],
+['T-02','Same rule, guest visitor (with captcha)','Assigned to A2; guest contact created','P1',''],
+['T-03','Same rule, JWT-signed visitor','Assigned to A2; contact = JWT email','P1',''],
+['T-04','Criteria on a contact field (e.g. email domain = qa-hwa.test)','Matching visitor → A2; other domain → not by this rule','P2',''],
+['T-05','Criteria on the ticket channel / source (Web, Help Center), if the criteria list has it','Only widget tickets match; a Desk-created control ticket does not','P1',''],
+['T-06','Criteria on a custom field the visitor fills on the widget form','Rule matches the value entered in the widget','P1',''],
+['T-07','Criteria on priority: workspace tier Priority sets High','High-priority widget ticket → A3','P2','Tier sets High: Passed 2 Dec (#87)'],
+['T-08','Direct rule to a team instead of an agent','Ticket team set; owner as the rule says','P2',''],
+['T-09','Direct rule while A2 is offline','Direct assigns anyway (direct ignores presence), the same as tickets from other channels','P1',''],
+['T-10','Two rules match; reorder them and file again','First rule in order wins both times','P1',''],
+['T-11','Direct rule set to inactive','Not applied; falls through to the next rule or round robin','P1','Passed 2 Dec for RR (#75)'],
+['T-12','Direct rule with "move to department" + assign','Ticket moves and is assigned; the visitor still sees it in My tickets','P2',''],
+['T-13','Rule on Update: visitor replies from My tickets in the widget (e.g. status Reopened → A1)','Update rule fires on the widget reply','P2',''],
+['T-14','Ticket with an attachment from the widget','Assigned like any other ticket','P2',''],
+['T-15','Ticket created from a guided-help dead end','Assigned by the matching rule (subject carries the guided path)','P1',''],
+['T-16','Ticket created after the AI assistant step','Assigned by the matching rule','P2',''],
+['T-17','Widget form leaves owner empty (no default owner = creator)','Owner comes only from rules; no rule → Unassigned','P1','']]},
+{id:'R',name:'Tickets: round robin',c:[
+['R-01','Sequential RR, A1 + A2, 4 widget tickets','A1, A2, A1, A2','P1','Passed 2 Dec (#71–#74, #91–#94)'],
+['R-02','Sequential RR, A1 + A2 + A3, 6 tickets','A1, A2, A3, A1, A2, A3','P1',''],
+['R-03','Load-based RR with unequal open tickets','Agent with fewest open tickets first, then shared','P1',''],
+['R-04','Skill-based RR: skill added by criteria on the widget ticket','Only agents with every skill get it; no skill → any eligible agent','P1',''],
+['R-05','RR over a team pool','Team members in turn','P2',''],
+['R-06','A2 offline (signed out)','A2 skipped; history marks SKIPPED','P1',''],
+['R-07','"Assign tickets to offline agents" on, A2 offline','A2 is included again','P1','Passed 2 Dec (#62/#63)'],
+['R-08','All agents offline → backlog; A2 comes online with Assign backlogs on','Backlog ticket assigned to A2 within about 1 min','P1','Passed 2 Dec (#78)'],
+['R-09','Department threshold 1, both agents at 1','New widget ticket goes to backlog','P1',''],
+['R-10','Agent-level threshold (A1 = 1, A2 = 5)','A1 stops at 1; A2 keeps receiving','P2',''],
+['R-11','Assign on closure: agent closes a ticket while a widget ticket waits','Waiting ticket goes to that agent','P2',''],
+['R-12','RR master switch off','No RR; ticket stays unassigned','P2',''],
+['R-13','RR rule inactive','Unassigned; rule back on → next ticket assigned','P1','Passed 2 Dec (#75)'],
+['R-14','Department Routing = "Round robin" with no RR rule','Expected: assigned in turn. 2 Dec: unassigned on every channel','P1','Finding 2 Dec (HW-F1, not filed)'],
+['R-15','Mixed channels: widget, email and Desk tickets in one rotation','One shared rotation; widget tickets are not counted separately','P1',''],
+['R-16','Direct rule + RR in the same department','Direct matches skip the rotation; others take the next agent','P1',''],
+['R-17','Burst: 10 widget tickets in 10 s','No ticket assigned twice; counts even','P2',''],
+['R-18','Agent online but Email channel availability off','Agent skipped (checks NDC-2811 on widget tickets)','P2','']]},
+{id:'C',name:'Chats: Omnichannel routing',c:[
+['C-01','Default department routing One by one, 2 operators, 4 chats','Operators in turn','P1','Passed 2 Dec (default router)'],
+['C-02','Routing rule "visitor question starts with QA HWA → specific operator"','Chat goes to that operator; audit shows assigned:chat_routing:<rule>','P1','Passed 2 Dec (rule 3fe4043a)'],
+['C-03','Least busy method with unequal open chats','Least busy operator gets it','P1',''],
+['C-04','Simultaneous (all at once)','All online operators are offered it; first to accept owns it','P1',''],
+['C-05','Last attendee: returning visitor chats again','Same operator as last time if online','P2',''],
+['C-06','Contact owner routing','Chat goes to the visitor contact\'s owner','P2',''],
+['C-07','Best skill match','Operator with the matching skill','P2',''],
+['C-08','Operator online by API but console closed','Not offered the chat (2 Dec: missed); confirm intended','P1','Inconclusive 2 Dec (I4)'],
+['C-09','Operator does not accept in time','Offered to the next operator','P1',''],
+['C-10','Max concurrent chats reached for A1','Next chat goes to A2 or waits','P2',''],
+['C-11','No operator online','Missed chat; visitor offered to leave a message','P1','Leave a message built (2 Dec)'],
+['C-12','Routing rule inactive, then rule order with 2 matching rules','Inactive skipped; first in order wins','P2',''],
+['C-13','Which department\'s routing runs: chat widget department vs Help widget department','Documented; 2 Dec chat landed in "Complain", not "Tech"','P1','Finding 2 Dec (J4)'],
+['C-14','JWT-signed visitor chat','Routed the same; operator sees the identified contact','P1',''],
+['C-15','Operator transfers the chat to another operator','New owner; history shows the transfer','P2',''],
+['C-16','Guest tries to chat','Not offered (signed-in only, NDC-2819)','P2','Decision NDC-2819'],
+['C-17','Missed chat / left message becomes a ticket','Ticket assignment rules assign it','P1','Blocked 2 Dec (chat-to-ticket off)'],
+['C-18','Chat ended → converted to ticket','Ticket owner = operator, or rules if none; transcript attached','P2','Blocked 2 Dec']]},
+{id:'X',name:'Tenants and workspaces',c:[
+['X-01','Shared widget: Wonder Travel visitor files a ticket','Lands in main tenant Support; main tenant\'s rules run, not Wonder Travel\'s','P1','Passed 2 Dec (#80, #90)'],
+['X-02','Wonder Travel\'s own widget with its "All Tickets" RR rule','Assigned in Wonder Travel by its rule','P1','Inconclusive 2 Dec (#7802)'],
+['X-03','Workspace row department override','Ticket goes to that department and its rules run','P1','Passed 2 Dec (#79)'],
+['X-04','Workspace disabled after a ticket was assigned','Assignment kept; agent can still reply','P2','']]},
+{id:'N',name:'Notifications, history and what the visitor sees',c:[
+['N-01','Agent notification on assignment (bell + email)','Assigned agent notified once','P1',''],
+['N-02','Ticket history line','Shows the rule name and "Round robin" / "Direct"','P1',''],
+['N-03','Visitor sees the agent name on the ticket / chat in the widget','Name shown once assigned','P2',''],
+['N-04','Reassignment by a rule on update','Old and new owner both notified as Desk does on other channels','P2','']]},
+{id:'Z',name:'Zoho comparison (needs approval)',c:[
+['Z-01','Zoho ASAP ticket + assignment rule (direct)','Record Zoho behaviour for T-01..T-05','P2',''],
+['Z-02','Zoho ASAP ticket + round robin','Record behaviour for R-01, R-06, R-08','P2',''],
+['Z-03','Zoho SalesIQ routing from ASAP chat','Record methods vs C-01..C-07','P2','']]},
+{id:'E',name:'End to end',c:[
+['E2E-1','Visitor reads an article → files a ticket → direct rule → agent replies → visitor sees the reply in My tickets','Full path works','P1','Passed 2 Dec'],
+['E2E-2','Burst of widget tickets with RR + threshold → backlog → agent closes one → backlog assigned','Correct owners all the way','P1',''],
+['E2E-3','Signed-in visitor chats → routed → no answer → left message → ticket assigned by rule','Chat and ticket both owned','P1','']]}
+];
+const all=G.flatMap(g=>g.c.map(c=>({g:g.id,id:c[0],s:c[1],e:c[2],p:c[3],k:c[4]})));
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const chip=k=>!k?'<span class="tag">Never run</span>':/^Passed|built/.test(k)?`<span class="tag pass">${esc(k)}</span>`:/^Finding/.test(k)?`<span class="tag find">${esc(k)}</span>`:`<span class="tag inc">${esc(k)}</span>`;
+const p1=all.filter(c=>c.p==='P1').length,known=all.filter(c=>c.k).length;
+document.getElementById('stats').innerHTML=[[all.length,'cases in total'],[p1,'P1 cases'],[all.length-known,'never run before'],[known,'have a 2 Dec result']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+document.getElementById('nav').innerHTML='<a href="#scope">Setup</a>'+G.map(g=>`<a href="#g-${g.id}">${esc(g.name.split(':')[0])} (${g.c.length})</a>`).join('')+'<a href="#questions">Questions</a>';
+let f='all';
+function render(){const q=document.getElementById('q').value.trim().toLowerCase();let shown=0;
+document.getElementById('groups').innerHTML=G.map(g=>{const rows=all.filter(c=>c.g===g.id&&(f==='all'||(f==='P1'&&c.p==='P1')||(f==='new'&&!c.k)||(f==='known'&&c.k))&&(!q||(c.id+c.s+c.e+c.k).toLowerCase().includes(q)));shown+=rows.length;if(!rows.length)return'';
+return `<h2 id="g-${g.id}">${esc(g.name)}</h2><table class="stack"><thead><tr><th>ID</th><th>Case</th><th>Expected</th><th>Priority</th><th>Status (2 Dec)</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(c.s)}</td><td>${esc(c.e)}</td><td><span class="tag ${c.p==='P1'?'p1':''}">${c.p}</span></td><td>${chip(c.k)}</td></tr>`).join('')}</tbody></table>`}).join('');
+document.getElementById('none').style.display=shown?'none':'block'}
+document.getElementById('q').addEventListener('input',render);
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+render();
+const s=document.getElementById('flow');
+const cnt=id=>G.find(g=>g.id===id).c.length;
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,sm=W<520;const col=[W*.13,W*.45,W*.82];
+const n=[[col[0],H*.5,sm?'Widget':'Help widget','visitor'],[col[1],H*.22,'Ticket','form, guided, AI'],[col[1],H*.78,'Chat','signed-in only'],[col[2],H*.12,'Direct rule',cnt('T')+' cases'],[col[2],H*.42,'Round robin',cnt('R')+' cases'],[col[2],H*.78,'Chat routing',cnt('C')+' cases']];
+const e=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,4]];const bw=sm?84:128,bh=sm?46:54;
+s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`+
+e.map(([a,b])=>{const A=n[a],B=n[b];const dash=a===2&&b===4?' stroke-dasharray="4 4"':'';return `<path d="M${A[0]+bw/2} ${A[1]} C ${(A[0]+B[0])/2} ${A[1]}, ${(A[0]+B[0])/2} ${B[1]}, ${B[0]-bw/2-4} ${B[1]}" fill="none" stroke="currentColor" stroke-width="1.6"${dash} marker-end="url(#ar)"/>`}).join('')+
+n.map(x=>`<g><rect x="${x[0]-bw/2}" y="${x[1]-bh/2}" width="${bw}" height="${bh}" rx="10" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/><text x="${x[0]}" y="${x[1]-3}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${sm?12:15}" fill="var(--ink)">${x[2]}</text><text x="${x[0]}" y="${x[1]+15}" text-anchor="middle" font-size="${sm?10:12}" fill="var(--mut)">${x[3]}</text></g>`).join('');
+s.setAttribute('aria-label','Help widget sends tickets to direct rules or round robin, and chats to chat routing; a missed chat can become a ticket that round robin assigns (dashed)')};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}</script>
+</body></html>

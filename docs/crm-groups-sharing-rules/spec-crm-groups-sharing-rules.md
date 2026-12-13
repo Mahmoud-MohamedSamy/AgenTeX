@@ -7,13 +7,17 @@
 | PRD | **None in Plane** (searched 29 Nov 2026). Related: NDC-2417 items 5, 16, 17; NDC-2412 (visibility follows profile rank); Desk NDC-2300 and NDC-2301. |
 | Requirements | `crm-groups-sharing-rules-requirements.md` (R1–R35, six parts). Plane: **NDC-3382** "CRM Groups and Sharing Rules" (filed 29 Nov 2026; text in `plane-draft/description-final.html`). |
 | Build state (29 Nov 2026) | **Not built — the whole feature is missing.** No page, permission or API exists; every route returns 404. Groups A–L and E2E are the **acceptance tests** for when the feature ships. Group Y can run today. |
+| Build state (2 Dec 2026) | **Built** (build `2026.12.02-027bb5ff`). Groups, Data Sharing Settings (4 levels + sharing rules), record Share and Shared to/by Me views all exist. §2.5 is the real contract; it replaces §2.1–§2.4 where they differ. Group Y is retired (it checked the 404s). "Role" in Zoho = **org unit** in TAVI (`org_unit`, `org_unit_tree` = with sub-units). |
+| Run accounts (2 Dec 2026) | Only two non-admin logins exist: **S** = Mahmoud Samy (User, org unit Sales) and **M** = mahmoud.mahamed1515 (Manager, org unit HR). **ADM** = ndc-staging-owner. Access rows use these three plus the QA module `qa_reg_custom`, so no real module changes level. Rows needing more users (peers, deactivated, read-only profile) are Blocked. |
+| Build state (6 Dec 2026) | Front end unchanged since 2 Dec (`index-CukL_BZn.js`, byte-identical). NDC-3382 is Ready For Test; NDC-3486..3489, 3497, 3498 in Bug, NDC-3500 Backlog. Full rerun of A–L + E2E, plus the new **Group HR — hierarchy regression**. |
+| Run accounts (6 Dec 2026) | ADM = ndc-staging-owner; **M** = mahmoud.mahamed1515 (Manager); **S** = Mahmoud Samy (User); plus three QA Desk logins given a CRM profile for this run only and removed after: **X1** = QA Team 1 (Supervisor), **X2** = Test User 1 (User), **X3** = Customer Experience Specialists 2 (User). Placement for Group HR in §HR.0. Baseline of every user's profile, org unit and reporting manager is in `executions/execu_2026-12-06_crm-sharing-rules/baseline/`. |
 | Expected behaviour | (1) Zoho CRM docs (`reference/zoho-docs-inventory.md`; ids G-, D-, S-, T- below); (2) common sense for save, security and performance rows. Rows that rest on behaviour Zoho does not document are tagged `[undoc]`; they need a dev decision or a live Zoho check before they can Fail. |
 | Written | 29 Nov 2026 from the bundle (456 chunks, `index-DouRcQd7.js`), the live API (GET only) and the Zoho docs. |
 
 ---
 
 ## 0 How to run
-1. **Order.** §1 preconditions and baseline, then Y (today), then A → B → C → D → E → F → G → H → I → J → K → L → E2E, then cleanup, then baseline diff.
+1. **Order.** §1 preconditions and baseline, then Y (today), then A → B → C → D → E → F → G → H → I → J → K → L → HR → E2E, then cleanup, then baseline diff. Run HR-01 first of all as the hierarchy reference, and again at the end.
 2. **Serial.** Every row that writes a group, a default-access level or a sharing rule. These are tenant-wide, and the rule calculation is per module. Parallel writers change each other's results.
 3. **Exclusive.** `[perf]` rows and every row that waits for a rule calculation run alone.
 4. **Access checks.** Each access check signs in as the named user and checks three things:
@@ -156,9 +160,35 @@ None of these users may have `metadata.records.view_all`: it hides every visibil
   - Notify;
   - Manage Sharing.
 
+### 2.5 Real contract (build 2 Dec 2026, from the bundle and the live API)
+**Groups** (`/settings/security/groups`, `/groups/new`, `/groups/:id`, `/groups/:id/edit`)
+- `GET /iam/groups?search&page&per_page`, `GET /iam/groups/directory`, `GET|PUT|DELETE /iam/groups/{id}` (PUT sends `version`), `POST /iam/groups {name, description, members}`.
+- `GET /iam/groups/{id}/users` (with "how they are in"), `GET /iam/groups/{id}/usages`, `GET /iam/users/{id}/groups`, `POST|DELETE /iam/users/{id}/groups/{gid}`, `GET /iam/me/groups` (`direct`, `inherited`).
+- Member kinds: users, org units, org units and sub-units, groups. Name ≤ 200, not allowed `^ ~ # % & * ( ) + = { } [ ] | ; , < >`; "Group name already exists"; at least one member; a max member count; cycles refused ("A group cannot contain itself…").
+- Delete is **blocked** while used ("This group is still used in the places below…"). Usage types: member of another group, sharing rule, workflow rule, approval process, review process, assignment rule. Record / report / dashboard / folder / view shares and app placement **do not block** ("These shares stop giving access when the group is deleted").
+- Detail tabs: Users, Members, Used in. User details have a Groups section; the last member cannot be removed there.
+
+**Data Sharing Settings** (`/settings/security/data-sharing`, tabs Default access, Sharing Rules)
+- `GET /data-sharing` → per module `record_visibility`, `rules_apply`, `rules {total, active, active_criteria}`, `limits {max_active 25, max_active_criteria 10}`, `recalculation {status, processed, total, …}`.
+- Level set with `PUT /modules/{id}/record-visibility {mode}`; CRM modes `hierarchy` (Private), `public_read_only`, `public_read_write`, `public_read_write_delete`, plus legacy `public` ("older setting").
+- Rules: `GET|POST /modules/{m}/sharing-rules`, `GET|PUT|DELETE …/{rid}`, `PATCH …/{rid}/active {is_active, row_version}`, `GET …/criteria-fields`, `GET|POST …/recalculation`.
+- Rule body: `{name, description, rule_type: owner|criteria, source {kind, id} (owner only), target {kind: org_unit|org_unit_tree|user_group|all_users, id}, access_level: read|read_write|read_write_delete, superiors_allowed, is_active, criteria[], criteria_pattern}`; PUT sends `row_version`.
+- Criteria: up to 25 conditions, own fields only, fixed values only (no relative dates, no current user, no related / formula fields). Type cannot change after create.
+- Error codes: `SHARING_RULE_NAME_REQUIRED|NAME_TOO_LONG|DESCRIPTION_TOO_LONG|TYPE_NOT_SUPPORTED|SOURCE_INVALID|TARGET_INVALID|ACCESS_INVALID|CRITERIA_REQUIRED|CRITERIA_INVALID|NOT_FOUND|NAME_EXISTS|MODIFIED|LIMIT`, `SHARING_RULES_NOT_SUPPORTED`, `SHARING_RECALCULATION_IN_PROGRESS`, `SHARING_PRINCIPALS_UNAVAILABLE`.
+
+**Record share** (record › Share / Manage Sharing)
+- `GET /modules/{m}/records/{r}/access` (`can_share`, `shared_access`), `GET|PUT|DELETE …/shares`, `DELETE …/shares/{sid}`. PUT body `{shares: [{principal {kind, id}, access: read|read_write|full_access}], notify}`; max 50 per record.
+- Kinds: user, org unit, org unit and sub-units, group, all users. Only while the module is Private or Public Read Only. Full access can delete and change owner but cannot re-share.
+- Codes: `RECORD_SHARE_NOT_SUPPORTED|FORBIDDEN|PRINCIPAL_INVALID|ACCESS_INVALID|LIMIT|CONFLICT|NOT_FOUND|PRINCIPALS_UNAVAILABLE`. Notification type `crm.record.shared`.
+- System views "{Module} Shared to Me" / "Shared by Me"; API `?view=shared_with_me|shared_by_me`.
+
+**Elsewhere:** groups in workflow email recipients (`usergroup`), approval approvers, review processes, assignment rules, view sharing ("Selected users and groups"), report / dashboard sharing (`user_group`), note @mentions; audit log entity `user_group`.
+
+**Not found in the build:** sharing a record's related lists with it (NDC-3382 item 28).
+
 ---
 
-## Group Y — Current build checks `[today]`
+## Group Y — Current build checks `[today]` (retired 2 Dec 2026: the feature is built)
 | ID | Tags | Steps | Expected |
 |---|---|---|---|
 | Y1 | [api][today] | GET every groups route in the missing list | 404 (R1, R32) |
@@ -385,6 +415,44 @@ Run each row as B1 with only rule access, and as O with no access, after F1.
 | L11 | [a11y] | Keyboard-only create group / rule / share; screen-reader labels; focus after a dialog | operable; labels read correctly |
 | L12 | [ui] | Mobile width 375 px for the Setup pages | no horizontal scroll; the dialogs fit |
 
+## Group HR — Hierarchy regression (sharing must not break the hierarchy)
+Goal: the hierarchy (Private = owner + the owner's superiors) gives the same access before, during and after every sharing action. Sharing only **adds** access; nothing in Groups, Default access, Sharing Rules or Record Share may take hierarchy access away, widen it, or change the hierarchy setting.
+
+**HR.0 Setup** (Leads, Private; Role mode; restore after):
+
+| User | Profile (rank) | Org unit |
+|---|---|---|
+| M | Manager (500) | HR |
+| X1 | Supervisor (300) | HR |
+| S | User (100) | HR |
+| X2 | User (100) | HR (peer of S) |
+| X3 | User (100) | Team 1 (child of HR) |
+
+One lead per user, named `QA SR HR <user>`. **Expected hierarchy** (as built, seen 6 Dec 2026): a higher profile sees lower profiles' records in the same org unit **and in every org unit below it**; sibling units never; the same profile does not see peers; ADM sees everything. So M sees M, X1, S, X2, X3; X1 sees X1, S, X2, X3; S, X2, X3 see only their own. The 27 Oct note (NDC-2412) said "never across org units"; Zoho uses the role tree without a profile-rank condition. Which one is right is an open decision — until then the built behaviour is the reference for regression.
+
+| ID | Tags | Steps | Expected |
+|---|---|---|---|
+| HR-01 | [data] | No rules, no shares. Each user: list, GET by id, edit (PATCH a field) of every QA SR HR lead | matches the expected hierarchy; record whether a superior can edit and delete a subordinate's lead `[undoc]` |
+| HR-02 | [api] | `GET /iam/me/subordinates` for each user | record it: on 6 Dec it lists reporting-line reportees only, even in Role mode (not the role-hierarchy subordinates) |
+| HR-03 | [data] | Owner rule Sales → HR, Read | HR-01 matrix unchanged for every HR lead; rule access added only for Sales-owned leads |
+| HR-04 | [data] | Owner rule HR → Team 1 (org unit), Read, Superiors off | X3 reads HR leads, cannot edit; M / X1 / S / X2 unchanged |
+| HR-05 | [data] | Same rule with Superiors Allowed on | who counts as a superior of Team 1 is recorded; HR-01 results unchanged |
+| HR-06 | [data] | Owner rule HR → HR (same unit), Read | S reads X2's lead and the reverse (works like share with peers), no edit; M / X1 keep their edit rights. Delete the rule → S and X2 lose each other; M / X1 keep access |
+| HR-07 | [data] | Criteria rule on a field of M's lead → org unit HR, Read/Write. Then switch it off | while on: S, X2 edit M's lead; off: they lose it; M and X1 unchanged throughout |
+| HR-08 | [data] | Share X2's lead with S (Full access), then Revoke all | S gains then loses; M and X1 still see and edit X2's lead after the revoke (indirect access stays, S-49) |
+| HR-09 | [data][undoc] | ADM shares an ADM lead with X3 only | record whether X3's superiors (M, X1 in parent HR) gain access too; Zoho: record share goes to the named user only |
+| HR-10 | [data] | Recalculate Leads; then run HR-01 again | identical to HR-01 |
+| HR-11 | [data] | Leads Private → Public Read Only → back to Private | Public RO: everyone reads; only owner + hierarchy edit. Back on Private: HR-01 matrix exactly |
+| HR-12 | [data] | Change owner of S's lead to X3, then back | M / X1 lose it while X3 owns it (other unit); access returns after the change back |
+| HR-13 | [data] | Promote X2 from User to Supervisor, then back | while Supervisor: X2 sees S's lead, X1 no longer sees X2's lead (same rank); back: HR-01 |
+| HR-14 | [data] | Move S from HR to Team 1, then back | while in Team 1: M / X1 lose S's lead; X3 does not gain it (peer); back: HR-01 |
+| HR-15 | [data] | Hierarchy preference Role → Reporting; set X3's reporting manager = M; then back to Role and clear | Reporting: M sees X3's lead (reportee) and HR-01 records follow the reporting lines; sharing rules still add. Back on Role: HR-01 and the setting version only moved by our two writes |
+| HR-16 | [data] | Group with member HR + sub-units used as a rule target; delete the rule and the group | hierarchy results unchanged at every step |
+| HR-17 | [data] | M runs a Leads report and the Leads export | include S's, X1's and X2's leads (hierarchy), exclude X3's |
+| HR-18 | [data] | M opens "Leads Shared to Me" | lists only leads shared with M, not hierarchy leads |
+| HR-19 | [api] | Hierarchy preference value and version, user profiles, org units, reporting managers after the whole run | equal to the baseline (plus our own writes, set back) |
+| HR-20 | [data] | Tasks module (own level): task owned by S | follows the Tasks level and the same hierarchy as HR-01 |
+
 ## E2E journeys
 | ID | Journey | Expected |
 |---|---|---|
@@ -441,7 +509,7 @@ Run each row as B1 with only rule access, and as O with no access, after F1.
 | Where groups are used | G-23..G-31 | D4–D6, K1–K5 |
 | Groups API, audit, limits | G-32..G-47 | B11, C12, D8, D9, A10 |
 | Default access | D-01..D-18 | E1–E13, Y4, Y5 |
-| Peers + hierarchy | D-19..D-23 | E14, E15, K7 |
+| Peers + hierarchy | D-19..D-23 | E14, E15, K7, HR-01..HR-20 |
 | Owner-based rules | S-01..S-09 | F1–F17 |
 | Criteria rules | S-10..S-15 | G1–G12 |
 | Life cycle, limits, calculation, API | S-16..S-39 | H1–H14 |

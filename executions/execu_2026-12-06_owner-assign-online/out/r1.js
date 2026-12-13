@@ -1,0 +1,13 @@
+const o = {};
+const rules = await api('GET', '/workflow/rules?take=200');
+const rs = arr(rules.j?.data);
+o.rulesStatus = rules.s; o.ruleCount = rs.length;
+const kinds = {};
+for (const r of rs) for (const a of (r.actions || [])) if (a.type === 'OwnerAssignment') kinds[a.ownerTargetKind] = (kinds[a.ownerTargetKind] || []).concat(r.name + (r.isActive ? '' : ' (off)') + ' val=' + String(a.ownerValue).slice(0, 40) + ' online=' + a.ownerOnlyOnlineUsers);
+o.kinds = kinds;
+const lh = await api('GET', '/audit/login-history?status=Active&take=200&limit=200');
+o.lhStatus = lh.s;
+const rows = arr(lh.j?.data);
+o.lhKeys = rows[0] ? Object.keys(rows[0]) : short(lh.j, 300);
+o.active = rows.map(x => [x.user_display_name || x.userDisplayName || x.display_name || x.user_name || x.userName || x.user_id || x.userId, x.status, x.expires_at || x.expiresAt, (x.created_at || x.loginAt || x.login_at || '').slice(0,19), x.app_key || x.appKey].join(' | '));
+return o;

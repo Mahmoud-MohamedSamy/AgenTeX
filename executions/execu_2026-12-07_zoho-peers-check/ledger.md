@@ -1,0 +1,9 @@
+- 11:58 baseline: Manager role peers false; u01 7746844000000636599 + u02 7746844000000636626 Manager/Standard; Leads private
+- 11:58 created profile QA Peers Profile B 7746844000000721002
+- 11:58 u02 profile -> QA Peers Profile B
+- 11:59 leads created: "id":"7746844000000636599" "id":"7746844000000636626"
+- 12:00 Manager role share_with_peers -> true
+- 12:03 QA Peers Profile B: Edit Leads -> off
+- 12:04 revert: Manager peers false, u02 -> Standard, delete QA Peers Profile B
+- 12:06 deleted 2 QA PEER leads
+- 12:06 final check done
