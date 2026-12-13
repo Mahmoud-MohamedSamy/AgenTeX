@@ -1,0 +1,15 @@
+eval(fs.readFileSync(RUN + '/out/rp-h.js', 'utf8').replace(/^const /gm, 'var '));
+const o = {}; const P = (k, v) => { o[k] = v; fs.appendFileSync(RUN + '/out/rr-log.jsonl', JSON.stringify({ k, v }) + '\n'); };
+const cur = (await api('GET', `/workflow/review-processes/${PL}`)).j?.data; RS.plRulesOrig = cur.rules; saveRS();
+const web = { kind: 'Comparison', field: 'lead_source', operator: 'Equal', negate: null, caseInsensitive: null, stringValue: null, value: { kind: 'string', stringValue: 'web', intValue: null, doubleValue: null, boolValue: null, timestampValue: null, listValue: null }, values: null, operands: null };
+const up = { ...cur, rules: [{ name: 'Rule 1 web', criteria: web, reviewers: [{ kind: 'users', values: [U.A] }], strategy: 'broadcast', isFallback: false }, { name: 'Others', criteria: null, reviewers: [{ kind: 'users', values: [U.O] }], strategy: 'broadcast', isFallback: true }] };
+for (const k of ['id', 'moduleId', 'isActive', 'rejectionReasons', 'eventFunctions', 'pendingRecordCount', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy', 'legacyApiWarning', 'displayOrder', 'version']) delete up[k];
+P('RP-14 patch', E(await api('PATCH', `/workflow/review-processes/${PL}`, up)).slice(0, 200));
+const reqOf = async id => (await waitFor(async () => (await rstate(id)).req, 90, 3000));
+const a = await mkLead('Mahmoud Samy', 'QA REG RP RR 14 chat', { lead_source: 'chat' }); const b = await mkLead('Mahmoud Samy', 'QA REG RP RR 14 web', { lead_source: 'web' }); RS.rr.r14a = a.id; RS.rr.r14b = b.id; saveRS();
+const qa = await reqOf(a.id), qb = await reqOf(b.id);
+const ra = (await api('GET', `/workflow/reviews/${qa}`)).j?.data, rb = (await api('GET', `/workflow/reviews/${qb}`)).j?.data;
+const nm = id => ({ [U.A]: 'MMohamed', [U.O]: 'Owner' })[id] || id;
+P('RP-14', { chat: (ra?.reviewerUserIds || []).map(nm), web: (rb?.reviewerUserIds || []).map(nm) });
+const back = { ...up, rules: RS.plRulesOrig }; P('RP-14 restore', E(await api('PATCH', `/workflow/review-processes/${PL}`, back)).slice(0, 100));
+return o;

@@ -81,3 +81,71 @@
 **Final state:** all 48 QA REG WF rules are inactive (verified 13:45 UTC; still active: 0).
 
 **WF-46 closed (user, 1 Dec):** each profile can be given workflow rule access by design; some companies want every profile to manage rules. Not a finding. WF-46 is PASS.
+
+## 10 PM retest (1 Dec, ~20:05–20:20 UTC): nothing fixed
+- **F-WF-1: STILL OPEN.** Live check on the fresh lead "QA REG WF R1 pm": the Field Update ran; the Task, Create Record, Owner Assignment, Webhook, Email (not visible), scheduled Field Update (120 s) and date-time rule (+60 s) did not.
+- **F-WF-2: STILL OPEN.** No execution row was written during the retest. The newest CRM row is 1 Dec 13:15:33 (a single row), and before that 28 Nov 19:47.
+- **F-WF-3: STILL OPEN.** Rule B still doesn't run in the same save as rule A.
+- **F-WF-4: STILL OPEN** at save (guard-first conditions refused). Extra info: the multi-condition rule saved with the swapped order works at run time; first match wins and a record that matches nothing gets no action.
+- **NDC-2510: still open.** An invalid task status is still accepted at save.
+- **Verdicts:**
+  - FAIL: 11, 12, 17, 21, 22, 25, 27, 29, 35, 42.
+  - BLOCKED: 14, 20, 24, 28, 31, 32, 39.
+- **New items from the retest:** rule "QA REG WF 22 pm probe" (inactive; the 17 pm probe save was refused, so it was not created), plus leads R1 pm, 21, 35, 11 pm (deleted), 20 pm, 27 pm, 17 web/chat/ref, 12 pm, 29 pm.
+- **All QA REG WF rules are inactive** (checked after the retest: 49 rules, 0 active).
+
+## Phase 3 Desk check (2 Dec): see desk-check-WF.md
+- **F-WF-1 → Both apps.** On Desk only Field Update runs (Add Tags, Webhook, Owner, Task and Create Record all do nothing). The CRM execution rows show which actions are dispatched: only FieldUpdate and OwnerAssignment (logged "Succeeded" but the owner is unchanged). There is no dispatch at all for Task, Create Record, Email, Webhook or the scheduled Field Update.
+- **F-WF-2 → WITHDRAWN for CRM.** The CRM screen and `?ruleId=&take=` show current rows; my earlier API calls used `limit=` and `recordId=`. **New: the Desk execution log has had no rows since 30 Nov 12:28 UTC** (Desk only).
+- **F-WF-3 → Both apps.**
+- **F-WF-4 → Both apps.** Desk refuses both orders.
+- **F-WF-5 → Both apps** (API only, deferred).
+- **WF-42 re-marked PASS.**
+
+**F-WF-4 WITHDRAWN (2 Dec):** on screen the editor saves the two conditions; the API test had sent condition 1 twice. NDC-3404 cancelled with a comment. WF-17 → PASS.
+
+## 2 Dec rerun (~10:00–10:30 UTC, after the ~09:40 deploy)
+**Ticket verdicts:**
+- **NDC-3396 (F-WF-1): PARTIAL.**
+  - **CRM fixed:** Task, Create Record (owner taken from the triggering record), Owner Assignment, Email, Webhook (fresh receiver, `${owner}` filled), Add/Remove Tags, scheduled Field Update (ran about 2 min later), date-time rules (after and before) and On Delete all run.
+  - **Desk:** Task, Create Record, Email and Webhook run (Owner is Skipped "agent is not an agent of the ticket's department", which is correct for the QA department with no agents).
+  - **Still failing on Desk:** Add Tags is logged **Succeeded**, but the ticket shows **Tags (0)** (ticket "QA REG DK 5 rr").
+  - **Plus new F-WF-6.**
+- **NDC-3401 (Desk execution log): FIXED.** New Desk execution rows are written (10:04–10:07 for the QA REG DK rules), and CRM rows too (newest 10:08).
+- **NDC-3402 (chaining): STILL FAILS on CRM and Desk.** Rule A fires and sets the field; rule B has no execution.
+- **NDC-2510: PARTIAL.** At run time the Task dispatch now shows "Failed – HTTP 422 RECORD_VALIDATION_FAILED … 'Bogus Status' is not one …" and no task is created. The save still accepts an invalid status.
+- **NDC-2511 (WF-14): STILL FAILS.** Date rules run now, but there's no Audit Log entry.
+
+**F-WF-6 (new, Medium): Workflow Rules | A task created by the workflow Task action isn't listed in the record's Activities**
+- **Steps:** an active rule on Leads with a Task action; create a lead.
+- **Actual:**
+  - The Task dispatch Succeeded, and the task exists with Related To = the lead.
+  - The lead page shows **ACTIVITIES (0)** (evidence/plane/retest-NDC-3396-crm-lead-activities-0-task-not-listed.png).
+  - Every workflow-made task (12 in staging, including the Assignment Rules follow-up tasks) has related_to "module:record" but no related_record_id. The one hand-made task that is linked has related_record_id set.
+- **Expected:** the task shows in the lead's Activities, like a task added from the record.
+- **Related:** AR-23 (follow-up task), NDC-2726.
+
+**F-WF-4 / NDC-3404: correction.** The editor saves two conditions that share the guard without complaint ("Workflow rule saved successfully"). The editor sends condition 1 as the rule's main criteria and only the extra conditions in `conditions[]`. My API probes also put condition 1 into `conditions[]`, so the refusal was a correct duplicate check. Left over (Low): the duplicate check misses a true duplicate when the AND parts are in a different order. NDC-3404 should be withdrawn or rewritten. The same applies to the Desk row in desk-check-WF.md.
+
+**Case verdicts:**
+- **PASS:** 11, 12, 13, 20, 21, 22, 24, 25, 27, 29, 30, 31, 32, 36.
+- **FAIL:** 14 (NDC-2511), 35 (NDC-3402).
+- **BLOCKED:** 28 (no record portal from the API), 39 (needs the RP lane's review process).
+- **INCONCLUSIVE:** 03 (Clone not offered).
+
+**Screenshots** (evidence/plane/):
+- retest-NDC-3396-crm-dispatched-actions.png (4 actions Succeeded)
+- retest-NDC-3396-crm-lead-activities-0-task-not-listed.png (F-WF-6)
+- retest-NDC-3396-desk-dispatched-actions.png (5: Task, Create Record, Email Succeeded; Owner Skipped)
+- retest-NDC-3396-desk-tags-webhook-dispatched.png
+- retest-NDC-3396-desk-ticket-tags.png (Tags (0) after Add Tags Succeeded)
+- retest-NDC-2510-task-failed-with-reason.png
+- retest-NDC-3401-crm-execution-history-rows.png
+
+**State:** all QA REG WF (53) and QA REG DK rules are inactive.
+**New data:**
+- Leads "QA REG WF … rr" (15), "27b rr" and "26 rr".
+- Lead "QA REG WF 31 rr" was **converted**, so it created a contact, account and deal from the conversion; these need cleanup.
+- New rules: "13b before", "32 pending", "31 afterconvert" and "27b webhook" (all inactive).
+- Desk tickets "QA REG DK 1 rr", "5 rr", "3 rr" and "3 rr2".
+- One desk_tasks record and one desk_contacts record "QA REG DK 1 …" from the Desk run.

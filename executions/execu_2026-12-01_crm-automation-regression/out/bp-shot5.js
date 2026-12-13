@@ -1,0 +1,22 @@
+const M = '841043e1-c078-41f9-8d6e-dfd61bee45c3', RT2 = 'c02d84c1-f16a-494b-a123-e01eb2bdb02e', CTRL = '06ea7d6e-0e00-44ab-9a76-87bf1a9d75fd'; const o = {};
+const box = async (patterns) => page.evaluate(ps => { let n = 0; for (const p of ps) { const rx = new RegExp(p); const leaf = [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && rx.test((e.textContent || '').trim()) && e.offsetParent); for (const l of leaf) { const blk = l.parentElement; blk.style.outline = '3px solid #e11d48'; blk.style.outlineOffset = '4px'; blk.style.borderRadius = '4px'; n++; } } return n; }, patterns);
+const tl = async id => { await page.goto(H + `/modules/${M}/records/${id}`, { waitUntil: 'domcontentloaded' }); await page.getByText('Timeline', { exact: true }).first().waitFor({ timeout: 120000 }); await sleep(2500); await page.getByText('Timeline', { exact: true }).first().click(); await page.getByText('Timeline History').first().waitFor({ timeout: 60000 }); await sleep(4000); };
+await tl(RT2); o.rt2 = await box(['^Stage updated from (chat to web|web to referral)$']);
+await page.evaluate(() => window.scrollTo(0, 320)); await sleep(800);
+await page.screenshot({ path: require('path').resolve('evidence/plane/NDC-3397-rt2-timeline.png') });
+await tl(CTRL); o.ctrl = await box(['^Title was updated from blank value to QA REG BP19 WF ran$']);
+await page.evaluate(() => window.scrollTo(0, 320)); await sleep(800);
+await page.screenshot({ path: require('path').resolve('evidence/plane/NDC-3397-ctrl-timeline.png') });
+// workflow rule settings
+await page.goto(H + '/settings/automation/workflow-rules', { waitUntil: 'domcontentloaded' });
+await page.getByText('QA REG BP 19 WF title').first().waitFor({ timeout: 90000 }); await sleep(2000);
+const row = page.locator('tr:has-text("QA REG BP 19 WF title")').first();
+await row.evaluate(e => { e.style.outline = '3px solid #e11d48'; e.style.outlineOffset = '-2px'; e.scrollIntoView({ block: 'center' }); }); await sleep(600);
+await page.screenshot({ path: require('path').resolve('evidence/plane/NDC-3397-wf-rule-list.png') });
+await page.getByText('QA REG BP 19 WF title').first().click(); await sleep(6000);
+o.wfUrl = page.url();
+o.wfMarks = await box(['^(On Edit|Edit|Record (is )?(edited|updated)|Recurring|Every time)', '^(First Name|Full Name)$', 'QA REG BP 19$', '^Field Update', 'QA REG BP19 WF ran']);
+o.wfText = (await text()).split(String.fromCharCode(10)).filter(l => /edit|update|First|Full Name|QA REG|starts|Field|Recurring|When|Condition|Action/i.test(l)).slice(0, 25);
+await page.screenshot({ path: require('path').resolve('evidence/plane/NDC-3397-wf-rule-settings.png'), fullPage: true });
+const cancel = page.getByRole('button', { name: /^(Cancel|Close|Back)$/ }).first(); if (await cancel.count()) await cancel.click().catch(() => {});
+return o;

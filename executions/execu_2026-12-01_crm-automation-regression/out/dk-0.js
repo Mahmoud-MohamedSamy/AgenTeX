@@ -1,0 +1,12 @@
+eval(fs.readFileSync(RUN + '/out/bp-h.js', 'utf8'));
+const D = { 'x-app-key': 'desk' }; const o = {};
+const dp = await api('GET', '/desk/departments?limit=200', undefined, D); o.depS = dp.s;
+const deps = arr(dp.j?.data); o.qaDeps = deps.filter(d => /QA/i.test(d.name)).map(d => d.id.slice(0, 8) + ' ' + d.name + ' active=' + (d.is_active ?? d.isActive));
+const T = '88e8ea44-1658-4df3-9930-d0902b91073d';
+const f = arr((await api('GET', `/modules/${T}/fields?limit=400`, undefined, D)).j?.data);
+const s = f.find(x => x.fieldName === 'status'); o.status = s?.datatypeKey + ' ' + short(s?.datatypeOptions?.allowed_values || s?.datatypeOptions, 300);
+o.req = f.filter(x => x.required).map(x => x.fieldName); o.prio = short(f.find(x => x.fieldName === 'priority')?.datatypeOptions, 150);
+o.textFields = f.filter(x => /single_line|text/.test(x.datatypeKey) && !x.isSystemField).slice(0, 8).map(x => x.fieldName);
+const q = await api('GET', '/workflow/approvals/queue?limit=3', undefined, D); o.deskQueue = q.s + ' ' + short(arr(q.j?.data).map(x => (x.submittedAt || x.createdAt) + ' ' + (x.moduleId || x.module_id || '').slice(0, 8)), 300);
+const ap = arr((await api('GET', '/workflow/approval-processes?limit=200', undefined, D)).j?.data); o.deskApProcModules = [...new Set(ap.map(x => x.moduleId.slice(0, 8)))];
+return o;

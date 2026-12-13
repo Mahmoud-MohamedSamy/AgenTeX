@@ -1,0 +1,139 @@
+{
+ "id": "d3897352-83e1-45fc-b51d-c4b76da81043",
+ "name": "AEO-01",
+ "states": [
+  {
+   "id": "chat",
+   "name": "chat",
+   "position": {
+    "x": 80,
+    "y": 80
+   },
+   "isTerminal": false
+  },
+  {
+   "id": "web",
+   "name": "web",
+   "position": {
+    "x": 340,
+    "y": 80
+   },
+   "isTerminal": false
+  },
+  {
+   "id": "referral",
+   "name": "referral",
+   "position": {
+    "x": 600,
+    "y": 80
+   },
+   "isTerminal": true
+  }
+ ],
+ "layoutId": "bf971461-2edc-45f2-b6e4-6e180aa64288",
+ "moduleKey": "leads",
+ "continuous": false,
+ "layoutName": "Standard",
+ "description": "",
+ "targetField": "lead_source",
+ "transitions": [
+  {
+   "id": "t_mt4pe97q_0",
+   "name": "ChatToWeb",
+   "after": {
+    "actions": [
+     {
+      "kind": "setField",
+      "field": "first_name",
+      "value": "AEX-01-BP"
+     }
+    ]
+   },
+   "color": "#2563eb",
+   "before": {
+    "visibilityCriteria": null
+   },
+   "during": {
+    "tags": [
+     "3ce05ad8-d61f-416b-a3b3-82f8b58144ee"
+    ],
+    "checklist": [
+     {
+      "id": "cl_mt4pgbtl_0",
+      "label": "test",
+      "mandatory": true
+     }
+    ],
+    "requireNote": false,
+    "requiredFields": [],
+    "fieldValidations": [
+     {
+      "rule": {
+       "op": "contains",
+       "field": "email",
+       "value": "@"
+      },
+      "field": "email",
+      "message": "Email missing '@'"
+     }
+    ],
+    "requireAttachment": false,
+    "instructionalMessage": "test"
+   },
+   "toStateId": "web",
+   "fromStateId": "chat"
+  },
+  {
+   "id": "t_mt4pea8m_1",
+   "name": "WebToReferral",
+   "after": {
+    "actions": [
+     {
+      "kind": "setField",
+      "field": "first_name",
+      "value": "AEX-01-BP-Fail"
+     }
+    ]
+   },
+   "color": "#2563eb",
+   "before": {
+    "visibilityCriteria": {
+     "op": "isNotNull",
+     "field": "company"
+    }
+   },
+   "during": {
+    "tags": [
+     "f0bc8b59-c52d-4bfa-98c2-56c0e86bf8d4"
+    ],
+    "checklist": [
+     {
+      "id": "cl_mt4pif4t_1",
+      "label": "test",
+      "mandatory": true
+     }
+    ],
+    "requireNote": false,
+    "fieldValidations": [
+     {
+      "rule": {
+       "op": "startsWith",
+       "field": "phone",
+       "value": "010"
+      },
+      "field": "phone",
+      "message": "Phone should start with 010"
+     }
+    ],
+    "instructionalMessage": "test"
+   },
+   "toStateId": "referral",
+   "fromStateId": "web"
+  }
+ ],
+ "entryCriteria": {
+  "op": "contains",
+  "field": "first_name",
+  "value": "AEX-01"
+ }
+}

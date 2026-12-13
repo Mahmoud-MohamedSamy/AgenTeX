@@ -1,0 +1,18 @@
+const B = JSON.parse(fs.readFileSync(RUN + '/out/baseline-crm.json', 'utf8')); const H = { 'x-app-key': 'crm' }; const o = {};
+const nm = x => x.name || x.definition?.name || ''; const QA = n => /^QA REG/.test(n);
+const cmp = (k, base, now) => { const b = new Map(base.filter(x => !QA(nm(x))).map(x => [nm(x) + '|' + (x.moduleId || ''), !!(x.isActive ?? x.is_active)])); const c = new Map(now.filter(x => !QA(nm(x))).map(x => [nm(x) + '|' + (x.moduleId || ''), !!(x.isActive ?? x.is_active)]));
+  const missing = [...b.keys()].filter(n => !c.has(n)), added = [...c.keys()].filter(n => !b.has(n)), flipped = [...b.keys()].filter(n => c.has(n) && c.get(n) !== b.get(n)).map(n => n + ' ' + b.get(n) + '→' + c.get(n));
+  o[k] = { base: b.size, now: c.size, missing: missing.map(s => s.split('|')[0]), added: added.map(s => s.split('|')[0]), flipped }; };
+cmp('assignment', B['assignment-rules'].items, arr((await api('GET', '/workflow/assignment-rules?take=500')).j?.data));
+cmp('review', B['review-processes'].items, arr((await api('GET', '/workflow/review-processes?take=500')).j?.data));
+cmp('approval', B['approval-processes'].items, arr((await api('GET', '/workflow/approval-processes?app_key=crm&take=500')).j?.data));
+cmp('rules', B.rules.items, arr((await api('GET', '/workflow/rules?take=500&app_key=crm', undefined, H)).j?.data).filter(x => (x.appKey || 'crm') === 'crm'));
+cmp('actions', B.actions.items, arr((await api('GET', '/workflow/actions?take=500&app_key=crm', undefined, H)).j?.data));
+const mods = arr((await api('GET', '/modules?limit=200')).j?.data); o.modules = { base: B.modules.length, now: mods.length, added: mods.filter(m => !B.modules.some(b => b.id === m.id)).map(m => m.labels?.en), missing: B.modules.filter(b => !mods.some(m => m.id === b.id)).map(b => b.name) };
+const bpNow = []; for (const m of mods) for (const x of arr((await api('GET', `/modules/${m.id}/blueprints`)).j?.data)) bpNow.push(x.definition?.name);
+const bpBase = Object.values(B.blueprints).flat().map(x => x.definition?.name); o.blueprintsByName = { base: bpBase, now: bpNow, missing: bpBase.filter(n => !bpNow.includes(n)), added: bpNow.filter(n => !bpBase.includes(n)) };
+const D = 'f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430'; o.pipelines = { '770eb094': (await api('GET', `/modules/${D}/pipelines/770eb094-a988-44b2-99be-a058f96bc335`)).s, 'd7c21180': (await api('GET', `/modules/${D}/pipelines/d7c21180-a7ac-40a5-94bf-80a635efa268`)).s };
+o.soakRule = (await api('GET', '/workflow/rules/ead778b2-3e8e-496a-91eb-8ef605f3d9f9')).j?.data?.isActive;
+o.mgr = arr((await api('GET', '/iam/users?app_key=crm&limit=200')).j?.data).find(x => x.userId === ST.users.U)?.reportingManagerId || null;
+fs.writeFileSync(RUN + '/out/cl-baseline-compare.json', JSON.stringify(o, null, 1)); fs.appendFileSync(RUN + '/out/cleanup-crm.log', new Date().toISOString().slice(11, 19) + ' baseline compare: ' + JSON.stringify(o).slice(0, 1500) + '\n');
+return o;

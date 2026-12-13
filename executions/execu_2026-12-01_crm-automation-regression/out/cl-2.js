@@ -1,0 +1,21 @@
+const LOG = RUN + '/out/cleanup-crm.log'; const lg = s => fs.appendFileSync(LOG, new Date().toISOString().slice(11, 19) + ' ' + s + '\n');
+const H = { 'x-app-key': 'crm' }; const nm = x => x.name || x.definition?.name || x.title || '';
+const QA = n => /^QA REG/.test(n) && !/^QA REG WF SOAK/.test(n); const OLD = n => /^(QA AEO|QA LF)/.test(n);
+const o = { qa: {}, old: {} };
+const put = (k, list) => { o.qa[k] = list.filter(x => QA(nm(x))).map(x => ({ id: x.id, n: nm(x), active: x.isActive ?? x.is_active })); o.old[k] = list.filter(x => OLD(nm(x))).map(x => nm(x)); };
+put('rules', arr((await api('GET', '/workflow/rules?take=500&app_key=crm', undefined, H)).j?.data));
+put('actions', arr((await api('GET', '/workflow/actions?take=500&app_key=crm', undefined, H)).j?.data));
+put('assignment', arr((await api('GET', '/workflow/assignment-rules?take=500')).j?.data));
+put('review', arr((await api('GET', '/workflow/review-processes?take=500')).j?.data));
+put('approval', arr((await api('GET', '/workflow/approval-processes?app_key=crm&take=500')).j?.data));
+put('webforms', arr((await api('GET', '/web-forms?take=500')).j?.data));
+const mods = arr((await api('GET', '/modules?limit=200')).j?.data).filter(m => ['leads', 'deals', 'tasks', 'qa_reg_custom', 'contacts'].includes(m.key || m.moduleKey || m.apiName)); const bps = [], lays = [];
+for (const m of mods) { for (const b of arr((await api('GET', `/modules/${m.id}/blueprints?include_inactive=true`)).j?.data)) bps.push({ ...b, name: b.definition?.name, mod: m.id });
+  for (const l of arr((await api('GET', `/modules/${m.id}/layouts`)).j?.data)) if (/^QA REG/.test(l.name)) lays.push({ id: l.id, n: l.name, mod: m.id, key: m.key || m.apiName });
+  for (const l of arr((await api('GET', `/modules/${m.id}/layouts`)).j?.data)) if (OLD(l.name)) (o.old.layouts = o.old.layouts || []).push(l.name + ' @' + (m.key || m.id)); }
+o.qa.blueprints = bps.filter(b => QA(b.name || '')).map(b => ({ id: b.id, n: b.name, mod: b.mod, active: b.isActive })); o.old.blueprints = bps.filter(b => OLD(b.name || '')).map(b => b.name);
+o.qa.layouts = lays; o.custom = arr((await api('GET', '/modules?limit=200')).j?.data).filter(m => /^qa_reg/.test(m.key || m.moduleKey || '') || /^QA REG/.test(m.labels?.en || '')).map(m => ({ id: m.id, key: m.key || m.moduleKey, n: m.labels?.en }));
+o.old.modules = arr((await api('GET', '/modules?limit=200')).j?.data).filter(m => /^QA (LF|AEO|FX)/.test(m.labels?.en || '')).map(m => m.labels?.en);
+fs.writeFileSync(RUN + '/out/cl-config.json', JSON.stringify(o, null, 1));
+lg('config inventory: ' + Object.entries(o.qa).map(([k, v]) => k + '=' + v.length).join(' '));
+return { counts: Object.fromEntries(Object.entries(o.qa).map(([k, v]) => [k, v.length])), custom: o.custom, soakRule: arr((await api('GET', '/workflow/rules?take=500&app_key=crm', undefined, H)).j?.data).filter(x => /SOAK/.test(x.name)).map(x => x.id.slice(0, 8) + ' ' + x.name + ' ' + x.isActive) };

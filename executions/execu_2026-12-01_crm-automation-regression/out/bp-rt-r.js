@@ -1,0 +1,11 @@
+eval(fs.readFileSync(RUN + '/out/bp-h.js', 'utf8'));
+const id13 = SB.bps['QA REG BP 13 note attach'].id;
+const g = await api('GET', `/modules/${LEADS}/blueprints/${id13}`); const listed = arr((await api('GET', `/modules/${LEADS}/blueprints?includeInactive=true`)).j?.data).some(b => b.id === id13);
+const s = ((await bps(LEADS, SB.l13, 'Mahmoud Samy')).d?.states || []).length;
+result('BP-19', 'FAIL', `10 PM retest: still fails. Blueprint QA REG BP 19 + workflow "QA REG BP 19 WF title" (On Edit, Field Update title) switched on. Lead ${SB.l19rt2}: t0 (required Email) → no title after 24 s; t1 (no required fields) → no title after 24 s. Control lead ${SB.l19rtc}: plain edit → title "QA REG BP19 WF ran" within seconds. Both switched off again.`);
+result('BP-18', 'BLOCKED', '10 PM retest: still blocked by F-BP-1 (BP-19 still fails; no workflow runs after a transition, so the NDC-2659 portal-access follow-up cannot run). No portal-access After action on the blueprint.');
+result('BP-04', 'FAIL', `10 PM retest: still fails. Screen ⋮ → Delete on "QA REG BP 13 note attach" (1 lead in progress): dialog still says "Records keep their current stage but stop being governed. This cannot be undone."; after Delete the dialog closes, no message is shown, the blueprint stays (API GET ${g.s}, still listed=${listed}; lead ${SB.l13} still governed, states=${s}).`, { evidence: 'evidence/ui/BP/bp-04-rt-dialog.png, bp-04-rt-after-1s.png' });
+const act = [];
+for (const M of [LEADS, DEALS, TASKS, CUSTOM]) for (const b of arr((await api('GET', `/modules/${M}/blueprints?includeInactive=true`)).j?.data)) if (/^QA REG BP/.test(b.definition.name) && b.isActive) act.push(b.definition.name);
+const wfa = []; for (const k of Object.keys(SB).filter(k => k.startsWith('wf_'))) if ((await api('GET', '/workflow/rules/' + SB[k])).j?.data?.isActive) wfa.push(k);
+return { g: g.s, listed, s, activeBP: act, activeWF: wfa };

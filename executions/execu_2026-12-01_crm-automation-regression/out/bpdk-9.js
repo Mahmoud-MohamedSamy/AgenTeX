@@ -1,0 +1,15 @@
+eval(fs.readFileSync(RUN + '/out/bp-h.js', 'utf8'));
+const D = { 'x-app-key': 'desk' }; const T = '88e8ea44-1658-4df3-9930-d0902b91073d'; const dept = SB.dk.dept; const o = {};
+const da = (m, p, b) => api(m, p, b, D);
+const bid = SB.dk.bps[SB.dk.bps.length - 1], wid = SB.dk.rules[SB.dk.rules.length - 1];
+let g = (await da('GET', `/modules/${T}/blueprints/${bid}`)).j?.data; o.bpName = g.definition.name; o.bpOn = E(await da('PUT', `/modules/${T}/blueprints/${bid}`, { isActive: true, definition: g.definition, revision: g.revision }));
+o.wfOn = E(await da('POST', '/workflow/rules/' + wid + '/activate'));
+const subj = 'QA REG DK 7 transition2'; const r = await da('POST', `/modules/${T}/records`, { data: vals({ subject: subj, name: subj, status: 'Open', department: dept, priority: 'low' }) }); const t = r.j?.data?.id; SB.dk.tickets.push(t); saveSB(); ledger('Desk ticket ' + subj + ' ' + t);
+const bst = async id => arr((await da('GET', `/modules/${T}/records/${id}/blueprint-state`)).j?.data?.states)[0] || null;
+let s; for (let i = 0; i < 20; i++) { s = await bst(t); if (s) break; await sleep(3000); } o.inBp = s ? s.activeStates : null;
+const tids = arr((await da('GET', `/modules/${T}/records/${t}/blueprint-transitions`)).j?.data).map(x => x.transitionId || x.id); o.offered = tids;
+const rr = await da('POST', `/desk/tickets/${t}/blueprint-transitions/${tids[0] || 'go'}`, { run_id: crypto.randomUUID(), expected_state_id: 'Open', fields: {} }); o.run = E(rr);
+const prio = async id => flat((await da('GET', `/modules/${T}/records/${id}`)).j?.data?.data).priority;
+let p; for (let i = 0; i < 8; i++) { await sleep(3000); p = await prio(t); if (p === 'urgent') break; } o.afterTransition = p; o.state = (await bst(t))?.activeStates;
+o.wfOff = E(await da('POST', '/workflow/rules/' + wid + '/deactivate')); g = (await da('GET', `/modules/${T}/blueprints/${bid}`)).j?.data; o.bpOff = E(await da('PUT', `/modules/${T}/blueprints/${bid}`, { isActive: false, definition: g.definition, revision: g.revision }));
+return o;

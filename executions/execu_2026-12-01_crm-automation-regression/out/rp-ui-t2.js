@@ -1,0 +1,10 @@
+const P = require('path').join(process.cwd(), 'evidence', 'plane');
+await go('/settings/process-management/review-processes');
+const sw = page.getByRole('switch', { name: 'Toggle QA REG RP Leads main' }); await sw.waitFor({ timeout: 90000 }); await sleep(1500);
+log('before', await sw.getAttribute('aria-checked'));
+await sw.click(); await sleep(3000);
+const d = page.getByRole('dialog'); log('dialog', await d.count(), (await d.innerText().catch(() => '')).slice(0, 1200));
+await page.evaluate(() => { const d = document.querySelector('[role=dialog]'); if (d) { d.style.outline = '4px solid red'; d.style.outlineOffset = '4px'; } });
+await page.screenshot({ path: P + '/NDC-3400-switch-off-dialog.png' }); log('shot');
+log('radios', await d.locator('input[type=radio], [role=radio], button').evaluateAll(es => es.map(e => (e.closest('label')?.innerText || e.innerText || e.getAttribute('aria-label') || '').slice(0, 60))));
+return 1;

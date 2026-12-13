@@ -1,0 +1,10 @@
+const LEADS = '841043e1-c078-41f9-8d6e-dfd61bee45c3';
+const aps = arr((await api('GET', '/workflow/approval-processes?app_key=crm')).j?.data);
+const ap = aps.find(x => x.name === 'QA LF AP screen-built'); const apd = (await api('GET', `/workflow/approval-processes/${ap.id}`)).j?.data;
+fs.writeFileSync(RUN + '/out/or-tpl-ap.json', JSON.stringify(apd, null, 1));
+const bps = arr((await api('GET', `/modules/${LEADS}/blueprints`)).j?.data); const bp = bps.find(x => x.definition?.name === 'AEO-01');
+fs.writeFileSync(RUN + '/out/or-tpl-bp.json', JSON.stringify(bp.definition, null, 1));
+const ars = arr((await api('GET', '/workflow/assignment-rules')).j?.data); const ar = ars.find(x => x.name === 'AEX-01');
+fs.writeFileSync(RUN + '/out/or-tpl-ar.json', JSON.stringify(ar, null, 1));
+const f = arr((await api('GET', `/modules/${LEADS}/fields`)).j?.data).filter(x => /description|single_line|lead_source|lead_status|note/i.test(x.fieldName)).map(x => x.fieldName + ':' + x.datatypeKey);
+return { apKeys: Object.keys(apd), ruleKeys: Object.keys(apd.rules[0]), level0: apd.rules[0].levels[0], bpKeys: Object.keys(bp.definition), states: short(bp.definition.states, 400), tr0: short(bp.definition.transitions[0], 600), fields: f };

@@ -1,0 +1,10 @@
+eval(fs.readFileSync(RUN + '/out/or-h.js', 'utf8'));
+const o = {}; OS.recs = OS.recs || {};
+const run = async (tag, list, who, body = {}) => { o['tog ' + tag] = await only(list); o['st ' + tag] = await states(); const L = await mkLead(who, 'QA REG OR CTL ' + tag, {}, body); OS.recs['ctl_' + tag] = L.id; await sleep(15000); o[tag] = { id: L.id, err: L.err, lock: await lockOf(L.id), ...(await snap(L.id)) }; };
+await run('ar', ['ar'], 'ndc-staging-owner', { source: 'api' });
+await run('rp', ['rp'], 'Mahmoud Samy');
+await run('wf', ['wf'], 'ndc-staging-owner');
+await run('ap', ['ap'], 'Mahmoud Samy');
+await run('bp', ['bp'], 'ndc-staging-owner');
+o.allOff = await only([]); saveOS();
+return o;

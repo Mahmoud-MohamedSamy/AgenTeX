@@ -1,0 +1,10 @@
+eval(fs.readFileSync(RUN + '/out/rp-h.js', 'utf8').replace(/^const /gm, 'var '));
+const o = {};
+o.state = { pl: (await api('GET', `/workflow/review-processes/${PL}`)).j?.data?.isActive, deals: (await api('GET', `/workflow/review-processes/${RS.pDeals}`)).j?.data?.isActive, wf: (await api('GET', `/workflow/rules/${RS.wf25}`)).j?.data?.isActive };
+o.on = E(await api('PATCH', `/workflow/review-processes/${PL}/active`, { isActive: true }));
+const L = await mkLead('Mahmoud Samy', 'QA REG RP N1 night'); RS.leads.n1 = L.id; saveRS();
+await sleep(12000);
+const q = arr((await api('GET', `/workflow/reviews/queue?processId=${PL}&take=50`)).j?.data);
+o.n1 = { id: L.id, lock: await locked(L.id), st: await rstate(L.id), queue: q.map(x => `${x.recordLabel} ${x.status} ${x.id}`), pending: (await api('GET', `/workflow/review-processes/${PL}`)).j?.data?.pendingRecordCount };
+const ex = await api('GET', '/workflow/executions?take=3'); o.newestExec = arr(ex.j?.data).map(x => `${x.evaluatedAt} ${x.triggerKind} ${x.outcome}`);
+return o;

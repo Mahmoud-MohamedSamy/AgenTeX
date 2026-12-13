@@ -1,0 +1,10 @@
+const resp = []; page.on('response', r => { const u = r.url(); if (/workflow\/executions/.test(u)) resp.push(r.status() + ' ' + u.split('/api/v1')[1]); });
+await go('/settings/automation/workflow-rules');
+await page.getByRole('button', { name: /Execution history/ }).first().waitFor({ timeout: 90000 });
+await page.getByRole('button', { name: /Execution history/ }).first().click();
+await sleep(8000);
+const t = (await text()).replace(/\s+/g, ' ');
+const i = t.search(/Execution (history|History)/); log('page', page.url(), t.slice(i, i + 1400));
+log('api', resp.slice(0, 6));
+await shot('../WF/wf-42-exec-history', { fullPage: false });
+return 'ok';

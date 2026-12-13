@@ -1,0 +1,15 @@
+const N = 'QA REG BP 13 note attach'; const o = {};
+const resp = []; page.on('response', async r => { if (r.request().method() === 'DELETE' && r.url().includes('/blueprints/')) resp.push(r.status() + ' ' + (await r.text().catch(() => '')).slice(0, 200)); });
+await go('/settings/blueprints'); await page.getByText(N).first().waitFor({ timeout: 90000 });
+const row = page.locator('tr:has-text("' + N + '")').first();
+await row.locator('button').last().click(); await sleep(1200);
+await page.locator('[role=menuitem]').filter({ hasText: 'Delete' }).first().click(); await sleep(2000);
+const dlg = page.locator('[role=dialog]:has-text("Delete blueprint")').first();
+o.dialogText = (await dlg.innerText()).replace(/\n+/g, ' / ').slice(0, 300);
+await shot('BP/rt3-bp04-dialog');
+await dlg.getByRole('button', { name: 'Delete', exact: true }).click();
+await sleep(1500); await shot('BP/rt3-bp04-after');
+o.msgLines = (await text()).split(String.fromCharCode(10)).filter(l => /cannot|in progress|Revoke|could not|failed|error|deleted/i.test(l)).slice(0, 5);
+o.dialogStillOpen = await page.locator('[role=dialog]:has-text("Delete blueprint")').count();
+await sleep(3000); o.stillListed = await page.getByText(N).count(); o.deleteResponses = resp;
+return o;

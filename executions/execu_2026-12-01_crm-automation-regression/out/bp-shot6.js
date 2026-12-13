@@ -1,0 +1,16 @@
+const o = {};
+const box = async (patterns) => page.evaluate(ps => { let n = 0; for (const p of ps) { const rx = new RegExp(p, 'i'); const leaf = [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && rx.test((e.textContent || '').trim()) && e.offsetParent); for (const l of leaf.slice(0, 2)) { const blk = l.parentElement; blk.style.outline = '3px solid #e11d48'; blk.style.outlineOffset = '3px'; n++; } } return n; }, patterns);
+await page.goto(H + '/settings/automation/workflow-rules', { waitUntil: 'domcontentloaded' });
+await page.locator('input[placeholder^="Search rules"]').first().waitFor({ timeout: 90000 });
+await page.locator('input[placeholder^="Search rules"]').first().fill('QA REG BP 19'); await sleep(3000);
+await page.getByText('QA REG BP 19 WF title').first().waitFor({ timeout: 60000 });
+const row = page.locator('tr:has-text("QA REG BP 19 WF title")').first();
+await row.evaluate(e => { e.style.outline = '3px solid #e11d48'; e.style.outlineOffset = '-2px'; }); await sleep(600);
+o.row = (await row.innerText()).replace(/\s+/g, ' ');
+await page.screenshot({ path: require('path').resolve('evidence/plane/NDC-3397-wf-rule-list.png') });
+await page.getByText('QA REG BP 19 WF title', { exact: true }).first().click(); await sleep(7000);
+o.url = page.url();
+o.marks = await box(['^On Edit$', '^(Record is )?(edited|updated)$', '^First Name$|^Full Name$', '^starts with$', '^QA REG BP 19$', '^Field Update$', '^Title$', '^QA REG BP19 WF ran$']);
+o.text = (await text()).split(String.fromCharCode(10)).map(s => s.trim()).filter(l => l && /edit|update|full name|first name|starts|QA REG|field|recurring|when|condition|action|title/i.test(l)).slice(0, 30);
+await page.screenshot({ path: require('path').resolve('evidence/plane/NDC-3397-wf-rule-settings.png'), fullPage: true });
+return o;

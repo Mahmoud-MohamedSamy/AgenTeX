@@ -1,0 +1,13 @@
+const P = require('path').join(process.cwd(), 'evidence', 'plane');
+const box = async (re) => { await page.evaluate(src => { const rx = new RegExp(src); const els = [...document.querySelectorAll('span,div,p,button,a,td,h1,h2,h3,li')].filter(e => rx.test((e.innerText || '').trim()) && (e.innerText || '').trim().length < 120);
+  els.sort((a, b) => a.innerText.length - b.innerText.length); const e = els[0]; if (e) { e.style.outline = '3px solid red'; e.style.outlineOffset = '3px'; e.scrollIntoView({ block: 'center' }); } return !!e; }, re.source); };
+await go('/modules/841043e1-c078-41f9-8d6e-dfd61bee45c3/records/5a5a52e0-80c9-4873-8205-8bd9fd9350e2');
+await page.getByText('Pending for Review').first().waitFor({ timeout: 90000 }); await sleep(3000);
+await box(/^Pending for Review$/); await box(/^Frozen while under review/); await box(/^QA REG RP 13 night renamed$/);
+await page.evaluate(() => window.scrollTo(0, 0)); await sleep(800);
+await page.screenshot({ path: P + '/NDC-3399-after-rename-pending.png' }); log('shot after');
+await page.getByRole('tab', { name: 'Timeline' }).or(page.getByText('Timeline', { exact: true })).first().click(); await sleep(5000);
+const t = await page.locator('main').innerText().catch(() => ''); log('TL', t.slice(t.indexOf('Timeline'), t.indexOf('Timeline') + 1500).replace(/\n/g, ' | '));
+await box(/QA REG XQ 13 night plain/); await sleep(500);
+await page.screenshot({ path: P + '/NDC-3399-timeline-rename.png', fullPage: false }); log('shot timeline');
+return 1;

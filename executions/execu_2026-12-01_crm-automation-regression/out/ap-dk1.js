@@ -1,0 +1,13 @@
+const D = { 'x-app-key': 'desk' }; const o = {};
+const crmAP = arr((await api('GET', '/workflow/approval-processes?limit=200')).j?.data).map(x => x.id).sort();
+const dAP = await api('GET', '/workflow/approval-processes?limit=200&app_key=desk', undefined, D); const dl = arr(dAP.j?.data);
+const mods = arr((await api('GET', '/modules?limit=200', undefined, D)).j?.data); const dmods = new Set(mods.map(m => m.id));
+o.ap = { s: dAP.s, n: dl.length, sameAsCrm: JSON.stringify(dl.map(x => x.id).sort()) === JSON.stringify(crmAP), onDeskModules: dl.filter(x => dmods.has(x.moduleId)).map(x => x.name) };
+const rp = await api('GET', '/workflow/review-processes?limit=200&app_key=desk', undefined, D); const rl = arr(rp.j?.data);
+o.rp = { s: rp.s, n: rl.length, onDeskModules: rl.filter(x => dmods.has(x.moduleId)).map(x => x.name), names: rl.map(x => x.name) };
+const q = await api('GET', '/workflow/approvals/queue?limit=5&app_key=desk', undefined, D); o.queueDesk = { s: q.s, newest: arr(q.j?.data).map(x => (x.submittedAt || x.submitted_at || x.createdAt) + ' ' + (x.moduleId || x.module_id || '').slice(0, 8)).slice(0, 3) };
+const rq = await api('GET', '/workflow/reviews/queue?limit=5&app_key=desk', undefined, D); o.reviewQueueDesk = { s: rq.s, newest: arr(rq.j?.data).map(x => x.submittedAt || x.createdAt || x.created_at).slice(0, 3) };
+const da = await api('GET', '/desk/approvals?list=all_pending&sort=-requested_at&page_size=5', undefined, D); o.deskApprovals = { s: da.s, newest: arr(da.j?.data?.approvals).map(x => (x.requested_at || x.requestedAt) + ' ' + x.kind).slice(0, 5), counts: short(da.j?.data?.counts, 200) };
+const dd = await api('GET', '/desk/approvals?list=decided&sort=-requested_at&page_size=3', undefined, D); o.deskDecided = arr(dd.j?.data?.approvals).map(x => (x.requested_at || x.requestedAt) + ' ' + x.kind + ' ' + x.status);
+o.deskDepts = arr((await api('GET', '/desk/departments?limit=200', undefined, D)).j?.data?.departments || (await api('GET', '/desk/departments?limit=200', undefined, D)).j?.data).filter(d => /^QA/.test(d.name)).map(d => d.id.slice(0, 8) + ' ' + d.name + ' active ' + (d.is_active ?? d.isActive));
+return o;

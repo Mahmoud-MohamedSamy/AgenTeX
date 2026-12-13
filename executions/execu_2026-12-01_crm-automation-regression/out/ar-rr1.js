@@ -1,0 +1,13 @@
+eval(fs.readFileSync(RUN + '/out/ar-h.js', 'utf8'));
+const o = {}; const S = new Date().toISOString().slice(11, 16).replace(':', ''); AR.rr = S; saveAR();
+const ex = arr((await api('GET', `/workflow/executions?assignmentRuleId=${AR.UI01b}&take=3`)).j?.data); o.newestUI01b = ex[0]?.evaluatedAt;
+o.p3 = (await getRule(AR.P3)).isActive;
+for (const k of ['P7', 'UI01b', 'P14']) o['on' + k] = await setActive(AR[k], true);
+await sleep(95000);
+let li = leadImp([`QA REG AR rr${S} P3 off`]); await imp(L, li.hdr, li.keys, li.rows, 'rr-26', { rule: AR.P3 });
+li = leadImp([`QA REG AR P7 rr${S} miss`]); await imp(L, li.hdr, li.keys, li.rows, 'rr-20', { rule: AR.P7 });
+li = leadImp([`QA REG AR rr${S} deleted`]); await imp(L, li.hdr, li.keys, li.rows, 'rr-del', { rule: AR.UI01 });
+li = leadImp([`QA REG AR UI01b fu rr${S}`]); await imp(L, li.hdr, li.keys, li.rows, 'rr-23', { rule: AR.UI01b });
+li = leadImp([`QA REG AR P14 rr${S} o1`, `QA REG AR P14 rr${S} o2`]); await imp(L, li.hdr, li.keys, li.rows, 'rr-22', { rule: AR.P14 });
+o.importsDoneAt = new Date().toISOString();
+return o;

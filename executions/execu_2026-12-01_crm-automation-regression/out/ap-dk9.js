@@ -1,0 +1,14 @@
+eval(fs.readFileSync(RUN + '/out/aplib.js', 'utf8'));
+const D = { 'x-app-key': 'desk' }; const T = '88e8ea44-1658-4df3-9930-d0902b91073d', LAY = '1b55c25d-eb27-4046-afd1-b292398b435b'; const da = (m, p, b) => api(m, p, b, D);
+const dr = (await da('GET', '/desk/departments?limit=200')).j?.data; const dept = arr(dr?.departments || dr).find(d => d.name === 'QA PA Dept 1').id; const o = {};
+const t1 = SA.dk2['QA REG DK FAP1 approval']; const el = await da('GET', `/desk/tickets/${t1}/approvals/eligible-approvers`); o.eligRaw = short(el.j?.data, 400);
+const g = (await da('GET', `/modules/${T}/blueprints/${SA.dk2.bp}`)).j?.data;
+o.on = E(await da('PUT', `/modules/${T}/blueprints/${SA.dk2.bp}`, { isActive: true, definition: g.definition, revision: g.revision }));
+const r = await da('POST', `/modules/${T}/records`, { layout_id: LAY, data: vals({ subject: 'QA REG DK FAP1 bp 1', status: 'Open', department: dept, email: 'mahmoud.mmohamedsamy+qareg@gmail.com', channel: 'web', priority: 'medium' }) }); const tid = r.j?.data?.id; SA.dk2.bpTicket = tid; saveSA(); ledger('AP dk2 ticket QA REG DK FAP1 bp 1 ' + tid);
+await sleep(8000); o.bpState = short((await da('GET', `/modules/${T}/records/${tid}/blueprint-state`)).j?.data?.states?.[0]?.activeStates, 100);
+const run = await da('POST', `/desk/tickets/${tid}/blueprint-transitions/t_fap1`, { run_id: crypto.randomUUID(), expected_state_id: 'Open', fields: {}, approval: { subject: 'QA REG DK FAP1 bp approval', approver_user_ids: [UID.U] } });
+o.run = E(run) + ' ' + short(run.j?.data, 200);
+const ta = await da('GET', `/desk/tickets/${tid}/approvals`); o.ticketApprovals = short(arr(ta.j?.data?.approvals || ta.j?.data).map(x => ({ id: x.id, status: x.status, approvers: x.approver_user_ids })), 300);
+const g2 = (await da('GET', `/modules/${T}/blueprints/${SA.dk2.bp}`)).j?.data;
+o.off = E(await da('PUT', `/modules/${T}/blueprints/${SA.dk2.bp}`, { isActive: false, definition: g2.definition, revision: g2.revision }));
+return o;

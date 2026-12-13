@@ -1,0 +1,30 @@
+const P = '2 Dec rerun: ';
+const R = [
+['AP-04', 'FAIL', 'NDC-3388 DELAYED/intermittent. Screen lead f8017866 at 10:04:04 UTC: request on record 14 s, queue 17 s, My Approvals 18 s, record shows "Waiting for your response · Respond". Then the processor stalled again ~10:18–10:35 UTC: leads 2dec_ap08 (10:20) and ap09u (10:18) stayed Pending approval with no request for ~15 min (no workflow executions 10:12:50→10:39); requests arrived 10:35.', 'evidence/plane/retest-NDC-3388-record-approver.png'],
+['AP-05', 'PASS', 'Approved on screen via Respond → Approve (comment). approval_status approved, final Field Update wrote "QA REG AP approved marker"; history submitted → final_approved.', 'evidence/ui/AP/ap-05-approve-dialog.png'],
+['AP-06', 'PASS', 'Reject with comment → rejected; rejection action wrote "QA REG AP rejected marker"; comment kept in history. (Submitter banner on screen not checked: UI stopped loading.)'],
+['AP-07', 'PASS', 'Submitter edited the name and resubmitted → pending_approval again (new instance 45869c33).'],
+['AP-08', 'PASS', 'Rejected, renamed out of the criteria, resubmitted → history "resubmit_released", approval_status not_submitted (released).'],
+['AP-09', 'INCONCLUSIVE', 'Mahmoud Mohamed (CRM Admin, not process admin) submitted a lead and could approve it himself (canApprove true, no block reason, 204 approved). In Oct (D-06) self-approval was allowed when the approver profile has approval-admin rights, so this may be by design; a non-admin self-approval can\'t be tested because the User profile has no workflow:approval:act. Needs a decision.'],
+['AP-12', 'PASS', 'Approved lead edited by the owner → stays approved, same instance, no re-entry.'],
+['AP-14', 'FAIL', 'Two levels run in order (Level 1 Mahmoud Mohamed → stage 1 → Level 2 mahmoud.mahamed1515), but the Level-2 approver (Manager profile) gets 403 "Missing workflow:approval:act" (canApprove false, blocked missing_permission); record stuck at Level 2 until admin takeover. See finding F-AP1.'],
+['AP-15', 'PASS', 'Approver kinds resolve correctly: manager of submitter → Mahmoud Mohamed; record owner → mahmoud.mahamed1515 (owner); "assign to submitter\'s manager" toggle → Mahmoud Mohamed.'],
+['AP-16', 'PASS', 'Stage field update after Level 1 set lead_source = referral right after Level 1, before Level 2.'],
+['AP-17', 'PASS', 'Final actions: Field Update + Task "QA REG AP 17 final task" (assigned to the submitter) created after approval (API approve 10:42, takeover 10:41, API approve 11:10). Note: no task for 3 approvals done during the 10:15–10:35 stall (r05 screen, r20 delegate, r21 takeover) although their Field Update ran.'],
+['AP-18', 'PASS', 'Rejection action (Field Update) ran only on reject.'],
+['AP-19', 'PASS', 'Webhook final action posted to webhook.site 10:57:36 with ${recordId} and ${owner} filled (owner id, NDC-2539 holds). No signature header. Retries not tested.'],
+['AP-20', 'PASS', 'Delegate Mahmoud Mohamed → owner with comment: approvers switched to owner, Mahmoud Mohamed then 403 "not an approver", owner approved; history "delegated" with the comment. (Names on screen not checked: UI down.)'],
+['AP-21', 'PASS', 'Process admin takeover approve and takeover reject both recorded with isProcessAdmin true; standard user takeover → 403 workflow:approval:act.'],
+['AP-22', 'PASS', 'Owner status reset on an approved lead → approval_status not_submitted; standard user → 403 workflow:approval:edit_status. Note: the old instance state still reads "approved".'],
+['AP-25', 'PASS', 'With QA REG AP DEALS / TASKS deactivated, their pending deal and task were still approvable (→ approved); new records aren\'t submitted while inactive (AP-03).'],
+['AP-26', 'PASS', 'Deleting QA REG AP TASKS while a task was pending → 409 "This process still has 1 record(s) awaiting approval… deactivate it instead"; record stays pending and approvable.'],
+['AP-27', 'PASS', 'Deal on QA REG Layout RP: not governed by blueprint QA REG AP BP27 while pending; after approval it enters the blueprint (state qualification) and Stage is locked (422 BLUEPRINT_GOVERNED_FIELD). NDC-2334 holds.'],
+['AP-28', 'INCONCLUSIVE', 'Screen check (blueprint shows after approval without refresh) not done: staging record pages stopped loading (goto/selector timeouts, blank page) from ~10:45 UTC.'],
+['AP-29', 'PASS', 'Approver bell: "<record> needs your approval"; submitter bell: "was submitted for approval" and "was approved".'],
+['AP-30', 'PASS', 'Import of 2 leads with Trigger automation on → both pending_approval with instances (9bd8c59b, 9b21fbab).'],
+['AP-31', 'PASS', 'Deals process: deal submitted, approved by Mahmoud Mohamed → approved (also AP-27).'],
+['AP-32', 'PASS', 'Tasks process: task submitted and approved → approved.'],
+['AP-34', 'INCONCLUSIVE', 'API /workflow/approvals/me lists the approver\'s 89 pending requests incl. QA ones; record page shows "Waiting for your response · Respond" (Approve/Reject/Delegate). The Work Queue page shows no approvals section in view and /my-approvals renders blank; screens then stopped loading, so approving from a list could not be checked.'],
+];
+for (const [id, v, n, e] of R) result(id, v, P + n, e ? { evidence: e } : undefined);
+return R.length;

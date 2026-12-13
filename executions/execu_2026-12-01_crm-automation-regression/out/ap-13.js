@@ -1,0 +1,15 @@
+const LEADS = '841043e1-c078-41f9-8d6e-dfd61bee45c3'; const SA = JSON.parse(fs.readFileSync(RUN + '/out/state-AP.json', 'utf8')); const U = as('Mahmoud Samy'); const o = {};
+const setActive = async v => { let r = await api('PATCH', `/workflow/approval-processes/${SA.L1}/active`, { isActive: v }); if (r.s >= 300) { const d = (await api('GET', '/workflow/approval-processes/' + SA.L1)).j.data; r = await api('PATCH', '/workflow/approval-processes/' + SA.L1, { name: d.name, description: d.description, moduleId: d.moduleId, executeOnCreate: d.executeOnCreate, executeOnEdit: d.executeOnEdit, followsPreviousStage: d.followsPreviousStage, isActive: v, admins: d.admins, rules: d.rules }); } return E(r); };
+o.on = await setActive(true);
+const d = (await api('GET', '/workflow/approval-processes/' + SA.L1)).j.data; o.cfg = { c: d.executeOnCreate, e: d.executeOnEdit, wait: d.rules[0].levels[0].waitingFieldAccess.mode, active: d.isActive };
+const r = await U('POST', `/modules/${LEADS}/records`, { data: vals({ first_name: 'QA REG AP 04 10pm' }) }); const id = r.j?.data?.id; o.create = E(r); ledger('AP lane 10PM lead QA REG AP 04 10pm ' + id); SA.records.ap04_10pm = id;
+await sleep(20000);
+const f = flat((await api('GET', `/modules/${LEADS}/records/${id}`)).j?.data?.data);
+const st = (await api('GET', `/workflow/approvals/records/${LEADS}/${id}`)).j?.data || {};
+o.status = f.approval_status; o.instId = f.__approval_instance_id__; o.instGet = f.__approval_instance_id__ ? E(await api('GET', '/workflow/approvals/' + f.__approval_instance_id__)) : null;
+o.state = st.state; o.approvers = st.currentApprovers;
+const q = arr((await api('GET', '/workflow/approvals/queue?limit=5')).j?.data); o.queueNewest = q.map(x => x.submittedAt || x.submitted_at || x.createdAt)[0]; o.inQueue = q.some(x => JSON.stringify(x).includes(id));
+const me = arr((await as('Mahmoud Mohamed')('GET', '/workflow/approvals/me?limit=50')).j?.data); o.inMyApprovals = me.some(x => JSON.stringify(x).includes(id));
+o.off = await setActive(false); o.offNow = (await api('GET', '/workflow/approvals-processes-check'.replace('approvals-processes-check', 'approval-processes/' + SA.L1))).j.data.isActive;
+fs.writeFileSync(RUN + '/out/state-AP.json', JSON.stringify(SA, null, 1));
+return o;

@@ -1,0 +1,11 @@
+eval(fs.readFileSync(RUN + '/out/or-h.js', 'utf8'));
+const o = {}; o.on = await only(['rp', 'wf', 'ap', 'bp']);
+const L = await mkLead('Mahmoud Samy', 'QA REG OR E2E-5 midflight'); OS.recs['E2E-5'] = L.id; saveOS();
+await sleep(5000); o.held = await snap(L.id);
+o.pendingBefore = (await api('GET', `/workflow/review-processes/${OS.rp}`)).j?.data?.pendingRecordCount;
+o.rpOff = E(await api('PATCH', `/workflow/review-processes/${OS.rp}/active`, { isActive: false, pendingAction: 'move_to_system' })).slice(0, 200);
+await sleep(20000); o.after = await snap(L.id);
+const p = await as('Mahmoud Samy')('PATCH', `/modules/${LEADS}/records/${L.id}`, { data: vals({ single_line_3: 'QA REG e5' }) }); o.editAfter = E(p).slice(0, 120);
+o.off = await only([]);
+fs.appendFileSync(RUN + '/out/or-log.jsonl', JSON.stringify({ case: 'E2E-5', ...o }) + '\n');
+return o;

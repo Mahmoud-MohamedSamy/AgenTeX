@@ -1,0 +1,8 @@
+const M = '841043e1-c078-41f9-8d6e-dfd61bee45c3', RT2 = 'c02d84c1-f16a-494b-a123-e01eb2bdb02e'; const o = {};
+await page.goto(H + `/modules/${M}/records/${RT2}`, { waitUntil: 'domcontentloaded' }); await page.getByText('Lead Information').first().waitFor({ timeout: 120000 }); await sleep(3000);
+const se = page.getByText(/Show [0-9]+ empty fields/).first(); o.showEmpty = await se.count(); if (o.showEmpty) { await se.click(); await sleep(2000); } await page.getByText('Lead Details', { exact: true }).first().click(); await sleep(2500); o.after = (await page.locator('body').innerText()).split(String.fromCharCode(10)).filter(l => /^TITLE$/i.test(l.trim())).length;
+o.labels = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && /^\s*title\s*$/i.test(e.textContent || '') && e.offsetParent).length);
+o.mark = await page.evaluate(() => { const labs = [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && /^\s*title\s*$/i.test(e.textContent || '') && e.offsetParent); const l = labs[labs.length - 1]; if (!l) return null; const box = l.parentElement; box.style.outline = '3px solid #e11d48'; box.style.outlineOffset = '3px'; box.scrollIntoView({ block: 'center' }); return (box.innerText || '').replace(/\n/g, ' | '); });
+await page.evaluate(() => { const h = [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && (e.textContent || '').trim() === 'QA REG BP 19 rt2 Lead'); if (h[0]) { h[0].style.outline = '3px dashed #e11d48'; h[0].style.outlineOffset = '4px'; } });
+await sleep(800); await page.screenshot({ path: require('path').resolve('evidence/plane/NDC-3397-rt2-title-field.png') });
+return o;

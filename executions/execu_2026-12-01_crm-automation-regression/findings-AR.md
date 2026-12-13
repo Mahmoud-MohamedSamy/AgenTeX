@@ -27,3 +27,26 @@
 - **AR-31, question for the team:** the tenant's **User** profile has `workflow:rule:manage`. So Mahmoud Samy (User) can see the page and create, change and delete assignment rules (API 201/200/204). That follows from the profile, so it's not a code bug. Should the default User profile have it?
 - **Executions log recheck (13:5x UTC):** the newest row is now 1 Dec 13:15:33 (a WF row), the first since 28 Nov 19:47. Assignment runs still write no rows: none of the 1 Dec assignments has an execution row.
 - **Server:** an assignment-rule condition with an unknown kind (`IsEmpty` / `Empty`) returns **500** instead of 400.
+- **Final (14:45–15:10 UTC):**
+  - **AR-23 FAIL (confirmed in 2 runs):** the entry's follow-up task is never created, although the lead is assigned. Possibly the same cause as WF's "only Field Update and Tags run since 28 Nov 19:47". Draft: "Assignment Rules | The follow-up task set on a rule entry is not created when the entry assigns a record" (Medium).
+  - **AR-32 PASS:** the clean 200-lead import split 100 / 100. The import cut by the session restart has 3 leads with no owner; it's not counted.
+  - **AR-12 BLOCKED:** the web form was created (201), but the public form session returns 404 (hosted web form, NDC-1488 area).
+  - **AR-15:** the "is empty" condition couldn't be built through the API. Value kind null gives **500**, the same as unknown kinds. Other operators pass.
+  - **F1 timing:** with UI01b switched on 30 s before an import, the lead got **no owner**. With 90 s, the lead was assigned. So "rule just switched on" is a fourth way to get F1. A switched-on rule needs between 30 and 90 s to take effect.
+  - **Executions log:** the newest row is still 1 Dec 13:15 UTC (one WF row). Assignment runs write no rows.
+  - **State:** every QA REG AR rule is OFF (read back). Web form "QA REG AR web form" is left for cleanup.
+- **10 PM retest (1 Dec):** no change. **F1 is NOT FIXED:** AR-20 (Leave unassigned, no match) and AR-26 (inactive rule) both still save the imported lead with no owner, even with the rule switched on 95 s before. **AR-23 is NOT FIXED:** the lead is assigned, but no follow-up task is created. **AR-12 is still BLOCKED:** the public form API returns 404, and the form's share link (`/embed/feedback/f/...`) opens a blank page (evidence/AR/ar-12-rt-share-blank.png). This may be a new web form finding, so check it with the web form owner before filing. All QA REG AR rules are off (read back).
+- **2 Dec, Phase 3 Desk check (see desk-check-AR.md):**
+  - **F1:** still not fixed after the 07:27 catch-up. **Scope: CRM only (service)**; Desk import always keeps the importer as owner.
+  - **AR-23 reworded:** the follow-up tasks were created hours late (1 Dec 21:22–21:23 UTC), so they are delayed, not missing. **Scope: Both**, the shared processing backlog (NDC-3388 / F-WF-1).
+  - **AR 500:** reproduced with the Desk app key on the shared API. **Scope: Both (service)**; Desk's own rule API correctly returns 400.
+  - **AR-12:** the blank page was my wait time. The form renders and submits, but the web form lead (9aa21820) got no owner, like F1. **Scope: CRM only (service)**.
+- **2 Dec rerun (10:32–10:39 UTC, the processor was live):**
+  - **AR-12 PASS:** the web form lead got its owner and its follow-up task within seconds.
+  - **AR-23 PASS:** the follow-up task was created within 13 s, linked to the lead (`related_to`), and shows in the lead's ACTIVITIES section. So F-WF-6 does not apply to assignment-rule follow-up tasks. All earlier AR-23 failures were the processor stall.
+  - **AR-22 still INCONCLUSIVE:** there's no way to make a user offline.
+  - **NDC-3398 retest: PARTIAL.**
+    - The web form variant is fixed: lead 98793ea8 has owner Mahmoud Samy.
+    - The 3 import variants still fail. An inactive rule (e304c768, no execution row), "Leave unassigned" with no match (096f6281, SkippedNoMatch) and a deleted rule (2f6248e8) all leave Lead Owner "—".
+    - Screenshots: evidence/plane/retest-NDC-3398-*.png.
+  - F1 stays open for import only. Scope: CRM only (service).

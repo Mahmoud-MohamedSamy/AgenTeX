@@ -1,0 +1,24 @@
+const OUT = '../plane/';
+const SIDE = /^(B:)?(EN|GENERAL|Users|Billing|Personal|Company|Signals|Recycle|Plan|SECURITY|Profiles|Report|Permissions|Security|Partner|Your|Org|Audit|Login|CHANNELS|CUSTOM|Modules|Pipelines|Teamspace|Data|Capab|Timeline|Activity|Client|Global|Skills|Email T|Email S|AUTOMATION|Workflow|Assignment|Actions|Execution|Scoring|PROCESS|Blueprints|Approval|Review|INTEGR|API|Web|AI|Tia|Custom|Google|Referral|CRM|STORAGE|Usage|Buckets|Storage|Search|Exports|Calendar|Reminders|Received|Known|Help|Open app|Settings|ND|Groups|Customer|Keyboard|\d+)\b/;
+const VIS = async () => (await page.locator('button,input,[role=option],label').evaluateAll(es => es.filter(e => e.offsetParent).map(e => (e.tagName[0] + ':' + (e.innerText || e.placeholder || e.getAttribute('aria-label') || e.value || '')).trim().replace(/\s+/g, ' ').slice(0, 40)))).filter(s => !SIDE.test(s.slice(2)) && !/(Set fields|Set the record owner|POST\/PUT|Send an email via|Create a task|Create a record in|Schedule a|Apply tags|Take tags|Give the record|Run one of your|Pick a saved|trigger-category|rule-mode|Run when|Run a fixed|Fires )/.test(s));
+await go('/settings/automation/workflow-rules');
+await page.evaluate(() => Object.keys(localStorage).filter(k => /^workflow-rule-draft/.test(k)).forEach(k => localStorage.removeItem(k)));
+await page.getByRole('button', { name: /New Rule/ }).first().click(); await sleep(2500);
+const dlg = page.getByRole('dialog');
+await dlg.getByText('Select a module').click(); await sleep(1500);
+await page.getByRole('option', { name: /^Leads$/ }).first().click(); await sleep(800);
+await dlg.locator('input[placeholder^="e.g. High-Value"]').fill('QA REG WF 17 screen (do not save)');
+await dlg.getByRole('button', { name: /Next/ }).click(); await sleep(3000);
+const cr = dlg.getByRole('button', { name: 'Create', exact: true }); await cr.first().click(); await sleep(800); await cr.last().click();
+await page.getByRole('button', { name: /Save & Activate/ }).first().waitFor({ timeout: 60000 }); await sleep(3000);
+// condition 1
+await page.getByText('No conditions — actions run on every event').first().click(); await sleep(1200);
+await page.getByText('Leads matching certain conditions').first().click({ force: true }); await sleep(1500);
+async function setRow(i, field, op, value) {
+  await page.getByText('— select field —').first().click(); await sleep(1500);
+  await page.getByText(field, { exact: true }).last().click({ force: true }); await sleep(1200);
+  if (op) { await page.locator('button:visible', { hasText: /^(equals|is)$/ }).last().click(); await sleep(800); await page.locator('label,[role=option],button', { hasText: new RegExp('^' + op + '$') }).last().click(); await sleep(800); }
+  const inp = page.locator(`xpath=(//button[normalize-space()="${field}"])[last()]/following::input[1]`).first();
+  if (await inp.count()) { await inp.click(); await inp.fill(value); await sleep(800); }
+  log('row' + i, (await VIS()).filter(s => /Full Name|Lead Source|starts|equals|is|I:/.test(s)).slice(0, 12));
+}

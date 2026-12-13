@@ -1,0 +1,19 @@
+await page.getByText('No conditions — actions run on every event').last().click(); await sleep(1500);
+await page.getByText('Leads matching certain conditions').last().click({ force: true }); await sleep(1500);
+await setRow(3, 'Full Name', 'starts with', 'QA REG WF 17');
+log('addBtns', await page.locator('button:visible').evaluateAll(es => es.map(e => e.getAttribute('aria-label') || '').filter(a => /add/i.test(a)))); await page.getByRole('button', { name: /Add condition/ }).last().click(); await sleep(1500);
+await setRow(4, 'Lead Source', null, 'chat');
+await pickVal('chat');
+await page.locator('button:visible', { hasText: /^Done$/ }).last().click().catch(() => {}); await sleep(1200); await addFU('c2', true);
+await page.evaluate(() => { const els = [...document.querySelectorAll('button')].filter(b => /Done/.test(b.innerText) && b.offsetParent); els.forEach(b => b.click()); });
+await sleep(1500);
+await shot(OUT + 'tmp-17-before-save', { fullPage: true });
+const respTxt = []; page.on('response', async r => { if (/\/workflow\/rules$/.test(r.url()) && r.request().method() === 'POST') { respTxt.push(r.status() + ' ' + (await r.text().catch(() => '')).slice(0, 300)); } });
+await page.getByRole('button', { name: /Save & Activate/ }).first().click(); await page.getByText(/part of another condition|saved successfully|Fix these/).first().waitFor({ timeout: 45000 }).catch(() => log('no message')); await sleep(1500);
+log('resp', respTxt);
+log('alerts', (await page.locator('[role=alert]:visible, [data-sonner-toast]:visible, [role=status]:visible').allInnerTexts()).join(' | ').slice(0, 400));
+log('url', page.url());
+// mark the error
+await page.evaluate(() => { let best = null; for (const el of document.querySelectorAll('body *')) { if (!el.offsetParent) continue; const t = el.innerText || ''; if (/part of another condition/.test(t) && t.length < 400 && (!best || t.length < best.innerText.length)) best = el; } if (best) { best.style.outline = '3px solid #e11d48'; best.style.outlineOffset = '3px'; } });
+await shot(OUT + 'NDC-3404-editor-duplicate-condition-error');
+return 'ok';

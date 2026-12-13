@@ -1,0 +1,4 @@
+const L = '841043e1-c078-41f9-8d6e-dfd61bee45c3', LOR = '912edf70-d2f3-4dc8-b304-c101f1fe46fa'; const o = {};
+for (const p of [`/modules/${L}/layouts/${LOR}/usage`, `/modules/${L}/layouts/${LOR}/records`, `/modules/${L}/layouts/${LOR}/record-usage`, `/modules/${L}/records?layout_id=${LOR}`]) { const r = await api('GET', p); o[p.split(LOR)[1] || p] = r.s + ' ' + short(r.j?.data, 300); }
+for (const q of ['limit=100&offset=100', 'limit=100&cursor=100', 'limit=100&skip=100', 'take=100&skip=100', 'limit=1000']) { const b = await api('GET', `/audit/recycle-bin/items?app_key=crm&${q}`); const it = arr(b.j?.data?.items || b.j?.data); o['bin ' + q] = it.length + ' first ' + (it[0]?.id || '').slice(0, 8) + ' next ' + short(b.j?.meta?.next_cursor || b.j?.data?.next_cursor || b.j?.data?.nextCursor, 60); }
+return o;

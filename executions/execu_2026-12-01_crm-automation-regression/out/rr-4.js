@@ -1,0 +1,11 @@
+eval(fs.readFileSync(RUN + '/out/rp-h.js', 'utf8').replace(/^const /gm, 'var '));
+const A = as('Mahmoud Mohamed'); const o = {}; const P = (k, v) => { o[k] = v; fs.appendFileSync(RUN + '/out/rr-log.jsonl', JSON.stringify({ k, v }) + '\n'); };
+const reqOf = async (id, m) => (await waitFor(async () => { const h = await hist(id, m); return (h?.cycles || []).slice(-1)[0]?.requestId; }, 90, 3000));
+const mk = async n => { const c = await as('Mahmoud Samy')('POST', `/modules/${DEALS}/records`, { layout_id: DRP, data: vals({ name: n, deal_name: n, pipeline: '770eb094-a988-44b2-99be-a058f96bc335', stage: 'qualification', amount: 500, next_step: 'QA review' }) }); const id = c.j?.data?.id; if (id) ledger(`deal ${n} ${id}`); return id; };
+const did = await mk('QA REG RP RR 30 deal b'); RS.rr.d30 = did; saveRS(); const qd = await reqOf(did, DEALS);
+P('RP-30', { id: did, req: qd, approve: qd ? E(await A('POST', `/workflow/reviews/${qd}/fields/next_step/approve`, {})).slice(0, 120) : null });
+await sleep(4000); P('RP-30 after', { st: (await hist(did, DEALS))?.cycles?.[0]?.status, edit: E(await as('Mahmoud Samy')('PATCH', `/modules/${DEALS}/records/${did}`, { data: vals({ description: 'QA REG after' }) })).slice(0, 80) });
+const d21 = await mk('QA REG RP RR 21 deal held'); RS.rr.d21 = d21; saveRS(); await reqOf(d21, DEALS);
+const pend = (await api('GET', `/workflow/review-processes/${RS.pDeals}`)).j?.data?.pendingRecordCount;
+P('RP-21', { pending: pend, del: E(await api('DELETE', `/workflow/review-processes/${RS.pDeals}`)).slice(0, 220), stillThere: (await api('GET', `/workflow/review-processes/${RS.pDeals}`)).s });
+return o;

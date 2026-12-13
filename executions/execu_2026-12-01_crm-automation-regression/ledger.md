@@ -297,3 +297,236 @@
 - 2026-12-01T14:44:44 validation rule QA REG BP 12 VR amount de851192-9962-4749-87e8-7cfabb2a69f5 (QA REG Custom)
 - 2026-12-01T14:44:46 blueprint QA REG BP 12 custom validation 2d27753a-a231-47dc-bbed-04b47cebf577 (module ff3cfdfb-d6a5-4598-9574-44673d07e619)
 - 2026-12-01T14:44:57 record QA REG BP 12 rec 9dedf627-19ef-4855-9945-46e3b9269c02 (module ff3cfdfb-d6a5-4598-9574-44673d07e619)
+- 2026-12-01T14:47:29 import qa-reg-bp33-on session 8e96d972-1b6a-41ce-8d34-f464a3dbf33c
+- 2026-12-01T14:47:40 import ar-23c session ec8f5e2b-0d0b-47d9-87b3-14853e3597ea (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T14:47:44 import qa-reg-bp33-off session 11bd9329-c215-4172-9279-f79c8e4f2b20
+- 2026-12-01T14:48:56 record QA REG BP 05 c f7b62816-103a-45e4-8936-1cae4b5e7f04 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T14:49:08 convert target contacts 0e1c57b7-0233-429d-bd71-108c6224a941 from lead f7b62816-103a-45e4-8936-1cae4b5e7f04
+- 2026-12-01T14:49:08 convert target subscriptions 794af1c1-1168-4a72-8401-c4777cf99d42 from lead f7b62816-103a-45e4-8936-1cae4b5e7f04
+- 2026-12-01T14:51:17 web form QA REG AR web form 4129a5c2-4a1f-435d-81be-342ea1406b22
+- 2026-12-01T14:51:30 import ar-23d session 6d7f5c0e-fe4d-471a-a770-cdb6a5e606a6 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T14:52:10 blueprint QA REG BP 36 by user e4fc3adb-9575-40c0-83e6-6a3d943cba2d created by Mahmoud Samy (BP-36 test), inactive
+- 2026-12-01T14:53:24 AR results batch 5 recorded; all QA REG AR rules OFF (read back 15:0x UTC); web form QA REG AR web form 4129a5c2-4a1f-435d-81be-342ea1406b22 left for cleanup
+- 2026-12-01T14:54:37 BP lane DONE: 36/36 run (30 PASS, 2 FAIL, 3 INCONCLUSIVE, 1 BLOCKED); all QA REG BP blueprints + WF rules off
+- 2026-12-01T20:01:32 lead QA REG RP N1 night eb8c7f79-9d94-4115-b418-2f3288d32a1e by Mahmoud Samy
+- 2026-12-01T20:01:32 AP lane 10PM lead QA REG AP 04 10pm 9b93c352-d9f0-4f8d-8edc-ab7d59111467
+- 2026-12-01T20:02:00 WF record leads QA REG WF R1 pm 26469e86-390b-4655-a13a-f4089bacee10
+- 2026-12-01T20:02:49 WF record leads QA REG WF 21 39fc8ab6-5934-482b-a271-55486d75cada
+- 2026-12-01T20:03:12 lead QA REG XQ 13 night plain 5a5a52e0-80c9-4873-8205-8bd9fd9350e2 by Mahmoud Samy
+- 2026-12-01T20:03:25 WF record leads QA REG WF 35 ef70aae2-1798-46ce-8842-989515b13894
+- 2026-12-01T20:03:31 AP lane 10PM lead QA REG AP 04 screen 10pm c13b57af-56b5-4e8a-987a-6fe43a794300
+- 2026-12-01T20:03:42 deal QA REG RP 30 night deal c55e24a2-f84f-488a-a6db-36e20bc34bf4
+- 2026-12-01T20:03:58 WF record leads QA REG WF 11 pm cd6f0446-c410-4276-bcfb-080aca2cdc8b
+- 2026-12-01T20:04:02 lead QA REG XP 25 parent night e389557b-d022-4501-875f-5b1a1dd7e94d by ndc-staging-owner
+- 2026-12-01T20:04:42 WF record leads QA REG WF 20 pm e9f3399c-ffbe-4915-b6bc-1d57a754572a
+- 2026-12-01T20:04:51 WF record leads QA REG WF 27 pm ebfdb989-f9fa-4bdb-b5e0-1bc1a9e4e40b
+- 2026-12-01T20:05:27 import ar-26-rt session 87543950-f3bd-4dc0-965d-6aa09415ad41 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T20:05:32 WF record leads QA REG WF 17 web e7fbdbe1-c555-4176-abad-43ec4d9fbb1f
+- 2026-12-01T20:05:38 WF record leads QA REG WF 17 chat 4712cd66-64a8-44cb-93a7-87bde177b05d
+- 2026-12-01T20:05:46 WF record leads QA REG WF 17 ref c3ab22e0-ed66-4cef-af56-b5a109a47f62
+- 2026-12-01T20:06:04 WF rule QA REG WF 22 pm probe (inactive) bd422253-b670-4da6-a55a-6d6167111819
+- 2026-12-01T20:06:10 WF record leads QA REG WF 12 pm e97a3d5b-bd30-4bde-84db-ff267391056a
+- 2026-12-01T20:06:16 WF record leads QA REG WF 29 pm 6ca42d01-d4fe-414a-a321-0a049cf4ecfb
+- 2026-12-01T20:07:43 record QA REG BP 19 rt 92fdbf35-15f6-4ca9-a537-164060d71fcf (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T20:07:45 import ar-20-rt session f912ef4b-3937-4947-9f89-9e3a7c707f94 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T20:08:51 import ar-23-rt session 153ac916-370f-40d0-8406-64e97531d752 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T20:09:52 record QA REG BP 19 rt ctrl 06ea7d6e-0e00-44ab-9a76-87bf1a9d75fd (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T20:09:56 WF lane final: deactivated {}, still active: 0
+- 2026-12-01T20:11:04 record QA REG BP 19 rt2 c02d84c1-f16a-494b-a123-e01eb2bdb02e (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-01T20:15:32 AR 10 PM retest recorded: AR-12 BLOCKED, AR-20/23/26 FAIL; all QA REG AR rules off
+- 2026-12-01T20:15:59 BP 10 PM retest: BP-04 FAIL, BP-18 BLOCKED, BP-19 FAIL; all QA REG BP blueprints + WF rules off
+- 2026-12-02T07:26:49 Desk blueprint QA REG DK 1 c02b8a3a-807b-4358-8c6b-43bd23d9d442
+- 2026-12-02T07:27:05 Desk workflow rule QA REG DK 1 WF priority 17e9aa73-8472-4a28-92ed-6643c2670497
+- 2026-12-02T07:27:17 Desk ticket QA REG DK 1 transition 5e80cb7a-949f-4c46-81df-d29caca76c21
+- 2026-12-02T07:27:23 Desk ticket QA REG DK 1 control 0fc25206-c731-44e3-8b3b-076563a4881d
+- 2026-12-02T07:27:43 AP lane Desk ticket QA REG DK approval check 2b22968e-9f13-4db1-a1c2-fbeb3ae07cd1
+- 2026-12-02T07:28:09 Desk rule QA REG DK 3 chain A bdf2b375-9176-4f06-b75a-5037681de578
+- 2026-12-02T07:28:10 Desk rule QA REG DK 3 chain B 33dff8d9-d08c-47cd-bd97-3e3f1935a1ff
+- 2026-12-02T07:28:13 AP lane Desk approval 4954a873-262e-4e5c-8371-38ceefcd2f62
+- 2026-12-02T07:28:29 Desk ticket QA REG DK 1 a b77395fb-ff76-4c9c-a817-d62d564a91da
+- 2026-12-02T07:28:34 Desk ticket QA REG DK 3 a 4bce4b5c-5070-41d8-bc54-6b346502b4f3
+- 2026-12-02T07:29:01 Desk blueprint QA REG DK 5 a087de20-0fdb-4610-8249-3defa64597dd
+- 2026-12-02T07:29:05 Desk ticket QA REG DK 5 approval c9ffe899-ef65-4728-8463-02f8be54d08e
+- 2026-12-02T07:30:21 Desk tag QA REG DK tag 843f9546-766a-4fa5-b910-cb1c21ffc607
+- 2026-12-02T07:30:23 Desk rule QA REG DK 0 control 97dfa20f-7fb3-4e0a-a032-7039bd82e1ea
+- 2026-12-02T07:30:29 Desk rule QA REG DK 1 actions2 606d6ae9-0424-41f4-8ead-4475efd4a482
+- 2026-12-02T07:30:29 Desk rule QA REG DK 3 chain A2 92ac3391-6a41-43b2-8de1-c2d997b9121a
+- 2026-12-02T07:30:53 Desk ticket QA REG DK 0 a dbce65df-b1a0-4af0-8f8e-2f7e5311511f
+- 2026-12-02T07:30:54 Desk ticket QA REG DK 0 a 1366701e-c7d4-4243-a008-1a0114263457
+- 2026-12-02T07:30:59 Desk ticket QA REG DK 1 b 6c77d527-2c86-43d1-99f4-9a7b7efa9cc5
+- 2026-12-02T07:30:59 Desk ticket QA REG DK 1 b 638d1710-63ea-45de-af26-44cca02b0b93
+- 2026-12-02T07:31:02 Desk ticket QA REG DK 3 b 2a629301-a39b-41d3-8262-13cedbadd0f3
+- 2026-12-02T07:31:04 Desk ticket QA REG DK 3 b abd8c603-7f92-4fe4-8f24-dc791dda3252
+- 2026-12-02T07:32:35 Desk rule QA REG DK 1 actions2 (found after 409) 606d6ae9-0424-41f4-8ead-4475efd4a482
+- 2026-12-02T07:33:08 AP lane Desk approval cancelled, ticket closed
+- 2026-12-02T07:33:19 Desk rule QA REG DK 1 tags+hook 5fce10aa-fefa-4b2d-b76f-1ee52244b82f
+- 2026-12-02T07:33:47 Desk ticket QA REG DK 5 a a19431a5-65ad-4321-9e32-036b9a4f2982
+- 2026-12-02T07:36:18 WF record leads QA REG WF R1 am a419d94d-80c4-461a-aba4-136cb6f04199
+- 2026-12-02T07:40:24 desk assignment rule QA REG DK c 4845dc2b-1d14-44f9-b2c6-1b32fe64e1ba (active true)
+- 2026-12-02T07:41:09 desk import dk-a session fc7d648d-0770-4164-863a-d36c92e6d19a
+- 2026-12-02T07:41:18 desk import dk-bcde session e8d71111-3375-4ab1-a239-5e3089c8e277
+- 2026-12-02T07:43:40 Phase 3 Desk check (BP) done: desk-check-BP.md; Desk QA REG DK items off; ran WF lane's out/dk-2.js once by mistake (rule 606d6ae9)
+- 2 Dec: extra run of out/dk-2.js by BP lane created Desk WF rule 606d6ae9 + QA REG DK tickets (inactive) — cleanup
+- 2026-12-02T07:44:52 desk import dk-b2d2 session 96bf9500-f63d-451a-9049-648ca74aa6b4
+- 2026-12-02T07:48:24 AR Desk check (Phase 3) done; desk rule QA REG DK c created+off; AR-12/AR-23 updated
+- 2026-12-02T08:01:38 WF record leads QA REG WF R1 shot 3944d4af-c22a-46e3-bddb-6251cd307622
+- 2026-12-02T08:01:55 WF record leads QA REG WF 35 shot 10f738f4-1e21-4064-a3e7-04e733e13231
+- 2026-12-02T08:02:04 Desk ticket QA REG DK 0 shot 98dddc83-b08c-4fc5-99ea-c15d2ae5bd86
+- 2026-12-02T08:04:07 Desk ticket QA REG DK 0 shot2 45887c39-2b24-4b37-9a8f-1f5ce0bc8553
+- 2026-12-02T08:08:35 lead QA REG RP 20 reject a 005860a6-0283-47a1-b039-6b0fcd100a24 by Mahmoud Samy
+- 2026-12-02T08:09:46 lead QA REG RP 20 reject b 38a7b872-1d85-4b4c-a593-23e0fce77250 by Mahmoud Samy
+- 2026-12-02T08:31:42 WF rule QA REG WF 17 screen (do not save) 0c59ab4c-4186-4b47-a1d8-a6e5ac3047f2 saved by the screen editor - deleting
+- 2026-12-02T08:33:34 Desk rule QA REG DK 0 control2 30a5ec14-1a81-4dae-b5bd-7f04748cd658
+- 2026-12-02T08:33:54 Desk ticket QA REG DK 0 vis b991001d-2c24-4746-b46d-ecd458f784eb
+- 2026-12-02T08:35:37 WF lane final: deactivated {}, still active: 0
+- 2026-12-02T09:08:31 review QA REG OR Deals RP 38ba92e5-97ae-4080-9a3f-9481f2155627
+- 2026-12-02T09:08:37 workflow QA REG OR Deals WF marker f4629f8f-b825-45eb-8a56-40be81161c95
+- 2026-12-02T09:08:39 workflow QA REG OR Tasks WF 12 79c5cd50-939e-4935-aec0-e35df7933300
+- 2026-12-02T09:08:41 workflow QA REG OR Tasks WF 20 4488cb0e-28a8-46a9-8810-23cbe71d3664
+- 2026-12-02T09:08:43 approval QA REG OR Deals AP c8ba9e25-0889-4bab-bb9f-d0f2a4e4922a
+- 2026-12-02T09:08:48 approval QA REG OR Tasks AP cba55b59-49f8-4673-9c80-c4eb33ba5682
+- 2026-12-02T09:08:54 blueprint:f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430 QA REG OR Deals BP 2d22ad09-511b-47c2-a5b6-de2213a72bd2
+- 2026-12-02T09:08:57 blueprint:a9d87b62-b704-4c2e-b2d5-1b745d7c2065 QA REG OR Tasks BP 12 f7c9de89-bc1a-48cd-a596-40aadb117670
+- 2026-12-02T09:08:59 blueprint:a9d87b62-b704-4c2e-b2d5-1b745d7c2065 QA REG OR Tasks BP 20 0026f96d-8cf8-4e99-9ccb-a5b0ab46b880
+- 2026-12-02T09:09:27 OR item ar 3c51e8cb-d48e-475c-b332-4b9a0f47177c
+- 2026-12-02T09:09:27 OR item rp 18b49c48-19a7-4f92-a820-cf83eb1ce367
+- 2026-12-02T09:09:27 OR item wf 983e798f-bc1e-4c9b-81bd-2abf519d255b
+- 2026-12-02T09:09:27 OR item ap d8196e1f-926d-4445-a1a3-7348c8bc0ed6
+- 2026-12-02T09:09:27 OR item bp 60ab33f3-16f9-4fda-bb57-b7c4153dc4ff
+- 2026-12-02T09:09:36 record QA REG OR 12 a 9dc33f71-2d84-45d3-b36d-6a5a9018c884 (module a9d87b62-b704-4c2e-b2d5-1b745d7c2065)
+- 2026-12-02T09:10:20 OR lead QA REG OR CTL ar a3018cf8-fc3f-40ff-a86b-07a0cdb53ab9 by ndc-staging-owner
+- 2026-12-02T09:11:31 OR lead QA REG OR CTL rp 6ddaa1e7-8182-41bf-9baf-67708169a73c by Mahmoud Samy
+- 2026-12-02T09:12:26 OR lead QA REG OR CTL wf bc54bddb-e224-4c9c-adbc-26af3fd86ef4 by ndc-staging-owner
+- 2026-12-02T09:13:20 OR lead QA REG OR CTL ap cae517c2-6295-44b2-aa13-1d4f6a371ede by Mahmoud Samy
+- 2026-12-02T09:13:51 record QA REG OR 20 screen 84ccde84-228c-4138-ad46-57ac98d7e301 (Tasks, created on screen)
+- 2026-12-02T09:14:07 OR lead QA REG OR CTL bp b93dea78-b1cf-4f2f-884b-f76a6c1e4d04 by ndc-staging-owner
+- 2026-12-02T09:17:12 OR lead QA REG OR OR-01 lead 25cc6435-37be-4774-bda1-445d6f44c25a by ndc-staging-owner
+- 2026-12-02T09:17:48 record QA REG OR 19 screen a79a949c-f819-494f-8432-cccfdf61ae09 (Deals, created on screen)
+- 2026-12-02T09:18:12 OR lead QA REG OR OR-04 lead 3e113f00-25eb-4877-a51c-396c0e009378 by Mahmoud Samy
+- 2026-12-02T09:20:32 OR lead QA REG OR OR-01 b 03ddccde-7b57-4e58-8fe3-748614b1d922 by ndc-staging-owner
+- 2026-12-02T09:21:11 OR lead QA REG OR OR-04 b e5a18b37-2039-4951-b15a-2eb5355c8b71 by Mahmoud Samy
+- 2026-12-02T09:21:58 record QA REG OR E2E4 screen bbdb651d-8455-4cec-baa3-bbb0e9d166ad (Deals, created on screen)
+- 2026-12-02T09:22:08 OR lead QA REG OR CTL-BP c 762061ad-0aa1-44d7-8a12-50e28c10ff26 by ndc-staging-owner
+- 2026-12-02T09:22:51 OR lead QA REG OR OR-07 a bf089241-5714-453e-a35e-dc4d91a79ff7 by Mahmoud Samy
+- 2026-12-02T09:23:52 OR lead QA REG OR OR-09 a 3f469927-b076-47ed-b8a7-628ce1bd9457 by Mahmoud Samy
+- 2026-12-02T09:24:24 OR lead QA REG OR OR-13 a 0ce92e12-ffc6-4460-919a-93f4e1bcc83f by Mahmoud Samy
+- 2026-12-02T09:24:52 Phase 2 Deals/Tasks lane done: OR-12 PASS, OR-19/OR-20/E2E-4 BLOCKED (stall); all QA REG OR Deals/Tasks items off
+- 2026-12-02T09:26:23 OR lead QA REG OR OR-14a a eb329f97-e71d-4b9d-a9cd-0753d48c29b4 by ndc-staging-owner
+- 2026-12-02T09:27:05 OR lead QA REG OR OR-14b b 26c5d43e-3379-4519-839d-6b7eeb3ea5fb by Mahmoud Samy
+- 2026-12-02T09:27:33 OR lead QA REG OR OR-14c a 041ae2ad-c63c-4cdb-ab2d-62e16b7ed2a5 by ndc-staging-owner
+- 2026-12-02T09:28:38 OR lead QA REG OR OR-15 manual 5e2e5c42-17e7-4ce1-964f-2f2689e0b624 by Mahmoud Samy
+- 2026-12-02T09:29:17 OR lead QA REG OR OR-16 api cc34ffd9-3321-43ac-9a2b-f79a45345560 by ndc-staging-owner
+- 2026-12-02T09:30:24 OR import OR-17 session e310c867-1ff6-43b4-8050-ba3e8e8365ca
+- 2026-12-02T09:31:09 OR import OR-18 session 01a7099d-71b5-4b83-8bfa-f4dd2028f791
+- 2026-12-02T09:32:28 OR lead QA REG OR OR-10 wfmatch d88efef9-20dc-4cdd-81eb-6a47ff2db887 by Mahmoud Samy
+- 2026-12-02T09:33:28 OR lead QA REG OR OR-11 wfnotmatch 1d47d034-6a9f-4bdd-9819-43878146724d by Mahmoud Samy
+- 2026-12-02T09:34:22 OR lead QA REG OR OR-11 notcontains 5a411804-a33c-4f50-b29a-57abfc1bf253 by Mahmoud Samy
+- 2026-12-02T09:35:25 OR lead QA REG OR OR-11-ctl nomarker a0e337ca-e148-4302-8f1d-79ec70daf666 by Mahmoud Samy
+- 2026-12-02T09:37:50 OR lead QA REG OR OR-11 lnot 97c605a6-fb3f-4032-866c-a6f80cb83f1d by Mahmoud Samy
+- 2026-12-02T09:38:22 OR lead QA REG OR OR-11-ctl2 lnot-nomarker 7caa150a-5a82-4117-ba7f-9821bcb9813d by Mahmoud Samy
+- 2026-12-02T09:39:01 OR lead QA REG OR 22 mass a 00f35055-8802-4064-b97e-05466b85848d by ndc-staging-owner
+- 2026-12-02T09:39:08 OR lead QA REG OR 22 mass b d6bf4703-6831-4f0f-b2d7-9fd7f875d216 by ndc-staging-owner
+- 2026-12-02T09:40:44 OR lead QA REG OR E2E-5 midflight cafefacd-5177-4831-ac1e-12199c230369 by Mahmoud Samy
+- 2026-12-02T09:53:51 WF record leads QA REG WF R1 live 09:53 5169b96c-1488-43fe-a8a6-8f5c98a3c34a
+- 2026-12-02T10:03:25 lead QA REG RP RR live 1 ad7ec338-b3c4-4b3a-b0e2-235ac3d3e1d5 by Mahmoud Samy
+- 2026-12-02T10:04:08 WF rule QA REG WF 13b before 4af7ae10-58d5-49a3-8d8a-fe472de60575
+- 2026-12-02T10:04:09 WF rule QA REG WF 32 pending 4bccb259-bb78-4070-b5db-12ac11c65a7d
+- 2026-12-02T10:04:12 WF rule QA REG WF 31 afterconvert 6b951775-461e-4c28-8a37-be42ac33c0ec
+- 2026-12-02T10:04:24 AP lane 2 Dec lead QA REG AP 04 screen 2dec f8017866-5181-4938-a890-025bfba77985
+- 2026-12-02T10:04:29 lead QA REG RP RR 08 reject c0512e8a-3b3d-47f3-a63e-720178899b24 by Mahmoud Samy
+- 2026-12-02T10:04:45 WF record leads QA REG WF R1 rr 231e57ca-8cb0-4b9c-a156-6ea304d9f80c
+- 2026-12-02T10:04:51 WF record leads QA REG WF 21 rr 9e9785fc-9616-425b-9b52-27cfa49e37ef
+- 2026-12-02T10:04:55 Desk ticket QA REG DK 1 rr 16d162f2-4b4b-4fc5-9efc-658ca3f74031
+- 2026-12-02T10:04:59 WF record leads QA REG WF 27 rr a15eb9ef-8338-496b-86eb-9dbe1594b115
+- 2026-12-02T10:05:06 Desk ticket QA REG DK 5 rr 375f6adc-b8f8-4149-a4ba-9bd33fec0f9d
+- 2026-12-02T10:05:07 WF record leads QA REG WF 20 rr cc057619-5ede-493a-bf24-14ef8aff1afd
+- 2026-12-02T10:05:13 Desk ticket QA REG DK 3 rr 6e1f8bb3-4885-42d7-ac70-2136a37727ef
+- 2026-12-02T10:05:14 WF record leads QA REG WF 22 rr 1bf417b6-1677-4a2e-ab8d-0a21cfc13107
+- 2026-12-02T10:05:21 lead QA REG RP RR 12 reject noresub f755fe56-e62e-4f90-8201-754b86e583a1 by Mahmoud Samy
+- 2026-12-02T10:05:22 WF record leads QA REG WF 28 rr c56160f6-1637-42b9-b1dd-575c70a618eb
+- 2026-12-02T10:05:33 WF record leads QA REG WF 11 rr 023cde3b-63a6-48b8-8252-99515b027e8d
+- 2026-12-02T10:05:42 WF record leads QA REG WF 12 rr c088fb4b-3324-406b-b9eb-628dd7a27dae
+- 2026-12-02T10:05:48 WF record leads QA REG WF 13b rr f435fd0a-a713-4176-b1fb-d19d6d908c15
+- 2026-12-02T10:05:54 WF record leads QA REG WF 29 rr ffcf21ee-c35e-4c9b-be4a-01bb31d2e33f
+- 2026-12-02T10:05:58 WF record leads QA REG WF 30 rr 7e7bc193-a6bc-4884-8e43-9dc0869e60d1
+- 2026-12-02T10:06:03 WF record leads QA REG WF 32 rr e45e077e-464c-4e59-9488-401bbaba99a7
+- 2026-12-02T10:06:03 lead QA REG RP RR 16 delegate 8af98564-1af1-4ec6-9a21-88db48217e75 by Mahmoud Samy
+- 2026-12-02T10:06:07 WF record leads QA REG WF 31 rr c7a19b9b-c35b-44b9-8234-a3bdaf4f3bd5
+- 2026-12-02T10:06:12 WF record leads QA REG WF 35 rr a8be3b41-d3db-4049-b2ac-bac349ef7df8
+- 2026-12-02T10:06:16 WF record leads QA REG WF 36 rr f898184d-fdd6-4bd5-9272-b49d57193610
+- 2026-12-02T10:06:50 lead QA REG RP RR 09 noreason e1d3c191-c4b0-4b8f-a598-0812477bd582 by Mahmoud Samy
+- 2026-12-02T10:07:06 lead QA REG XQ RR 13 plain cbc70069-9f4e-4691-b3c1-88a9bd63a132 by Mahmoud Samy
+- 2026-12-02T10:07:06 Desk ticket QA REG DK 3 rr2 3dd3c7b4-e193-41b9-8f59-d3ce28eef74e
+- 2026-12-02T10:07:45 lead QA REG RP RR 24 api cda75ab4-ce1b-4dc6-824f-78514e85fac2 by Mahmoud Samy
+- 2026-12-02T10:08:19 lead QA REG XP 25 parent rr 1e1bb6f7-45b8-462e-89bc-c85911f50ef4 by Mahmoud Samy
+- 2026-12-02T10:11:35 WF rule QA REG WF 27b webhook d389f4c5-476d-4b0b-ae68-63bb57c0834c
+- 2026-12-02T10:12:02 WF record leads QA REG WF 27b rr 7956144a-7cfd-4906-8d97-30c0d119044c
+- 2026-12-02T10:12:13 WF record leads QA REG WF 26 rr 6ab98153-8a89-4057-9df8-377a0281ba26
+- 2026-12-02T10:13:04 AP 2dec ap05 cd49df1f-0401-4065-be62-15549271791d
+- 2026-12-02T10:13:12 AP 2dec ap06 147af552-9e5d-475b-9e19-2c940a3f55e4
+- 2026-12-02T10:13:47 AP 2dec ap09 af1a8711-fd69-4a17-b390-8a8bdb7b2858
+- 2026-12-02T10:13:50 deal QA REG RP RR 30 deal b 8a035d47-ec6b-47ca-a9db-09c16df7b71b
+- 2026-12-02T10:14:40 deal QA REG RP RR 21 deal held da35d193-5e36-4aa4-b603-ca0afad9d401
+- 2026-12-02T10:15:29 lead QA REG RP RR 14 chat eee5b1b6-c93f-4e0e-bed1-18dc8358ec8e by Mahmoud Samy
+- 2026-12-02T10:15:39 lead QA REG RP RR 14 web e64e081d-83e2-450b-af1e-4bfc3cec6b86 by Mahmoud Samy
+- 2026-12-02T10:18:55 WF lane final: deactivated {}, still active: 0
+- 2026-12-02T10:19:06 AP 2dec ap09u 91383275-7f64-4e16-9465-4666ac040a87
+- 2026-12-02T10:20:16 lead QA REG RP RR 19 rejall a 6fbf5b4f-b78c-477e-aba8-6fa034fd8790 by Mahmoud Samy
+- 2026-12-02T10:20:27 lead QA REG RP RR 19 rejall b 64dda75e-a96d-44ec-869f-4b01de0d139b by Mahmoud Samy
+- 2026-12-02T10:20:50 record QA REG BP 19 r3 7c986645-0dc0-4141-8435-52d26db19a03 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:21:57 AP 2dec ap08 5a9be53e-7fef-4701-b282-773202de2bb1
+- 2026-12-02T10:23:09 record QA REG BP 19 r3 ctrl ba6f8b11-27e0-4b3c-ad77-b1fc25576a95 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:28:55 Desk blueprint QA REG DK 7 23951f99-8b92-467e-9c56-d3a3e097daf9
+- 2026-12-02T10:29:16 Desk workflow rule QA REG DK 7 WF priority b42a5643-6e76-4389-a172-d0d3cdaa2f70
+- 2026-12-02T10:31:08 Desk ticket QA REG DK 7 control b08ce889-4ed3-4b3f-b7de-147a2d13e72b
+- 2026-12-02T10:31:08 record QA REG BP 05 wh 2f218525-e400-4ab2-bdf1-23e3a232e734 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:34:34 import rr-26 session fcfa8431-ac66-4f22-841a-808831309aa7 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:34:36 record QA REG BP 05 wh2 df5c0474-4b37-4097-bdf6-3db6be613356 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:35:02 import rr-20 session 34cca453-44d4-4b56-b71c-bf7535cc754d (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:35:19 import rr-del session 153a5caa-6613-4756-afef-25c40f774431 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:35:40 import rr-23 session 2596d546-813c-479e-a746-4ef47d7eedf0 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:36:00 import rr-22 session 23960e00-a7e1-4990-963b-8ec77dd9ec96 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:36:58 Desk ticket QA REG DK 7 transition2 c652d2d5-4512-4668-ae04-8c4f87b99bc6
+- 2026-12-02T10:38:12 AP 2dec ap09b 098d830a-3519-4b92-b6ca-ca39020f583e
+- 2026-12-02T10:38:41 record QA REG BP 05 wh3 74245c57-c8ea-4d22-98aa-45389a0fe107 (module 841043e1-c078-41f9-8d6e-dfd61bee45c3)
+- 2026-12-02T10:38:47 AP 2dec ap14 24e92b52-0d15-492d-9503-d0eca32bc39b
+- 2026-12-02T10:39:35 AP 2dec ap15manager 4b540236-cc59-4e14-9ff5-3ea7dc4f2921
+- 2026-12-02T10:39:58 AP 2dec ap15owner aaa31854-abeb-4b7f-9b28-81ee27219e40
+- 2026-12-02T10:40:19 AP 2dec ap15submgr dda3e55f-6162-405c-ad6f-78c1950aaeb5
+- 2026-12-02T10:40:51 AR 2 Dec rerun recorded; NDC-3398 PARTIAL (web form fixed, 3 import variants still no owner); all QA REG AR rules off
+- 2026-12-02T10:40:57 blueprint QA REG BP 3406 by user f1a3a5ff-3849-44d3-a629-b7ed36c1e53d (created by Mahmoud Samy, retest)
+- 2026-12-02T10:41:33 AP 2dec ap17api f1b34e2e-f004-4bd2-93e5-0864b99939e3
+- 2026-12-02T10:41:40 AP 2dec ap17scr 7e21e7a1-e3fe-4d37-98d2-655e59ce58f1
+- 2026-12-02T10:46:46 lead QA REG RP R2 19 rejall a 8db79eff-afa3-4f51-a030-77df57f98bee by Mahmoud Samy
+- 2026-12-02T10:46:57 lead QA REG RP R2 19 rejall b 8cf625ca-9d22-4b1e-9dbe-8fbd2fcb888c by Mahmoud Samy
+- 2026-12-02T10:47:14 AP 2dec ap26 2794e0a0-e77b-4bfd-967f-36d7ace14a81
+- 2026-12-02T10:49:56 AP 2dec import ap30 session 12d71ca6-b41e-4f0b-bf6d-e5340f5fc4a2
+- 2026-12-02T10:54:41 AP 2dec ap26b 1d172ba8-7f18-4c05-a7e9-defd216cd648
+- 2026-12-02T10:57:15 AP 2dec ap19 600b8f5d-b80d-4d87-a0bd-6bfa7cce40b9
+- 2026-12-02T11:04:06 AP 2dec blueprint QA REG AP BP27 d66a0075-095a-4b87-b4e5-41274b1d8124
+- 2026-12-02T11:04:20 AP 2dec ap27 fe284bae-d2ec-42ae-8dc4-23ee13cb1cd7
+- 2026-12-02T11:06:33 AP 2dec ap28 1ea71542-3da2-43f0-9c1b-8e27df42fd21
+- 2026-12-02T11:06:53 OR lead QA REG OR R2 A happy 9c0c591d-e21e-48c4-aac1-6773b6a7d295 by Mahmoud Samy
+- 2026-12-02T11:07:05 record QA REG OR 20 r2 approve 2c3f70c8-b0d2-46c3-b10a-93a96f0ca415 (module a9d87b62-b704-4c2e-b2d5-1b745d7c2065)
+- 2026-12-02T11:07:25 record QA REG OR 20 r2 reject e897c615-d92d-477e-b5dc-df7ddd401746 (module a9d87b62-b704-4c2e-b2d5-1b745d7c2065)
+- 2026-12-02T11:09:59 OR lead QA REG OR R2 B reviewreject 314ef938-24c4-4a7e-875c-85dadc18589a by Mahmoud Samy
+- 2026-12-02T11:10:13 record QA REG OR 19 r2 approve 06aea5bd-8a5f-44d8-b9c7-b49822773cf3 (module f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430)
+- 2026-12-02T11:10:24 record QA REG OR 19 r2 reject 3aac7c03-b723-4080-9442-db26148cb489 (module f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430)
+- 2026-12-02T11:10:29 record QA REG OR E2E4 r2 15496cc0-2e14-46a3-86e9-61b9f6fbd93e (module f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430)
+- 2026-12-02T11:14:32 OR lead QA REG OR R2 C apreject b68ef6e9-a435-43ac-a7c8-3a82ae177768 by Mahmoud Samy
+- 2026-12-02T11:16:51 2 Dec rerun done: BP-17 PASS, BP-19 FAIL (Desk fixed), BP-04 FAIL/partial, BP-36 FAIL, BP-15 INCONCL, BP-18 BLOCKED; OR-19/OR-20/E2E-4 PASS; tickets 3397 PARTIAL, 3403 PARTIAL, 3405 STILL FAILS, 3406 STILL FAILS
+- 2026-12-02T11:19:23 OR import QA REG OR R2 D import 5985b85a-6049-48d5-8526-42ee350de66d
+- 2026-12-02T11:23:19 OR import QA REG OR R2 F02 import 14305fbe-41b2-48a2-b35f-d67631c76d32
+- 2026-12-02T11:23:54 OR lead QA REG OR R2 F02 api d4de43de-3cd6-4bf7-9b14-9f3af9d2332b by ndc-staging-owner
+- 2026-12-02T11:25:34 OR lead QA REG OR R2 E midflight 2dffc39a-c351-4b7e-80ab-166dd681f1a3 by Mahmoud Samy
+- 2026-12-02T11:26:35 OR lead QA REG OR R2 03 api fe0e2cab-8fa2-44b9-9742-8e40f77f254b by ndc-staging-owner
+- 2026-12-02T11:28:58 OR lead QA REG OR R2 03 api b cbeec4bc-c0bd-402e-9bec-74cc27599adb by ndc-staging-owner
+- 2026-12-02T12:05:15 AP dk2 ticket QA REG DK FAP1 approval a4263c64-8df3-4756-98d3-e2525809a9d1
+- 2026-12-02T12:05:35 AP dk2 blueprint QA REG DK FAP1 bp (inactive) 8c4d0367-bcf0-4a03-a75c-b5b03b31bcad
+- 2026-12-02T12:06:48 AP dk2 ticket QA REG DK FAP1 bp 1 559b0dd9-bd4d-4a30-b9e2-649f2de84395
+- 2026-12-02T12:10:00 AP dk2 desk rule QA REG DK F6 task 484432a2-01bb-4337-a0b4-93856b457725
+- 2026-12-02T12:10:28 AP dk2 ticket QA REG DK F6 ticket 52cb36e2-d88b-4a02-bde5-d0c6c434296c
+- 2026-12-02T12:14:05 AP dk2 crm rule QA REG DK F6 crm task 535edad6-b736-4d0d-8927-71eab816ec60
+- 2026-12-02T12:14:13 AP 2dec dkf6lead 5cb1f0f5-6dc2-4038-b90c-cdbdb5e1665b
+- 2026-12-02T13:01:03 WF rule QA REG WF SOAK ead778b2-3e8e-496a-91eb-8ef605f3d9f9
+- 2026-12-02T13:18:11 WF lane Phase 5 Desk cleanup done: 1 approval cancelled, 4 blueprint revokes, 4 blueprints, 10 WF rules, 1 assignment rule (QA REG DK c), 32 tickets, 1 contact, 2 tasks, 1 tag deleted; Desk bin 80 items (49 QA REG DK), not purged; log out/cleanup-desk.log

@@ -1,0 +1,13 @@
+const D = { 'x-app-key': 'desk' }; const T = '88e8ea44-1658-4df3-9930-d0902b91073d', STD_LAYOUT = '1b55c25d-eb27-4046-afd1-b292398b435b', D1 = 'a373cfd1';
+const SA = JSON.parse(fs.readFileSync(RUN + '/out/state-AP.json', 'utf8')); SA.desk = SA.desk || {}; const o = {};
+const dr = (await api('GET', '/desk/departments?limit=200', undefined, D)).j?.data; const depts = arr(dr?.departments || dr); const dep = depts.find(d => d.id.startsWith(D1)); o.dept = dep?.name;
+const B = '9d182dfa-05f3-4af7-9685-8615a2fbe537';
+const v = { subject: 'QA REG DK approval check', status: 'Open', department: dep.id, email: 'mahmoud.mmohamedsamy+qareg@gmail.com', channel: 'web', priority: 'medium' };
+const t = await api('POST', `/modules/${T}/records`, { layout_id: STD_LAYOUT, data: vals(v) }, D); o.ticket = E(t); const tid = t.j?.data?.id; SA.desk.ticket = tid; if (tid) ledger('AP lane Desk ticket QA REG DK approval check ' + tid);
+const r = await api('POST', `/desk/tickets/${tid}/approvals`, { subject: 'QA REG DK approval', description: 'QA REG DK shared-service check', approver_user_ids: [B] }, D); o.request = E(r); const aid = r.j?.data?.id; SA.desk.approval = aid; if (aid) ledger('AP lane Desk approval ' + aid);
+await sleep(5000);
+const all = await api('GET', '/desk/approvals?list=all_pending&sort=-requested_at&page_size=10', undefined, D);
+o.onPage = arr(all.j?.data?.approvals).some(x => (x.id === aid) || JSON.stringify(x).includes(aid)); o.newest = arr(all.j?.data?.approvals).map(x => x.requested_at + ' ' + x.kind)[0];
+o.ticketApprovals = short(arr((await api('GET', `/desk/tickets/${tid}/approvals`, undefined, D)).j?.data?.approvals || []).map(x => x.status), 100);
+fs.writeFileSync(RUN + '/out/state-AP.json', JSON.stringify(SA, null, 1));
+return o;

@@ -1,0 +1,20 @@
+await setRow(1, 'Full Name', 'starts with', 'QA REG WF 17');
+await page.getByRole('button', { name: 'Add condition', exact: true }).first().click(); await sleep(1500);
+await setRow(2, 'Lead Source', null, 'web');
+async function pickVal(v) {
+  await page.getByText('— select value —').last().click(); await sleep(1200);
+  log('valOpts', (await page.locator('[role=option]:visible, label:visible').allInnerTexts()).filter(x => /web|chat|referral/i.test(x)).slice(0, 6));
+  await page.getByText(v[0].toUpperCase() + v.slice(1), { exact: true }).last().click({ force: true }); await sleep(800);
+  await page.keyboard.press('Escape').catch(() => {});
+}
+await pickVal('web');
+async function addFU(val, useLast) {
+  log('s-addaction'); await page.locator('button:visible', { hasText: /^Add action$/ }).last().click(); await sleep(1500); log('s-fu');
+  log('fuCount', await page.locator('button:visible', { hasText: /^Field Update/ }).count()); const fuB = page.locator('button:visible', { hasText: /^Field Update/ }); await (useLast ? fuB.nth((await fuB.count()) >= 2 ? (await fuB.count()) - 2 : 0) : fuB.first()).click({ force: true }); await sleep(8000);
+  log('s-addfield'); await page.locator('button:visible', { hasText: /^Add field$/ }).last().click(); await sleep(3000);
+  const eq = page.locator('xpath=//*[normalize-space(text())="="]/following::input[1]'); log('eqCount', await eq.count());
+  await eq.last().fill(val); await sleep(600);
+}
+await addFU('c1');
+await page.getByRole('button', { name: 'Add another condition' }).click(); await sleep(2500);
+log('afterAnother', (await VIS()).slice(40, 110));

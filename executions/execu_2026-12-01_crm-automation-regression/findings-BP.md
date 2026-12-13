@@ -1,9 +1,17 @@
-# Blueprint (BP) lane: findings, 1 Dec 2026 (stopped again: staging 502 on sign-in at about 14:00 UTC)
-**Progress:** 27 of 36 cases recorded. **PASS (25):** BP-01, 02, 03, 05, 06, 07, 08, 09, 10, 11, 13, 14, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 32, 34. **FAIL (2):** BP-04, BP-19. **Not run (9):** BP-12, 15, 16, 17, 18, 26, 31, 33, 35, 36.
-**Still active (couldn't switch off because of the outage), switch off first when staging is back:**
-- QA REG blueprints: BP 01 Leads screen, BP 05 Leads runtime, BP 19, BP 20, BP 23 parallel, BP 24 automatic, BP 25 sla, BP 27 first, BP 27 second, BP 28 Deals stage, BP 29 Tasks priority, BP 30 Custom stage
-- Workflow rules: "QA REG BP 19 WF title" and "QA REG BP 20 WF send back" (Leads, On Edit, guarded by "QA REG BP 19/20")
-- IDs are in out/state-BP.json. The last script (bp-b16: reg_fx formula field, validation rule, BP 12 blueprint on QA REG Custom) failed at sign-in, so probably nothing from it was created. Check.
+# Blueprint (BP) lane: findings, 1 Dec 2026 (DONE)
+**Result:** all 36 cases run.
+- PASS (30): BP-01, 02, 03, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 16, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 (BP-34 and BP-35 record observed behaviour)
+- FAIL (2): BP-04, BP-19
+- INCONCLUSIVE (3): BP-15 email, BP-17 webhook, BP-36 access
+- BLOCKED (1): BP-18, by F-BP-1
+**Everything is off:**
+- All 15 QA REG BP blueprints are inactive (Leads, Deals, Tasks, QA REG Custom), including "QA REG BP 36 by user", which the standard user created in BP-36.
+- Both QA REG BP workflow rules are off.
+**Left for cleanup:**
+- Records named QA REG BP… / QA REG BX 06.
+- Conversion targets from BP-35: a contact and a subscription (IDs in out/state-BP.json, convTargets).
+- QA REG Custom: field reg_fx and active validation rule "QA REG BP 12 VR amount" (de851192). They only affect the QA module.
+- Blueprint "QA REG BP 03 api" was deleted during BP-04.
 ## Findings
 **F-BP-1: Blueprint | Workflow rules don't run after any blueprint transition (BP-19; regression of NDC-2420). Proposed High.**
 - Set-up: Leads blueprint "QA REG BP 19" (chat → web needs Email; web → referral needs nothing), and an active workflow rule On Edit (Recurring), criteria First Name starts with "QA REG BP 19", action Field Update Title = "QA REG BP19 WF ran".
@@ -28,5 +36,29 @@
 - API-only: a blueprint with an unnamed transition is accepted by POST (the screen blocks it). Per the user's rule this is a note, not a bug.
 - Switching a blueprint off keeps the records already in it governed (BP-34, written down).
 - Phase 0 baseline: the blueprint list needs `?includeInactive=true`; the baseline missed inactive blueprints.
+**F-BP-4 (question for devs, BP-36): a user on the CRM "User" profile can manage CRM blueprints.**
+- Mahmoud Samy can open Settings → Blueprint and the screen offers "New blueprint" and the switches.
+- Through the API he created a blueprint (201) and switched another off (200).
+- His effective permissions include desk:blueprints:manage, workflow:rule:manage and workflow:action:manage, probably from a Desk role.
+- If the CRM blueprint gate accepts the Desk permission, that's a cross-app permission leak in the shared service. To confirm, repeat with an account that has only the CRM User profile.
+**BP-18 (NDC-2659):** blocked by F-BP-1. The portal-access follow-up depends on a workflow running after the transition.
+**More notes:**
+- Timeline is complete (entered, each transition with who and when, exited). After a lead exits and its Lead Source is edited back to the start value, it enters the blueprint again (Timeline shows a second "Entered Blueprint").
+- NDC-3011 is fixed: a validation rule now blocks a value typed in the transition form.
+- NDC-3217 is fixed for blueprints: a formula is recalculated after a transition.
+- NDC-2729 checks hold. NDC-2730 is fixed: a workflow can't send a governed lead back.
 ## Wider workflow failure (lead's note) vs blueprint
 Blueprint After actions run at transition time and work: Field Update, Create Task (owner = record owner), notification. SLA escalation (field update + notification) and automatic timed transitions also work. So the 28 Nov background failure doesn't affect them. Email and webhook delivery couldn't be seen (no inbox/log access): BP-15 and BP-17 not run.
+## 10 PM retest (1 Dec 2026, ~22:00 local)
+- **BP-19 / F-BP-1: still open (FAIL).** With the BP 19 blueprint and its workflow switched on, the workflow didn't fire after the required-field transition or after the plain transition (24 s wait each). The plain-edit control on another lead fired within seconds. Leads: QA REG BP 19 rt2 (transitions) and QA REG BP 19 rt ctrl (control).
+- **BP-18: still BLOCKED** by F-BP-1.
+- **BP-04 / F-BP-2: still open (FAIL).** Same dialog text. Delete closes the dialog with no message, the blueprint stays, and the lead stays governed. Evidence: evidence/ui/BP/bp-04-rt-dialog.png, bp-04-rt-after-1s.png.
+- Nothing is FIXED. No new findings.
+- After the retest, every QA REG BP blueprint and both QA REG BP workflow rules are off (checked through the API).
+## 2 Dec rerun (processor live)
+- **BP-19 / NDC-3397: PARTIAL.** Desk is FIXED: the workflow fires right after a ticket transition (QA REG DK 7). CRM still FAILS: no workflow after either transition, while the plain-edit control fires.
+- **BP-17: PASS.** The blueprint After webhook is delivered (fresh receiver, body with transitionId, record). It needs draft + publish to change a published URL.
+- **BP-04 / NDC-3403: PARTIAL.** The CRM list now shows the server reason as a toast after Delete. The confirm dialog still says "Records keep their current stage but stop being governed", and there's no Revoke option.
+- **NDC-3405: STILL FAILS.** "Ask Tia" is still the element at Publish's centre at 1366, 1600 and 1920 widths.
+- **BP-36 / NDC-3406: STILL FAILS.** The User-profile account created a CRM blueprint (201). The CRM profiles still grant no blueprint permission. Effective permissions now include metadata.blueprint.manage for all test accounts, probably from their Desk roles. No Desk-free CRM user is available.
+- **BP-15:** INCONCLUSIVE (no inbox). **BP-18:** BLOCKED (NDC-3397 on CRM).

@@ -1,0 +1,17 @@
+const NAME = process.env.DEALNAME;
+await page.goto(H + '/modules/f42cbafd-ab4e-4a6b-a40c-02c1d0ecb430/records/new', { waitUntil: 'domcontentloaded' }); await page.locator('select:visible').first().waitFor({ timeout: 90000 }); await sleep(2000);
+await page.locator('select:visible').first().selectOption({ label: 'QA REG Layout OR' }); await sleep(3500);
+const labels = (await text()).split(String.fromCharCode(10)).filter(l => /^(Deal Name|Transaction Name|Name|Amount|Stage|Pipeline|Closing Date|Type)\b/i.test(l.trim())).slice(0, 10); log('labels ' + labels.join(' | '));
+const fillL = async (re, v) => { const c = page.getByLabel(re).first(); if (!(await c.count())) return 'no ' + re; const tag = await c.evaluate(e => e.tagName); if (tag === 'SELECT') { await c.selectOption({ label: v }).catch(() => {}); } else if (tag === 'INPUT' || tag === 'TEXTAREA') await c.fill(v); else { await c.click(); await sleep(700); await page.getByRole('option', { name: v }).first().click().catch(() => {}); } return 'ok'; };
+await page.getByPlaceholder('Deal name').first().fill(NAME); log('name filled');
+await page.getByText('Select pipeline...').first().click().catch(async () => { await page.getByText(/Select pipeline/).first().click(); }); await sleep(1200); log('pipe opts ' + (await page.locator('[role=option]').allInnerTexts()).join(' | ')); await page.locator('[role=option]').filter({ hasText: 'Standard' }).first().click().catch(e => log('pipe pick fail')); await sleep(1500);
+log('nm2 ' + await fillL(/^Name\b/, NAME));
+log('amount ' + await fillL(/^Amount/, '500'));
+log('stage ' + await fillL(/^Stage/, 'Qualification'));
+await shot('BP/' + NAME.replace(/ /g, '-') + '-form');
+const resp = []; page.on('response', async r => { if (r.request().method() === 'POST' && r.url().includes('/records')) resp.push(r.status() + ' ' + (await r.text().catch(() => '')).slice(0, 250)); });
+await page.getByRole('button', { name: 'Save', exact: true }).first().click(); for (let i = 0; i < 25 && page.url().endsWith('/new'); i++) await sleep(3000);
+log('resp ' + resp.join(' || ')); log('errors ' + (await text()).split(String.fromCharCode(10)).filter(l => /required|error|invalid|failed|could not/i.test(l)).slice(0, 6).join(' | '));
+await sleep(4000); await shot('BP/' + NAME.replace(/ /g, '-') + '-record');
+log('page ' + (await text()).split(String.fromCharCode(10)).filter(l => /Pending|review|approval|Governed|CURRENT STATE|Frozen|Locked/i.test(l)).slice(0, 10).join(' | '));
+return page.url();

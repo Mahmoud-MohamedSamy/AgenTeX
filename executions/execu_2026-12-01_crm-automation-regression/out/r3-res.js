@@ -1,0 +1,15 @@
+eval(fs.readFileSync(RUN + '/out/or-h.js', 'utf8'));
+const P = '2 Dec rerun2: '; const R = (id, v, n) => result(id, v, P + n, { lane: 'OR-leads', log: 'out/or-j.log' });
+R('OR-01', 'PASS', 'import with AR+RP (journey D, ee2c1eba, 11:19): owner set to Samy at create (OwnerChanged 11:19:17, same second as RecordCreated) before the review hold; review request owner = Samy, channel excel_import');
+R('OR-02', 'PASS', 'WF criteria "Owner = Samy" + AR (journey F): import lead 817915bb and API lead d4de43de both got owner Samy from the assignment rule and then the WF marker → WF saw the assigned owner');
+R('OR-03', 'FAIL', 'approver = record owner (kind record_owner) + AR, API create by Owner (11:26 and 11:29, re-run): owner becomes Samy ~15 s later, but the approval was already submitted with approver = Owner (the API caller). Approval resolves "record owner" before the assignment rule applies (regression of the 19 Oct B-05 / NDC-2308 finding; ticket not found in Plane now)');
+R('OR-05', 'PASS', 'journey A (9c0c591d): no marker while review pending (11:07:21); review approved 11:07:27 → marker 11:07:39, written once');
+R('OR-06', 'PASS', 'journey B (314ef938): review rejected → no marker, no approval; submitter edit without resubmit → still rejected, no marker; after resubmit + approval → marker once (1 marker write in timeline)');
+R('OR-08', 'PASS', 'journey A: after review approval → marker → pending_approval (11:07:46), approval instance created');
+R('OR-17', 'PASS', 'import trigger on, all five (journey D): AR owner Samy → held for review → approve → marker → approval → approve → governed → transition to final "web" → convert 200');
+R('OR-21', 'PASS', 'timeline of journey D in order: RecordCreated + OwnerChanged 11:19:17 → review notes 11:19:38 → WF FieldChanged description 11:19:39 → approval note 11:19:55 → BlueprintStateChanged 11:19:56 → transition 11:21:59 → converted 11:22:11');
+R('E2E-1', 'PASS', 'journey D (import variant): AR → review approved → WF marker → approval approved → blueprint governed → final state → convert to contact; no web form used (hosted form not available)');
+R('E2E-2', 'PASS', 'journey B: review rejects → submitter edits → resubmits (cycle 2) → approved → WF marker once → approval approved → governed (11:09–11:12)');
+R('E2E-3', 'PASS', 'journey C (b68ef6e9): review OK → WF → approval rejected (not governed) → submitter edits + resubmits → new instance → approved → governed (11:14–11:17)');
+R('E2E-5', 'PASS', 'journey E: lead held with live request 08106ccc; review process switched off with Release at 11:25:39 → record unreviewed, WF marker written, then pending_approval (chain continued, no duplicates)');
+return { states: await states() };

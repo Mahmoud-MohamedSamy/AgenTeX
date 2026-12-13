@@ -1,0 +1,10 @@
+eval(fs.readFileSync(RUN + '/out/rp-h.js', 'utf8').replace(/^const /gm, 'var '));
+const o = {};
+o.off = E(await api('PATCH', `/workflow/review-processes/${PL}/active`, { isActive: false }));
+await sleep(3000);
+o.lockAfterOff = { n1: await locked(RS.leads.n1), n5s: await locked(RS.leads.n5s) };
+o.final = { pl: (await api('GET', `/workflow/review-processes/${PL}`)).j?.data?.isActive, deals: (await api('GET', `/workflow/review-processes/${RS.pDeals}`)).j?.data?.isActive, wf: (await api('GET', `/workflow/rules/${RS.wf25}`)).j?.data?.isActive };
+const all = arr((await api('GET', '/workflow/review-processes?limit=200')).j?.data).filter(x => /^QA REG RP/.test(x.name)).map(x => `${x.name} ${x.isActive}`);
+const wfs = arr((await api('GET', '/workflow/rules?limit=200&app_key=crm')).j?.data).filter(x => /^QA REG RP/.test(x.name)).map(x => `${x.name} ${x.isActive}`);
+o.allRP = all; o.allWF = wfs;
+return o;

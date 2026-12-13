@@ -1,0 +1,11 @@
+const o = {};
+await page.goto(H + '/modules/a9d87b62-b704-4c2e-b2d5-1b745d7c2065/records/b8c3dabc-6a25-4e0d-8dc8-d2526f818807', { waitUntil: 'domcontentloaded' });
+await page.getByText('QA REG BP 05 after task').first().waitFor({ timeout: 90000 }); await sleep(5000);
+const t = await text(); o.related = (t.match(/Related To\n[^\n]+/i) || t.match(/RELATED TO\n[^\n]+/) || [''])[0]; o.hasUuid = /c47385e9-1c27/.test(t); o.hasLeadName = /QA REG BP 05 a|QA REG BP05/.test(t);
+await shot('BP/bp-16-task-page');
+await page.goto(H + '/modules/841043e1-c078-41f9-8d6e-dfd61bee45c3/records/c47385e9-1c27-401c-a55b-70e4d0286013', { waitUntil: 'domcontentloaded' });
+await page.getByText('Timeline', { exact: true }).first().waitFor({ timeout: 90000 }); await sleep(2000);
+await page.getByText('Timeline', { exact: true }).first().click(); await sleep(6000);
+const tl = await text(); o.timeline = tl.split('\n').filter(l => /blueprint|transition|QA REG 05|stage|Lead Source|chat|web|referral/i.test(l)).slice(0, 25);
+await shot('BP/bp-31-timeline', { fullPage: true });
+return o;

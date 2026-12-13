@@ -1,0 +1,12 @@
+const P = require('path').join(process.cwd(), 'evidence', 'plane'); const CH = process.env.CHOICE, SHOT = process.env.SHOT;
+await go('/settings/process-management/review-processes');
+const sw = page.getByRole('switch', { name: 'Toggle QA REG RP Leads main' }); await sw.waitFor({ timeout: 90000 }); await sleep(1500);
+log('before', await sw.getAttribute('aria-checked'));
+await sw.click(); await sleep(3000);
+const d = page.getByRole('dialog'); await d.waitFor();
+const opt = d.getByText(CH, { exact: true }).first(); await opt.click(); await sleep(800);
+await opt.evaluate(e => { e = e.closest('label,button,[role=radio]') || e.parentElement; e.style.outline = '3px solid red'; e.style.outlineOffset = '3px'; });
+await page.screenshot({ path: P + '/' + SHOT }); log('shot');
+await d.getByRole('button', { name: 'Deactivate' }).click(); await sleep(5000);
+log('after', await sw.getAttribute('aria-checked'), (await text()).slice(-200).replace(/\n/g, ' | '));
+return 1;

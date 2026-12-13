@@ -1,0 +1,3 @@
+result('RP-19', 'BLOCKED', '2 Dec: Reject all not testable — the 13 held leads were already released (RP-20), and 2 fresh matching leads (005860a6 created 08:08:34, 38a7b872 08:09:45 UTC, process on) were REVIEW_LOCKED but got NO review request in 19 min; process pendingRecordCount 0, so the switch-off dialog has nothing to reject. Newest RecordCreated workflow execution still 1 Dec 21:23 UTC → RP-F1 is back live (requests only appear after a backlog catch-up)');
+result('RP-05', 'FAIL', '2 Dec 08:08 UTC: live check — new matching leads locked with no review request for 19+ min (requests from 1 Dec only appeared after the 2 Dec 07:27 backlog catch-up). RP-F1 not fixed: requests are not created live');
+return 'ok';

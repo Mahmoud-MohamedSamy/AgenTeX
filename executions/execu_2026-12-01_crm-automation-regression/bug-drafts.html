@@ -1,0 +1,413 @@
+<title>CRM Automation Bug Drafts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column of draft tickets, severity stripe on each, filter bar on top */
+:root{--bg:#f6f7f9;--surface:#ffffff;--fg:#1c2230;--muted:#5d6678;--line:#dde1e8;--accent:#2f5bd3;
+--high:#c23b31;--high-bg:#fbeceb;--med:#b26a00;--med-bg:#fdf3e2;--low:#4a6b8a;--low-bg:#eaf0f6;--pend:#7a5bb5;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--surface:#1a1f29;--fg:#e4e8ef;--muted:#9aa3b4;--line:#2c3340;--accent:#7c9cf0;
+--high:#f0857c;--high-bg:#3a1f1e;--med:#e8b05a;--med-bg:#36291a;--low:#93b3d2;--low-bg:#1e2a36;--pend:#b9a0ea;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151c;--surface:#1a1f29;--fg:#e4e8ef;--muted:#9aa3b4;--line:#2c3340;--accent:#7c9cf0;
+--high:#f0857c;--high-bg:#3a1f1e;--med:#e8b05a;--med-bg:#36291a;--low:#93b3d2;--low-bg:#1e2a36;--pend:#b9a0ea;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+h1{font-size:1.7rem;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:4px 0 0}
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.intro p{margin:.35em 0}
+.counts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 13px var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.chip:focus-visible,.copy:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.draft{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sevc);border-radius:8px;min-width:0}
+.draft[data-sev="High"]{--sevc:var(--high);--sevbg:var(--high-bg)}.draft[data-sev="Medium"]{--sevc:var(--med);--sevbg:var(--med-bg)}.draft[data-sev="Low"]{--sevc:var(--low);--sevbg:var(--low-bg)}
+.draft summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:baseline}
+.draft summary::-webkit-details-marker{display:none}
+.id{font:500 13px var(--mono);color:var(--muted)}
+.sev{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--sevc);background:var(--sevbg);border-radius:4px;padding:2px 7px}
+.ttl{font-weight:600;min-width:0}
+.body{padding:0 18px 16px;border-top:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.body p{margin:.55em 0}.body ul,.body ol{margin:.3em 0 .6em;padding-left:1.4em}
+.pending{color:var(--pend)}
+code{font:13px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.bar{display:flex;justify-content:flex-end;padding-top:6px}
+.copy{font:500 13px var(--sans);background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;cursor:pointer}
+h2{font-size:1.15rem;margin:16px 0 0}
+.extra{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 18px 12px}
+.foot{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:no-preference){.chip,.copy{transition:border-color .15s,color .15s}}
+</style>
+<div class="wrap">
+<header><h1>CRM Automation bug drafts</h1><p class="sub">Phase 1 of the go-live regression on NDC-Staging, rechecked at the 10 PM retest (1 Dec) and scoped by the Desk check (2 Dec). <b>Not filed in Plane.</b></p></header>
+<div class="intro"><p>2 Dec 2026, from findings-*.md, the 10 PM retest (1 Dec) and the Phase 3 Desk check (desk-check-*.md). Version 1 is kept as bug-drafts-v1.md. Nothing goes to Plane without the user's go.</p>
+<p><b>Format:</b> Plane descriptions are compact, labeled paragraphs only.</p>
+<p><b>What changed since v1:</b> at about 07:27 UTC on 2 Dec the shared workflow service processed a backlog that had stalled since 28 Nov 19:47 UTC. Approval requests, review requests, owner assignments and follow-up tasks that were missing now exist, back-dated to when they should have run. So:</p>
+<ul>
+<li>Missing review requests (old D2) and late follow-up tasks (old D5) are the same stall as NDC-3388. They move into one NDC-3388 comment instead of new tickets.</li>
+<li>Old D8 (CRM execution log) is withdrawn: the log works, and the earlier check read it the wrong way. A Desk-only log finding replaces it (D8).</li>
+<li>F-BP-4 is now a draft (D13).</li>
+<li>The approval and review cases that were blocked need a rerun once processing is live again.</li>
+</ul>
+<p><b>Scopes</b> come from the Desk check:</p>
+<ul>
+<li>Both: the fix is in the shared service, retest both apps.</li>
+<li>CRM only (screen)</li>
+<li>CRM only (service)</li>
+<li>Desk only</li>
+</ul></div>
+<div class="counts" role="group" aria-label="Filter by severity">
+<button class="chip" id="f-all" aria-pressed="true" data-f="all">All 11</button>
+<button class="chip" id="f-high" aria-pressed="false" data-f="High">High 2</button>
+<button class="chip" id="f-med" aria-pressed="false" data-f="Medium">Medium 7</button>
+<button class="chip" id="f-low" aria-pressed="false" data-f="Low">Low 2</button>
+</div>
+<details class="draft" data-sev="High" open><summary><span class="id">D1</span><span class="sev">High</span><span class="ttl">Workflow Rules | Task, Create Record, Email, Webhook and scheduled actions are never run; only Field Update and Tags work</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging, CRM Leads and Desk tickets. Seen 1 Dec, at the 10 PM retest, and on Desk on 2 Dec.</p>
+<p><b>Steps:</b></p>
+<ol>
+<li>Make a workflow rule On Create. Actions: Field Update, Task, Create Record, Email notification, Webhook (webhook.site), plus a Field Update scheduled 120 s later.</li>
+<li>Activate it and create a matching lead (or ticket).</li>
+</ol>
+<p><b>Actual:</b></p>
+<ul>
+<li>The Field Update runs at once.</li>
+<li>Task, Create Record, Email, Webhook and the scheduled Field Update never run. They aren't even listed in the rule's execution entry, so they are never started, not just failing.</li>
+<li>Date-time rules and On Delete rules never fire.</li>
+<li>Owner Assignment shows "Succeeded" in the log but is applied only hours later (see the NDC-3388 comment).</li>
+</ul>
+<p><b>Expected:</b> every action in the rule runs. Up to 28 Nov 19:47 UTC, Task and Create Record were logged as Succeeded.</p>
+<p><b>Cases:</b> WF-11, 12, 21, 24, 25, 27, 29 (blocked: WF-14, 20, 28, 31, 32).</p>
+<p><b>Applies to:</b> Both (shared workflow service). On Desk, Add Tags, Webhook (0 requests), Owner, Task and Create Record also did nothing on tickets "QA REG DK 1 b" and "5 a".</p>
+<p><b>Keep working on Desk</b> (passed 22–23 Nov; must pass again after the fix):</p>
+<ul>
+<li>Task: AC-18, SA-01, SA-02, RC-01, RC-04, RC-05, RC-07</li>
+<li>Create Record: AC-22</li>
+<li>Webhook: TR-08, TD-02, TD-03, TD-08, AC-02, AC-19, AC-21, AM-08, API-05, TC-03</li>
+<li>Add Tags: CO-67..71, AC-13, AC-14, AM-02, CL-10</li>
+<li>Owner: TF-02, AC-06, AC-08, AM-06</li>
+<li>Email: TR-01, AC-11, AC-17, TE-04, RG-06</li>
+<li>Scheduled: AM-03, AM-04, AC-26, L-08</li>
+<li>Field Update must keep working on both apps: AC-01, AM-07, AM-09, SA-03, MR-03, TD-13.</li>
+</ul>
+<p><b>Evidence:</b> CRM lead "QA REG WF R1 pm" and Desk tickets "QA REG DK 1 b" and "5 a". Take a fresh screenshot before filing.</p>
+<div class="bar"><button class="copy" data-t="Workflow Rules | Task, Create Record, Email, Webhook and scheduled actions are never run; only Field Update and Tags work
+
+Environment: NDC-Staging, CRM Leads and Desk tickets. Seen 1 Dec, at the 10 PM retest, and on Desk on 2 Dec.
+Steps:
+1. Make a workflow rule On Create. Actions: Field Update, Task, Create Record, Email notification, Webhook (webhook.site), plus a Field Update scheduled 120 s later.
+2. Activate it and create a matching lead (or ticket).
+Actual:
+- The Field Update runs at once.
+- Task, Create Record, Email, Webhook and the scheduled Field Update never run. They aren't even listed in the rule's execution entry, so they are never started, not just failing.
+- Date-time rules and On Delete rules never fire.
+- Owner Assignment shows "Succeeded" in the log but is applied only hours later (see the NDC-3388 comment).
+Expected: every action in the rule runs. Up to 28 Nov 19:47 UTC, Task and Create Record were logged as Succeeded.
+Cases: WF-11, 12, 21, 24, 25, 27, 29 (blocked: WF-14, 20, 28, 31, 32).
+Applies to: Both (shared workflow service). On Desk, Add Tags, Webhook (0 requests), Owner, Task and Create Record also did nothing on tickets "QA REG DK 1 b" and "5 a".
+Keep working on Desk (passed 22–23 Nov; must pass again after the fix):
+- Task: AC-18, SA-01, SA-02, RC-01, RC-04, RC-05, RC-07
+- Create Record: AC-22
+- Webhook: TR-08, TD-02, TD-03, TD-08, AC-02, AC-19, AC-21, AM-08, API-05, TC-03
+- Add Tags: CO-67..71, AC-13, AC-14, AM-02, CL-10
+- Owner: TF-02, AC-06, AC-08, AM-06
+- Email: TR-01, AC-11, AC-17, TE-04, RG-06
+- Scheduled: AM-03, AM-04, AC-26, L-08
+- Field Update must keep working on both apps: AC-01, AM-07, AM-09, SA-03, MR-03, TD-13.
+Evidence: CRM lead "QA REG WF R1 pm" and Desk tickets "QA REG DK 1 b" and "5 a". Take a fresh screenshot before filing.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="High" open><summary><span class="id">D3</span><span class="sev">High</span><span class="ttl">Blueprint | Workflow rules don't run after any blueprint transition (regression of NDC-2420)</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging, CRM Leads and Desk tickets. Still failing at the 10 PM retest and on Desk on 2 Dec.</p>
+<p><b>Steps:</b></p>
+<ol>
+<li>Make a blueprint with two transitions: chat → web (Email required) and web → referral (no required fields).</li>
+<li>Make an active workflow rule On Edit. Condition: First Name starts with "QA REG BP 19". Action: Field Update, Title = "QA REG BP19 WF ran".</li>
+<li>Move a lead through both transitions.</li>
+<li>As a control, edit another matching lead normally.</li>
+</ol>
+<p><b>Actual:</b> after both transitions Title stays empty, checked at 24 s. On the normal edit Title is set within about 3 s. On Desk, the ticket priority rule also doesn't run after a transition but runs on a plain edit.</p>
+<p><b>Expected:</b> a field change made by a transition triggers On Edit workflow rules, the same as a normal edit. This matches Zoho and the NDC-2420 fix.</p>
+<p><b>Cases:</b> BP-19 (blocked: BP-18 / NDC-2659).</p>
+<p><b>Applies to:</b> Both. The fix must keep IN-01 working: a workflow can't move a governed status.</p>
+<p><b>Keep working on Desk:</b> TF-01..TF-05, IN-05, IN-08 (passed 24 Nov).</p>
+<p><b>Evidence:</b> leads "QA REG BP 19 rt2" and "QA REG BP 19 rt ctrl", plus the Desk blueprint "QA REG DK 1". Take screenshots before filing.</p>
+<div class="bar"><button class="copy" data-t="Blueprint | Workflow rules don't run after any blueprint transition (regression of NDC-2420)
+
+Environment: NDC-Staging, CRM Leads and Desk tickets. Still failing at the 10 PM retest and on Desk on 2 Dec.
+Steps:
+1. Make a blueprint with two transitions: chat → web (Email required) and web → referral (no required fields).
+2. Make an active workflow rule On Edit. Condition: First Name starts with "QA REG BP 19". Action: Field Update, Title = "QA REG BP19 WF ran".
+3. Move a lead through both transitions.
+4. As a control, edit another matching lead normally.
+Actual: after both transitions Title stays empty, checked at 24 s. On the normal edit Title is set within about 3 s. On Desk, the ticket priority rule also doesn't run after a transition but runs on a plain edit.
+Expected: a field change made by a transition triggers On Edit workflow rules, the same as a normal edit. This matches Zoho and the NDC-2420 fix.
+Cases: BP-19 (blocked: BP-18 / NDC-2659).
+Applies to: Both. The fix must keep IN-01 working: a workflow can't move a governed status.
+Keep working on Desk: TF-01..TF-05, IN-05, IN-08 (passed 24 Nov).
+Evidence: leads "QA REG BP 19 rt2" and "QA REG BP 19 rt ctrl", plus the Desk blueprint "QA REG DK 1". Take screenshots before filing.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="Medium" open><summary><span class="id">D4</span><span class="sev">Medium</span><span class="ttl">Assignment Rules | An imported or web-form lead is saved with no owner when the assignment rule doesn't assign it</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging CRM, Leads import and web form. Still failing on 2 Dec, after the 07:27 catch-up.</p>
+<p><b>Steps:</b> Leads → Import, choosing an assignment rule that won't assign the row. Seen with each of these:</p>
+<ul>
+<li>an inactive rule</li>
+<li>a rule whose only channel is API</li>
+<li>a deleted rule</li>
+<li>a rule with "Leave unassigned" and no matching entry</li>
+<li>a rule switched on less than about 90 s before</li>
+</ul>
+<p>The same happens when a lead comes in through a web form whose owner comes from an assignment rule.</p>
+<p><b>Actual:</b> the lead is created with Lead Owner "—". This was seen 7 times on import. The web form lead 9aa21820 also has no owner, and the form page stays on "Sending…".</p>
+<p><b>Expected:</b> the owner falls back to the user who imported, the same as an import with no rule. This also worked on 18 Oct (A-08).</p>
+<p><b>Cases:</b> AR-20, AR-26, AR-12.</p>
+<p><b>Applies to:</b> CRM only (service). Desk keeps the importer as owner in every variant, and Desk assignment uses its own /desk/assignment-rules.</p>
+<p><b>Keep working on Desk:</b> D-01, D-02, D-03, D-08, D-12, D-14, A-09, A-11, I-03, I-04, E-08, E-16, F-16 (passed 19–22 Nov).</p>
+<p><b>Evidence:</b> evidence/AR/ar-f1-lead-no-owner.png.</p>
+<div class="bar"><button class="copy" data-t="Assignment Rules | An imported or web-form lead is saved with no owner when the assignment rule doesn't assign it
+
+Environment: NDC-Staging CRM, Leads import and web form. Still failing on 2 Dec, after the 07:27 catch-up.
+Steps: Leads → Import, choosing an assignment rule that won't assign the row. Seen with each of these:
+- an inactive rule
+- a rule whose only channel is API
+- a deleted rule
+- a rule with "Leave unassigned" and no matching entry
+- a rule switched on less than about 90 s before
+The same happens when a lead comes in through a web form whose owner comes from an assignment rule.
+Actual: the lead is created with Lead Owner "—". This was seen 7 times on import. The web form lead 9aa21820 also has no owner, and the form page stays on "Sending…".
+Expected: the owner falls back to the user who imported, the same as an import with no rule. This also worked on 18 Oct (A-08).
+Cases: AR-20, AR-26, AR-12.
+Applies to: CRM only (service). Desk keeps the importer as owner in every variant, and Desk assignment uses its own /desk/assignment-rules.
+Keep working on Desk: D-01, D-02, D-03, D-08, D-12, D-14, A-09, A-11, I-03, I-04, E-08, E-16, F-16 (passed 19–22 Nov).
+Evidence: evidence/AR/ar-f1-lead-no-owner.png.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="Medium" open><summary><span class="id">D6</span><span class="sev">Medium</span><span class="ttl">Review Process | Editing a lead so it matches the review criteria puts it under review and locks it</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging CRM, Leads. Still failing at the 10 PM retest.</p>
+<p><b>Steps:</b></p>
+<ol>
+<li>With an active review process (Full Name starts with "QA REG RP"), create the lead "QA REG XQ 13 plain". It isn't held.</li>
+<li>Edit its Full Name to "QA REG RP 13 renamed" and save.</li>
+</ol>
+<p><b>Actual:</b> the lead becomes "Pending for Review" and locked.</p>
+<p><b>Expected:</b> review runs only when the record is created. That's how Zoho works, and it was agreed on 19 Oct.</p>
+<p><b>Cases:</b> RP-13.</p>
+<p><b>Applies to:</b> CRM only (service). Desk has no review process. Keep Desk's workflow On Edit behaviour unchanged.</p>
+<p><b>Evidence:</b> records 5a5a52e0 and f4fa5c6e. Take before and after screenshots before filing.</p>
+<div class="bar"><button class="copy" data-t="Review Process | Editing a lead so it matches the review criteria puts it under review and locks it
+
+Environment: NDC-Staging CRM, Leads. Still failing at the 10 PM retest.
+Steps:
+1. With an active review process (Full Name starts with "QA REG RP"), create the lead "QA REG XQ 13 plain". It isn't held.
+2. Edit its Full Name to "QA REG RP 13 renamed" and save.
+Actual: the lead becomes "Pending for Review" and locked.
+Expected: review runs only when the record is created. That's how Zoho works, and it was agreed on 19 Oct.
+Cases: RP-13.
+Applies to: CRM only (service). Desk has no review process. Keep Desk's workflow On Edit behaviour unchanged.
+Evidence: records 5a5a52e0 and f4fa5c6e. Take before and after screenshots before filing.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="Medium" open><summary><span class="id">D7</span><span class="sev">Medium</span><span class="ttl">Review Process | Switching a review process off doesn't release the records it is holding</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging CRM, Leads and Deals. Found at the 10 PM retest.</p>
+<p><b>Steps:</b> have a record held "Pending for Review", switch its review process off, then try to edit or convert the record.</p>
+<p><b>Actual:</b> the record stays "Pending for Review" and locked, so it can't be edited, converted or reviewed.</p>
+<p><b>Expected:</b> switching the process off releases the records it holds, or asks the admin what to do with them, like the Release/Keep choice on deactivate.</p>
+<p><b>Cases:</b> found during the RP-05 retest.</p>
+<p><b>Applies to:</b> CRM only (service). There's nothing to keep working on Desk.</p>
+<p><b>Evidence:</b> leads e04ba5a9 and eb8c7f79, deal c55e24a2. Recheck after the catch-up, because a review request now exists for them, and take a screenshot before filing.</p>
+<div class="bar"><button class="copy" data-t="Review Process | Switching a review process off doesn't release the records it is holding
+
+Environment: NDC-Staging CRM, Leads and Deals. Found at the 10 PM retest.
+Steps: have a record held "Pending for Review", switch its review process off, then try to edit or convert the record.
+Actual: the record stays "Pending for Review" and locked, so it can't be edited, converted or reviewed.
+Expected: switching the process off releases the records it holds, or asks the admin what to do with them, like the Release/Keep choice on deactivate.
+Cases: found during the RP-05 retest.
+Applies to: CRM only (service). There's nothing to keep working on Desk.
+Evidence: leads e04ba5a9 and eb8c7f79, deal c55e24a2. Recheck after the catch-up, because a review request now exists for them, and take a screenshot before filing.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="Medium" open><summary><span class="id">D8</span><span class="sev">Medium</span><span class="ttl">Workflow Rules (Desk) | Desk Execution History has had no rows since 30 Nov 12:28 UTC, although Desk rules still run</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging Desk, tickets. Seen on 2 Dec.</p>
+<p><b>Steps:</b></p>
+<ol>
+<li>Activate a Desk workflow rule with a Field Update, then create a matching ticket. The field is updated.</li>
+<li>Open Execution History for the rule.</li>
+</ol>
+<p><b>Actual:</b> no row. The newest Desk row is 30 Nov 12:28 UTC.</p>
+<p><b>Expected:</b> each run writes a row with its actions and their status. CRM does this correctly.</p>
+<p><b>Applies to:</b> Desk only (service).</p>
+<p><b>Keep working on Desk:</b> OB-04, OB-05, CF-10, TC-08, L-07, CL-11 (passed 22–23 Nov). Keep the CRM Execution History as it is.</p>
+<div class="bar"><button class="copy" data-t="Workflow Rules (Desk) | Desk Execution History has had no rows since 30 Nov 12:28 UTC, although Desk rules still run
+
+Environment: NDC-Staging Desk, tickets. Seen on 2 Dec.
+Steps:
+1. Activate a Desk workflow rule with a Field Update, then create a matching ticket. The field is updated.
+2. Open Execution History for the rule.
+Actual: no row. The newest Desk row is 30 Nov 12:28 UTC.
+Expected: each run writes a row with its actions and their status. CRM does this correctly.
+Applies to: Desk only (service).
+Keep working on Desk: OB-04, OB-05, CF-10, TC-08, L-07, CL-11 (passed 22–23 Nov). Keep the CRM Execution History as it is.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="Medium" open><summary><span class="id">D9</span><span class="sev">Medium</span><span class="ttl">Workflow Rules | A rule whose update makes a second rule match doesn't trigger the second rule</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging, CRM Leads and Desk tickets. Still failing at the 10 PM retest and on Desk.</p>
+<p><b>Steps:</b></p>
+<ol>
+<li>Rule A (On Edit) sets Lead Source = web.</li>
+<li>Rule B (On Edit) has the condition Lead Source = web and sets Title.</li>
+<li>Edit a lead so that rule A matches.</li>
+</ol>
+<p><b>Actual:</b> A runs, but B runs only on the next manual edit. The same happens on Desk.</p>
+<p><b>Expected:</b> B runs after A's update in the same save. It did on 20 Oct (Jam d4fdf053), and Zoho chains when the first rule is On Edit.</p>
+<p><b>Cases:</b> WF-35.</p>
+<p><b>Applies to:</b> Both.</p>
+<p><b>Keep working on Desk:</b> TR-10. Retest after D1 is fixed.</p>
+<div class="bar"><button class="copy" data-t="Workflow Rules | A rule whose update makes a second rule match doesn't trigger the second rule
+
+Environment: NDC-Staging, CRM Leads and Desk tickets. Still failing at the 10 PM retest and on Desk.
+Steps:
+1. Rule A (On Edit) sets Lead Source = web.
+2. Rule B (On Edit) has the condition Lead Source = web and sets Title.
+3. Edit a lead so that rule A matches.
+Actual: A runs, but B runs only on the next manual edit. The same happens on Desk.
+Expected: B runs after A's update in the same save. It did on 20 Oct (Jam d4fdf053), and Zoho chains when the first rule is On Edit.
+Cases: WF-35.
+Applies to: Both.
+Keep working on Desk: TR-10. Retest after D1 is fixed.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="Medium" open><summary><span class="id">D10</span><span class="sev">Medium</span><span class="ttl">Blueprint | Deleting a blueprint that still has records fails with no message, and the dialog promises the records will be released</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging CRM, Settings → Blueprint. Still failing at the 10 PM retest.</p>
+<p><b>Steps:</b> on a blueprint with a lead in progress, open the row ⋮ menu → Delete → Delete.</p>
+<p><b>Actual:</b></p>
+<ul>
+<li>The dialog says "Records keep their current stage but stop being governed".</li>
+<li>Clicking Delete closes the dialog with no message, and the blueprint stays.</li>
+<li>The server answers 409 BLUEPRINT_IN_PROGRESS ("Revoke those records first").</li>
+</ul>
+<p><b>Expected:</b> do it the way Desk does. Desk shows "Can't delete … 1 ticket is in progress… Revoke it before deleting" with a Revoke tickets button.</p>
+<p><b>Cases:</b> BP-04.</p>
+<p><b>Applies to:</b> CRM only (screen). The server's answer is correct, so fix only the CRM dialog and its error handling.</p>
+<p><b>Keep working on Desk:</b> LS-08, LS-09, LS-12.</p>
+<p><b>Evidence:</b> evidence/ui/BP/bp-04-rt-dialog.png, bp-04-rt-after-1s.png.</p>
+<div class="bar"><button class="copy" data-t="Blueprint | Deleting a blueprint that still has records fails with no message, and the dialog promises the records will be released
+
+Environment: NDC-Staging CRM, Settings → Blueprint. Still failing at the 10 PM retest.
+Steps: on a blueprint with a lead in progress, open the row ⋮ menu → Delete → Delete.
+Actual:
+- The dialog says "Records keep their current stage but stop being governed".
+- Clicking Delete closes the dialog with no message, and the blueprint stays.
+- The server answers 409 BLUEPRINT_IN_PROGRESS ("Revoke those records first").
+Expected: do it the way Desk does. Desk shows "Can't delete … 1 ticket is in progress… Revoke it before deleting" with a Revoke tickets button.
+Cases: BP-04.
+Applies to: CRM only (screen). The server's answer is correct, so fix only the CRM dialog and its error handling.
+Keep working on Desk: LS-08, LS-09, LS-12.
+Evidence: evidence/ui/BP/bp-04-rt-dialog.png, bp-04-rt-after-1s.png.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="Low" open><summary><span class="id">D11</span><span class="sev">Low</span><span class="ttl">Workflow Rules | Conditions that share criteria are refused as duplicates although they don't overlap</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging, CRM Leads and Desk tickets. Still failing at the 10 PM retest and on Desk.</p>
+<p><b>Steps:</b> in one rule, set:</p>
+<ul>
+<li>condition 1 = Full Name starts with "QA REG WF 17" AND Lead Source = web</li>
+<li>condition 2 = Full Name starts with "QA REG WF 17" AND Lead Source = chat</li>
+</ul>
+<p>Then save.</p>
+<p><b>Actual:</b> "The criteria of condition 2 is part of another condition (condition 1)". On CRM the same criteria in the other order save, and they work at run time. On Desk both orders are refused.</p>
+<p><b>Expected:</b> only truly duplicate conditions are refused.</p>
+<p><b>Cases:</b> WF-17.</p>
+<p><b>Applies to:</b> Both.</p>
+<p><b>Keep working on Desk:</b> CL-01, CL-05, CL-07, CL-08, CL-10, L-16, API-02.</p>
+<p><b>Evidence:</b> take a screenshot of the error before filing.</p>
+<div class="bar"><button class="copy" data-t="Workflow Rules | Conditions that share criteria are refused as duplicates although they don't overlap
+
+Environment: NDC-Staging, CRM Leads and Desk tickets. Still failing at the 10 PM retest and on Desk.
+Steps: in one rule, set:
+- condition 1 = Full Name starts with "QA REG WF 17" AND Lead Source = web
+- condition 2 = Full Name starts with "QA REG WF 17" AND Lead Source = chat
+Then save.
+Actual: "The criteria of condition 2 is part of another condition (condition 1)". On CRM the same criteria in the other order save, and they work at run time. On Desk both orders are refused.
+Expected: only truly duplicate conditions are refused.
+Cases: WF-17.
+Applies to: Both.
+Keep working on Desk: CL-01, CL-05, CL-07, CL-08, CL-10, L-16, API-02.
+Evidence: take a screenshot of the error before filing.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="Low" open><summary><span class="id">D12</span><span class="sev">Low</span><span class="ttl">Blueprint | The "Ask Tia" button covers the Publish button in the blueprint designer</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging CRM, blueprint designer, at 1366×768, 1600×900 and 1920×1080.</p>
+<p><b>Steps:</b> open a blueprint in the designer and click Publish.</p>
+<p><b>Actual:</b> the floating "Ask Tia" button sits over the middle of Publish, so the click opens Tia.</p>
+<p><b>Expected:</b> Publish is fully visible and clickable. On Desk, Save Draft and Save and Publish are in the top bar, clear of Tia.</p>
+<p><b>Cases:</b> BP-C2.</p>
+<p><b>Applies to:</b> CRM only (screen).</p>
+<p><b>Keep working on Desk:</b> LS-01.</p>
+<p><b>Evidence:</b> evidence/ui/BP/bp-c2-1366x768.png, bp-c2-1600x900.png, bp-c2-1920x1080.png.</p>
+<div class="bar"><button class="copy" data-t="Blueprint | The "Ask Tia" button covers the Publish button in the blueprint designer
+
+Environment: NDC-Staging CRM, blueprint designer, at 1366×768, 1600×900 and 1920×1080.
+Steps: open a blueprint in the designer and click Publish.
+Actual: the floating "Ask Tia" button sits over the middle of Publish, so the click opens Tia.
+Expected: Publish is fully visible and clickable. On Desk, Save Draft and Save and Publish are in the top bar, clear of Tia.
+Cases: BP-C2.
+Applies to: CRM only (screen).
+Keep working on Desk: LS-01.
+Evidence: evidence/ui/BP/bp-c2-1366x768.png, bp-c2-1600x900.png, bp-c2-1920x1080.png.">Copy for Plane</button></div></div></details>
+<details class="draft" data-sev="Medium" open><summary><span class="id">D13</span><span class="sev">Medium</span><span class="ttl">Blueprint | A user without the CRM blueprint permission can create and switch off CRM blueprints</span></summary>
+<div class="body"><p><b>Environment:</b> NDC-Staging CRM. Account: Mahmoud Samy, who has the CRM "User" profile plus a Desk role.</p>
+<p><b>Steps:</b> sign in as Mahmoud Samy → Settings → Blueprint → New blueprint, save it, then switch another blueprint off.</p>
+<p><b>Actual:</b></p>
+<ul>
+<li>Mahmoud Samy can do both (API 201 and 200).</li>
+<li>The CRM permission for this is metadata.blueprint.manage, and only the CRM Admin profile has it. His only blueprint permissions are the Desk ones: desk:blueprints:manage and desk:ticket:blueprint_revoke.</li>
+<li>A Desk-only admin is correctly refused on CRM ("You do not have access to the crm application").</li>
+</ul>
+<p><b>Expected:</b> CRM blueprint changes require metadata.blueprint.manage.</p>
+<p><b>Note:</b> before filing, confirm with a CRM user who has no Desk role. That shows whether the Desk key is accepted or no key is checked at all.</p>
+<p><b>Cases:</b> BP-36.</p>
+<p><b>Applies to:</b> Both (shared permission check). The fix must not make Desk require a CRM key.</p>
+<p><b>Keep working on Desk:</b> AC-01..AC-05, AC-07..AC-09.</p>
+<p><b>Evidence:</b> evidence/ui/BP/bp-36-user-settings.png.</p>
+<div class="bar"><button class="copy" data-t="Blueprint | A user without the CRM blueprint permission can create and switch off CRM blueprints
+
+Environment: NDC-Staging CRM. Account: Mahmoud Samy, who has the CRM "User" profile plus a Desk role.
+Steps: sign in as Mahmoud Samy → Settings → Blueprint → New blueprint, save it, then switch another blueprint off.
+Actual:
+- Mahmoud Samy can do both (API 201 and 200).
+- The CRM permission for this is metadata.blueprint.manage, and only the CRM Admin profile has it. His only blueprint permissions are the Desk ones: desk:blueprints:manage and desk:ticket:blueprint_revoke.
+- A Desk-only admin is correctly refused on CRM ("You do not have access to the crm application").
+Expected: CRM blueprint changes require metadata.blueprint.manage.
+Note: before filing, confirm with a CRM user who has no Desk role. That shows whether the Desk key is accepted or no key is checked at all.
+Cases: BP-36.
+Applies to: Both (shared permission check). The fix must not make Desk require a CRM key.
+Keep working on Desk: AC-01..AC-05, AC-07..AC-09.
+Evidence: evidence/ui/BP/bp-36-user-settings.png.">Copy for Plane</button></div></div></details>
+<h2>Comments on existing tickets (drafts, not posted)</h2><div class="extra"><p><b>NDC-3388 (Approval Process, High):</b></p>
+<p>&gt; Retested 1 Dec 2026 at 20:00 UTC on NDC-Staging: still failing. Two new leads went to Pending approval with an approval id that returned 404.</p>
+<p>&gt; At about 07:27 UTC on 2 Dec the requests appeared, back-dated to when each record was created. The same backlog also held up:</p>
+<p>&gt; - review requests (records locked "Pending for Review" with no request)</p>
+<p>&gt; - Owner Assignment workflow actions</p>
+<p>&gt; - follow-up tasks on assignment rule entries</p>
+<p>&gt;</p>
+<p>&gt; All of these were missing from 28 Nov 19:47 UTC and were created late by the 2 Dec catch-up. So the background processor of the workflow service stalled for about 3 days without any error.</p>
+<p>&gt; Desk ticket approvals use their own path and worked throughout.</p>
+<p>&gt; [Fill after the 2 Dec check: whether processing is live now or still delayed.]</p>
+<p>&gt; Asks:</p>
+<p>&gt; - find why the processor stalled</p>
+<p>&gt; - add monitoring or an alert for it</p>
+<p>&gt; - confirm the late jobs ran only once</p>
+<p><b>Scope:</b> CRM only (service), with the processor shared. <b>Keep working on Desk:</b> TU-26, TU-27, TU-28, IN-05 and the Desk approvals cases from 24–25 Nov.</p>
+<p><b>NDC-2510 (workflow Task action with an invalid status):</b></p>
+<p>&gt; Retested 1 Dec 2026: still open. A Task action with status "Bogus Status" is still accepted at save (WF-22).</p></div>
+<h2>Withdrawn or merged since v1</h2><div class="extra"><ul>
+<li><b>Old D2 (no review request):</b> merged into the NDC-3388 comment, because the review requests appeared in the 2 Dec catch-up. Rerun RP-05..RP-30 before deciding finally.</li>
+<li><b>Old D5 (follow-up task missing):</b> the tasks were created late (1 Dec 21:22–21:23). Merged into the NDC-3388 comment. Desk assignment rules have no follow-up task.</li>
+<li><b>Old D8 (CRM execution log empty):</b> withdrawn. The CRM log works; the earlier check used <code>limit=</code>, which returns an old set, and <code>recordId=</code>, which always comes back empty. WF-42 is PASS. Replaced by the Desk-only D8.</li>
+</ul></div>
+<h2>Not drafted (deferred or for a decision)</h2><div class="extra"><ul>
+<li><b>F-WF-5:</b> the rules list API returns 50 and ignores page and limit. Both apps; API only, so deferred.</li>
+<li><b>AR conditions:</b> an unknown condition kind gives 500 instead of 400 on the shared /workflow/assignment-rules. Both apps; API only, so deferred. Desk's own /desk/assignment-rules correctly returns 400.</li>
+<li><b>Web form share links:</b> they point at the CRM host even for Desk forms, and the same link on the Desk host gives an nginx 404. Question for the web form owner.</li>
+<li><b>Minor (WF-02):</b> after Deactivate from the list menu, the row shows "Active" until reload.</li>
+<li><b>WF-46 / AR-31:</b> closed by the user as by design (profile access).</li>
+</ul></div>
+<h2>Meant to differ between CRM and Desk (don't "align" these)</h2><div class="extra"><ul>
+<li>The review process exists only in CRM.</li>
+<li>CRM uses rule-based approval processes. Desk uses manual ticket approvals, the blueprint approval step and the web form hold.</li>
+<li>Desk assignment uses its own /desk/assignment-rules (departments, teams, round robin, skills), and a ticket may stay unassigned. A CRM lead should always have an owner, and CRM rule entries have a follow-up task and "users matching conditions".</li>
+<li>Desk workflow rules belong to departments, Desk tags are per department, and Desk "Resolution" is read-only. Each app has its own triggers.</li>
+<li>Blueprints: department vs module and layout, ticket status vs any pick list, approval inside a transition vs a separate approval process, and different designer buttons.</li>
+<li>The approval and review process lists ignore the app key. That's harmless while Desk has no screen for them, but worth telling the devs.</li>
+</ul></div>
+<p class="foot">Built from bug-drafts.md in the run folder on 2026-12-02 07:51 UTC. Scopes come from the Desk check in desk-check-*.md.</p>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.draft').forEach(d=>d.hidden=!(f==='all'||d.dataset.sev===f));}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy for Plane',1500)};
+try{navigator.clipboard.writeText(t).then(done,()=>{sel(b)})}catch(e){sel(b)}}));
+function sel(b){const r=document.createRange();r.selectNodeContents(b.closest('.body'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+</script>

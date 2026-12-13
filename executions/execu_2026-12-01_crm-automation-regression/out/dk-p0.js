@@ -1,0 +1,11 @@
+const D = { 'x-app-key': 'desk' }; const T = '88e8ea44-1658-4df3-9930-d0902b91073d';
+const o = {};
+const dp = await api('GET', '/desk/departments?take=200', undefined, D); o.depts = arr(dp.j?.data).filter(x => /QA/.test(x.name)).map(x => x.id.slice(0, 8) + ' ' + x.name + ' active=' + (x.isActive ?? x.is_active));
+const mods = arr((await api('GET', '/modules?limit=50', undefined, D)).j?.data); o.mods = mods.map(m => (m.key || m.moduleKey) + ':' + m.id.slice(0, 8));
+const f = arr((await api('GET', `/modules/${T}/fields`, undefined, D)).j?.data); o.textFields = f.filter(x => /single_line|multi_line/.test(x.datatypeKey) && !x.isSystemField).map(x => x.fieldName).slice(0, 20);
+o.prio = f.find(x => x.fieldName === 'priority')?.datatypeOptions?.allowed_values;
+const tags = await api('GET', '/desk/tags?take=500', undefined, D); o.tags = tags.s + ' ' + arr(tags.j?.data).filter(t => /QA REG/.test(t.name)).map(t => t.id + ' ' + t.name);
+const rl = arr((await api('GET', '/workflow/rules', undefined, D)).j?.data); o.deskRulesDefault = rl.length; let all = []; for (let s = 0; s < 2000; s += 100) { const a = arr((await api('GET', `/workflow/rules?skip=${s}&take=100`, undefined, D)).j?.data); all = all.concat(a); if (a.length < 100) break; } o.deskRulesAll = all.length; o.pageIgnored = arr((await api('GET', '/workflow/rules?page=2', undefined, D)).j?.data)[0]?.id === rl[0]?.id;
+o.activeDesk = all.filter(x => x.isActive).map(x => x.name + ' depts=' + (x.departmentIds || []).length);
+const ex = arr((await api('GET', '/workflow/executions?take=200', undefined, D)).j?.data); o.deskNewestExec = ex.map(x => x.evaluatedAt).sort().slice(-1)[0]; o.deskDefault50Newest = arr((await api('GET', '/workflow/executions', undefined, D)).j?.data).map(x => x.evaluatedAt).sort().slice(-1)[0];
+return o;

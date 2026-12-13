@@ -1,0 +1,11 @@
+eval(fs.readFileSync(RUN + '/out/or-h.js', 'utf8'));
+const C = process.env.CASE, ON = (process.env.ON || '').split(',').filter(Boolean), WHO = process.env.WHO || 'Mahmoud Samy', SRC = process.env.SRC;
+const o = { case: C, on: ON }; o.tog = await only(ON);
+const L = await mkLead(WHO, `QA REG OR ${C} ${process.env.TAG || 'lead'}`, {}, SRC ? { source: SRC } : {});
+OS.recs = OS.recs || {}; OS.recs[C] = L.id; saveOS(); o.id = L.id; o.err = L.err;
+o.t0 = await snap(L.id);
+await sleep(+(process.env.WAIT || 20000));
+o.t1 = await snap(L.id);
+if (!process.env.KEEP) o.off = await only([]);
+fs.appendFileSync(RUN + '/out/or-log.jsonl', JSON.stringify(o) + '\n');
+return o;
