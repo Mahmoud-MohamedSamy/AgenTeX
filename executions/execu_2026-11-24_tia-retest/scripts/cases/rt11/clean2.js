@@ -1,0 +1,11 @@
+const me = process.env.WHO; const L = fs.readFileSync(RUN + '/out/rt11-convs.txt', 'utf8').split('\n').map(l => l.trim().split(' ')).filter(t => t.length >= 3).map(t => ({ c: t[t.length - 1], app: t[t.length - 2], who: t.slice(0, -2).join(' ') }));
+const mine = [...new Set(L.filter(x => x.who === me && x.app === PAGEAPP).map(x => x.c))]; const res = {};
+for (const id of mine) { const d = await api('DELETE', `/agents/tia/conversations/${id}`); const g = await api('GET', `/agents/tia/conversations/${id}/messages`); res[id.slice(0, 8)] = d.s + '/' + g.s; }
+const out = { who: me, app: PAGEAPP, n: mine.length, res };
+if (process.env.ITEMS) { const I = JSON.parse(fs.readFileSync(RUN + '/out/rt11-ids.json', 'utf8'));
+  if (PAGEAPP === 'crm' && I.leadA) { const d = await api('DELETE', `/modules/${M.leads}/records/${I.leadA}`); out.lead = d.s + '/' + (await api('GET', `/modules/${M.leads}/records/${I.leadA}`)).s; ledger('RT11u: lead QA RT11 Lead A deleted ' + d.s); }
+  if (PAGEAPP === 'desk') { if (I.ticket) { const d = await api('DELETE', `/modules/${M.tickets}/records/${I.ticket}`); out.ticket = d.s + '/' + (await api('GET', `/modules/${M.tickets}/records/${I.ticket}`)).s; ledger('RT11u: Desk ticket QA RT11 deleted ' + d.s); }
+    for (const a of arr((await api('GET', '/desk/kb/articles?limit=50&search=QA%20RT11')).j?.data).filter(a => /QA RT11/.test(a.title))) { const d = await api('DELETE', `/desk/kb/articles/${a.id}`); out['kb ' + a.title] = d.s; ledger('RT11u: KB draft ' + a.title + ' deleted ' + d.s); } }
+  const q = async p => arr((await api('GET', p)).j?.data).filter(x => /QA RT11/.test(x.name || x.title || x.subject || '')).map(x => x.name || x.title);
+  out.leftReports = await q('/reporting/reports?limit=200'); out.leftDash = await q('/reporting/dashboards?limit=100'); if (PAGEAPP === 'crm') { out.leftViews = await q(`/modules/${M.leads}/views`); out.leftRules = await q('/workflow/rules?take=500'); out.leftTasks = arr((await api('GET', `/modules/a9d87b62-b704-4c2e-b2d5-1b745d7c2065/records?limit=5&search=QA%20RT11`)).j?.data).length; out.leftLeads = arr((await api('GET', `/modules/${M.leads}/records?limit=5&search=QA%20RT11`)).j?.data).length; } }
+console.log(JSON.stringify(out));

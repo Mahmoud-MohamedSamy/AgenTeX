@@ -1,0 +1,1 @@
+const r = (await api('GET', '/agents/runtime-settings/tia-strong-steps')).j?.data; console.log(JSON.stringify({ used: r?.strong_steps_today, limit: r?.per_user_daily_limit, ws: r?.per_workspace_daily_limit, resets: r?.resets_at }));

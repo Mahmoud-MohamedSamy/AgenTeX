@@ -1,0 +1,1 @@
+const r = await api('GET', `/modules/${M.leads}/records/d88c92ee-c1d0-41be-9c33-18b07988c6d1`); const d = r.j?.data; console.log(r.s, JSON.stringify(Object.keys(d || {})), JSON.stringify(d?.data || d).slice(0, 700));

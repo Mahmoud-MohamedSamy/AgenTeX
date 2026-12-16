@@ -1,0 +1,4 @@
+# Is it possible to add a tabular open-ended question in my survey?
+
+Sorry, we do not currently support adding tabular open-ended questions in Zoho Survey. However, as a workaround, you can try using the **[Text Field (Heading/Description)](https://help.zoho.com/portal/en/kb/survey/survey-builder/question-types/textbox/articles/textbox#Text_Field_HeadingDescription)** question type for the questions and **[Short Answer](https://help.zoho.com/portal/en/kb/survey/survey-builder/question-types/textbox/articles/textbox#Short_Answer)/[Long Answer](https://help.zoho.com/portal/en/kb/survey/survey-builder/question-types/textbox/articles/textbox#Long_Answer)** question types for the [open-end box](https://help.zoho.com/portal/en/kb/survey/survey-builder/question-types/textbox/articles/textbox) one below the other.
+

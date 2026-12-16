@@ -1,0 +1,1 @@
+var e=`data-aw-floating-portal`,t={[e]:``};function n(t){return t?(t.nodeType===1?t:t.parentElement)?.closest(`[${e}]`)!=null:!1}function r(e=typeof document<`u`?document:null){return e!=null&&e.querySelector(`[data-aw-floating-portal]`)!=null}export{t as n,n as r,r as t};

@@ -236,3 +236,34 @@
 - 2026-12-10T11:24:18 RT10: AI policy tia daily_credit_cap 2000 (200) — restore to 2000000
 - 2026-12-10T11:25:08 RT10: AI policy restored 2000000 (200)
 - 2026-12-10T11:25:57 RT10: deleted test chat cd16b0f5 (204)
+- 2026-12-13T10:47:32 RT11: AI policy tia.enabled true (200, from v64) — turn OFF after tests
+- 2026-12-13T11:00:10 RT11: AI policy tia.enabled false (200, from v65) — restored to off
+- 2026-12-13T11:29:23 RT11: AI policy tia.enabled true (200, from v66) — turn OFF after tests
+- 2026-12-13T11:30:09 RT11u: lead QA RT11 Lead A undefined — delete in cleanup
+- 2026-12-13T11:31:18 RT11u: Desk ticket QA RT11 Ticket undefined — delete in cleanup
+- 2026-12-13T11:34:29 RT11u: c-kb confirmed 200/done — clean up QA RT11 item
+- 2026-12-13T11:39:13 RT11: AI policy tia.enabled false (200, from v67) — restored to off
+- 2026-12-13T11:44:51 RT11: AI policy tia.enabled true (200, from v68) — turn OFF after tests
+- 2026-12-13T11:45:49 RT11u: lead QA RT11 Lead A c2064a0f-d72f-4e3c-9b7d-012bfe80892d — delete in cleanup
+- 2026-12-13T11:58:31 RT11: AI policy tia.enabled false (200, from v69) — restored to off
+- 2026-12-13T11:59:03 RT11: AI policy tia.enabled true (200, from v70) — turn OFF after tests
+- 2026-12-13T12:03:38 RT11u: a-task confirmed 200/failed — clean up QA RT11 item
+- 2026-12-13T12:09:02 RT11u: a-viewnew confirmed 200/failed — clean up QA RT11 item
+- 2026-12-13T12:11:36 RT11u: Desk ticket QA RT11 Ticket bf8ff0e6-45b8-46d9-8ab6-91eec4989c67 — delete in cleanup
+- 2026-12-13T12:12:07 RT11u: c-prio confirmed 200/done — clean up QA RT11 item
+- 2026-12-13T12:17:19 RT11: AI policy tia.enabled false (200, from v71) — restored to off
+- 2026-12-13T12:18:46 RT11: AI policy tia.enabled true (200, from v72) — turn OFF after tests
+- 2026-12-13T12:19:52 RT11: AI policy tia.enabled false (200, from v73) — restored to off
+- 2026-12-13T12:22:26 RT11u: lead QA RT11 Lead A deleted 204
+- 2026-12-13T12:22:53 RT11u: Desk ticket QA RT11 deleted 204
+- 2026-12-13T12:22:57 RT11u: KB draft QA RT11 Article deleted 204
+- 2026-12-13T13:12:56 RT11: strong steps per user -> 30 (422) other settings changed=0 — restore to 10
+- 2026-12-13T13:13:14 RT11: AI policy tia.enabled true (200, from v74) — turn OFF after tests
+- 2026-12-13T13:16:52 RT11: AI policy tia.enabled false (200, from v75) — restored to off
+- 2026-12-13T13:20:31 RT11: AI policy tia.enabled true (200, from v76) — turn OFF after tests
+- 2026-12-13T13:22:56 RT11: AI policy tia.enabled false (200, from v77) — restored to off
+- 2026-12-13T13:24:01 RT11: AI policy tia.enabled true (200, from v78) — turn OFF after tests
+- 2026-12-13T13:29:08 RT11: AI policy tia.enabled false (200, from v79) — restored to off
+- 13 Dec 2026 RT11: filed NEW 12 as NDC-3685 (parent, High, AI Features, assignee MahmoudMohamed). Children not filed.
+- 13 Dec 2026 RT11: filed children NDC-3686..3695 (NEW 1-7, 9-11) under NDC-3685, assignee MahmoudMohamed, label AI Features; parent child list updated.
+- 13 Dec 2026 RT11: added Hegazy + madly as assignees on NDC-3685..3695 (user moved all to Bug).

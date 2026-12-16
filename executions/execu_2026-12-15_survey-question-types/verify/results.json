@@ -1,0 +1,33 @@
+{
+  "summary": "Draft survey with all 34 question types, validation and logic created on staging-survey.taviportal.com and exercised through the editor and Preview.",
+  "checks": [
+    { "id": "V-01", "pass": true, "desc": "Create survey from scratch (draft)", "observed": "201 Created via UI; editor opens at /editor/{id}/build" },
+    { "id": "V-02", "pass": true, "desc": "All 34 question types accepted by content API", "observed": "PUT /content 200 (version 6); GET /content/check errors:0 warnings:0" },
+    { "id": "V-03", "pass": true, "desc": "Editor renders all 5 question pages + logic badges", "observed": "Build tab shows pages with question counts; 'Logic rules 5'" },
+    { "id": "V-04", "pass": true, "desc": "Required validation blocks Next with inline errors", "observed": "Q1 custom message + Q3/Q4 default messages shown on empty submit (s01)" },
+    { "id": "V-05", "pass": true, "desc": "Required hidden by logic is not flagged", "observed": "Q2 (display-logic hidden) absent from the required-error list" },
+    { "id": "V-06", "pass": true, "desc": "Display logic: Q2 hidden until Q1=Red, appears after", "observed": "Q2 not rendered before answer; rendered after Red picked (w01/w02)" },
+    { "id": "V-07", "pass": true, "desc": "Answer display logic: 'Bird' hidden when Red picked", "observed": "Q4 dropdown offers only Cat/Dog (s03)" },
+    { "id": "V-08", "pass": true, "desc": "dropdown_one selection with clear button", "observed": "Cairo selected, shown with x-clear (s03)" },
+    { "id": "V-09", "pass": null, "desc": "Page skip: Q6=Yes → Disqualification page", "observed": "pending" },
+    { "id": "V-10", "pass": null, "desc": "Display logic positive: Q6=No → Q9 shown on page 2", "observed": "pending" },
+    { "id": "V-11", "pass": null, "desc": "Answer display logic positive: 'Bird' shown when Blue picked", "observed": "pending" },
+    { "id": "V-12", "pass": null, "desc": "Number range validation 18–99 blocks age 12", "observed": "pending" },
+    { "id": "V-13", "pass": null, "desc": "Page skip: NPS 0–6 → End page", "observed": "pending" },
+    { "id": "V-14", "pass": null, "desc": "Choice operators: 'selected' valid, 'equals' flagged Broken rule", "observed": "equals accepted by API but editor flags Broken rule; selected renders clean (needs editor re-check)" }
+  ],
+  "shots": [
+    ["s01-required-blocked", "Empty submit on page 1: Q1 custom required message + Q3/Q4 default messages; hidden Q2 not flagged"],
+    ["s03-q4-open-red", "Q4 dropdown open with Red picked: only Cat/Dog offered — answer display logic works; Q3 shows selected Cairo"],
+    ["w02-after-red", "Q2 appears after picking Red (display logic)"],
+    ["v01-editor-p1", "Editor Build tab rendering all pages"],
+    ["flow", "Full survey flow graph (flow.html)"]
+  ],
+  "notes": [
+    "Choice-type logic conditions must use operator 'selected'; 'equals' passes API validation but is flagged 'Broken rule' in the editor canvas.",
+    "Multi-select dropdown (dropdown_many) closes after each pick in Preview — each option requires reopening the list.",
+    "Image choice renders broken-image tiles when options have no images (image upload not in scope).",
+    "Staging IAM sign-in intermittently returns 'Sign in failed' at random; retries (up to 5 with backoff) eventually get through.",
+    "Preview 'Test values' panel is disabled: variables/piping wait for decision D14."
+  ]
+}

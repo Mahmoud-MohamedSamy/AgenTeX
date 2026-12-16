@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح TAVI Surveys وكل مميزات Zoho Survey</title>
+<meta name="claude:search" content="شرح بالعربي لتطبيق Surveys في TAVI، المبني على شكل Zoho Survey. يشرح المكونات الأساسية، دورة حياة الـ survey، الصلاحيات، كل شاشة في التطبيق، أنواع الأسئلة، الـ logic، الـ collectors، الردود والتقارير، والربط مع CRM وDesk، وإزاي تبدأ تختبره. صفحة شرح من اليمين لليسار بالمصطلحات الإنجليزي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: زميل بيشرح لزميل، جمل قصيرة، أمثلة من الشغل
+   IDEA: دليل تشغيل الجهاز: خريطة الأجزاء، دورة الحياة، وجولة شاشة بشاشة
+   PICTURE: شجرة المكونات + شريط دورة الحياة، مرسومين بـ HTML
+   COLOUR and TYPE: أبيض وحبر أسود + حقل نعناعي #b8f5d0؛ IBM Plex Sans Arabic
+   LAYOUT: عمود قراءة واحد، روابط أقسام فوق، كروت للشاشات */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0f0f);--ink:light-dark(#111,#eceeed);--muted:light-dark(#5b605e,#a3aaa7);--line:light-dark(#e2e6e3,#2a2e2c);--mint:#b8f5d0;--mint-ink:#0d3b22;--soft:light-dark(#f4f7f5,#171a19);--acc:light-dark(#0b7a43,#7fe0a8);--blue:light-dark(#2e6f8e,#8cc6e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:40px 0 10px;text-wrap:balance}
+h2{font-size:27px;line-height:1.3;margin:56px 0 12px}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:74ch}
+.lead{font-size:18px;color:var(--muted)}
+.en{font-family:"IBM Plex Mono",monospace;font-size:.86em;direction:ltr;unicode-bidi:isolate}
+a{color:var(--acc)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+.scroll a{flex:none;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px}
+@media(min-width:900px){.scroll{position:sticky;top:0;z-index:2}}
+.field{background:var(--mint);color:var(--mint-ink);padding:26px 0;margin-top:22px}
+.field p{max-width:80ch;margin:0;font-size:17.5px}
+.field b{font-weight:700}
+.tree{font-size:15px;margin:16px 0;padding:16px 18px;background:var(--soft);border-radius:10px}
+.tree ul{list-style:none;margin:0;padding-inline-start:22px;border-inline-start:2px solid var(--line)}
+.tree>ul{border:0;padding:0}
+.tree li{margin:6px 0;position:relative}
+.tree li>span.n{font-weight:700}
+.tree small{color:var(--muted);font-size:13.5px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.st{padding:10px 16px;border-radius:8px;border:2px solid var(--ink);font-weight:700;background:var(--bg)}
+.st.pub{background:var(--mint);color:var(--mint-ink);border-color:var(--mint-ink)}
+.st.bin{border-style:dashed}
+.ar{color:var(--muted);font-size:14px}
+.mm{margin:16px 0;padding:14px;background:var(--soft);border-radius:10px;overflow-x:auto;text-align:center}
+.mm pre.mermaid{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;white-space:pre;text-align:left;color:var(--muted)}
+.mm svg{max-width:100%;height:auto}
+.dg{margin:18px 0;padding:18px;background:var(--soft);border-radius:10px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.arw{display:inline-flex;flex-direction:column;align-items:center;font-size:13px;color:var(--muted);line-height:1.3;text-align:center;max-width:170px}
+.arw i{font-style:normal;font-size:22px;color:var(--ink)}
+.st small{font-weight:400;font-size:12.5px;margin-inline-start:6px}
+.st.gone{border-color:var(--muted);color:var(--muted)}
+.back,.down{font-size:14px;color:var(--muted);margin:8px 0}
+.back i,.down i{font-style:normal;color:var(--acc);font-size:18px;margin-inline-end:4px}
+.down{margin:14px 0 10px}
+.mock{border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin:14px 0;font-size:14px;background:var(--bg)}
+.mbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.mtabs u{text-decoration:none;background:var(--mint);color:var(--mint-ink);padding:1px 6px;border-radius:4px}
+.mtabs{word-spacing:10px}.mbtn{color:var(--muted);margin-inline-start:auto}
+.mpages{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.mpages span{padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:12.5px}
+.mpages .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+.mc{display:flex;flex-direction:column;gap:5px;padding:12px;border-inline-start:1px solid var(--line)}
+.mc:first-child{border:0}
+.mc>span{padding:3px 8px;background:var(--soft);border-radius:4px;font-size:12.5px}
+.mc small{color:var(--muted);font-size:12.5px;line-height:1.5}
+.mq{padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.mq.sel{border:2px solid var(--acc)}
+.rf{margin:18px 0;padding:18px;background:var(--soft);border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rf .node{background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:8px 14px;text-align:center;max-width:460px;width:100%}
+.rf .node.q{border-style:dashed;background:transparent}
+.rf small{display:block;color:var(--muted);font-size:12.5px}
+.rf .dn{font-size:20px;line-height:1}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:560px;margin:4px 0}
+.split.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.br{font-size:13.5px;text-align:center;padding:6px 8px;border-radius:6px;background:var(--bg)}
+.br.no{color:#b3261e}.br.ok{color:var(--acc);font-weight:500}
+@media(max-width:600px){.mcols{grid-template-columns:minmax(0,1fr)}.mc{border-inline-start:0;border-top:1px solid var(--line)}.mc:first-child{border:0}.split.three{grid-template-columns:minmax(0,1fr)}.arw{flex-direction:row;gap:6px;max-width:none}.lrow{flex-direction:column;align-items:flex-start}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--muted);font-weight:500}
+td.y{color:var(--acc);font-weight:700}td.no{color:var(--muted)}
+.scr{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+.scr header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.tk{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:1px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.where{font-size:14px;color:var(--muted);margin:2px 0 8px}
+.scr ul{margin:4px 0;padding-inline-start:20px}
+.scr .t{margin-top:8px;padding:8px 12px;background:var(--soft);border-radius:6px;font-size:15px}
+.scr .t b{color:var(--acc)}
+.qt{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.qt div{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.qt h3{font-size:16px}
+.qt p{margin:0;font-size:14.5px}
+.note{background:var(--soft);border-inline-start:3px solid var(--acc);padding:12px 16px;border-radius:6px;max-width:80ch}
+.calc{font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:left;background:var(--soft);padding:10px 14px;border-radius:6px;font-size:14px;overflow-x:auto}
+ol.steps li{margin:6px 0}
+.twrap{overflow-x:auto;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.card p,.card ul{margin:4px 0;font-size:14.8px}
+.card ul{padding-inline-start:18px}
+.feat{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+.feat>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.tag.live{background:var(--mint);color:var(--mint-ink)}
+.where{font-size:14px;color:var(--muted);margin:2px 0 8px}
+.feat ul,.feat ol{margin:6px 0;padding-inline-start:22px}
+.feat li{margin:4px 0}
+.tip{margin-top:10px;padding:9px 13px;background:var(--soft);border-inline-start:3px solid var(--acc);border-radius:6px;font-size:15px}
+.tip b{color:var(--acc)}
+.part2{margin-top:56px;padding-top:26px;border-top:3px solid var(--ink)}
+
+footer{margin:60px 0 30px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:12.5px}.flow .ar{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<h1>شرح <span class="en">TAVI Surveys</span> وكل مميزات <span class="en">Zoho Survey</span></h1>
+<p class="lead">صفحة واحدة فيها جزأين: <b>الأول</b> شرح تطبيق <span class="en">TAVI Surveys</span> والتذاكر بتاعته عشان تبدأ تختبر، و<b>التاني</b> مرجع كامل لكل مميزات <span class="en">Zoho Survey</span> اللي التطبيق متبني على شكله. المصطلحات سايبينها بالإنجليزي زي ما هتلاقيها في الشاشات، والرسوم بالإنجليزي.</p>
+</div>
+
+<nav class="scroll wrap" aria-label="الأقسام">
+<a href="#idea">الفكرة</a><a href="#parts">المكونات</a><a href="#life">دورة الحياة</a><a href="#who">الصلاحيات</a><a href="#screens">الشاشات</a><a href="#questions">أنواع الأسئلة</a><a href="#logic">الـ Logic</a><a href="#publish">النشر</a><a href="#runtime">رحلة المجاوب</a><a href="#results">الردود والتقارير</a><a href="#hub">الربط</a><a href="#start">تبدأ منين</a><a href="#zoho">Zoho كمرجع</a>
+<span style="flex:none;color:var(--muted);padding:6px 4px">| Zoho بالتفصيل:</span><a href="#model">البنية</a><a href="#list">القائمة</a><a href="#create">الإنشاء</a><a href="#builder">الـ Builder</a><a href="#qsettings">إعدادات السؤال</a><a href="#settings">الـ Settings</a><a href="#themes">الـ Themes</a><a href="#restrict">القيود</a><a href="#admin">الإدارة والأمان</a><a href="#plans">الخطط</a>
+</nav>
+
+<section class="field" id="idea">
+<div class="wrap">
+<p><b>الفكرة في جملة:</b> الشركة تعمل استبيان (<span class="en">survey</span>)، تبعته للناس بلينك أو إيميل أو تحطه في موقعها، الناس تجاوب، والشركة تشوف النتايج في تقارير وتبعتها لـ <span class="en">CRM</span> أو <span class="en">Desk</span>. مثال من شغلنا: عميل التيكت بتاعه اتقفل في <span class="en">Desk</span> ← يوصله <span class="en">survey</span> تقييم (<span class="en">CSAT</span>) ← التقييم يتسجل على التيكت وعلى الـ <span class="en">contact</span> في الـ <span class="en">CRM</span>.</p>
+</div>
+</section>
+
+<div class="wrap">
+
+<h2 id="parts">المكونات الأساسية وعلاقتها ببعض</h2>
+<p>اقرا الشجرة من فوق لتحت: كل حاجة جوه اللي فوقها.</p>
+<div class="mm" dir="ltr" role="img" aria-label="Object model diagram"><pre class="mermaid">
+flowchart TD
+  CO[Company<br/>plan, Access URL, locale,<br/>Sender Emails, Apps & Services] --> U[Users<br/>platform users]
+  CO --> B[Brand<br/>own data, archived not deleted]
+  U -. Profile per brand .-> B
+  B --> TH[Themes / Templates / Tags]
+  B --> S[Survey<br/>name, category, type, owner]
+  S --> PG[Page]
+  PG --> Q[Question]
+  Q --> CH[Choice / row / column]
+  S --> L[Logic, Variables,<br/>Settings, Theme, Translations]
+  S --> C[Collector<br/>Public Link, Offline,<br/>Email Invites, Embed]
+  C --> R[Response<br/>Completed or Partial]
+  R --> A[Answers]
+  S --> RP[Reports, Dashboard, Exports]
+  S --> H[Hub: CRM, Desk, Omnichannel,<br/>Analytics, Automations]
+  CO --> AU[Audit Log / Recycle Bin]
+</pre></div>
+<ul>
+<li><b class="en">Company</b>: الحساب كله: بيانات الشركة، الخطة، الـ <span class="en">Access URL</span>، اللغة والتوقيت، إيميلات الإرسال، والربط مع التطبيقات.</li>
+<li><b class="en">Users</b>: نفس يوزرز المنصة (مفيش تسجيل منفصل). كل يوزر ليه <span class="en">Profile</span> في كل <span class="en">Brand</span> هو عضو فيه.</li>
+<li><b class="en">Brand</b>: مساحة شغل مستقلة (زي <span class="en">Department</span> في <span class="en">Zoho</span>). داتا كل <span class="en">brand</span> مقفولة عليه، وليه <span class="en">Themes</span> و<span class="en">Templates</span> و<span class="en">Tags</span> خاصة بيه.</li>
+<li><b class="en">Survey</b>: صفحات، جواها أسئلة، والسؤال جواه اختيارات أو صفوف وأعمدة. والـ <span class="en">Logic</span> والإعدادات والترجمة بتتحكم الأسئلة تظهر إمتى وشكلها إيه.</li>
+<li><b class="en">Collector</b>: طريقة توزيع ليها لينك وقيود وعداد ردود. كل رد بيتسجل جه من أنهي <span class="en">collector</span>، وحالته <span class="en">Completed</span> أو <span class="en">Partial</span>.</li>
+<li><b class="en">Reports</b> بتتحسب من الردود، و<b class="en">Hub</b> بيربط الـ <span class="en">survey</span> بباقي <span class="en">TAVI</span>.</li>
+</ul>
+
+<h2 id="life">دورة حياة الـ <span class="en">Survey</span></h2>
+<div class="mm" dir="ltr" role="img" aria-label="Survey lifecycle diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> Draft: create
+  Draft --> Published: Publish / first collector
+  Published --> Closed: Close / end date / response limit
+  Closed --> Published: Reopen
+  Draft --> RecycleBin: Delete
+  Published --> RecycleBin: Delete
+  Closed --> RecycleBin: Delete
+  RecycleBin --> Draft: Restore (back to its old state, with responses)
+  RecycleBin --> [*]: Delete forever / after 60 days
+  RecycleBin: Recycle Bin (60 days)
+</pre></div>
+<ul>
+<li><b class="en">Draft</b>: لسه بتتبني. مفيش حد يقدر يجاوب. صفحة الملخص بتاعتها فيها <span class="en">Publish now</span>.</li>
+<li><b class="en">Published</b>: بتجمع ردود من الـ <span class="en">collectors</span> المفتوحة. ممكن تعدل فيها بس بحدود (مثلًا نوع السؤال مبيتغيرش بعد النشر في <span class="en">Zoho</span>).</li>
+<li><b class="en">Closed</b>: وقفت. اللي يفتح اللينك يشوف صفحة <span class="en">Closed</span>. ممكن تتفتح تاني (<span class="en">Reopen</span>).</li>
+<li><b class="en">Recycle Bin</b>: أي مسح بيروح هنا 60 يوم وجنبه "<span class="en">Expires in N days</span>". <span class="en">Restore</span> يرجعها بردودها، و<span class="en">Delete forever</span> يمسحها نهائي.</li>
+<li>لو الـ <span class="en">Brand</span> كله اتعمله <span class="en">Archive</span>، كل الـ <span class="en">surveys</span> بتاعته تقف عن جمع الردود لحد ما يرجع.</li>
+</ul>
+
+<h2 id="who">مين يقدر يعمل إيه (<span class="en">Profiles</span>)</h2>
+<p>الصلاحية بتتحدد بالترتيب ده: <span class="en">Survey Admin</span> ← عضو في الـ <span class="en">brand</span>؟ ← الـ <span class="en">profile</span> بتاعه ← هو صاحب الـ <span class="en">survey</span>؟ ← اتعمله <span class="en">share</span>؟ والـ <span class="en">share</span> عمره ما يدي أكتر من الـ <span class="en">profile</span>. وأي حاجة ممنوعة <b>تختفي</b> من الشاشة، مش تبقى رمادي.</p>
+<table class="stack">
+<thead><tr><th>الـ <span class="en">Profile</span></th><th>بيعمل إيه</th><th>الإعدادات</th><th>يبني <span class="en">surveys</span></th><th>يشوف التقارير</th></tr></thead>
+<tbody>
+<tr><td class="en">Survey Admin</td><td>كل حاجة في كل الـ <span class="en">brands</span>. مقفول، محدش يعدله</td><td class="y">كله</td><td class="y">نعم</td><td class="y">نعم</td></tr>
+<tr><td class="en">Brand Admin</td><td>يدير الـ <span class="en">brands</span> بتاعته بس، ومينفعش يعمل حد <span class="en">Brand Admin</span></td><td class="y">الـ <span class="en">brand</span> بتاعه</td><td class="y">نعم</td><td class="y">نعم</td></tr>
+<tr><td class="en">Survey Editor</td><td>يبني وينشر ويشوف النتايج</td><td class="no">لا</td><td class="y">نعم</td><td class="y">نعم</td></tr>
+<tr><td class="en">Survey Contributor</td><td>يشتغل على الـ <span class="en">surveys</span> بتاعته (زي <span class="en">Contractor</span> في <span class="en">Zoho</span>)</td><td class="no">لا</td><td class="y">بتاعته</td><td class="y">بتاعته</td></tr>
+<tr><td class="en">Report Viewer</td><td>يشوف التقارير بس</td><td class="no">لا</td><td class="no">لا</td><td class="y">نعم</td></tr>
+</tbody></table>
+<p>وتقدر تعمل <span class="en">custom profile</span>. الصلاحيات متقسمة 3 مجموعات:</p>
+<ul>
+<li><b class="en">Brand</b>: الـ <span class="en">surveys</span> بتاعة غيرك، الأعضاء، الـ <span class="en">themes</span> والـ <span class="en">tags</span> والصور، الـ <span class="en">exports</span>، والـ <span class="en">audit log</span>.</li>
+<li><b class="en">Survey</b>: الـ <span class="en">builder</span>، العمليات الأساسية، الـ <span class="en">publish</span>، الردود، الـ <span class="en">export</span>، والـ <span class="en">share</span>.</li>
+<li><b class="en">Reports</b>: فتح التقارير، عملياتها، الردود الفردية، ومسح الردود.</li>
+</ul>
+<p>كل صلاحية قيمتها <span class="en">Grant</span> أو <span class="en">Read only</span> أو <span class="en">Deny</span> أو <span class="en">Inherit</span> (تاخد قيمة الـ <span class="en">profile</span> الأب). التغييرات بتفضل معلقة لحد ما تدوس <span class="en">Save</span> مرة واحدة.</p>
+
+<h2 id="screens">جولة في الشاشات</h2>
+<p>بالترتيب اللي هتمشي بيه في الحقيقة: الإعدادات الأول، وبعدين الـ <span class="en">survey</span> من إنشائها لحد التقارير. تحت كل شاشة: "<b>بص على</b>" = أول حاجات تختبرها.</p>
+<div id="scr"></div>
+
+<h3 style="margin-top:30px">شكل تاب <span class="en">Build</span> في الـ <span class="en">Editor</span></h3>
+<p>رسم تقريبي من التذكرة (<span class="en">NDC-3596</span>)، مش صورة من التطبيق.</p>
+<div class="mock" dir="ltr" role="img" aria-label="Build tab layout">
+<div class="mbar"><b>← Customer feedback</b><span class="mtabs"><u>Build</u> Theme Settings Translate Hub Publish</span><span class="mbtn">Preview · Publish · Close editor</span></div>
+<div class="mpages"><span>Welcome</span><span class="on">Page 1</span><span>Page 2</span><span>+ Add page</span><span>End</span><span>Disqualified</span></div>
+<div class="mcols">
+<div class="mc"><b>Question types</b><span>Multiple Choice</span><span>Rating Scale</span><span>NPS</span><span>Matrix…</span><span>Short Answer…</span><small>Click or drag to add</small></div>
+<div class="mc mid"><b>Survey: one page at a time</b><div class="mq">1. Rate your visit (NPS 0–10)</div><div class="mq sel">2. What did you like most? (Multiple Choice)</div><div class="mq">3. Why are you unhappy? <small>Shown only if the score is below 7</small></div><small>Page header holds Page skip; top bar has Logic rules. Autosave + Undo/Redo</small></div>
+<div class="mc"><b>Selected question settings</b><span>Editor</span><span>Validation</span><span>Display Logic</span><span>Answer Display Logic</span><small>Last one: choice questions only</small></div>
+</div>
+</div>
+
+<h2 id="questions">أنواع الأسئلة</h2>
+<p><span class="en">Zoho</span> فيه 28 نوع، ومتوقع <span class="en">TAVI</span> يبقى قريب منه. متجمعين في عائلات؛ في <span class="en">Zoho</span> تقدر تغير نوع السؤال لنوع من نفس العيلة بس، وقبل النشر بس.</p>
+<div class="qt" id="qt"></div>
+<p class="note">كل سؤال ليه نفس الإعدادات: <b class="en">Editor</b> (النص، الاختيارات، <span class="en">Other</span>، ترتيب عشوائي، <span class="en">hint</span>)، <b class="en">Validation</b> (إجباري ولا لأ ورسالة الخطأ، وحدود الإجابة)، <b class="en">Display Logic</b>، و<b class="en">Answer Display Logic</b> لأسئلة الاختيارات بس. مفيش نوع اسمه <span class="en">CSAT</span>؛ الـ <span class="en">CSAT</span> بيتحسب في التقارير من أسئلة التقييم.</p>
+
+<h2 id="logic">الـ <span class="en">Logic</span> ببساطة</h2>
+<table class="stack">
+<thead><tr><th>النوع</th><th>بيعمل إيه</th><th>مثال</th></tr></thead>
+<tbody>
+<tr><td class="en">Display Logic</td><td>السؤال يظهر أو يستخبى حسب إجابة قبله، أو <span class="en">variable</span>، أو <span class="en">score</span>، أو الـ <span class="en">collector</span></td><td>"ليه مش راضي؟" تظهر بس لو التقييم أقل من 3</td></tr>
+<tr><td class="en">Answer Display Logic</td><td>اختيارات معينة جوه السؤال تظهر أو تستخبى (<span class="en">Always show / Show when / Hide when</span>)، و<span class="en">carry forward</span> ينقل اختيارات من سؤال قبله</td><td>"أنهي فرع زرته؟" يعرض بس الفروع اللي اختارها قبل كده</td></tr>
+<tr><td class="en">Page Skip</td><td>من هيدر الصفحة: بعد الصفحة دي روح على صفحة معينة أو <span class="en">End</span> أو <span class="en">Disqualified</span></td><td>لو عمره أقل من 18 ← <span class="en">Disqualified</span></td></tr>
+<tr><td class="en">Logic rules</td><td>زرار بيلم كل القواعد ويعلّم على البايظة (مثلًا سؤال اتمسح وقاعدة معتمدة عليه). قاعدة بايظة = النشر يتمنع</td><td>امسح السؤال اللي عليه الشرط وجرب <span class="en">Publish</span></td></tr>
+<tr><td class="en">Variables / Piping</td><td>قيم تتحط في نص السؤال (اسم العميل، إجابة قبلها)، أو تيجي من اللينك (<span class="en">prefill</span>)</td><td>"يا {الاسم}، قيم زيارتك لفرع {الفرع}"</td></tr>
+</tbody></table>
+
+<h2 id="publish">النشر: الـ <span class="en">Collectors</span></h2>
+<p>الـ <span class="en">survey</span> نفسها ملهاش لينك؛ اللي ليه لينك هو الـ <span class="en">collector</span>. ممكن يبقى للـ <span class="en">survey</span> كذا <span class="en">collector</span>، وكل رد بيتسجل جه من أنهي واحد. صفحة <span class="en">Publish</span> بتسألك الأول عن الجمهور:</p>
+<table class="stack">
+<thead><tr><th>الـ <span class="en">Collector</span></th><th>الجمهور</th><th>إزاي بيشتغل</th></tr></thead>
+<tbody>
+<tr><td class="en">Public Link</td><td class="en">Public</td><td>لينك عام + <span class="en">QR</span> + كود <span class="en">embed</span>. إنشاؤه بينشر الـ <span class="en">survey</span></td></tr>
+<tr><td class="en">Offline Devices</td><td class="en">Public</td><td>تابلت في الفرع: يتربط بـ <span class="en">QR</span> أو كود، <span class="en">kiosk mode</span> بـ <span class="en">PIN</span> للخروج، وبيحفظ وقت الإجابة الحقيقي</td></tr>
+<tr><td class="en">Email Invites</td><td class="en">Private</td><td>لـ <span class="en">contacts</span> أو <span class="en">segment</span> أو ملف، من إيميل متأكد منه في <span class="en">Sender Emails</span>، بجدولة ولحد 3 تذكيرات، وحالة لكل شخص (<span class="en">sent, opened, completed, bounced, unsubscribed</span>...)</td></tr>
+<tr><td class="en">Website Embed</td><td class="en">Private</td><td>كود يتحط في موقع، وليه قيوده لوحده</td></tr>
+</tbody></table>
+<p><b>القيود (<span class="en">Restrictions</span>)</b> على كل <span class="en">collector</span>: رد واحد لكل جهاز أو شخص، باسورد، <span class="en">IP</span>، حد أقصى للردود (<span class="en">quota</span>)، تاريخ بداية ونهاية. ولما حد يوصل لحد معين بيشوف صفحة خاصة (<span class="en">Closed</span> أو <span class="en">Limit reached</span>).</p>
+
+<h2 id="runtime">رحلة اللي بيجاوب (<span class="en">Home page</span>)</h2>
+<p>من ساعة ما يفتح اللينك لحد ما الرد يتسجل. كل مربع رمادي فيه سؤال بيتحدد على أساسه يروح فين.</p>
+<div class="mm" dir="ltr" role="img" aria-label="Respondent flow diagram"><pre class="mermaid">
+flowchart TD
+  L[Open collector link] --> G{Allowed?<br/>survey open, password, IP,<br/>one response only, quota}
+  G -- no --> X[Closed / restriction page]
+  G -- yes --> W[Welcome page]
+  W --> P1[Page 1]
+  P1 -- "Next: page saved = Partial" --> SK{Page skip logic}
+  SK -- next page --> PN[Page N]
+  SK -- disqualify --> DQ[Disqualified page]
+  SK -- end --> E
+  PN -- Submit --> Q{Quota full?}
+  Q -- yes --> OQ[Limit reached page]
+  Q -- no --> E[End page<br/>response = Completed]
+</pre></div>
+<ul>
+<li>الأسئلة الإجبارية بتتشيك صفحة صفحة، وكل سؤال برسالة الخطأ بتاعته.</li>
+<li>الـ <span class="en">Display logic</span> بيتحسب مع كل إجابة، فالأسئلة تظهر وتختفي قدامك.</li>
+<li>الـ <span class="en">Preview</span> نفس الرحلة بالظبط بس ردوده متتحسبش.</li>
+</ul>
+<h3>شرح الرسم خطوة خطوة</h3>
+<ol class="steps">
+<li><b class="en">Open collector link</b>: الشخص بيفتح لينك. اللينك دايمًا تبع <span class="en">collector</span> (<span class="en">Public Link</span> أو <span class="en">Email Invite</span> أو <span class="en">Embed</span>...)، مش تبع الـ <span class="en">survey</span> نفسها. عشان كده كل رد بيتسجل جه من أنهي <span class="en">collector</span>.</li>
+<li><b class="en">Allowed?</b> (المعين): قبل ما يعرض أي سؤال، السيستم بيشيك قيود الـ <span class="en">collector</span>:
+<ul>
+<li><span class="en">survey open</span>: الـ <span class="en">survey</span> مش <span class="en">Closed</span>، وتاريخ الانتهاء مجاش، والـ <span class="en">brand</span> مش <span class="en">Archived</span>.</li>
+<li><span class="en">password</span>: لو عليه باسورد لازم يدخله صح.</li>
+<li><span class="en">IP</span>: الـ <span class="en">IPs</span> المسموح بيها بس.</li>
+<li><span class="en">one response only</span>: الشخص أو الجهاز ده مجاوبش قبل كده.</li>
+<li><span class="en">quota</span>: عدد الردود موصلش للحد الأقصى.</li>
+</ul></li>
+<li><b>لو <span class="en">no</span></b> ← <span class="en">Closed / restriction page</span>: لو أي شرط فشل، بيشوف صفحة رسالة بدل الأسئلة (مثلًا "الاستبيان مقفول" أو يطلب الباسورد)، ومفيش رد بيتعمل خالص.</li>
+<li><b>لو <span class="en">yes</span></b> ← <span class="en">Welcome page</span>: بيشوف صفحة الترحيب الأول (لو موجودة)، وبعدها صفحة 1.</li>
+<li><b class="en">Page 1 → Next: page saved = Partial</b>: دي أهم قاعدة في الاختبار. <b>كل ضغطة <span class="en">Next</span> بتحفظ إجابات الصفحة.</b> يعني لو داس <span class="en">Next</span> في صفحة 1 وقفل التاب، فيه رد <span class="en">Partial</span> اتسجل في النتايج، من غير ما يستنى <span class="en">Submit</span>.</li>
+<li><b class="en">Page skip logic</b> (معين تاني): بعد كل صفحة، الـ <span class="en">logic</span> بيحدد يروح فين:
+<ul>
+<li><span class="en">next page</span>: الطبيعي، يكمل الصفحة اللي بعدها.</li>
+<li><span class="en">disqualify</span>: إجاباته بتستبعده (مثلًا سنه أقل من 18) ← صفحة <span class="en">Disqualified</span>.</li>
+<li><span class="en">end</span>: يروح على طول لصفحة <span class="en">End</span> ويتخطى باقي الصفحات.</li>
+</ul></li>
+<li><b class="en">Submit → Quota full?</b>: في آخر صفحة بيدوس <span class="en">Submit</span>، والسيستم يشيك الحد تاني، لأنه ممكن يكون اتملى وهو بيجاوب:
+<ul>
+<li><span class="en">yes</span> ← صفحة <span class="en">Limit reached</span>.</li>
+<li><span class="en">no</span> ← صفحة <span class="en">End</span>، والرد يبقى <span class="en">Completed</span>.</li>
+</ul></li>
+</ol>
+<h3>ده معناه إيه في الاختبار</h3>
+<ul>
+<li><b>كل فرع <span class="en">no</span> = <span class="en">test case</span></b>: جرب <span class="en">survey</span> مقفولة، باسورد غلط، <span class="en">IP</span> ممنوع، نفس الشخص يجاوب مرتين، و<span class="en">quota</span> مليانة. كل واحدة لازم تظهر صفحتها، ومن غير ما يتعمل رد.</li>
+<li><b>حساب الـ <span class="en">Partial</span></b>: جاوب صفحة 1، دوس <span class="en">Next</span>، واقفل التاب. لازم النتايج تظهر رد <span class="en">Partial</span> واحد. في تجربتنا على <span class="en">Zoho</span>: 3 ردود ظهروا 1 <span class="en">Completed</span> + 2 <span class="en">Partial</span>.</li>
+<li><b>الـ <span class="en">Skip logic</span></b>: اعمل قاعدة <span class="en">disqualify</span> وقاعدة <span class="en">end</span>، واتأكد إن كل واحدة بتودي على الصفحة الصح.</li>
+<li><b>الـ <span class="en">Quota</span> في آخر لحظة</b>: خلي الحد 1، افتح الـ <span class="en">survey</span> في متصفحين، اعمل <span class="en">Submit</span> في الأول وبعدين في التاني. التاني لازم ياخد صفحة <span class="en">Limit reached</span>.</li>
+<li><b>الـ <span class="en">Preview</span></b> بيمشي نفس الرحلة، بس ردوده متتحسبش أبدًا.</li>
+</ul>
+
+<h2 id="results">الردود والتقارير</h2>
+<ul>
+<li><b class="en">Visits</b>: كل مرة حد فتح اللينك. <b class="en">Completed</b>: وصل للآخر وداس <span class="en">Submit</span>. <b class="en">Partial</b>: بدأ ووقف في النص. الإجمالي = كامل + جزئي. في <span class="en">Zoho</span> لما جاوبنا 3 مرات (واحدة كاملة واتنين وقفوا) ظهر: 6 زيارات، 3 ردود، 1 كامل، 2 جزئي.</li>
+<li><b class="en">Responses</b>: جدول، كل صف رد، وكل عمود سؤال. فيه <span class="en">saved views</span> واختيار أعمدة وفلاتر.</li>
+<li><b class="en">Summary of Responses</b>: رسم لكل سؤال. <b class="en">Individual Responses</b>: رد رد. <b class="en">Dashboard</b>: كروت أرقام.</li>
+<li>تقارير زيادة: <span class="en">Custom</span> (بفلتر)، <span class="en">Cross-tab</span> (سؤال قصاد سؤال)، <span class="en">Trend</span> (على مدار الوقت).</li>
+<li><b class="en">Exports</b>: <span class="en">Excel / CSV / PDF</span>، والتصدير بيظهر حالته لحد ما يخلص.</li>
+</ul>
+<p>الحسابات اللي هتراجعها بإيدك:</p>
+<div class="calc">NPS (0–10): Detractors 0–6 · Passives 7–8 · Promoters 9–10<br>NPS = %Promoters − %Detractors          e.g. 5 promoters, 2 detractors of 10 → 50% − 20% = 30<br>CSAT = Positive answers ÷ All answers × 100   e.g. 1 positive of 3 → 33.33</div>
+
+<h2 id="hub">الربط مع باقي <span class="en">TAVI</span> (<span class="en">Hub</span>)</h2>
+<p>الاتصال نفسه بيتعمل مرة واحدة من <span class="en">Settings → Apps &amp; Services</span>. وبعدين كل <span class="en">survey</span> ليها كارت في الـ <span class="en">Hub</span> لكل تطبيق، حالته <span class="en">Not connected / Active / Paused / Error</span>، وفيه <span class="en">Edit</span> و<span class="en">Pause/Resume</span> و<span class="en">History</span> (مع <span class="en">Retry</span> للي فشل). لو فصلت الاتصال من الإعدادات، بيحذرك بعدد الـ <span class="en">surveys</span> اللي بتستخدمه ويوقفهم.</p>
+<table class="stack">
+<thead><tr><th>التطبيق</th><th>بيعمل إيه</th><th>التذكرة</th></tr></thead>
+<tbody>
+<tr><td class="en">CRM</td><td>الإجابات تعمل أو تحدّث <span class="en">Contact / Lead / Deal / Booking</span> (بالـ <span class="en">matching</span> بالإيميل أو التليفون)، تتسجل في <span class="en">timeline</span> الـ <span class="en">contact</span>، تحدّث <span class="en">Last NPS / Last CSAT</span>، وتقدر تبعت <span class="en">survey</span> من أي <span class="en">record</span></td><td class="en">NDC-3597 · Sprint 19</td></tr>
+<tr><td class="en">Desk</td><td>يبعت <span class="en">survey</span> لوحده لما التيكت يتحل أو يتقفل (بشروط وتأخير ومرة كل N يوم)، والنتيجة تتربط بالتيكت والـ <span class="en">agent</span>، وتقييم وحش يفتح <span class="en">follow-up ticket</span></td><td class="en">NDC-3598</td></tr>
+<tr><td class="en">Omnichannel</td><td>يبعت <span class="en">survey</span> لما الشات يخلص، جوه الشات أو كلينك</td><td class="en">NDC-3599</td></tr>
+<tr><td class="en">Analytics</td><td>الردود تبقى <span class="en">data source</span> (<span class="en">live</span> أو كل ساعة أو كل يوم)، والبيانات الشخصية مقفولة إلا لو فتحتها</td><td class="en">NDC-3600</td></tr>
+<tr><td class="en">Automations</td><td>لما رد يخلص أو يبدأ أو يتعدل + شروط ← إيميل، تحديث <span class="en">CRM</span>، تاسك أو تيكت، إشعار، ولكل تشغيلة <span class="en">history</span></td><td class="en">NDC-3601</td></tr>
+</tbody></table>
+
+<h2 id="start">تبدأ تختبر منين</h2>
+<p class="note">التذاكر لسه بتتبني. أول ما تذكرة توصل <span class="en">Ready For Test</span>، الحالات بتاعتها جاهزة في <a href="https://claude.ai/artifact/19wFdBfZa849Lt3dTzft2q">خطة الاختبار</a> (فلتر <span class="en">Ticket</span>). الترتيب المنطقي: <span class="en">Brands</span> والصلاحيات الأول، لأن كل حاجة بعد كده معتمدة عليهم.</p>
+<h3>جهّز الداتا دي</h3>
+<ul>
+<li>يوزر <span class="en">Survey Admin</span>، ويوزر لكل <span class="en">profile</span> تاني، ويوزر عضو في <span class="en">brand</span> واحد، ويوزر عضو في 3 <span class="en">brands</span>.</li>
+<li>2 <span class="en">brands</span> على الأقل (عشان تختبر إن الداتا مبتعديش)، بأسامي تبدأ بـ <span class="en">QA</span> عشان تمسحها بعدين.</li>
+<li>إيميل تقدر تفتحه (للـ <span class="en">Email Invites</span> والـ <span class="en">Sender Emails</span>).</li>
+</ul>
+<h3>أول مشوار كامل (<span class="en">smoke</span>)</h3>
+<ol class="steps">
+<li>ادخل كـ <span class="en">Survey Admin</span>، اعمل <span class="en">brand</span> جديد، وشوفه في الـ <span class="en">switcher</span>.</li>
+<li>من <span class="en">Create survey</span> اعمل <span class="en">survey</span> من الصفر: صفحتين، سؤال <span class="en">NPS</span>، سؤال اختيارات، وسؤال نص.</li>
+<li>حط <span class="en">Display Logic</span>: سؤال النص يظهر بس لو الـ <span class="en">NPS</span> أقل من 7.</li>
+<li>غيّر الـ <span class="en">Theme</span> ودوس <span class="en">Apply</span>، وضيف العربي من <span class="en">Translate</span>.</li>
+<li>اعمل <span class="en">Public Link</span> من <span class="en">Publish</span>، وافتحه في نافذة <span class="en">incognito</span>.</li>
+<li>جاوب 3 مرات: مرة كاملة بتقييم عالي، ومرة كاملة بتقييم واطي (لازم يظهر سؤال النص)، ومرة بالعربي وقف بعد الصفحة الأولى.</li>
+<li>افتح صفحة الملخص: لازم 3 ردود (2 كامل، 1 جزئي)، والزيارات أكتر من أو تساوي 3.</li>
+<li>افتح <span class="en">Responses</span> و<span class="en">Summary of Responses</span> وطلّع <span class="en">Excel</span>، وراجع الـ <span class="en">NPS</span> بإيدك.</li>
+<li>ادخل بيوزر من <span class="en">brand</span> تاني وجرب تفتح لينك ملخص الـ <span class="en">survey</span> دي: لازم يترفض.</li>
+<li>امسح الـ <span class="en">survey</span>، لاقيها في الـ <span class="en">Recycle Bin</span>، رجّعها، واتأكد إن الردود رجعت. وراجع الـ <span class="en">Audit Log</span>.</li>
+</ol>
+<h3>أكتر حاجات بتبوظ في الأنظمة اللي زي دي</h3>
+<ul>
+<li><b>الداتا تعدي بين الـ <span class="en">brands</span></b>: في البحث، التقارير، الـ <span class="en">exports</span>، أو لما تكتب الـ <span class="en">ID</span> في اللينك أو الـ <span class="en">API</span>.</li>
+<li><b>صلاحية مخفية في الشاشة بس</b>: الزرار مش ظاهر، بس الـ <span class="en">API</span> بيقبل.</li>
+<li><b>الأرقام مش متطابقة</b> بين الملخص والتقارير والـ <span class="en">Dashboard</span> والملف المصدر.</li>
+<li><b>الـ <span class="en">logic</span></b> بعد ما تمسح أو تنقل سؤال عليه شرط.</li>
+<li><b>العربي</b>: اتجاه الصفحة، الخطوط، ونص ناقص في الترجمة.</li>
+<li><b>الـ <span class="en">Partial</span></b>: بيتحسب صح لما حد يقفل التاب في النص؟</li>
+</ul>
+
+<h2 id="zoho" class="part2">الجزء الثاني: شرح كل مميزات <span class="en">Zoho Survey</span> بالتفصيل</h2>
+<p>لو حاجة مش واضحة في تذكرة <span class="en">TAVI</span>، أو عايز تعرف <span class="en">Zoho Survey</span> بيعمل كل ميزة إزاي قبل ما تقارن، الأقسام 1 لـ 15 تحت بتغطي التطبيق كله (مبنية على توثيق <span class="en">Zoho</span> + الفحص المباشر يوم 10 و13 ديسمبر). الجدول السريع الأول بيوريك كل جزء في <span class="en">TAVI</span> يقابله إيه في <span class="en">Zoho</span>:</p>
+<table class="stack">
+<thead><tr><th>في <span class="en">TAVI</span></th><th>فين في <span class="en">Zoho</span></th><th>فرق مهم</th></tr></thead>
+<tbody>
+<tr><td class="en">Brands</td><td>Department Setup + الـ dropdown اللي فوق</td><td><span class="en">Zoho</span> بيمسح الـ <span class="en">department</span> نهائي؛ <span class="en">TAVI</span> بيعمل <span class="en">Archive</span> بس</td></tr>
+<tr><td class="en">Users / Profiles / Permissions</td><td>Department Setup → Department Users / Roles and Permissions</td><td><span class="en">Zoho</span>: 4 <span class="en">roles</span> ثابتة و<span class="en">Allow/Deny</span> بس</td></tr>
+<tr><td class="en">Company info / Sender Emails / Apps</td><td>Portal Setup (من صورة الحساب)</td><td>—</td></tr>
+<tr><td class="en">Recycle Bin</td><td>فلتر Trashed في ليستة الـ surveys</td><td><span class="en">Zoho</span> مفيهوش مدة ولا تأكيد قبل الرمي</td></tr>
+<tr><td class="en">Translate</td><td>Settings → Languages</td><td><span class="en">Zoho</span>: <span class="en">Google Translate</span> أو <span class="en">spreadsheet</span> بس، مفيش ترجمة جنب بعض</td></tr>
+<tr><td class="en">Editor tabs</td><td>Editor / Settings / Themes / Hub / Publish + Advanced Options</td><td>الترجمة في <span class="en">TAVI</span> تاب لوحدها</td></tr>
+<tr><td class="en">Summary page</td><td>المنيو الشمال: Summary / Builder / Responses / Reports / Audit Logs</td><td>—</td></tr>
+</tbody></table>
+
+<h3 id="z-model">1. البنية الأساسية: الحساب، الإدارات، والاستبيان</h3>
+<div class="mm" dir="ltr" role="img" aria-label="Zoho Survey hierarchy"><pre class="mermaid">
+flowchart TD
+  P[Portal<br/>organisation: users, domains,<br/>sender emails, apps, hash keys] --> D[Department<br/>Enterprise only: roles, tags, themes]
+  D --> S[Survey<br/>name, category, tags]
+  S --> PG[Page<br/>title + description, unlimited pages]
+  PG --> Q[Question<br/>IDs: A, B, C...]
+  Q --> CH[Choice / row / column]
+  S --> V[Variables / Settings / Theme / Quotas]
+  S --> C[Collector<br/>one distribution channel]
+  C --> R[Response<br/>Completed / Partial / Disqualified / Over quota]
+  R --> A[Answers + Metadata + Variables]
+  S --> RP[Reports / Dashboards / Exports]
+  S --> H[Hub: Integrations + Triggers]
+</pre></div>
+<ul>
+<li><b class="en">Portal</b> (البوابة / المؤسسة): أعلى مستوى. فيها كل يوزرز الشركة، الدومينات، إيميلات الإرسال، التطبيقات المتصلة، ومفاتيح التشفير. نفس الحساب ممكن يدير أكتر من <span class="en">Portal</span> من قائمة <span class="en">My Portals</span>.</li>
+<li><b class="en">Department</b> (الإدارة — في خطة <span class="en">Enterprise</span> بس): مساحة عمل منفصلة جوه الـ <span class="en">Portal</span>. لكل مستخدم <span class="en">Role</span> مختلف في كل إدارة. فيه دائمًا إدارة افتراضية اسمها <span class="en">My Department</span> ومبيتلغيش. في تسمية <span class="en">TAVI</span>، الـ <span class="en">Department</span> = <span class="en">Brand</span>.</li>
+<li><b class="en">Survey</b>: الاستبيان نفسه، وله اسم و<span class="en">Category</span> و<span class="en">Tags</span>. مفيش فولدرز؛ التنظيم بيتم بالتاجز. لينك التعديل بيكون بشكل <span class="en" style="overflow-wrap:anywhere">#/portal/{portalId}/department/{deptId}/survey/{surveyId}/buildersurvey</span>.</li>
+<li><b class="en">Page</b>: عنوان بحد أقصى 100 حرف ووصف بحد أقصى 5,000 حرف، وعدد الصفحات غير محدود.</li>
+<li><b class="en">Question</b>: كل سؤال ليه كود داخلي حرفي (<span class="en">A, B, C…</span>) بيظهر في الـ <span class="en"> piping</span> والسكربتات.</li>
+<li><b class="en">Collector</b>: قناة توزيع واحدة ليها لينك وإعدادات وحالات تقييد وعدد ردود خاص بيها. الاستبيان الواحد ممكن يكون ليه كذا <span class="en">collector</span> (لينك عام، إيميل، تضمين في موقع)، وكل رد بيتسجل جه من أنهي واحد فيهم.</li>
+</ul>
+</div>
+<h3 id="z-list">2. قائمة الاستبيانات (My Surveys)، السلة، والتاجز</h3>
+<div class="feat">
+<ul>
+<li><b>لوحة الملخص (يسار الشاشة):</b> إجمالي عدد الاستبيانات، المنشورة (<span class="en">Published</span>)، والمسودات (<span class="en">Drafts</span>)، وزرار <span class="en">CREATE SURVEY</span>.</li>
+<li><b>الفلاتر:</b> <span class="en">All</span>، <span class="en">Published</span>، <span class="en">Drafts</span>، <span class="en">Closed</span>، <span class="en">Shared by Me</span>، و<span class="en">Trashed</span>، بالإضافة لفلتر التاجز ومربع بحث.</li>
+<li><b>إجراءات الصف:</b> لما تحط الماوس على أي استبيان تظهر أيقونات: تعديل (<span class="en">Edit</span>)، نسخ (<span class="en">Clone</span>)، مشاركة (<span class="en">Share</span>)، ومسح (<span class="en">Trash</span>). المسودة ليها زرار <span class="en">PUBLISH</span> مباشر. النسخ بيضيف <span class="en">(1)</span> على الاسم، وينسخ التصنيف والتاجز، <b>من غير ما يديك اختيار إدارة تانية</b>.</li>
+<li><b>السلة (<span class="en">Trash</span>):</b> زرار المسح بينقل الاستبيان للسلة <b>فورًا من غير رسالة تأكيد</b>. السلة فيها <span class="en">Restore</span> (استرجاع) و<span class="en">Delete Permanently</span> (اللي بيطلب تأكيد). <b>مفيش عداد أيام انتهاء</b> زي الـ 60 يوم في <span class="en">TAVI</span>. ملاحظة من التجربة الحية: بعد المسح النهائي الصف فضل ظاهر في الجدول لحد ما عملنا <span class="en">Reload</span> للصفحة.</li>
+<li><b>التاجز (<span class="en">Tags</span>):</b> بتتبع الإدارة كلها مش الاستبيان لوحده. لو مسحت كل الاستبيانات اللي عليها تاج، التاج بيفضل موجود. حذف التاج بيطلع تحذير: <span class="en">"This tag will be deleted from all its associated surveys."</span></li>
+</ul>
+<div class="tip"><b>سلوك غريب في Zoho:</b> لو الإدارة مفيهاش أي استبيانات خالص، فتح صفحة <span class="en">My Surveys</span> بيحولك تلقائيًا لصفحة <span class="en">Create Survey</span> بدل ما يعرض صفحة فاضية.</div>
+</div>
+
+<h3 id="z-create">3. إنشاء استبيان جديد (Create Survey)</h3>
+<p>صفحة الإنشاء فيها 5 تبويبات (آخر تبويب ظهر لما كان فيه استبيان موجود يتنسخ منه):</p>
+<div class="grid">
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px"><span class="en">Create from scratch</span></h4><p>تبني من الصفر بالـ <span class="en">Builder</span>. بيفتح فورم اسم الاستبيان (<span class="en">Survey Name</span> إجباري، ولو سيبته فاضي بيقول <span class="en">"Don't forget to name your survey"</span>)، التصنيف (<span class="en">Category</span> اختياري)، والتاجز (مفصولة بمسافة).</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px"><span class="en">Create with Quick Editor</span></h4><p>تلصق مجموعة أسئلة دفعة واحدة (أو تنسخها من ملف) من غير ما تضيف كل سؤال لوحده بالماوس.</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px"><span class="en">Create using AI</span></h4><p>تدخل هدف الاستبيان والتفاصيل، والـ <span class="en">AI</span> يقترح عليك الأسئلة.</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px"><span class="en">Import Survey</span></h4><p>رفع ملف <span class="en">.docx / .doc / .txt</span> وتحويله لأسئلة. الحد: 10 أسئلة في الخطة المجانية، و50 سؤال في الخطط المدفوعة.</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px"><span class="en">Choose From Template</span></h4><p>مكتبة جاهزة فيها أكتر من 250–300 قالب مقسمين على 10 فئات (رضا العملاء، الموارد البشرية، التعليم، التسويق، الفعاليات، الرعاية الصحية، إلخ)، مع <span class="en">Preview</span> و<span class="en">Select</span>.</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px"><span class="en">Copy Existing Survey</span></h4><p>تنسخ استبيان موجود عندك بنفس الأسئلة والإعدادات.</p></div>
+
+</div>
+
+<h3 id="z-builder">4. المحرر (Builder) وأنواع الأسئلة الـ 30</h3>
+<p>شاشة المحرر مقسمة لـ 3 أجزاء: <b>يسار:</b> قائمة أنواع الأسئلة (دوس أو اسحب عشان تضيف)، <b>نص:</b> مساحة الصفحة الحالية (فيه <span class="en">Logic</span> للصفحة)، <b>يمين:</b> شريط الصفحات (<span class="en">P1, P2…</span> وزرار <span class="en">+</span>). تحت الأنواع فيه:</p>
+<ul>
+<li><b class="en">Question Bank:</b> مكتبة أسئلة من <span class="en">Template Gallery</span>، أو من <span class="en">Existing Surveys</span>، أو <span class="en">Bulk Question Builder</span>.</li>
+<li><b class="en">Trashed Items:</b> سلة خاصة بالأسئلة والـ <span class="en">Custom Variables</span> اللي اتمسحت من الاستبيان، وتقدر ترجعها.</li>
+<li><b class="en">Advanced Options</b> (فوق): <span class="en">Custom Variables</span>، <span class="en">Scoring</span>، <span class="en">Share Survey</span>، <span class="en">Send Copy</span>، <span class="en">Transfer Survey</span>، <span class="en">Export as PDF</span>، <span class="en">Print Survey</span>.</li>
+</ul>
+
+<h4 style="font-size:16.5px;margin:18px 0 6px">جدول الأنواع الـ 30 وإعدادات كل نوع (اتجربوا كلهم في سيرفاي "QA SV Question Types")</h4>
+<div class="twrap">
+<table>
+<thead><tr><th>العائلة</th><th>النوع في Zoho</th><th>أهم الإعدادات والملاحظات</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">اختيارات</td><td class="en">Multiple Choice (One / Many Answers)</td><td>إجابة واحدة أو متعددة. كتابة الاختيارات سطر سطر أو <span class="en">Individual Textboxes</span> أو قوائم جاهزة (<span class="en">Predefined Choices</span>). إضافة خانة <span class="en">Other</span>، و<span class="en">Carry forward</span> من سؤال سابق، وترتيب عشوائي / عكسي / تدوير مع تثبيت آخر <span class="en">N</span> اختيارات.</td></tr>
+<tr><td class="en">Dropdown (One / Many Answers)</td><td>نفس إعدادات الاختيارات لكن على شكل قائمة منسدلة.</td></tr>
+<tr><td class="en">Image Selection</td><td><b>لازم تختار صورة لكل اختيار وإلا مينفعش تعمل Save</b> (<span class="en">"Please select an image"</span>). الحد الأقصى 1050KB للصورة، مع عنوان ونسبة أبعاد 16:9 أو 4:3.</td></tr>
+<tr><td class="en">Boolean (Yes/No)</td><td>تبديل أو مربع اختيار بنعم/لا، وتقدر تغير النصوص والقيمة الافتراضية.</td></tr>
+<tr><td rowspan="5">تقييم وأرقام</td><td class="en">Rating Scale</td><td>مقياس <span class="en">Likert</span> (من 0 لـ 10) بتسميات للطرفين وأرقام أو وجوه أو صور، أو <span class="en">Weighted Choice</span> (كل اختيار له وزن رقمي). فيه خيار <span class="en">Not Applicable</span> اللي مبيتدخلش في حساب المتوسط.</td></tr>
+<tr><td class="en">Star Rating</td><td>من 3 لـ 10 نجوم، مع <span class="en">Not Applicable</span>.</td></tr>
+<tr><td class="en">NPS</td><td>من 0 لـ 10 ثابت: <span class="en">Detractors</span> (0–6)، <span class="en">Passives</span> (7–8)، <span class="en">Promoters</span> (9–10). أشكال عرض متعددة وتسميات للطرفين.</td></tr>
+<tr><td class="en">Slider Scale</td><td>شريط تمرير برقم أو نسبة مئوية، مع بداية ونهاية وقيمة ابتدائية وخطوة (<span class="en">step</span>).</td></tr>
+<tr><td class="en">Continuous Sum / Ranking</td><td>توزيع مجموع نقاط لازم يساوي رقم معين (أو أكبر/أصغر/بين رقمين)، أو ترتيب الاختيارات بالسحب (<span class="en">Ranking</span>).</td></tr>
+<tr><td rowspan="7">جداول (Matrix)</td><td class="en">Matrix Choice (One / Many Answers)</td><td>صفوف × أعمدة إجابة واحدة أو متعددة (مع إمكانية فرض اختيار واحد لكل عمود).</td></tr>
+<tr><td class="en">Matrix Rating Scale / Star Rating</td><td>تقييم ليكرت أو نجوم لكل صف (زي: خدمة / سعر / سرعة).</td></tr>
+<tr><td class="en">Matrix Dropdown</td><td>تملأ الصفوف، وتسميات الأعمدة، ولكل عمود قائمة اختيارات خاصة بيه.</td></tr>
+<tr><td class="en">Matrix Grid</td><td>خلية فيها أنواع إدخال مختلفة لكل عمود (نص، رقم، تاريخ، قائمة منسدلة).</td></tr>
+<tr><td class="en">Matrix Textbox</td><td>خانات نصوص لكل صف وعمود، مع صيغ تحقق (نص قصير، رقم، إيميل، تاريخ بنطاقات).</td></tr>
+<tr><td>ملاحظة</td><td>في طريقة العرض والتقارير، صفوف المصفوفة بتظهر باسم <span class="en">Q[row]</span>.</td></tr>
+<tr><td rowspan="6">نص وبيانات</td><td class="en">Short / Long Answer</td><td>قصير (حتى 255 حرف) أو طويل (حتى 5,000 حرف). تحقق بالطول أو قيمة ثابتة أو <span class="en">Regex</span> جاهز أو مخصص، مع إمكانية <span class="en">Encrypt answer</span>.</td></tr>
+<tr><td class="en">Number / Email / Date-Time</td><td>رقم بحد أدنى وأقصى وكسور عشرية؛ بريد إلكتروني؛ تاريخ/وقت بصيغ متعددة ونطاق زمني.</td></tr>
+<tr><td class="en">Multiple Textboxes</td><td>أكتر من خانة تحت سؤال واحد (زي عنوان: شارع، مدينة، دولة)، ولكل خانة صيغة تحقق.</td></tr>
+<tr><td class="en">Full Name / Contact Information</td><td><b>مفيهاش خانة نص سؤال</b>، بس تسميات الحقول. معلومات الاتصال فيها 11 حقل (الاسم، الشركة، العنوان، المدينة، الرمز البريدي، الدولة، الولاية، التليفون، الإيميل) وكل واحد يتفعل لوحده.</td></tr>
+<tr><td class="en">Signature / File Upload</td><td>توقيع بالماوس أو الإصبع (مع خيار إعادة)، أو رفع ملفات (مستندات، صور، وسائط، أو امتدادات مخصصة، حتى 10MB للملف وعدد ملفات محدد).</td></tr>
+<tr><td class="en">Heading/Description</td><td>عنوان أو نص توضيحي منسق بس، مش سؤال ومبيتجاوبش.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tip"><b>تغيير نوع السؤال:</b> قبل النشر تقدر تغير النوع من السهم جنب اسم النوع في رأس محرر السؤال، لكن <b>بس ضمن نفس العائلة</b> (مثلاً <span class="en">Multiple Choice</span> إجابة واحدة ← إجابات متعددة). بعد أول نشر، نوع السؤال <b>مبيتغيرش نهائيًا</b>. وملحوظة: <span class="en">CSAT</span> و<span class="en">CES</span> مفيش ليهم نوع سؤال مستقل؛ هم مقاييس بتتحسب في التقارير من أسئلة التقييم.</div>
+</div>
+
+<h3 id="z-qsettings">5. إعدادات أي سؤال (4 تبويبات)</h3>
+<p>لما تدوس على أي سؤال، بيفتح محرره على اليمين فيه 4 تبويبات:</p>
+<div class="grid">
+<div class="card">
+<h4 style="font-size:16.5px;margin:18px 0 6px">1. <span class="en">Editor</span></h4>
+<ul>
+<li>نص السؤال منسق (<span class="en">Bold / Italic / لون / رابط / صورة / فيديو</span>) وعداد حروف (الحد 65,535 حرف).</li>
+<li>زرار <b class="en">Insert Variable</b>: لإدراج إجابة سؤال سابق أو متغير داخل نص السؤال (<span class="en">Piping</span>).</li>
+<li>الاختيارات، وخانة <span class="en">Other</span>، و<span class="en">Carry forward</span>، و<span class="en">Prepopulate</span> (قيمة مبدئية من رابط أو <span class="en">CRM</span> مع قفلها أو تركها قابلة للتعديل).</li>
+<li>خيارات إضافية: شكل عرض الاختيارات، ترتيبها (عشوائي / عكسي / تدوير / تثبيت آخر <span class="en">N</span>)، خانة تعليقات (<span class="en">Comments</span>)، تلميح (<span class="en">Hint</span>)، خيار <span class="en">Not Applicable</span>، اختيارات حصرية (<span class="en">Exclusive choices</span>، زي "لا شيء مما سبق")، وتشفير الإجابة (<span class="en">Encrypt answer</span> / <span class="en">ePHI</span>).</li>
+</ul>
+</div>
+<div class="card">
+<h4 style="font-size:16.5px;margin:18px 0 6px">2. <span class="en">Validation</span></h4>
+<ul>
+<li><b class="en">Mark as Mandatory:</b> جعل السؤال إجباري مع رسالة خطأ مخصصة.</li>
+<li><b class="en">Validate Answers:</b> قواعد حسب النوع: عدد الاختيارات المطلوبة (<span class="en">at least / at most / exactly / between</span>)، طول النص، مدى الرقم، أو صيغة <span class="en">Regex</span>.</li>
+<li><b class="en">Validate with Javascript Snippet:</b> سكربت تحقق مخصص (مقفول حسب الخطة).</li>
+</ul>
+</div>
+<div class="card">
+<h4 style="font-size:16.5px;margin:18px 0 6px">3. <span class="en">Display Logic</span></h4>
+<ul>
+<li>افتراضيًا: <span class="en">Always display this question</span>.</li>
+<li>أوضاع تانية: عرض دائمًا لكن مخفي (<span class="en">Never display</span>)، يظهر بس لو (<span class="en">Display only if</span>)، أو يختفي لو (<span class="en">Hide only if</span>).</li>
+<li>لو السؤال الإجباري اتخفى بالـ <span class="en">logic</span>، النظام مش بيطلبه وبيعدي عادي.</li>
+</ul>
+</div>
+<div class="card">
+<h4 style="font-size:16.5px;margin:18px 0 6px">4. <span class="en">Answer Display Logic</span></h4>
+<ul>
+<li>متاح في أسئلة الاختيارات بس: إظهار أو إخفاء <b>اختيار معين</b> بناءً على شروط.</li>
+<li>لو العدد المتبقي من الاختيارات قل عن الحد المطلوب، السؤال كله بيختفي تلقائيًا.</li>
+</ul>
+</div>
+</div>
+
+<h3 id="z-logic">6. المنطق (Logic)، التقييم بالدرجات (Scoring)، والمتغيرات</h3>
+<div class="feat">
+<header><h4 style="font-size:16.5px;margin:18px 0 6px">Page Skip Logic (توجيه الصفحات)</h4><span class="tag live">اتجرب لايف</span></header>
+<p class="where">من هيدر الصفحة في الـ Builder ← Logic ← Page Skip Logic</p>
+<ul>
+<li>كل قاعدة شرط بشكل: <span class="en">If [السؤال] [المعامل] [القيمة] skip to [الهدف]</span>. تقدر تضيف شروط <span class="en">C1, C2…</span> وتربطها بـ <span class="en">AND / OR</span>.</li>
+<li><b>المعاملات:</b> للنصوص (<span class="en">Equal, Not equal, Contains, Doesn't contain, Starts with, Ends with, Answered, Not answered</span>)؛ وللأرقام والـ <span class="en">NPS</span> (<span class="en">=, ≠, &lt;, &gt;, In Between, Answered, Not answered</span>).</li>
+<li><b>الوجهات:</b> الصفحة التالية (<span class="en">Default</span>)، صفحة النهاية (<span class="en">Survey End Page</span>)، صفحة الاستبعاد (<span class="en">Disqualification Page</span>)، أو أي صفحة لاحقة. ولو مفيش شرط اتطابق، بيتمشى على <span class="en">Default Flow</span>.</li>
+<li><b>مصادر الشروط:</b> إجابات الأسئلة، المتغيرات (من الرابط أو <span class="en">CRM</span>)، الدرجات (<span class="en">Scores</span>)، الـ <span class="en">Collector</span>، أو <span class="en">Custom Script</span> بلغة <span class="en">JavaScript / Deluge</span> (بيشتغل في بيئة معزولة بتمنع <span class="en">window / document / eval</span>).</li>
+</ul>
+</div>
+<div class="grid">
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px">Question Randomization</h4><p>خلط ترتيب الأسئلة في الصفحة (كلها أو مجموعة مختارة)، بس الأسئلة المربوطة بـ <span class="en">Logic</span> أو <span class="en">Piping</span> في نفس الصفحة بتتستثنى تلقائيًا.</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px">End Page Logic</h4><p>عرض صفحة نهاية مختلفة (رسالة شكر مختلفة أو رابط تحويل مختلف) حسب إجابات المجاوب.</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px">Scoring (Quizzes &amp; Surveys)</h4><p>طريقتين: <b>Correct Answer Scoring</b> (اختبار بدرجة كاملة وسلم تقدير زي <span class="en">Pass/Fail</span> أو <span class="en">A/B/C</span>)، أو <b>Weighted Scoring</b> (كل اختيار له وزن، والدرجات السالبة مسموحة). الدرجة الكلية أو النسبة أو درجة الصفحة تقدر تظهرها في صفحة النهاية أو تبعتها في إيميل.</p></div>
+</div>
+
+<h4 style="font-size:16.5px;margin:18px 0 6px">المتغيرات (Variables) وربط القيم (Piping / Prefill)</h4>
+<table class="stack">
+<thead><tr><th>الاسم</th><th>بيعمل إيه</th><th>مثال</th></tr></thead>
+<tbody>
+<tr><td class="en">Custom Variables</td><td>قيم مخفية بتيجي من الرابط أو مصدر خارجي (النوع: نص، إيميل، رقم، اختيار، تاريخ، مع خيار تشفير).</td><td class="en">…/survey?email=a@b.com&amp;region=cairo</td></tr>
+<tr><td class="en">Respondent Variables</td><td>بيانات بتتملأ أوتوماتيك من دعوات الإيميل أو <span class="en">CRM</span> أو ملف الـ <span class="en">Unique URL</span>.</td><td>الاسم، الإيميل، التليفون + حتى 6 متغيرات إضافية</td></tr>
+<tr><td class="en">Piping</td><td>عرض قيمة سابقة جوه نص السؤال أو العنوان أو صفحة النهاية. لو القيمة فاضية، السؤال بيختفي.</td><td>"مرحبًا {First Name}، إزاي كانت زيارتك؟"</td></tr>
+<tr><td class="en">Prefill</td><td>ملء الإجابة مقدمًا من رابط أو <span class="en">CRM</span>، مع خيار تخطي أول صفحة لو كل أسئلتها اتملت.</td><td>الاسم والإيميل معبّيين قبل ما المستخدم يفتح</td></tr>
+<tr><td class="en">Carry Forward</td><td>إعادة استخدام اختيارات سؤال سابق (كلها، أو اللي ظهرت، أو اللي اتجاوب عليها بس).</td><td>سؤال 1: خدمات استخدمتها ← سؤال 2: قيّم اللي اخترتهم بس</td></tr>
+</tbody>
+</table>
+
+<h3 id="z-settings">7. قائمة Settings الكاملة للاستبيان</h3>
+<p>كل العناصر اللي في قائمة <span class="en">SETTINGS</span> (اتأكدنا منها في التجربة الحية):</p>
+<table>
+<thead><tr><th>العنصر</th><th>بيتحكم في إيه</th></tr></thead>
+<tbody>
+<tr><td class="en">Variables</td><td>إضافة وتعديل الـ <span class="en">Custom Variables</span> المخفية.</td></tr>
+<tr><td class="en">Header / Footer</td><td>شعار بمقاس مقترح 250×85 (JPEG/PNG)، عنوان الاستبيان أو نص مخصص، ونص التذييل.</td></tr>
+<tr><td class="en">Preferences</td><td>شريط التقدم، أرقام الأسئلة، <span class="en">CAPTCHA</span>، زرار السابق، تخطي أول صفحة متملية، نصوص الأزرار (<span class="en">Submit / Next / Previous</span>)، لغة الرسائل (بما فيها العربي RTL)، روابط الردود القابلة للمشاركة، وضع إمكانية الوصول (<span class="en">Advanced Accessibility</span>).</td></tr>
+<tr><td class="en">Languages</td><td>اللغة الافتراضية (إنجليزي) + لغات إضافية (حتى 135 لغة). الترجمة إما بـ <b class="en">Google Translate</b> أو <b>تنزيل ملف Excel وترجمته ورفعه</b> — مفيش محرر ترجمة جنب بعض في <span class="en">Zoho</span> (عكس <span class="en">TAVI</span>). وتقدر تسمح للمجاوب يختار من 5 لغات.</td></tr>
+<tr><td class="en">Introduction Page / Terms</td><td>صفحة ترحيب بعنوان ووصف وزرار <span class="en">Begin Survey</span>؛ وصفحة شروط وأحكام بمربع موافقة يمنع التقدم قبل قبوله.</td></tr>
+<tr><td class="en">Timer</td><td>مؤقت للاستبيان كله (من 5 دقائق لـ 5 ساعات) أو لكل صفحة، مع تسليم تلقائي عند انتهاء الوقت. تفعيله <b>بيشيل زرار السابق</b>.</td></tr>
+<tr><td class="en">Save and Continue Later</td><td>إرسال لينك استكمال على إيميل المجاوب (بيبدأ من الصفحة التانية)، مع السماح بتعديل الرد بعد التسليم. لا يعمل مع قيود الرد الفريد.</td></tr>
+<tr><td class="en">Scoring</td><td>إعدادات درجات الاختبار أو الأوزان وسلم التقدير.</td></tr>
+<tr><td class="en">Quota</td><td>حدود الردود: على الاستبيان كله (<span class="en">Survey Quota</span>)، على كل <span class="en">Collector</span> لوحده، أو <span class="en">Conditional Quota</span> (مثلاً 100 ذكر و100 أنثى بنسبة متوازنة).</td></tr>
+<tr><td class="en">Document Merge</td><td>تعبئة قالب مستند (زي شهادة <span class="en">PDF</span>) من إجابات المجاوب.</td></tr>
+<tr><td class="en">الصفحات الخاصة</td><td><span class="en">Survey End Page</span> (رسالة شكر، ملخص، عرض الإجابات، تحويل لرابط ببارامترات)، <span class="en">Over Quota</span>، <span class="en">Disqualification</span>، <span class="en">Response Editing Restriction</span>، <span class="en">IP Restriction</span>، و<span class="en">Closed Survey</span>.</td></tr>
+<tr><td class="en">Social Media Preview / Track</td><td>العنوان والصورة اللي بتظهر لما اللينك يتشارك، وإعدادات التتبع.</td></tr>
+</tbody>
+</table>
+
+<h3 id="z-themes">8. المظهر (Themes)، العلامة البيضاء، واللغات</h3>
+<ul>
+<li><b class="en">Themes tab:</b> بيعرض الثيم الحالي، وثيمات جاهزة قابلة للتخصيص (<span class="en">Basic, Indigo, Emerald, Graphite, Tangerine, Cornflower, Plain</span>)، وقسم <span class="en">My themes</span> لثيمات الإدارة.</li>
+<li><b>محرر الثيم:</b> أقسام <span class="en">General</span> (ألوان، خط، شفافية، حواف دائرية، ظل، حجم النموذج)، <span class="en">Background</span> (صورة 3000×1500 أو نمط)، <span class="en">Header</span> (شعار ومحاذاة)، <span class="en">Body</span> (خطوط وحقول الإجابة والأزرار)، <span class="en">Footer</span>، و<span class="en">Language specific styles</span>. مفيش تعديل <span class="en">CSS</span> مخصص.</li>
+<li><b>الحفظ والمعاينة:</b> معاينة <span class="en">Web / Pop-Up</span>، اختيار الصفحة، زرار <span class="en">RESET</span> و<span class="en">SAVE AND APPLY</span>. ملاحظة مهمة: سهم الرجوع بيخرج <b>من غير ما يحذرك إن فيه تغييرات مش محفوظة</b>.</li>
+<li><b class="en">White Label:</b> دومين فرعي خاص بيك (زي <span class="en">surveys.yourcompany.com</span> مع شهادة <span class="en">SSL</span>) وإزالة شعار <span class="en">Zoho</span>. مدفوع، وفي حسابنا التجريبي كان بيطلب <span class="en">Upgrade</span>.</li>
+<li><b>العربي وRTL:</b> <span class="en">Zoho</span> بيدعم العربية والعبرية والأردو من اليمين للشمال في شاشة المجاوب، وكل رد بيتسجل بلغته وتقدر تفلتر التقارير بيها.</li>
+</ul>
+</div>
+
+<h3 id="z-publish">9. النشر (Publish) وأنواع الـ Collectors</h3>
+<p>النشر معناه إنشاء أول <span class="en">Collector</span>. صفحة <span class="en">PUBLISH</span> بتعرض الجمهور على قسمين:</p>
+<div class="grid">
+<div class="card">
+<h4 style="font-size:16.5px;margin:18px 0 6px">Public Access (جمهور عام)</h4>
+<ul>
+<li><b class="en">Public Link:</b> لينك عادي + لينك قصير + مشاركة على السوشيال + <span class="en">QR Code</span> + رابط نصي (<span class="en">Hyperlink</span>). إنشاء أول <span class="en">Public Link</span> بينشر الاستبيان فورًا.</li>
+<li><b class="en">Website Embed:</b> كود <span class="en">iframe</span> (الارتفاع لازم يكون أكبر من 350px) أو <b>Pop-up</b> يظهر حسب التوقيت (فورًا، بعد ثواني، عند الخروج، بعد نسبة تمرير، أو بنداء سكربت) مع خيار "متظهرش تاني".</li>
+<li><b class="en">Offline Devices / Kiosk:</b> تشغيل على موبايل أو تابلت من غير إنترنت، مع <span class="en">Exit PIN</span> ورفع تلقائي للردود لما الإنترنت يرجع.</li>
+<li><b class="en">Buy Responses:</b> شراء ردود من جمهور مدفوع (حتى 1000 رد لكل <span class="en">collector</span>) باستهداف الدولة والعمر والجنس والتعليم. الاستبيان بيتقفل بعد الشراء وممنوع أسئلة البيانات الشخصية.</li>
+</ul>
+</div>
+<div class="card">
+<h4 style="font-size:16.5px;margin:18px 0 6px">Private Audience &amp; Org (جمهور خاص)</h4>
+<ul>
+<li><b class="en">Email Invites:</b> قالب إيميل فيه الشعار والألوان وزرار <span class="en">Begin Survey</span> أو أول سؤال جوه الإيميل نفسه. المستلمين من ملف <span class="en">CSV/XLS</span> أو يدوي أو <span class="en">Triggers</span>. إرسال فوري أو مجدول أو متكرر (<span class="en">Recurring</span>)، مع تذكيرات (<span class="en">Reminders</span>) لحد أقصى 3 مرات لمن لم يرد أو رد جزئيًا. تتبع: <span class="en">sent, delivered, opened, started, completed, bounced, unsubscribed</span>.</li>
+<li><b class="en">SMS Invites:</b> عبر <span class="en">Zoho SMS, Twilio, Clickatell, SMS Magic</span> (حتى 1000 رقم لكل دفعة).</li>
+<li><b class="en">Unique URL Generation:</b> رفع ملف <span class="en">CSV</span> (حتى 1000 صف) يطلع لينك شخصي لكل صف، مع منع إعادة الاستخدام وحماية <span class="en">HMAC</span> من تعديل الرابط.</li>
+<li><b class="en">Other / Zoho Services:</b> دعوات من <span class="en">Mailchimp, HubSpot, Salesforce</span> أو قوائم <span class="en">Zoho CRM / Desk / Campaigns</span>.</li>
+<li><b class="en">Org Members / Org Group Members:</b> إرسال لأعضاء المؤسسة وهم مسجلين الدخول.</li>
+</ul>
+</div>
+</div>
+<div class="tip"><b>صفحة الـ Collector:</b> تقدر تعيد تسميته (<span class="en">Rename</span>)، تخصص معرّفه (<span class="en">Customize</span>)، تفعل تسجيل الجلسة (<span class="en">Session Recording</span>)، تضبط القيود، وتاخد اللينك أو الـ <span class="en">QR</span>. وفي تبويب <span class="en">My Collectors</span> تشوف كل القنوات وعدد الردود في كل واحدة وتوقف جمع الردود أو تمسحها.</div>
+
+<h3 id="z-restrict">10. القيود والحدود (Restrictions &amp; Quotas) لكل Collector</h3>
+<table>
+<thead><tr><th>القيد</th><th>التفاصيل</th></tr></thead>
+<tbody>
+<tr><td class="en">End Date / Response Limit</td><td>تاريخ ووقت إغلاق (بتوقيت صاحب الاستبيان)، أو حد أقصى لعدد الردود.</td></tr>
+<tr><td class="en">One Response Only</td><td>منع التكرار عن طريق: الإيميل (لينك فريد)، بارامتر في اللينك (مع منع فتح الرابط من غيره)، عنوان الـ <span class="en">IP</span>، أو الجهاز (<span class="en">Cookie</span>).</td></tr>
+<tr><td class="en">Respondent Editing</td><td>منع التعديل بعد التسليم، أو السماح بالتعديل لحد ما يخلص، أو السماح في أي وقت.</td></tr>
+<tr><td class="en">Password / IP Restriction</td><td>باسورد (6 حروف على الأقل)؛ أو قائمة <span class="en">IPs</span> مسموحة/ممنوعة (تساوي أو بين رقمين أو ضمن قائمة).</td></tr>
+<tr><td class="en">Metadata Capture</td><td>مفاتيح مستقلة لتسجيل الـ <span class="en">IP</span>، و<span class="en">User Agent</span>، والاسم/الإيميل، والموقع الجغرافي (بيطلب موافقة المجاوب).</td></tr>
+<tr><td class="en">Quotas</td><td>عند اكتمال الحد: قفل الاستبيان، أو توجيه لصفحة <span class="en">Over Quota</span>، أو الاستمرار في الجمع مع تصنيف الرد كـ <span class="en">Over Quota</span>. مع إشعار بالإيميل.</td></tr>
+</tbody>
+</table>
+<p class="note"><b>مفيش زرار واحد اسمه "وضع مجهول":</b> الاستبيان بيبقى مجهول بس لو ما فيهوش أسئلة بيانات شخصية، وقفلت تسجيل الـ <span class="en">IP</span> و<span class="en">User Agent</span> و<span class="en">Geolocation</span>.</p>
+
+<h3 id="z-respondent">11. رحلة المجاوب (Respondent Experience)</h3>
+<div class="mm" dir="ltr" role="img" aria-label="Respondent flow"><pre class="mermaid">
+flowchart TD
+  L[Open collector link] --> G{Allowed?<br/>open, password, IP,<br/>one-per rules, quota}
+  G -- no --> X[Closed / restriction page]
+  G -- yes --> I[Welcome page + Terms]
+  I --> P1[Page 1]
+  P1 -- Next: answers saved = Partial --> SK{Page skip logic}
+  SK -- next page --> P2[Page N]
+  SK -- disqualify --> DQ[Disqualification page]
+  SK -- end --> E[End page]
+  P2 -- Submit --> Q{Quota full?}
+  Q -- yes --> OQ[Over quota page]
+  Q -- no --> E[End page<br/>response = Completed]
+</pre></div>
+<ul>
+<li><b>كل ضغطة <span class="en">Next</span> بتحفظ الصفحة:</b> لو المجاوب قفل المتصفح بعد الصفحة الأولى، الرد بيتسجل <span class="en">Partial</span>. التسليم في الآخر بيحوله لـ <span class="en">Completed</span>.</li>
+<li>التحقق من الأسئلة الإجبارية بيتم صفحة صفحة، والـ <span class="en">Display Logic</span> بيتحدث لحظيًا مع كل إجابة.</li>
+<li>وضع <span class="en">Preview</span> (للمصمم) بيستخدم نفس الرحلة بالظبط، لكن ردوده <b>متتسجلش</b> في النتائج.</li>
+</ul>
+
+<h3 id="z-results">12. الردود (Responses) والتقارير (Reports)</h3>
+<div class="feat">
+<header><h4 style="font-size:16.5px;margin:18px 0 6px">أولًا: صفحة الملخص وجدول الردود</h4><span class="tag live">اتجرب لايف</span></header>
+<ul>
+<li><b>صفحة الملخص:</b> بتفرق بين المسودة (فيه <span class="en">Publish Now</span> وعدد الأسئلة والصفحات) والمنشورة (حالة <span class="en">Active</span>، دائرة الردود، عدد الزيارات <span class="en">Visits</span>، عدد أيام التشغيل، ردود اليوم، آخر رد، الـ <span class="en">URL</span>، والمتعاونين).</li>
+<li><b>حالات الرد:</b> <span class="en">Completed</span>، <span class="en">Partial</span>، <span class="en">Disqualified</span>، <span class="en">Over Quota</span>. مثال حقيقي من تجربتنا: 3 ردود طلعوا 1 مكتمل + 2 جزئي.</li>
+<li><b>الجدول:</b> <span class="en">Default View</span>، فلترة بمعاملات (<span class="en">Equal, Contains, Starts with, Answered…</span>)، إظهار/إخفاء وتثبيت الأعمدة، 50 رد في الصفحة. إجراءات كل صف: <span class="en">Edit, Timeline, Move to Trash, Export as PDF, Print</span>. بالإضافة لتاجز وملاحظات (<span class="en">Notes</span>) على كل رد.</li>
+<li><b>سلة الردود:</b> الرد الممسوح بيختفي من التقارير ويقدر يترجع لفترة محدودة.</li>
+</ul>
+</div>
+
+<div class="feat">
+<header><h4 style="font-size:16.5px;margin:18px 0 6px">ثانيًا: التقارير والتحليلات</h4></header>
+<ul>
+<li><b>Summary of Responses:</b> رسم بياني وجدول لكل سؤال مع الأعداد والنسب. تحليل النصوص (<span class="en">Text Analysis</span>) بيشمل تحليل المشاعر (<span class="en">Sentiment</span> بالإنجليزي)، سحابة الكلمات (<span class="en">Word Cloud</span>)، وتحليل <span class="en">TURF</span>.</li>
+<li><b>Cross-Tab Report:</b> مقارنة سؤال (صفوف) مع أسئلة تانية (أعمدة)، برسوم <span class="en">Bar, Pie, Line, Donut, Stacked, Radar</span>.</li>
+<li><b>Trend Report:</b> تغير الـ <span class="en">NPS</span> أو <span class="en">CSAT</span> أو المتوسط عبر اليوم/الأسبوع/الشهر/الربع سنة.</li>
+<li><b>Custom Report &amp; Filters:</b> اختيار أسئلة معينة، وحفظ فلاتر (بالتاريخ، الحالة، الـ <span class="en">Collector</span>، التاجز، اللغة، أو قيم إجابات).</li>
+<li><b>Dashboard:</b> لوحة مؤشرات فيها أدوات (<span class="en">Widgets</span>) لكل سؤال ومقياس، مع إمكانية مشاركتها.</li>
+<li><b>Schedule Report &amp; Export:</b> جدولة إرسال التقرير بالإيميل، أو تصدير فوري بصيغ <span class="en">XLSX, CSV, PDF, SPSS, ZIP, Zoho Sheet, Tableau</span> (بتشتغل في الخلفية مع حماية بباسورد اختياريًا)، أو مشاركة التقرير بلينك.</li>
+</ul>
+<div class="calc">NPS = (% Promoters [9–10]) − (% Detractors [0–6])     → range: −100 to +100
+CSAT = (Positive answers ÷ Total answered) × 100</div>
+<p style="font-size:14.5px">إجابات الـ <span class="en">CSAT</span> الإيجابية حسب عدد نقاط المقياس: 3 نقاط → 3 فقط؛ 4 نقاط → 3–4؛ 5 نقاط → 4–5؛ 7 نقاط → 5–7؛ 10 نقاط → 6–10؛ و<span class="en">NPS</span> → 9–10. و<span class="en">Not Applicable</span> مستبعدة من المتوسط.</p>
+</div>
+
+<h3 id="z-hub">13. تبويب Hub: التكاملات والـ Triggers</h3>
+<p>ده اللي بيحصل <b>بعد</b> ما الرد يوصل:</p>
+<div class="grid">
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px">Integrations</h4><p>ربط مع <span class="en">Zoho CRM, Desk, Sheet, Google Sheets, HubSpot, Salesforce, Slack, MS Teams, Power BI, Zapier, Pipedream</span>. كل تكامل ليه حالة مزامنة (<span class="en">Successful / Untried / Failed</span>) مع إعادة المحاولة (<span class="en">Retry</span>). الردود اللي جات قبل الربط محتاجة مزامنة يدوية.</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px">Zoho CRM</h4><p>تعيين إجابات الأسئلة لحقول <span class="en">Leads / Contacts / Deals / Bookings</span> أو وحدات مخصصة؛ إجراء إضافة أو تحديث أو الاتنين (بمطابقة الإيميل أو التليفون)، وإضافة الرد لخط زمني للعميل وتحديث حقول <span class="en">Last NPS / Last CSAT</span>، وإرسال استبيان من داخل السجل.</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px">Zoho Desk</h4><p>إنشاء تيكت تلقائي من الرد، أو إرسال الاستبيان تلقائيًا لما التيكت يتقفل (<span class="en">Resolve / Close</span>) بشرط وتأخير وحد مرة كل فترة، مع ربط الرد بالتيكت والموظف، وإنشاء تيكت متابعة لو التقييم واطي.</p></div>
+<div class="card"><h4 style="font-size:16.5px;margin:18px 0 6px">Triggers</h4><p>تشغل عند التسليم: إيميل تلقائي (<span class="en">Trigger Email</span>) لعناوين ثابتة أو لإيميل المجاوب مع مرفق <span class="en">PDF</span>، رسالة <span class="en">SMS</span>، <span class="en">Webhook</span> (<span class="en">POST</span> بصيغة <span class="en">JSON</span> أو <span class="en">Form Data</span>)، أو دالة <span class="en">Deluge Function</span>.</p></div>
+</div>
+
+<h3 id="z-admin">14. الإدارة، المستخدمون، الأدوار، المشاركة، وسجل التدقيق</h3>
+<div class="feat">
+<header><h4 style="font-size:16.5px;margin:18px 0 6px">إعدادات البوابة (Portal Setup) والإدارات (Departments)</h4><span class="tag live">اتجرب لايف</span></header>
+<ul>
+<li><b class="en">Portal Setup:</b> معلومات البوابة والخطة، المستخدمون (<span class="en">Active / Inactive / Pending</span>)، <span class="en">White Label</span>، مصادقة الدومين (<span class="en">DKIM</span>)، <span class="en">Sender Email Authentication</span> (لازم تأكيد الإيميل وإعداد الـ DNS قبل استخدامه)، <span class="en">Hash Algorithm</span> (<span class="en">HMAC-SHA1/256/512</span> لمنع تعديل الروابط)، <span class="en">SAML</span>، والتطبيقات المتصلة (<span class="en">Apps and Services</span>).</li>
+<li><b>الإدارات:</b> مفيش <span class="en">Archive</span> في <span class="en">Zoho</span> — الحذف نهائي (والإدارة الافتراضية لا تُحذف). الإدارة الجديدة بتظهر في القائمة العلوية <b>بس بعد Reload</b>. البيانات معزولة تمامًا بين الإدارات، ومحاولة فتح استبيان من إدارة تانية بالرابط بتفضل على شاشة تحميل (<span class="en">Spinner</span>) بلا نهاية من غير رسالة خطأ.</li>
+<li><b class="en">Roles:</b> 4 أدوار ثابتة (<span class="en">Department Admin, Member/User, Contractor</span> يرى استبياناته فقط، <span class="en">Report Viewer</span>) + أدوار مخصصة بقيم <span class="en">Allow / Deny</span> على 3 مجموعات: الإدارة، الاستبيان، والتقارير. <b>مشاركة الاستبيان ومشاركة التقارير قيمتهم Deny افتراضيًا</b> في الأدوار المخصصة.</li>
+<li><b class="en">Share Survey:</b> مشاركة الاستبيان والتقارير مع زملاء بصلاحية <span class="en">Read/Write</span> أو <span class="en">Read-Only</span>. و<span class="en">Invite Reviewer</span> يسمح بمراجعة المسودة والتعليق عليها بلينك صالح 7 أيام من غير حساب.</li>
+<li><b class="en">Audit Logs:</b> موجود على مستوى البوابة والإدارة وكل استبيان. بيسجل المستخدم والوقت والإجراء (إنشاء، تعديل، مسح، تحميل، ردود مجهولة)، مع فلاتر وتصدير، وبيحتفظ بالسجلات لمدة <b>سنة (365 يوم)</b>.</li>
+<li><b>الأمان:</b> تشفير حقول الإجابات <span class="en">AES-256</span> (الحقول المشفرة بتدعم فلترة تساوي/لا يساوي/تم الإجابة فقط)، علامة بيانات صحية <span class="en">ePHI / HIPAA</span>، و<span class="en">SAML SSO</span>.</li>
+</ul>
+</div>
+
+<h3 id="z-plans">15. الخطط والحدود، وأهم الفروق مع TAVI Surveys</h3>
+<table class="stack">
+<thead><tr><th>الخطة</th><th>المستخدمون / الردود</th><th>المميزات اللي بتضيفها</th></tr></thead>
+<tbody>
+<tr><td class="en">Free</td><td>1 مستخدم · 100 رد لكل استبيان · 10 أسئلة</td><td>الأنواع الأساسية، لينك عام، تضمين، QR، باسورد، تاريخ إغلاق</td></tr>
+<tr><td class="en">Basic</td><td>12,000 رد / سنة</td><td>منطق العرض والصفحات، Piping، متغيرات، Quotas، CAPTCHA، Unique URLs، Offline</td></tr>
+<tr><td class="en">Plus</td><td>غير محدود (سنوي)</td><td>منطق الاختيارات، Scoring، رفع ملفات وتوقيع، SMS، Cross-tab وTrend، تقارير مجدولة، Desk</td></tr>
+<tr><td class="en">Pro</td><td>غير محدود (سنوي)</td><td>سكربتات مخصصة، Carry forward، Timer، Document Merge، ترجمة، White Label، CRM، Webhooks، تشفير</td></tr>
+<tr><td class="en">Enterprise</td><td>3+ مستخدمين</td><td>الإدارات (Departments)، الأدوار المخصصة، Audit Logs، SSO / SAML، دومينات متعددة</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<b>تذكرة سريعة لما تختبر TAVI Surveys (مش كل شيء في Zoho هتنسخه حرفيًا):</b>
+<ul style="margin-bottom:0">
+<li><b>الإدارات / البراندات:</b> <span class="en">Zoho</span> بيمسحها نهائيًا؛ <span class="en">TAVI</span> بيعمل <span class="en">Archive</span> فقط ويمنع مسح آخر براند نشط.</li>
+<li><b>السلة:</b> <span class="en">Zoho</span> بينقل فورًا بلا تأكيد وبلا مدة ظاهرة؛ <span class="en">TAVI</span> سلة 60 يوم مع عداد أيام و<span class="en">Restore All / Empty Bin</span>.</li>
+<li><b>الصلاحيات:</b> <span class="en">Zoho</span> فيها <span class="en">Allow/Deny</span>؛ <span class="en">TAVI</span> فيها <span class="en">Grant / Read only / Deny / Inherit</span> و<span class="en">Custom Profiles</span> بتظهر كشجرة.</li>
+<li><b>الترجمة:</b> <span class="en">TAVI</span> فيها تبويب <span class="en">Translate</span> جنب بعض بالعربي أولًا ونسبة إكمال، مش مجرد رفع ملف.</li>
+</ul>
+</div>
+<p class="note">الملاحظات الحية مأخوذة من الحساب التجريبي رقم <span class="en">950309646</span> (خطة <span class="en">Enterprise</span> تجريبية بتنتهي حوالي 14 ديسمبر 2026). سيرفاي <span class="en">"QA SV Question Types"</span> محفوظ فيه فيه كل الأنواع الـ 30 للمرجع.</p>
+<p class="note" style="border-inline-start-color:var(--acc)">الملاحظات الحية مأخوذة من الحساب التجريبي رقم <span class="en">950309646</span> (خطة <span class="en">Enterprise</span> تجريبية بتنتهي حوالي 14 ديسمبر 2026). سيرفاي <span class="en">"QA SV Question Types"</span> محفوظ فيه كل الأنواع الـ 30 للمرجع.</p>
+
+<footer>شرح تطبيق <span class="en">TAVI Surveys</span> وكل مميزات <span class="en">Zoho Survey</span> بالعربي — آخر تحديث 14 ديسمبر 2026. مبني على تذاكر <span class="en">Plane</span> (<span class="en">NDC-3587</span> لـ <span class="en">NDC-3605</span>) ووثائق وفحص <span class="en">Zoho Survey</span> المباشر. لو فيه تعارض بين <span class="en">Zoho</span> والتذكرة، التذكرة هي الأساس. <a href="https://claude.ai/artifact/19wFdBfZa849Lt3dTzft2q">خطة الاختبار (387 حالة)</a> · <a href="zoho-survey-explained.html">English Zoho Study</a></footer>
+</div>
+
+<script>
+{
+const S = [
+ {n:"Company information",tk:"NDC-3588",w:"Settings → Company information",
+  d:["تاب <span class='en'>Company Details</span>: اللوجو والاسم والـ <span class='en'>Org ID</span> وبيانات التواصل، مع <span class='en'>Edit</span>.","تاب <span class='en'>Plan &amp; Usage</span>: الخطة، والمستخدم من الحد (<span class='en'>brands, surveys, users, responses</span>).","<span class='en'>Access URL</span> مع زرار <span class='en'>Copy</span>: أول جزء في أي لينك <span class='en'>survey</span>.","<span class='en'>Locale</span>: التوقيت وشكل التاريخ."],
+  t:"الأرقام في <span class='en'>Plan &amp; Usage</span> مطابقة للحقيقة، والتوقيت بيغير التواريخ في كل الشاشات."},
+ {n:"Brands",tk:"NDC-3587",w:"Settings → Brands، والـ switcher في الشريط اللي فوق",
+  d:["ليستة فيها الحالة، عدد الأعضاء والـ <span class='en'>surveys</span>، الـ <span class='en'>theme</span> واللغة الافتراضيين، وتاريخ الإنشاء.","إنشاء: اسم، اسم مختصر، لون، لوجو، موقع، لغة و<span class='en'>theme</span> افتراضيين.","<span class='en'>Archive</span> بدل المسح، و<span class='en'>Restore</span>. آخر <span class='en'>brand</span> شغال مينفعش يتعمله <span class='en'>Archive</span>.","اللي عنده <span class='en'>brand</span> واحد يشوف اسمه بس؛ أكتر من واحد يشوف <span class='en'>switcher</span>، والتبديل يغير الليستة والـ <span class='en'>themes</span> والـ <span class='en'>tags</span> والـ <span class='en'>templates</span>."],
+  t:"مفيش زرار <span class='en'>Delete</span>، وداتا <span class='en'>brand</span> مبتظهرش في <span class='en'>brand</span> تاني بأي طريقة."},
+ {n:"Users",tk:"NDC-3588",w:"Settings → Users",
+  d:["عرضين: <span class='en'>By user</span> (اليوزر ده في أنهي <span class='en'>brands</span> وبأنهي <span class='en'>profile</span>) و<span class='en'>By brand</span> (أعضاء الـ <span class='en'>brand</span> ده).","بتضيف من يوزرز المنصة الموجودين بس.","لما تشيل يوزر عنده <span class='en'>surveys</span>، يسألك مين ياخدها."],
+  t:"الـ <span class='en'>Brand Admin</span> ميشوفش غير <span class='en'>brands</span> بتاعته، وميقدرش يعمل حد <span class='en'>Brand Admin</span>."},
+ {n:"Profiles & Permissions",tk:"NDC-3588",w:"Settings → Profiles / Permissions",
+  d:["الـ <span class='en'>Profiles</span> بتظهر كشجرة (أب وأبناء) برتبة وعدد يوزرز، زي الـ <span class='en'>CRM</span>.","إنشاء، <span class='en'>clone</span>، تغيير اسم، مسح. الـ <span class='en'>profile</span> اللي عليه يوزرز مينفعش يتمسح، والـ <span class='en'>Survey Admin</span> مقفول.","<span class='en'>Permissions</span>: الـ <span class='en'>profiles</span> على جنب، والصلاحيات في 3 مجموعات، والحفظ مرة واحدة.","فيه <span class='en'>View as</span> فوق عشان تشوف الشاشة بعين أي <span class='en'>profile</span>."],
+  t:"اعمل <span class='en'>Deny</span> لحاجة وشوف إنها اختفت، وجرب نفس العملية من الـ <span class='en'>API</span>."},
+ {n:"Sender Emails",tk:"NDC-3589",w:"Settings → Sender Emails",
+  d:["الإيميلات اللي الدعوات بتتبعت منها.","لازم تتأكد بلينك بيوصل على الإيميل قبل ما تستخدمه، وفيه فحص <span class='en'>DNS</span> للدومين."],
+  t:"إيميل مش متأكد ميظهرش كاختيار في <span class='en'>Email Invites</span>."},
+ {n:"Themes · Templates · Tags",tk:"NDC-3590 · 3591 · 3592",w:"Settings (لكل brand)",
+  d:["<span class='en'>Themes</span>: جاهزة (للقراية) وبتاعة الـ <span class='en'>brand</span>، بألوان وخطوط عربي وإنجليزي ولوجو، و<span class='en'>Set default</span>.","<span class='en'>Templates</span>: <span class='en'>Ready-made</span> تتنسخ بس، و<span class='en'>Manual</span> تعملها أو تحفظ <span class='en'>survey</span> كـ <span class='en'>template</span>. <span class='en'>Preview</span> بـ <span class='en'>desktop/tablet/mobile</span>.","<span class='en'>Tags</span>: ملونة، على الـ <span class='en'>surveys</span> أو الردود، ينفع تدمج اتنين، والمسح بتحذير."],
+  t:"الحاجة الجاهزة متتعدلش، والـ <span class='en'>theme</span> المستخدم ميتمسحش."},
+ {n:"Audit Log · Recycle Bin",tk:"NDC-3588",w:"Settings",
+  d:["<span class='en'>Audit Log</span>: مين عمل إيه وإمتى ومن أنهي <span class='en'>IP</span>، مقسم بالأيام، بفلاتر كـ <span class='en'>chips</span> و<span class='en'>Export</span> و<span class='en'>Show more</span>. محفوظ 12 شهر، ومحدش يقدر يعدله.","<span class='en'>Recycle Bin</span>: الحاجات الممسوحة (<span class='en'>surveys, templates, themes, collectors, tags</span>) 60 يوم، مع <span class='en'>Restore</span> و<span class='en'>Delete forever</span> و<span class='en'>Restore All</span> و<span class='en'>Empty Bin</span>."],
+  t:"كل عملية مهمة ليها سطر في الـ <span class='en'>Audit Log</span>، و<span class='en'>Restore</span> يرجّع الردود."},
+ {n:"Survey list",tk:"NDC-3593",w:"الصفحة الرئيسية للـ Surveys",
+  d:["سايبار: <span class='en'>All Surveys, Shared with Me, Shared by Me, Drafts, Published, Closed, Survey Templates</span> وعلى كل واحد عدد.","لوحة ملخص: الإجمالي، <span class='en'>Published/Drafts/Closed</span>، زرار <span class='en'>Create survey</span>، والـ <span class='en'>tags</span>.","كل صف: الاسم، تاريخ التعديل والإنشاء، عدد الردود (أو زرار <span class='en'>Publish</span> لو <span class='en'>draft</span>). لما تقف عليه: <span class='en'>edit, duplicate, share, delete</span>."],
+  t:"الأعداد صح وبتتحدث من غير <span class='en'>reload</span>."},
+ {n:"Create survey",tk:"NDC-3594",w:"زرار Create survey",
+  d:["صفحة كاملة بـ 5 تابات: <span class='en'>Create new survey</span> (من الصفر / <span class='en'>Quick editor</span> / <span class='en'>AI</span>)، <span class='en'>Create using AI</span>، <span class='en'>Import</span> (تلصق الأسئلة كنص)، <span class='en'>Choose from template</span>، <span class='en'>Copy existing survey</span> (حتى من <span class='en'>brand</span> تاني انت عضو فيه).","بيطلب: الاسم، <span class='en'>category</span>، والنوع."],
+  t:"<span class='en'>Copy existing</span> ينسخ الأسئلة والـ <span class='en'>logic</span> من غير الردود، وميعرضش <span class='en'>brands</span> انت مش فيها."},
+ {n:"Survey summary",tk:"NDC-3595",w:"لما تدوس على survey في الليستة",
+  d:["بيفتح الملخص مش الـ <span class='en'>editor</span>. فوق: رجوع، الاسم، الحالة، <span class='en'>Editor</span>، <span class='en'>Preview</span>، و<span class='en'>⋯</span>.","<span class='en'>Draft</span>: تابات <span class='en'>Summary, Exports, Audit Logs</span>، وتواريخ، <span class='en'>Edit survey</span>، <span class='en'>Publish now</span>، الـ <span class='en'>theme</span>، عدد الأسئلة والصفحات. لو فاضية: \"<span class='en'>Your survey is empty</span>\".","<span class='en'>Published</span>: 7 تابات (<span class='en'>Summary, Responses, Summary of Responses, Individual Responses, Dashboard, Exports, Audit Logs</span>)، ودايرة الردود، الزيارات، أيام النشاط، ردود النهارده، رسم يومي، اللينك، الـ <span class='en'>collectors</span> والـ <span class='en'>collaborators</span>."],
+  t:"كل الأرقام هنا مطابقة لصفحة التقارير."},
+ {n:"Editor",tk:"NDC-3596",w:"زرار Editor أو Edit survey",
+  d:["6 تابات: <span class='en'>Build, Theme, Settings, Translate, Hub, Publish</span>، وفوق <span class='en'>Preview</span> و<span class='en'>Close editor</span>.","<span class='en'>Build</span>: 3 أعمدة (أنواع الأسئلة ← الـ <span class='en'>survey</span> ← إعدادات السؤال)، وشريط صفحات (<span class='en'>Welcome</span>، الصفحات، <span class='en'>+ Add page</span>، <span class='en'>End</span>، <span class='en'>Disqualified</span>) ونقل بالسحب. الحفظ أوتوماتيك، وفيه <span class='en'>Undo/Redo</span>.","<span class='en'>Theme</span>: تختار <span class='en'>theme</span> أو تعدل للـ <span class='en'>survey</span> دي بس؛ مبيتحفظش غير بـ <span class='en'>Apply</span>.","<span class='en'>Settings</span>: شريط التقدم، ترقيم الأسئلة، زرار الرجوع، <span class='en'>CAPTCHA</span>، نصوص الزراير، ردود مجهولة، حد الردود، تاريخ القفل، <span class='en'>scoring</span>، نصوص الصفحات الخاصة.","<span class='en'>Translate</span>: الأصل والترجمة جنب بعض (العربي الأول) بنسبة إكمال لكل لغة؛ الناقص يظهر بالأصل."],
+  t:"اعمل تغيير واعمل <span class='en'>reload</span> من غير ما تحفظ: لازم يكون اتحفظ."},
+ {n:"Publish",tk:"NDC-3602 · 3603",w:"تاب Publish في الـ editor",
+  d:["أول مرة: \"اختار الجمهور\": <span class='en'>Public</span> (<span class='en'>Public Link, Offline Devices</span>) أو <span class='en'>Private</span> (<span class='en'>Email Invites, Website Embed</span>).","بعد كده: ليستة الـ <span class='en'>collectors</span> بفلتر حالة، بحث، نسخ لينك، <span class='en'>QR</span>، قايمة <span class='en'>⋯</span> حسب الحالة، و<span class='en'>+ New collector</span>.","صفحة الـ <span class='en'>collector</span>: الاسم، الـ <span class='en'>ID</span> بتاع اللينك، القيود، اللينك، <span class='en'>QR</span>، كود <span class='en'>embed</span>."],
+  t:"<span class='en'>collector</span> اتعمل على <span class='en'>draft</span> ميجمعش ردود غير بعد النشر."},
+ {n:"Home page (شاشة اللي بيجاوب)",tk:"NDC-3604",w:"اللينك العام، أو Preview من الـ editor",
+  d:["<span class='en'>Welcome page</span> ← صفحة صفحة ← <span class='en'>End</span>، مع شريط تقدم والـ <span class='en'>logic</span> شغال.","العربي من اليمين للشمال بالكامل.","صفحات خاصة: <span class='en'>End, Disqualified, Closed, Limit reached</span>.","<span class='en'>Preview</span> نفس الشاشة، بـ <span class='en'>Exit</span> و<span class='en'>Esc</span>، وردوده متتحسبش."],
+  t:"قفل التاب في النص = رد <span class='en'>Partial</span>."},
+ {n:"Responses · Reports · Exports",tk:"NDC-3605",w:"تابات الملخص للـ survey المنشورة",
+  d:["جدول الردود بـ <span class='en'>views</span> وأعمدة وفلاتر، وكل رد ليه: تعديل، <span class='en'>timeline</span>، مسح، <span class='en'>PDF</span>.","رسم لكل سؤال، وتقارير <span class='en'>Custom / Cross-tab / Trend</span>، و<span class='en'>Dashboard</span>.","تصدير <span class='en'>Excel / CSV / PDF</span> بحالة لكل تصدير."],
+  t:"احسب <span class='en'>NPS</span> و<span class='en'>CSAT</span> بإيدك وقارن، وقارن الملف بالجدول."},
+ {n:"Hub",tk:"NDC-3597 · 3598 · 3599 · 3600 · 3601",w:"تاب Hub في الـ editor",
+  d:["<span class='en'>Integrations</span>: كارت لكل تطبيق (<span class='en'>CRM, Desk, Omnichannel, Analytics</span>) بحالته وإعداداته والـ <span class='en'>History</span>.","<span class='en'>Automations</span>: اسم، تشغيل/إيقاف، <span class='en'>trigger</span>، شروط، <span class='en'>actions</span>."],
+  t:"رد واحد ← اتأكد إن الـ <span class='en'>record</span> اتعمل في الـ <span class='en'>CRM</span> وإن فيه سطر في الـ <span class='en'>History</span>."}
+];
+const Q = [
+ ["اختيارات (<span class='en'>Choice</span>)","<span class='en'>Multiple Choice</span> (إجابة أو أكتر)، <span class='en'>Dropdown</span> (إجابة أو أكتر)، <span class='en'>Image Selection</span>، <span class='en'>Boolean (Yes/No)</span>. فيها <span class='en'>Other</span> و\"<span class='en'>None of the above</span>\" وعدد اختيارات مطلوب."],
+ ["تقييم (<span class='en'>Rating</span>)","<span class='en'>Rating Scale</span> (<span class='en'>Likert</span> أو بأوزان)، <span class='en'>Star Rating</span> (3–10 نجوم)، <span class='en'>NPS</span> (0–10)، <span class='en'>Slider</span>. دي اللي بيتحسب منها <span class='en'>CSAT</span> و<span class='en'>NPS</span>."],
+ ["أرقام وترتيب","<span class='en'>Continuous Sum</span> (المجموع لازم يساوي رقم)، <span class='en'>Ranking</span> (ترتب بالسحب)."],
+ ["جداول (<span class='en'>Matrix</span>)","صفوف × أعمدة: <span class='en'>Matrix Choice</span> (إجابة أو أكتر)، <span class='en'>Matrix Rating</span>، <span class='en'>Matrix Star</span>، <span class='en'>Matrix Dropdown</span>، <span class='en'>Matrix Grid</span>، <span class='en'>Matrix Textbox</span>."],
+ ["نص (<span class='en'>Text</span>)","<span class='en'>Short Answer</span> (255 حرف)، <span class='en'>Long Answer</span>، <span class='en'>Number</span>، <span class='en'>Email</span>، <span class='en'>Date/Time</span>، <span class='en'>Multiple Textboxes</span>. فيها تحقق بالطول أو المدى أو <span class='en'>regex</span>."],
+ ["بيانات تواصل","<span class='en'>Full Name</span>، <span class='en'>Contact Information</span> (عنوان وتليفون)."],
+ ["خاص","<span class='en'>Signature</span> (توقيع)، <span class='en'>File Upload</span> (أنواع وحجم وعدد ملفات)."],
+ ["عرض بس","<span class='en'>Heading/Description</span>: نص أو عنوان، مش سؤال."]
+];
+document.getElementById("scr").innerHTML = S.map(s => `<article class="scr"><header><h3>${s.n}</h3><span class="tk">${s.tk}</span></header><p class="where">فين: <bdi>${s.w}</bdi></p><ul>${s.d.map(x => `<li>${x}</li>`).join("")}</ul><div class="t"><b>بص على:</b> ${s.t}</div></article>`).join("");
+document.getElementById("qt").innerHTML = Q.map(q => `<div><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join("");
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+{
+try{const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
+mermaid.initialize({startOnLoad:false,theme:dark?"dark":"neutral",fontFamily:"IBM Plex Sans, system-ui, sans-serif",flowchart:{htmlLabels:true,useMaxWidth:true},state:{useMaxWidth:true}});
+mermaid.run({querySelector:"pre.mermaid"});}catch(e){}
+}
+</script>
+</body>
+</html>

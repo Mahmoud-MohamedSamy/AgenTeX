@@ -1,0 +1,42 @@
+<!-- DRAFT DEFECTS — review before filing to Plane. Titles follow "Surveys | <title>". -->
+<h2>D1 — P0 · NDC-3604 / NDC-3596</h2>
+<p><strong>Title:</strong> Surveys | Preview skips page 2 and bypasses required answers on page 1 of 2</p>
+<p><strong>Steps:</strong> 1. Create a draft survey with 2 pages (e.g. via Quick editor with 3 questions). 2. Mark Q1 on page 1 as Required. 3. Open Preview (Desktop). 4. Leave Q1 empty and click Submit at the bottom of page 1.</p>
+<p><strong>Expected:</strong> Page 1 of 2 shows Next; clicking it blocks an empty required answer with an inline error; page 2 is shown before the Thank you page. Zoho Survey shows Next on earlier pages and Submit only on the last page.</p>
+<p><strong>Actual:</strong> Page 1 of 2 shows Submit. Clicking it jumps straight to the End page ("Thank you"), skipping page 2 and ignoring the empty required question — even though the Preview banner says "Logic and required answers work exactly like the live survey."</p>
+<p><strong>Evidence:</strong> screenshots/annotated/D1-preview-navigation-vs-zoho.png</p>
+
+<h2>D2 — P1 · NDC-3588</h2>
+<p><strong>Title:</strong> Surveys | Audit Log filter facets API returns HTTP 500</p>
+<p><strong>Steps:</strong> 1. Open Settings → Audit Log on staging-survey.taviportal.com. 2. Open DevTools → Network (or browser console).</p>
+<p><strong>Expected:</strong> GET /api/v1/audit/events/facets?app_key=survey returns 200 so filter facets load cleanly.</p>
+<p><strong>Actual:</strong> GET /api/v1/audit/events/facets?app_key=survey returns 500. The event list itself loads and the Entities dropdown still populates, but the facets call errors on every visit.</p>
+
+<h2>D3 — P1 · NDC-3588</h2>
+<p><strong>Title:</strong> Surveys | Audit Log records internal proxy IP (172.19.0.31) instead of client IP</p>
+<p><strong>Steps:</strong> 1. Create, rename, trash or restore a survey. 2. Open Settings → Audit Log and read the IP shown under any entry.</p>
+<p><strong>Expected:</strong> The actor's real client IP is recorded (as in Zoho Desk/CRM audit logs). Entries also use readable action text.</p>
+<p><strong>Actual:</strong> Every entry shows IP 172.19.0.31 (the internal container/proxy address). Some entries are raw table dumps with no visible change, e.g. "updated Survey content's Document from pages: 4 items to pages: 4 items".</p>
+<p><strong>Evidence:</strong> screenshots/b1-06-audit-log.png</p>
+
+<h2>D4 — P2 · NDC-3593 / NDC-3588</h2>
+<p><strong>Title:</strong> Surveys | Permanently deleted survey stays visible in All Surveys and Copy existing until reload</p>
+<p><strong>Steps:</strong> 1. Duplicate a draft survey. 2. Delete the copy, open Trash, and choose Delete permanently (DELETE returns 204). 3. Uncheck Trash or open Create → Copy existing survey without reloading the page.</p>
+<p><strong>Expected:</strong> The purged survey disappears from All Surveys and Copy existing immediately (RB-09, LS-07).</p>
+<p><strong>Actual:</strong> The purged survey still appears in All Surveys and in the Copy existing list until a full page reload.</p>
+
+<h2>D5 — P2 · NDC-3588</h2>
+<p><strong>Title:</strong> Surveys | Audit Log banner says three years of retention instead of 12 months</p>
+<p><strong>Steps:</strong> Open Settings → Audit Log and read the yellow Announcement banner.</p>
+<p><strong>Expected:</strong> 12 months of retention, as required by NDC-3588 (AL-08) and shown by Zoho Survey ("Note: The latest one year of survey history will be retained").</p>
+<p><strong>Actual:</strong> Banner says "Audit logs display events from the last three years."</p>
+<p><strong>Evidence:</strong> screenshots/b1-06-audit-log.png vs executions/execu_2026-12-10_survey-plan-mapping/shots/audit-survey.png</p>
+
+<h2>D6 — WITHDRAWN (not a bug)</h2>
+<p>Initially suspected the Translate completion counter was stuck at 100%. Visual review of screenshots/b3-01-translate.png showed that 100% belongs to the English (original) card, while the Arabic card correctly showed 9% and highlighted the 10 missing strings in yellow.</p>
+
+<h2>D7 — P1 · Platform / Survey login</h2>
+<p><strong>Title:</strong> Surveys | Google and Apple sign-in blocked by CSP and Google client ID origin error</p>
+<p><strong>Steps:</strong> 1. Open https://staging-survey.taviportal.com/ signed out. 2. Check the browser console and the Google button.</p>
+<p><strong>Expected:</strong> Google/Apple sign-in scripts load and the Google button works for the staging origin.</p>
+<p><strong>Actual:</strong> CSP (Report-Only) refuses accounts.google.com/gsi/client and appleid.cdn-apple.com scripts; the Google button returns 403 "The given origin is not allowed for the given client ID" (client_id 527234772337-noiubjvhk2g34bvl1cknr3vnr75ri46v.apps.googleusercontent.com). Email/password sign-in works.</p>

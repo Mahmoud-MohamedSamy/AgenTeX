@@ -8,7 +8,7 @@ metadata:
   modified: 2026-10-19T08:51:15.383Z
 ---
 
-Skill at `~/.claude/skills/retest-ready-tickets` (built 18 Oct 2026 with skill-creator; formal evals not run — user tested it on real data instead).
+Skill at `.claude/skills/retest-ready-tickets` in this repo (copied 14 Dec 2026 from `~/.claude/skills/retest-ready-tickets`, where it was built 18 Oct 2026 with skill-creator; formal evals not run — user tested it on real data instead).
 User choices: default assignee = me (MahmoudMohamed); group by MODULE first, then priority, then feature label; terminal tables for review; automation first, else browser/API; after results ask, then comment + PASS → Done, FAIL/PARTIAL → Bug, BLOCKED → comment only; annotated evidence for EVERY retest (pass or fail); cleanup once at the end of the round, not per ticket.
 Round 1 (18 Oct 2026): 15 RFT tickets, all CRM; user approved all incl. epic NDC-1234 (its 13 children are in Backlog), staging OK, started with #1–7 (NDC-1819, 2095, 2096, 2097, 1787, 1788, 1821).
 

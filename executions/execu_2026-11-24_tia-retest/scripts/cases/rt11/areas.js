@@ -1,0 +1,1 @@
+const a = await api('GET', '/agents/tia-setup-areas'); const ar = arr(a.j?.data); fs.writeFileSync(RUN + '/out/rt11-areas-raw.json', JSON.stringify(a.j?.data, null, 1)); console.log(JSON.stringify(ar[0]), Object.keys(a.j?.data || {}).slice(0, 10));

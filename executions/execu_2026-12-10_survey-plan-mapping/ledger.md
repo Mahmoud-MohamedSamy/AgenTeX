@@ -12,3 +12,10 @@ Ledger - Zoho Survey trial portal 950309646 (user approved create+delete 10 Dec 
   -> tag qasvtag DELETED (warning: removed from all surveys); tags stayed after their survey was purged
   -> QA SV Temp trashed + DELETED PERMANENTLY
 CLEANUP VERIFIED via API 10 Dec: surveys [] / trashedsurveys [] / tags [] / customthemes [] / departments = My Department only / role list = 4 fixed roles. Collector 8TCOWv + Arabic language went with the survey. LEDGER = ZERO.
+
+13 Dec 2026 (user asked: create a test survey with every question type; keep unless told)
+- pre-existing, NOT ours: survey 'Retail Customer Satisfaction Survey' (draft, created 13 Dec by someone else) - do not touch
+- survey QA SV Question Types (id 1290062000000013001), created 13 Dec - KEEP for user study
+  -> 30 questions on Page 1, one per Zoho question type (verified via API: single_choice, multiple_choice, single_drop_down, multi_select_dropdown, image_single_choice, likert_rating, star_rating, nps, slider, continuous_sum, ranking, boolean_choice, matrix_radio_box, matrix_check_box, matrix_likert_rating, matrix_star_rating, matrix_drop_down, matrix_grid, matrix_text_box, single_textbox, textarea, numeric_textbox, email_textbox, calendar_box, multiple_textbox, full_name, demographic, signature, combined_file_upload, heading_descriptive)
+  -> status Draft, no collector, no responses (only Preview opened). Image Selection uses the portal gallery image "LOGO" (was already there).
+  -> KEEP until the user says to delete. Trial expires ~14 Dec 2026.

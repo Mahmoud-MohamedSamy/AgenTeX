@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAVI Surveys — Build Exploration &amp; Test Report · 14 Dec 2026</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f6f9;color:#111827;font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+  header{background:#111827;color:#fff;padding:28px 36px}
+  header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#93c5fd;font-weight:700}
+  header h1{margin:6px 0 8px;font-size:26px}
+  header p{margin:0;color:#d1d5db;max-width:980px}
+  .wrap{max-width:1240px;margin:0 auto;padding:24px 28px 48px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:-44px;margin-bottom:24px}
+  .kpi{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;box-shadow:0 4px 14px rgba(17,24,39,.06)}
+  .kpi .n{font-size:28px;font-weight:700;line-height:1.1}
+  .kpi .l{font-size:13px;color:#4b5563;margin-top:4px}
+  .banner{background:#fffbeb;border:1px solid #f59e0b;border-left:5px solid #d97706;border-radius:8px;padding:14px 18px;margin-bottom:24px}
+  .banner b{color:#92400e}
+  section{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:22px 24px;margin-bottom:22px}
+  h2{margin:0 0 14px;font-size:20px}
+  h3{margin:20px 0 8px;font-size:16px}
+  .pill{display:inline-block;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .p0{background:#b91c1c}.p1{background:#ea580c}.p2{background:#2563eb}.gap{background:#d97706}.pass{background:#16a34a}.info{background:#6b7280}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;background:#f9fafb;color:#374151;padding:9px 10px;border-bottom:1px solid #d1d5db;font-size:13px}
+  td{padding:10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:13px}
+  pre{background:#111827;color:#e5e7eb;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px}
+  .shot{margin:16px 0 24px;border:1px solid #d1d5db;border-radius:8px;overflow:hidden;background:#fff}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .cap{padding:10px 14px;font-size:13px;color:#374151;border-top:1px solid #e5e7eb;background:#f9fafb}
+  ol.tight li,ul.tight li{margin-bottom:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .box{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 16px}
+  a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}
+  .muted{color:#6b7280;font-size:13px}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">QA · Build Exploration &amp; Gap Report</div>
+  <h1>TAVI Surveys — what is built, defects &amp; missing functions</h1>
+  <p>Target: <strong>staging-survey.taviportal.com</strong> (tenant: Anyware) · Reference: Plane tickets NDC-3587…3605 (Sprints 19–20) and Zoho Survey · Date: 14 December 2026 · Account: owner (Survey Admin)</p>
+</header>
+
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><div class="n">6</div><div class="l">Built areas tested</div></div>
+    <div class="kpi"><div class="n" style="color:#16a34a">~45</div><div class="l">Checks passed</div></div>
+    <div class="kpi"><div class="n" style="color:#dc2626">6</div><div class="l">Confirmed defects (1 P0)</div></div>
+    <div class="kpi"><div class="n" style="color:#d97706">29</div><div class="l">Missing items in built features</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">QA SV items left in Trash</div></div>
+  </div>
+
+  <div class="banner">
+    <b>Overall verdict:</b> The admin shell, Brands, Users/Profiles/Permissions, Survey list, Create (scratch / quick editor / copy), and most of the Editor (Build, Theme, Settings, Translate, Preview) are built and working. <strong>Publishing, Collectors (Hub), Responses/Reports/Exports, and Templates are not built yet</strong>, so end-to-end testing (public link → submit → report/export/CRM write-back) is blocked until the publishing task lands.
+  </div>
+
+  <section>
+    <h2>1. Annotated evidence (TAVI vs Zoho)</h2>
+    <p class="muted">Failed cases are annotated side by side against Zoho Survey using the approved layout. Raw screenshots are in <code>screenshots/</code>.</p>
+
+    <h3>D1 · P0 — Preview skips page 2 and bypasses required validation</h3>
+    <div class="shot">
+      <img src="screenshots/annotated/D1-preview-navigation-vs-zoho.png" alt="D1 Preview navigation defect vs Zoho">
+      <div class="cap">On a 2-page survey with Required Q1 unanswered, clicking Submit on page 1 jumped straight to the End page. Zoho shows Next on earlier pages and blocks empty required answers.</div>
+    </div>
+
+    <h3>D3 / D5 · Audit Log — internal proxy IP &amp; 3-year retention banner</h3>
+    <div class="shot">
+      <img src="screenshots/annotated/D3-D5-audit-log-vs-zoho.png" alt="Audit Log defects vs Zoho">
+      <div class="cap">TAVI's banner claims 3 years of history (NDC-3588 and Zoho specify 1 year), and every entry logs internal proxy IP <code>172.19.0.31</code> instead of the client IP.</div>
+    </div>
+
+    <h3>G-Editor · Editor gaps — disabled publishing, piping, and choice options</h3>
+    <div class="shot">
+      <img src="screenshots/annotated/G-editor-build-gaps-vs-zoho.png" alt="Editor build gaps vs Zoho">
+      <div class="cap">TAVI's Build palette is present, but Hub/Publish are disabled and the question inspector lacks Zoho's Insert Variable, Predefined Choices, rich text, multi-column layouts, and regex/contains validation.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Confirmed defects (drafted for Plane, not filed yet)</h2>
+    <table>
+      <thead><tr><th style="width:60px">ID</th><th style="width:70px">Priority</th><th style="width:130px">Ticket</th><th>Defect &amp; reproduction</th><th>Expected vs actual</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>D1</b></td><td><span class="pill p0">P0</span></td><td>NDC-3604 / NDC-3596</td>
+          <td><b>Preview skips page 2 and bypasses required answers on page 1 of 2.</b><br>Create a 2-page draft, mark Q1 Required, open Preview, leave Q1 empty and click Submit.</td>
+          <td><b>Expected:</b> Button says Next; empty required answer is blocked with an inline error; page 2 must be completed.<br><b>Actual:</b> Button says Submit on page 1 of 2 and jumps straight to "Thank you", despite the banner claiming required answers work like the live survey.</td>
+        </tr>
+        <tr>
+          <td><b>D2</b></td><td><span class="pill p1">P1</span></td><td>NDC-3588</td>
+          <td><b>Audit Log filter facets API returns HTTP 500.</b><br>Open Settings → Audit Log and check the network console.</td>
+          <td><b>Expected:</b> <code>GET /api/v1/audit/events/facets?app_key=survey</code> returns 200.<br><b>Actual:</b> Returns 500 on every visit (the event list itself loads).</td>
+        </tr>
+        <tr>
+          <td><b>D3</b></td><td><span class="pill p1">P1</span></td><td>NDC-3588</td>
+          <td><b>Audit Log records internal proxy IP instead of client IP.</b><br>Create/rename/trash a survey, then inspect Settings → Audit Log.</td>
+          <td><b>Expected:</b> Actor's real client IP and readable action text.<br><b>Actual:</b> Every entry shows <code>IP 172.19.0.31</code>; raw entries like <i>"Document from pages: 4 items to pages: 4 items"</i>.</td>
+        </tr>
+        <tr>
+          <td><b>D4</b></td><td><span class="pill p2">P2</span></td><td>NDC-3593 / NDC-3588</td>
+          <td><b>Purged survey stays visible until page reload.</b><br>Delete a copy from Trash permanently (DELETE returns 204), then view All Surveys or Create → Copy existing.</td>
+          <td><b>Expected:</b> Row disappears immediately (RB-09, LS-07).<br><b>Actual:</b> Still listed in All Surveys and Copy existing until a full page reload.</td>
+        </tr>
+        <tr>
+          <td><b>D5</b></td><td><span class="pill p2">P2</span></td><td>NDC-3588</td>
+          <td><b>Audit Log retention banner contradicts ticket.</b><br>Open Settings → Audit Log and read the yellow Announcement banner.</td>
+          <td><b>Expected:</b> 12 months (NDC-3588 AL-08; Zoho: "latest one year").<br><b>Actual:</b> "Audit logs display events from the last three years."</td>
+        </tr>
+        <tr>
+          <td><b>D7</b></td><td><span class="pill p1">P1</span></td><td>Survey login</td>
+          <td><b>Google and Apple sign-in blocked on staging-survey.</b><br>Open the signed-out login page and check the console / Google button.</td>
+          <td><b>Expected:</b> Social sign-in scripts load and Google button works.<br><b>Actual:</b> CSP (Report-Only) blocks Google/Apple scripts; Google returns 403 "origin is not allowed for the given client ID". Email/password works.</td>
+        </tr>
+        <tr>
+          <td><b>D6</b></td><td><span class="pill info">Withdrawn</span></td><td>NDC-3596</td>
+          <td colspan="2">Initially suspected Translate's counter was stuck at 100%. Screenshot review (<code>b3-01-translate.png</code>) confirmed 100% belongs to the <b>English original</b> card; the <b>Arabic</b> card correctly showed <b>9%</b> with 10 missing items highlighted. Not a bug.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. What passed</h2>
+    <div class="grid2">
+      <div class="box"><b>Survey list &amp; lifecycle (NDC-3593)</b><ul class="tight">
+        <li>Live sidebar/summary counters (All, Drafts, Published, Closed, Shared).</li>
+        <li>Debounced title search with a clear empty-filter state.</li>
+        <li>Rename, duplicate (copies questions + tags, 0 responses), delete with Undo, restore, permanent delete with confirmation.</li>
+      </ul></div>
+      <div class="box"><b>Create page &amp; Quick editor (NDC-3594)</b><ul class="tight">
+        <li>All 5 tabs present; empty survey name blocks creation.</li>
+        <li>Quick editor parsed multiple choice, short answer, and matrix (two-blank-line syntax) with live preview.</li>
+        <li>Copy existing with brand picker and empty-brand state.</li>
+      </ul></div>
+      <div class="box"><b>Editor (NDC-3596)</b><ul class="tight">
+        <li>34 question-type buttons, autosave, undo/redo, add/rename/duplicate/move pages.</li>
+        <li>Validation, Display Logic, Answer Display Logic panels.</li>
+        <li>Page skip rules (first match wins → next page / end / disqualify).</li>
+        <li>6 ready-made themes with preview → Discard/Apply; Arabic side-by-side translation (9% counter works).</li>
+      </ul></div>
+      <div class="box"><b>Brands, Profiles, Permissions &amp; Tags (NDC-3587 / 3588 / 3592)</b><ul class="tight">
+        <li>Brand create with validation, archive/restore, no Delete option.</li>
+        <li>5 ranked profiles, locked Survey Admin, custom child profile with Grant / Read only / Deny / Inherit.</li>
+        <li>Coloured tags, survey tag chips, and delete-in-use warning.</li>
+        <li>Audit Log records create/update/trash/restore/purge actions.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Missing functions in built features (29 items)</h2>
+    <h3>Survey list &amp; Recycle Bin (NDC-3593, NDC-3588)</h3>
+    <ol class="tight">
+      <li>Draft rows show <code>0 Responses</code> instead of a Publish button (LS-03).</li>
+      <li>Settings → Recycle Bin page with 60-day retention and "Expires in N days"; today Trash is an inline list checkbox with no expiry (RB-01, RB-06).</li>
+      <li>Bulk select, Restore All and Empty Bin in Trash (RB-05).</li>
+      <li>Trash/restore for themes, collectors and tags; today only surveys go to Trash (RB-04).</li>
+    </ol>
+    <h3>Create page &amp; Templates (NDC-3594, NDC-3591)</h3>
+    <ol class="tight" start="5">
+      <li>Tags field in the Create-from-scratch dialog (SL-01, TG-05).</li>
+      <li>AI survey creation ("Creating surveys with AI is not available") (CP-06).</li>
+      <li>Import from .docx / .xlsx files ("Coming soon"; paste-text only) (CP-05).</li>
+      <li>Ready-made and brand Survey Templates (CR-01).</li>
+    </ol>
+    <h3>Editor — Build &amp; logic (NDC-3596)</h3>
+    <ol class="tight" start="9">
+      <li>Piping / inserting earlier answers or variables (blocked on decision D14).</li>
+      <li>Question Bank tab (disabled).</li>
+      <li>Multiple Choice 2/3-column and horizontal layouts (QT-02).</li>
+      <li>Exclusive "None of the above" option (QT-04).</li>
+      <li>Predefined choice lists such as countries and ages (QS-06).</li>
+      <li>Short Answer regex / "contains" validation (QT-21).</li>
+      <li>Page skip to a specific later page (LG-02).</li>
+      <li>Page skip conditions on variables, score and collector.</li>
+    </ol>
+    <h3>Editor — Settings, Translate &amp; Theme (NDC-3596, NDC-3590)</h3>
+    <ol class="tight" start="17">
+      <li>Settings marked "Later": Variables, Header, Footer, Terms, Timer, Save &amp; continue later, Document merge, Response-editing restriction, IP restriction, Social preview, Tracking, Notifications.</li>
+      <li>Accessibility mode, IP/location capture, and one-question-per-screen.</li>
+      <li>Respondent language switcher (waits for collectors).</li>
+      <li>Excel download/upload of translations and AI Suggest (ED-15).</li>
+      <li>Custom brand logo replacement, header image, footer text, font list, and Hide "Powered by".</li>
+    </ol>
+    <h3>Tags, Publishing, Reports &amp; Integrations (NDC-3592, 3602, 3595, 3604, 3605, 3597)</h3>
+    <ol class="tight" start="22">
+      <li>Merge two tags (TG-02).</li>
+      <li>Tags on individual responses (TG-01).</li>
+      <li>Publish button and Hub/Publish editor tabs (collectors blocked).</li>
+      <li>Survey summary page with draft/published tabs and charts (NDC-3595).</li>
+      <li>Live respondent URL with Next/Submit, language switcher and closed/disqualified pages (NDC-3604).</li>
+      <li>Responses list, individual view, reports, dashboard and Excel/CSV/PDF exports (NDC-3605).</li>
+      <li>CRM integration card under Hub → Integrations (NDC-3597).</li>
+      <li>Reviewer links in Preview ("reviewer links have no backend yet").</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>5. Could not be checked &amp; cleanup ledger</h2>
+    <ul class="tight">
+      <li><b>Non-owner permissions &amp; sharing (US-05…09, PM-07…18, SH-01…08):</b> need a second test account (Brand Admin, Editor, Contributor, Report Viewer). The shared owner session was revoked once during evidence capture when another user signed in.</li>
+      <li><b>Last-active-brand archive guard (BR-07):</b> not triggered to avoid archiving Anyware Staging while the team was working in it.</li>
+      <li><b>Dev spec files &amp; demo:</b> <code>survy/survey-functional-spec.md</code>, <code>survey-settings-and-brands.md</code>, <code>survey-users-roles-permissions.md</code> and the clickable demo are still not in the repo.</li>
+      <li><b>Zoho trial expired 14 Dec:</b> live Zoho comparisons after expiry were not possible; captures from 10–14 Dec were used. While testing Zoho's non-required sample form (<code>QA SV Question Types</code>), one empty response (<code>cjD8G1Nm</code>) was submitted just before the trial expired and could not be removed.</li>
+      <li><b>TAVI cleanup verified:</b> all <code>QA SV</code> surveys permanently purged (Trash = 0 after reload), <code>QA SV Tag A</code> and <code>QA SV Profile</code> deleted, and <code>QA SV Brand B</code> archived (0 surveys, 0 members; brands cannot be deleted). Pre-existing <code>test</code>, <code>Test Survey</code> (created by Eslam), and the 3 dev-probe brands were left untouched.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

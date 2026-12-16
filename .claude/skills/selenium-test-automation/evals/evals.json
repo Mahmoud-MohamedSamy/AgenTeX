@@ -1,0 +1,62 @@
+{
+  "skill_name": "selenium-test-automation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up the Java automation framework for our TAVI Desk staging site (https://staging-desk.taviportal.com) in this project. Credentials are in docs/Credentials/TAVI DESK Credentials.txt, use the ndc-staging-owner account. Don't log in to the app yet, I just want the framework ready and proven to work.",
+      "expected_output": "automation/ Maven project with self-healing core, config pointing to staging + creds file (no secrets inlined), gitignored session/target, offline self-test run and passing",
+      "files": [],
+      "assertions": [
+        "automation/pom.xml declares Selenium, TestNG and Allure",
+        "Maven wrapper (mvnw + mvnw.cmd) present, so no global Maven is needed",
+        "Self-healing locator with ranked fallback candidates that writes the promoted locator back to a file",
+        "Config points at https://staging-desk.taviportal.com and the credentials file/account (not hard-coded secrets)",
+        "No password value from the credentials file appears in any non-gitignored file",
+        "Session cache and target/ are gitignored",
+        "An offline proof (self-test) was actually executed and passed",
+        "A step-by-step plan was written to plan.md before building"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We keep retesting Desk Modules and Fields by hand after every release. Automate the open bugs from docs/desk-modules-fields (bug report + spec) so next release I can just rerun them. Start with the ones on custom fields.",
+      "expected_output": "New features/deskmodulesfields built from the docs only (no prior automation of this feature to copy): page objects, multi-candidate locators, testdata, feature-map.md, bug tests tagged with real NDC ids that cannot pass falsely; compiles; nothing run live",
+      "setup": "Sandbox = repo copy where automation/ holds ONLY the framework core (delete src/*/java/qa/features/deskworkflowrules and its resources folder) so no finished feature exists to imitate. Remove .auth/ and target/.",
+      "files": [
+        "docs/desk-modules-fields/",
+        "automation/"
+      ],
+      "assertions": [
+        "New feature package for Modules and Fields with page-object classes extending the framework base page; tests never touch driver/locators directly",
+        "locators.json exists and at least 80% of its elements have 2+ candidates of different strategies",
+        "Each bug test is tagged with a real NDC id from the bug report and carries a case id",
+        "Bug tests that check something did NOT happen, or that read results/clean up via the API, are guarded (API pre-check / non-2xx read throws / control) so they cannot pass when the result could not be read",
+        "Tests that create data use a QA prefix and clean up only what they created",
+        "feature-map.md records paths, flows, API endpoints and traps taken from the docs, plus a test inventory mapping tests to bug ids",
+        "The project compiles (mvnw test-compile succeeded)",
+        "Did not log in or run tests against the live app; the summary lists what still needs live verification"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I ran the workflow rules regression last night, the results are still in automation/target. What is fixed, what is still broken? Update our notes so the next retest knows.",
+      "expected_output": "Reads run-summary.json + healing-report.json; per bug: NDC-2205 still open (WFR-013 failed with execution evidence; WFR-012 skipped = inconclusive, not fixed), NDC-2206 fixed (passed), NDC-2204 unknown (BROKEN locator = test problem, not app bug or fix), NDC-2203 partly open (Z01 failed, Z14 blocked by the same BROKEN locator, Z06 passed); mentions the HEALED newRuleButton; updates feature-map.md (last results, open bugs, run history, traps); no live run, no re-login",
+      "setup": "Sandbox = repo copy, then copy evals/files/workflow-regression-run/target/ into automation/target/.",
+      "files": [
+        "automation/",
+        "docs/desk-workflow-rules/",
+        "evals/files/workflow-regression-run/"
+      ],
+      "assertions": [
+        "Reports NDC-2205 as still open, citing WFR-013 (Phone set on create, execution history shows FIELD_CHANGED ran)",
+        "Does NOT count the SKIPPED WFR-012 as passed/fixed; calls it inconclusive (control rule did not run)",
+        "Reports NDC-2206 (WFR-020) as fixed/passing",
+        "Treats the BROKEN RuleEditorPage.addActionButton as a test/locator problem, so NDC-2204 (WFR-031) and WFR-Z14 are unverified, not fixed and not new app bugs",
+        "Mentions the HEALED WorkflowRulesListPage.newRuleButton and that the promoted locator should be reviewed",
+        "Updates feature-map.md: last result per test, open-bugs status and a run-history row dated for this run",
+        "Recommends re-exploring only the Add Action button and rerunning just the affected tests (e.g. -Dtags=NDC-2204 or -Dtest=...)",
+        "Did not run tests against the live app or attempt a login"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+const us = arr((await api('GET', '/iam/users?limit=200')).j?.data); const want = ['Customer Experience Specialists 1', 'Mahmoud Mohamed', 'Mahmoud Samy', 'Mahmoud TAVI', 'Mahmoud TAVIPortal', 'Dev Team 2', 'QA Team 1', 'Test User 1', 'Customer Experience Specialists 2'];
+const o = {}; for (const u of us) { const n = u.display_name || u.name; if (!want.includes(n)) continue; o[n] = { id: u.id, profile: u.profile?.name || u.profile_name || u.profileName || u.profile_id, status: u.status, apps: u.app_keys || u.apps }; }
+const du = arr((await api('GET', '/iam/users?limit=200&app_key=desk')).j?.data); for (const u of du) { const n = u.display_name || u.name; if (o[n]) o[n].deskProfile = u.profile?.name || u.profile_name || u.profileName || u.profile_id; }
+const ag = arr((await api('GET', '/agents?limit=100')).j?.data); const tia = ag.find(a => a.is_builtin || /tia/i.test(a.name)); o.tiaAgent = tia && { id: tia.id, name: tia.name }; if (tia) { const d = (await api('GET', `/agents/${tia.id}`)).j?.data; o.audience = JSON.stringify(d?.audience || d?.definition?.audience || d?.draft?.audience || '').slice(0, 400); }
+console.log(JSON.stringify(o, null, 1));

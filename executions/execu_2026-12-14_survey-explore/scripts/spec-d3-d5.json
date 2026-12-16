@@ -1,0 +1,40 @@
+{
+  "out": "D3-D5-audit-log-vs-zoho.png",
+  "ticket": "NDC-3588",
+  "title": "Surveys | Audit Log retention text says 3 years and entries record internal proxy IP",
+  "label": "DEFECT · P1 / P2",
+  "verdict": "FAIL",
+  "env": "staging-survey.taviportal.com (Anyware) vs Zoho Survey audit log",
+  "date": "14 Dec 2026 (Zoho panel captured 10 Dec 2026)",
+  "leftHead": "TAVI Surveys (left screenshot)",
+  "rightHead": "Zoho Survey (right screenshot)",
+  "panels": [
+    {
+      "side": "tavi",
+      "img": "screenshots/b1-06-audit-log.png",
+      "w": 1280,
+      "h": 720,
+      "crop": [280, 110, 980, 340],
+      "caption": "TAVI Audit Log: the Announcement banner claims a three-year retention window (rows below were still loading in this frame).",
+      "boxes": [
+        { "n": 1, "b": [290, 155, 1255, 230], "kind": "FAIL" },
+        { "n": 2, "b": [290, 255, 1255, 445], "kind": "FAIL" }
+      ]
+    },
+    {
+      "side": "zoho",
+      "img": "../execu_2026-12-10_survey-plan-mapping/shots/audit-survey.png",
+      "w": 1600,
+      "h": 1000,
+      "crop": [60, 120, 1500, 880],
+      "caption": "Zoho Survey Audit Logs: footer states \"Note: The latest one year of survey history will be retained\".",
+      "boxes": [
+        { "n": 1, "b": [70, 960, 520, 998], "kind": "FAIL" }
+      ]
+    }
+  ],
+  "rows": [
+    [1, "Audit log retention shown to the admin", "Footer: \"The latest one year of survey history will be retained\" (matches NDC-3588's 12 months).", "Banner: \"Audit logs display events from the last three years.\" Contradicts NDC-3588 and Zoho.", "DIFFERS"],
+    [2, "Actor identity recorded on each entry", "Readable actor + action (e.g. Admin created a survey); TAVI CRM/Desk audit logs record the real client IP.", "Every entry records internal proxy IP 172.19.0.31; raw entries like \"Document from pages: 4 items to pages: 4 items\".", "DIFFERS"]
+  ]
+}

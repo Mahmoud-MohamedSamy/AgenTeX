@@ -1,0 +1,2 @@
+const pick = async app => arr((await api('GET', '/iam/users?limit=200' + (app ? '&app_key=' + app : ''))).j?.data).filter(u => /Customer Experience Specialists|Mahmoud|Dev Team|QA Team|Test User/i.test(u.displayName || '')).map(u => (u.displayName) + ' = ' + JSON.stringify(u.profileNames) + ' ' + u.status);
+console.log('CRM\n' + (await pick('crm')).join('\n') + '\nDESK\n' + (await pick('desk')).join('\n'));

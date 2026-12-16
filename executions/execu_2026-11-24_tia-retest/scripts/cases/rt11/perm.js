@@ -1,0 +1,4 @@
+const ps = arr((await api('GET', '/iam/profiles')).j?.data); const u = ps.find(p => p.name === 'User'); const r = await api('GET', `/iam/profiles/${u.id}/permissions`);
+const flat = []; const walk = (x, path) => { if (Array.isArray(x)) x.forEach((y, i) => walk(y, path)); else if (x && typeof x === 'object') { const k = x.key || x.permission || x.code || x.name; if (k && ('granted' in x || 'allowed' in x || 'value' in x || 'enabled' in x || 'effect' in x)) flat.push(k + '=' + (x.granted ?? x.allowed ?? x.value ?? x.enabled ?? x.effect)); for (const [kk, v] of Object.entries(x)) if (typeof v === 'object') walk(v, path + '.' + kk); } };
+walk(r.j?.data, ''); const hits = flat.filter(s => /workflow|automation|rule|user|invite|iam|setup|report|dashboard|audit|ai:/i.test(s));
+console.log(r.s, 'total', flat.length); console.log(hits.join('\n').slice(0, 4000)); if (!flat.length) console.log(JSON.stringify(r.j?.data).slice(0, 1500));

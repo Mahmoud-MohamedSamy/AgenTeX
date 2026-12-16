@@ -1,0 +1,1 @@
+const w = arr((await api('GET', '/workflow/rules?take=500')).j?.data).find(r => r.name === 'test workflow'); console.log(JSON.stringify(w && { mode: w.mode, executionMode: w.executionMode, active: w.isActive, upd: w.updatedAt, keys: Object.keys(w).join(',') }));

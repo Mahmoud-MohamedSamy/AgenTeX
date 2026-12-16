@@ -1,0 +1,2 @@
+const r = await api('GET', '/agents/runtime-settings/tia-strong-steps'); console.log(r.s, JSON.stringify(r.j?.data, null, 1).slice(0, 1500));
+const rs = await api('GET', '/agents/runtime-settings'); const d = rs.j?.data || {}; console.log('runtime keys', Object.keys(d).join(','), 'version', d.version); console.log(JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k]) => /strong|tia|limit|cap|max/i.test(k)))).slice(0, 1200));
